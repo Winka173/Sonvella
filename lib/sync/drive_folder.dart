@@ -39,7 +39,13 @@ abstract interface class AppFolder {
 
 /// Access tokens for Drive's hidden app folder.
 abstract interface class DriveAuth {
-  bool get supported;
+  bool get supported =>
+      // Web needs a Web OAuth client for the site's origin; add it when the
+      // web build has a home, then allow kIsWeb here.
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS);
   Future<String?> authorize();
   Future<String> token({bool fresh = false});
   Future<void> forget(String token);
