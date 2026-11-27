@@ -319,7 +319,11 @@ class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
             inactiveTrackColor: Colors.transparent,
             thumbColor: Colors.transparent,
             overlayColor: widget.color.withValues(alpha: .14),
-            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9),
+            thumbShape: const RoundSliderThumbShape(
+              enabledThumbRadius: 9,
+              elevation: 0,
+              pressedElevation: 0,
+            ),
           ),
           child: Semantics(
             label: widget.label,
