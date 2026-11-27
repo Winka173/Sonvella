@@ -1,0 +1,447 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../design.dart';
+import '../session.dart';
+import 'common.dart';
+
+String fold(String text) {
+  var result = text.toLowerCase().trim();
+  const vowels = [
+    'aàáảãạăằắẳẵặâầấẩẫậ',
+    'eèéẻẽẹêềếểễệ',
+    'iìíỉĩị',
+    'oòóỏõọôồốổỗộơờớởỡợ',
+    'uùúủũụưừứửữự',
+    'yỳýỷỹỵ',
+    'dđ',
+  ];
+  for (final group in vowels) {
+    result = result.replaceAll(RegExp('[$group]'), group[0]);
+  }
+  return result.replaceAll(RegExp('[̀-ͯ]'), '');
+}
+
+/// What can I play, and what have I kept?
+class LibraryView extends StatefulWidget {
+  const LibraryView(
+    this.session, {
+    super.key,
+    required this.onOpen,
+    required this.onOpenStage,
+    required this.openDownloads,
+    required this.wide,
+  });
+  final ListeningSession session;
+  final void Function(ListeningVisual visual, Rect? from) onOpen;
+  final VoidCallback onOpenStage;
+  final VoidCallback? openDownloads;
+  final bool wide;
+
+  @override
+  State<LibraryView> createState() => _LibraryViewState();
+}
+
+class _LibraryViewState extends State<LibraryView> {
+  final _search = TextEditingController();
+  String _type = 'all';
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  List<ListeningVisual> _matches(BuildContext context) {
+    final q = fold(_search.text);
+    bool matches(String value) =>
+        q.split(RegExp(r'\s+')).every(fold(value).contains);
+    final s = widget.session;
+    return [
+      for (final visual in [
+        ListeningVisual.world,
+        ListeningVisual.aria,
+        ListeningVisual.rain,
+        ListeningVisual.wind,
+      ])
+        if (switch (_type) {
+              'tracks' => visual == ListeningVisual.aria,
+              'sounds' => visual == ListeningVisual.world,
+              'layers' =>
+                visual == ListeningVisual.rain ||
+                    visual == ListeningVisual.wind,
+              'favorites' => s.isFavorite(visual.layer),
+              _ => true,
+            } &&
+            matches(switch (visual) {
+              ListeningVisual.world =>
+                '${tr(context, 'world')} ${tr(context, 'searchTags')} ${tr(context, 'collection')}',
+              ListeningVisual.aria =>
+                '${tr(context, 'score')} ${tr(context, 'ariaCredits')} ${tr(context, 'soloPiano')}',
+              _ =>
+                '${tr(context, visual.title)} ${tr(context, visual.subtitle)}',
+            }))
+          visual,
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final collection = _collection(context);
+    final kept = _Kept(
+      widget.session,
+      onOpenStage: widget.onOpenStage,
+      openDownloads: widget.openDownloads,
+    );
+    if (!widget.wide) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [collection, const SizedBox(height: 36), kept],
+      );
+    }
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: collection),
+        const SizedBox(width: 40),
+        SizedBox(width: 384, child: kept),
+      ],
+    );
+  }
+
+  Widget _collection(BuildContext context) => SessionSelect(
+    session: widget.session,
+    select: (s) => (
+      favorites: [for (final v in ListeningVisual.values) s.isFavorite(v.layer)]
+          .join(),
+      heard: s.heard,
+      last: s.selectedLayer,
+    ),
+    builder: (context, v) {
+      final items = _matches(context);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: _search,
+            onChanged: (_) => setState(() {}),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              hintText: tr(context, 'search'),
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: _search.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: tr(context, 'resetSearch'),
+                      onPressed: () => setState(_search.clear),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final key in [
+                  'all',
+                  'sounds',
+                  'tracks',
+                  'layers',
+                  'favorites',
+                ])
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 8),
+                    child: ChoiceChip(
+                      label: Text(tr(context, key)),
+                      selected: _type == key,
+                      onSelected: (_) => setState(() => _type = key),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          SectionHead(
+            tr(context, 'collectionTitle'),
+            trailing: Text(
+              tr(
+                context,
+                'countOfTotal',
+              ).replaceAll('{n}', '${items.length}').replaceAll('{total}', '4'),
+              style: const TextStyle(
+                fontSize: 13,
+                color: soft,
+                fontFeatures: figures,
+              ),
+            ),
+          ),
+          AnimatedSize(
+            duration: timed(context, settle),
+            curve: ease,
+            alignment: Alignment.topCenter,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (items.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            tr(
+                              context,
+                              _type == 'favorites' && _search.text.isEmpty
+                                  ? 'favoriteEmpty'
+                                  : 'noResults',
+                            ),
+                            style: const TextStyle(color: soft),
+                          ),
+                        ),
+                        if (_search.text.isNotEmpty || _type != 'all')
+                          TextButton(
+                            onPressed: () => setState(() {
+                              _search.clear();
+                              _type = 'all';
+                            }),
+                            child: Text(tr(context, 'showAll')),
+                          ),
+                      ],
+                    ),
+                  ),
+                for (final visual in items)
+                  EntryRow(
+                    widget.session,
+                    visual,
+                    key: ValueKey(visual),
+                    onOpen: widget.onOpen,
+                  ),
+              ],
+            ),
+          ),
+          if (v.heard) ...[
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${tr(context, 'recent')} · ${entryTitle(context, ListeningVisual.forLayer(v.last), widget.session)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13, color: soft),
+                  ),
+                ),
+                TextButton(
+                  onPressed: widget.session.clearHistory,
+                  child: Text(tr(context, 'clearHistory')),
+                ),
+              ],
+            ),
+          ],
+        ],
+      );
+    },
+  );
+}
+
+/// What the listener has kept on this device: mixes, then downloads.
+class _Kept extends StatelessWidget {
+  const _Kept(
+    this.session, {
+    required this.onOpenStage,
+    required this.openDownloads,
+  });
+  final ListeningSession session;
+  final VoidCallback onOpenStage;
+  final VoidCallback? openDownloads;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SessionSelect(
+        session: session,
+        select: (s) => (
+          // Mixes are replaced, never mutated, so identity tracks changes.
+          mixes: Object.hashAll(s.mixes),
+          busy: s.busy,
+        ),
+        builder: (context, v) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionHead(
+              tr(context, 'savedMixes'),
+              trailing: Text(
+                tr(
+                  context,
+                  'mixCount',
+                ).replaceAll('{n}', '${session.mixes.length}'),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: soft,
+                  fontFeatures: figures,
+                ),
+              ),
+            ),
+            if (session.mixes.isEmpty)
+              Panel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr(context, 'mixEmpty'),
+                      style: const TextStyle(color: soft),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                      ),
+                      onPressed: onOpenStage,
+                      icon: const Icon(Icons.tune_rounded, size: 18),
+                      label: Text(tr(context, 'openMixer')),
+                    ),
+                  ],
+                ),
+              ),
+            for (final mix in session.mixes)
+              _MixRow(
+                session,
+                mix,
+                key: ObjectKey(mix),
+                busy: v.busy,
+                onLoaded: onOpenStage,
+              ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 32),
+      SectionHead(tr(context, 'contentDownloads')),
+      Panel(
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 4,
+          ),
+          enabled: openDownloads != null,
+          leading: const Icon(Icons.download_for_offline_outlined),
+          title: Text(tr(context, 'packsTitle')),
+          subtitle: Text(
+            tr(
+              context,
+              openDownloads == null ? 'packsUnavailable' : 'packsDetail',
+            ),
+            style: const TextStyle(color: soft, fontSize: 13),
+          ),
+          trailing: openDownloads == null
+              ? null
+              : const Icon(Icons.chevron_right_rounded),
+          onTap: openDownloads,
+        ),
+      ),
+    ],
+  );
+}
+
+class _MixRow extends StatelessWidget {
+  const _MixRow(
+    this.session,
+    this.mix, {
+    super.key,
+    required this.busy,
+    required this.onLoaded,
+  });
+  final ListeningSession session;
+  final SavedMix mix;
+  final bool busy;
+  final VoidCallback onLoaded;
+
+  @override
+  Widget build(BuildContext context) {
+    final detail = [
+      if (mix.rain != null) tr(context, mix.rain!.title),
+      if (mix.sheltered != null)
+        tr(context, mix.sheltered! ? 'sheltered' : 'openAir'),
+    ].join(' · ');
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: busy
+          ? null
+          : () async {
+              final loaded = await session.loadMix(mix);
+              if (loaded && context.mounted) onLoaded();
+            },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        child: Row(
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: surface,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: MixGlyph(mix.levels),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    mix.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    detail.isEmpty ? tr(context, 'restoreMix') : detail,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13, color: soft),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              tooltip: '${tr(context, 'removeMix')} · ${mix.name}',
+              icon: const Icon(Icons.delete_outline_rounded, color: soft),
+              onPressed: () async {
+                final remove = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    content: Text(
+                      tr(ctx, 'deleteQuestion').replaceAll('{name}', mix.name),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, false),
+                        child: Text(tr(ctx, 'cancel')),
+                      ),
+                      TextButton(
+                        style: TextButton.styleFrom(foregroundColor: negative),
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: Text(tr(ctx, 'remove')),
+                      ),
+                    ],
+                  ),
+                );
+                if (remove == true) session.removeMix(mix);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -6,71 +6,6 @@ import 'controls.dart';
 import 'design.dart';
 import 'session.dart';
 
-class ReleaseCover extends StatelessWidget {
-  const ReleaseCover(
-    this.visual, {
-    super.key,
-    required this.size,
-    this.radius = 10,
-  });
-  final ListeningVisual visual;
-  final double size;
-  final double radius;
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
-    child: Image.asset(
-      visual.art,
-      width: size,
-      height: size,
-      fit: BoxFit.cover,
-      alignment: Alignment(visual.crop, 0),
-      excludeFromSemantics: true,
-    ),
-  );
-}
-
-class AudioEntryRow extends StatelessWidget {
-  const AudioEntryRow(this.session, this.visual, this.open, {super.key});
-  final ListeningSession session;
-  final ListeningVisual visual;
-  final VoidCallback open;
-
-  @override
-  Widget build(BuildContext context) {
-    final current = session.selectedLayer == visual.layer && session.playing;
-    return Material(
-      color: current ? visual.accent.withValues(alpha: .09) : surface,
-      borderRadius: BorderRadius.circular(15),
-      child: ListTile(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        leading: ReleaseCover(visual, size: 53),
-        title: Text(
-          tr(context, visual.title),
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            color: current ? visual.accent : paper,
-          ),
-        ),
-        subtitle: Text(
-          tr(context, visual.subtitle),
-          style: const TextStyle(color: soft),
-        ),
-        onTap: session.busy ? null : open,
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FavoriteButton(session, entry: visual),
-            PlayButton(session, entry: visual, small: true),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 /// Refresh only the time readout while the decoder plays the selected recording.
 class TrackProgress extends StatefulWidget {
   const TrackProgress(this.session, {super.key, required this.accent});
@@ -84,11 +19,26 @@ class TrackProgress extends StatefulWidget {
 class _TrackProgressState extends State<TrackProgress> {
   Timer? _timer;
   double? _dragMilliseconds;
+  Object? _seen;
 
   @override
   void initState() {
     super.initState();
+    widget.session.addListener(_onSession);
+    _seen = _state;
     _sync();
+  }
+
+  Object get _state =>
+      (widget.session.playing, widget.session.busy, widget.session.duration);
+
+  /// Follow play, pause and loading without waiting for a parent rebuild.
+  void _onSession() {
+    final next = _state;
+    if (next == _seen) return;
+    _seen = next;
+    _sync();
+    setState(() {});
   }
 
   @override
@@ -110,6 +60,7 @@ class _TrackProgressState extends State<TrackProgress> {
 
   @override
   void dispose() {
+    widget.session.removeListener(_onSession);
     _timer?.cancel();
     super.dispose();
   }
@@ -133,11 +84,11 @@ class _TrackProgressState extends State<TrackProgress> {
         Semantics(
           label: tr(context, 'seek'),
           child: Slider(
-            padding: const EdgeInsets.symmetric(horizontal: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 7),
             value: time,
             max: max,
             activeColor: widget.accent,
-            thumbColor: widget.accent,
+            thumbColor: paper,
             semanticFormatterCallback: (value) =>
                 countdown(Duration(milliseconds: value.round())),
             onChanged: duration == Duration.zero || session.busy
@@ -158,14 +109,25 @@ class _TrackProgressState extends State<TrackProgress> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 2),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(countdown(position), style: const TextStyle(color: soft)),
+              Text(
+                countdown(position),
+                style: const TextStyle(
+                  color: soft,
+                  fontSize: 13,
+                  fontFeatures: figures,
+                ),
+              ),
               Text(
                 duration == Duration.zero ? '–:––' : countdown(duration),
-                style: const TextStyle(color: soft),
+                style: const TextStyle(
+                  color: soft,
+                  fontSize: 13,
+                  fontFeatures: figures,
+                ),
               ),
             ],
           ),

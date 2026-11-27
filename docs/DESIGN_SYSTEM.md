@@ -1,6 +1,8 @@
 # Design system
 
-The listening home leads with a playable Aria release and a separate Soundscapes shelf. A persistent mini-player identifies the selected recording or mix. Artwork opens the full player, which presents elapsed time, seek, restart, sleep timer and master volume. A recording can play on its own and return to the mixer while preserving the user's faders. Explore groups music, soundscapes and field recordings. Library saves favorites by listening entry and remembers the last selection.
+The app opens on the stage: the artwork, what is playing, one paper play pill, and the mixer drawn as three strands (rain, wind, piano) plus master, rain recording and perspective. Collapsed, the stage is a bar above Library (search, collection, saved mixes, downloads), Rituals and Settings (language, Drive backup, downloads, about). A recording can play on its own and return to the mix while preserving the user's faders. The contract, states and platform behaviour are in [UX_REDESIGN.md](UX_REDESIGN.md).
+
+Style: true-black flat with the brand palette. Elevation by lightness alone (`background`, `surface`, `raised`), no borders or shadows on cards, the primary control inverted (paper fill, ground text), colour only on data (layer strands, progress, plan bars), navigation marked by brightness on a neutral pill.
 
 Rain Observatory establishes the visual language. A warmly lit shelter sits inside a much larger landscape. The copper dome and mountain silhouette remain readable when cropped. Keep the scene's illuminated window in frame on narrow displays and reserve the quietest image area for text. Main type and interactive controls sit against a solid field or a measured scrim.
 
@@ -9,6 +11,7 @@ Rain Observatory establishes the visual language. A warmly lit shelter sits insi
 | Background / surface | `#101014` / `#1B1A20` | Shell and control panels |
 | Primary / secondary text | `#FAF3EC` / `#C4BBC6` | Main reading and supporting detail |
 | Interactive accent | `#F7C89E` piano, `#BFD7CE` soundscape | Transport, slider thumbs and selection |
+| Raised / faint text | `#27252D` / `#A39AA6` | Nested panels, chips; meta text at 4.5:1 or better |
 | Divider | `#3D3541` | Structural separation |
 | Display / controls | Baskervville / DM Sans | Locally bundled, with OFL notices |
 | Layer colors | Blue rain, sage air, warm ochre score | Always pair with a text label or semantic name |

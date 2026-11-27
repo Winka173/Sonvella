@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../design.dart';
+import '../ui/common.dart';
 import '../session.dart';
 import 'timeline.dart';
 
@@ -13,9 +15,15 @@ const _focusKey = 'sonvella.rituals.v1';
 const _tags = ['reading', 'writing', 'coding', 'study'];
 
 class RitualsView extends StatefulWidget {
-  const RitualsView({super.key, required this.locale, required this.session});
+  const RitualsView({
+    super.key,
+    required this.locale,
+    required this.session,
+    this.wide = false,
+  });
   final Locale locale;
   final ListeningSession session;
+  final bool wide;
 
   @override
   State<RitualsView> createState() => _RitualsState();
@@ -259,17 +267,23 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     future: _strings,
     builder: (context, snapshot) {
       if (!snapshot.hasData || !_ready) {
-        return const Center(child: CircularProgressIndicator());
+        return const SizedBox(
+          height: 120,
+          child: Center(
+            child: SizedBox.square(
+              dimension: 22,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          ),
+        );
       }
       final words = snapshot.data!;
       String t(String key) => words[key] as String;
       String number(int n, String key) => t(key).replaceAll('{n}', '$n');
       String clock(int n) =>
           '${n ~/ 60}:${(n % 60).toString().padLeft(2, '0')}';
-      final text = Theme.of(context).textTheme;
       final running = _started != null;
       final locked = running || _starting;
-      final cards = ['focus', 'breathe', 'journey'];
       final focus = _plan.position(_elapsed);
       final beat = _box ? _elapsed % 16 : _elapsed % 10;
       final cue = _box
@@ -284,156 +298,127 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         Practice.journey => t('stage${_journey.stage(_elapsed) + 1}'),
       };
 
-      Widget minutes(
+      Widget stepper(
         String label,
         int value,
         int limit,
         ValueChanged<int> change,
-      ) => Semantics(
-        container: true,
+      ) => _Stepper(
         label: t(label),
-        child: DropdownMenu<int>(
-          label: Text(t(label)),
-          initialSelection: value,
-          width: 184,
-          menuHeight: 280,
-          requestFocusOnTap: false,
-          dropdownMenuEntries: [
-            for (var n = 1; n <= limit; n++)
-              DropdownMenuEntry(value: n, label: number(n, 'minutes')),
-          ],
-          onSelected: (value) {
-            if (value != null) {
-              setState(() => change(value));
-              _save();
-            }
-          },
-        ),
+        value: value,
+        limit: limit,
+        format: (n) => number(n, 'minutes'),
+        onChanged: (v) {
+          setState(() => change(v));
+          _save();
+        },
       );
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+
+      final setup = switch (_mode) {
+        Practice.focus => [
+          stepper('work', _work, 120, (v) => _work = v),
+          stepper('rest', _rest, 60, (v) => _rest = v),
+          stepper('longRest', _longRest, 60, (v) => _longRest = v),
+          const SizedBox(height: 16),
+          Text(t('tag'), style: const TextStyle(fontSize: 13, color: soft)),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final mode in Practice.values)
+              for (final key in _tags)
                 ChoiceChip(
-                  label: Text(t(cards[mode.index])),
-                  selected: _mode == mode,
-                  onSelected: locked
-                      ? null
-                      : (_) => setState(() {
-                          _mode = mode;
-                          _message = null;
-                        }),
+                  label: Text(t(key)),
+                  selected: _tag == key,
+                  onSelected: (_) {
+                    setState(() => _tag = key);
+                    _save();
+                  },
                 ),
             ],
           ),
-          const SizedBox(height: 26),
-          Text(
-            t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
-            style: display(32),
+        ],
+        Practice.breathe => [
+          Text(t('pattern'), style: const TextStyle(fontSize: 13, color: soft)),
+          const SizedBox(height: 8),
+          Segmented<bool>(
+            value: _box,
+            options: [(false, t('gentle')), (true, t('box'))],
+            onChanged: (box) => setState(() => _box = box),
           ),
           const SizedBox(height: 8),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 620),
-            child: Text(
-              t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
-              style: text.bodyLarge,
-            ),
+          stepper('length', _length, 30, (v) => _length = v),
+        ],
+        Practice.journey => [
+          stepper('length', _journeyMinutes, 60, (v) => _journeyMinutes = v),
+          const SizedBox(height: 4),
+          Text(t('restore'), style: const TextStyle(fontSize: 13, color: soft)),
+        ],
+      };
+
+      final figure = switch (_mode) {
+        Practice.focus => _PlanBar(
+          plan: _plan,
+          elapsed: running ? _elapsed : null,
+          start: number(0, 'minutes'),
+          end: number(_plan.duration ~/ 60, 'minutes'),
+        ),
+        Practice.breathe => Center(
+          child: _BreathOrb(
+            running: running,
+            box: _box,
+            elapsed: _elapsed,
+            cue: running ? t(cue) : null,
           ),
-          const SizedBox(height: 24),
-          if (!running && _mode == Practice.focus) ...[
-            Wrap(
-              spacing: 12,
-              runSpacing: 14,
-              children: [
-                minutes('work', _work, 120, (v) => _work = v),
-                minutes('rest', _rest, 60, (v) => _rest = v),
-                minutes('longRest', _longRest, 60, (v) => _longRest = v),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final key in _tags)
-                  ChoiceChip(
-                    label: Text(t(key)),
-                    selected: _tag == key,
-                    onSelected: (_) {
-                      setState(() => _tag = key);
-                      _save();
-                    },
-                  ),
-              ],
-            ),
+        ),
+        Practice.journey => _StageBar(
+          names: [for (var i = 1; i <= 3; i++) t('stage$i')],
+          times: [
+            for (var i = 0; i < 3; i++) clock(i * _journey.duration ~/ 3),
           ],
-          if (!running && _mode == Practice.breathe) ...[
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final box in [false, true])
-                  ChoiceChip(
-                    label: Text(t(box ? 'box' : 'gentle')),
-                    selected: _box == box,
-                    onSelected: (_) => setState(() => _box = box),
+          stage: running ? _journey.stage(_elapsed) : null,
+          progress: running ? _elapsed / _journey.duration : null,
+        ),
+      };
+
+      final live = running
+          ? <Widget>[
+              Semantics(
+                liveRegion: true,
+                child: AnimatedSwitcher(
+                  duration: timed(context, settle),
+                  child: Text(
+                    status,
+                    key: ValueKey(status),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            minutes('length', _length, 30, (v) => _length = v),
-          ],
-          if (!running && _mode == Practice.journey) ...[
-            for (var i = 1; i <= 3; i++)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  '${clock((i - 1) * _journey.duration ~/ 3)}    ${t('stage$i')}',
                 ),
               ),
-            const SizedBox(height: 12),
-            minutes('length', _journeyMinutes, 60, (v) => _journeyMinutes = v),
-            const SizedBox(height: 12),
-            Text(t('restore')),
-          ],
-          if (running) ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(status, style: text.headlineSmall),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              clock(
-                _mode == Practice.focus
-                    ? focus.remaining
-                    : _duration - _elapsed,
+              Text(
+                clock(
+                  _mode == Practice.focus
+                      ? focus.remaining
+                      : _duration - _elapsed,
+                ),
+                style: const TextStyle(
+                  fontSize: 46,
+                  fontWeight: FontWeight.w300,
+                  height: 1.15,
+                  fontFeatures: figures,
+                ),
               ),
-              style: text.displayMedium,
-            ),
-            const SizedBox(height: 14),
-            LinearProgressIndicator(value: _elapsed / _duration),
-            if (_mode == Practice.focus) ...[
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 12,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  OutlinedButton(
-                    onPressed: () {
-                      setState(() => _distractions++);
-                      _save();
-                    },
-                    child: Text(t('distraction')),
-                  ),
-                  Text(number(_distractions, 'count')),
-                ],
-              ),
-            ],
-          ],
-          const SizedBox(height: 20),
+              const SizedBox(height: 16),
+            ]
+          : const <Widget>[];
+
+      final actions = Wrap(
+        spacing: 10,
+        runSpacing: 10,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
           FilledButton.icon(
             onPressed: _starting
                 ? null
@@ -449,56 +434,563 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
               ),
             ),
           ),
-          if (_message != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: Semantics(liveRegion: true, child: Text(t(_message!))),
-            ),
-          if (_storageError) Text(t('storage')),
-          if (_mode == Practice.focus && _history.isNotEmpty) ...[
-            const SizedBox(height: 28),
-            Text(t('history'), style: text.titleLarge),
-            for (final row in _history.take(5))
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  '${t(row['tag'])} · ${MaterialLocalizations.of(context).formatShortDate(DateTime.parse(row['at']).toLocal())}',
-                ),
-                subtitle: Text(
-                  number(
-                    row['count'],
-                    'historyRow',
-                  ).replaceAll('{time}', clock(row['seconds'])),
-                ),
-              ),
-            TextButton(
-              onPressed: () async {
-                final clear = await showDialog<bool>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text(t('clearConfirm')),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context, false),
-                        child: Text(t('cancel')),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(context, true),
-                        child: Text(t('clear')),
-                      ),
-                    ],
-                  ),
-                );
-                if (clear == true && mounted) {
-                  setState(_history.clear);
-                  _save();
-                }
+          if (running && _mode == Practice.focus) ...[
+            OutlinedButton(
+              onPressed: () {
+                setState(() => _distractions++);
+                _save();
               },
-              child: Text(t('clear')),
+              child: Text(t('distraction')),
+            ),
+            Text(
+              number(_distractions, 'count'),
+              style: const TextStyle(color: soft, fontFeatures: figures),
             ),
           ],
         ],
       );
+
+      final notes = [
+        if (_message != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                t(_message!),
+                style: TextStyle(color: _message == 'finish' ? mint : negative),
+              ),
+            ),
+          ),
+        if (_storageError)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(t('storage'), style: const TextStyle(color: negative)),
+          ),
+      ];
+
+      // The answer first: what this practice is, how long is left, start or
+      // stop. Adjusting comes after, and redraws the plan above it live.
+      List<Widget> practiceBody({required bool withFigure}) => [
+        Text(
+          t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
+          style: display(26),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
+          style: const TextStyle(fontSize: 15, color: soft),
+        ),
+        const SizedBox(height: 20),
+        ...live,
+        if (withFigure) ...[figure, const SizedBox(height: 20)],
+        actions,
+        ...notes,
+        if (!running) ...[
+          const SizedBox(height: 20),
+          const Divider(),
+          const SizedBox(height: 12),
+          ...setup,
+        ],
+      ];
+
+      Widget panel(List<Widget> children) => Panel(
+        padding: const EdgeInsets.all(20),
+        child: AnimatedSize(
+          duration: timed(context, settle),
+          curve: ease,
+          alignment: Alignment.topCenter,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: children,
+          ),
+        ),
+      );
+
+      final history = _mode == Practice.focus && _history.isNotEmpty
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionHead(
+                  t('history'),
+                  trailing: TextButton(
+                    onPressed: () async {
+                      final clear = await showDialog<bool>(
+                        context: context,
+                        builder: (context) => AlertDialog(
+                          title: Text(t('clearConfirm')),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context, false),
+                              child: Text(t('cancel')),
+                            ),
+                            TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: negative,
+                              ),
+                              onPressed: () => Navigator.pop(context, true),
+                              child: Text(t('clear')),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (clear == true && mounted) {
+                        setState(_history.clear);
+                        _save();
+                      }
+                    },
+                    child: Text(t('clear')),
+                  ),
+                ),
+                for (final row in _history.take(5))
+                  _HistoryRow(
+                    title:
+                        '${t(row['tag'])} · ${MaterialLocalizations.of(context).formatShortDate(DateTime.parse(row['at']).toLocal())}',
+                    detail: number(row['count'], 'count'),
+                    figure: clock(row['seconds']),
+                  ),
+              ],
+            )
+          : null;
+
+      final segmented = ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Segmented<Practice>(
+          value: _mode,
+          enabled: !locked,
+          options: [
+            for (final mode in Practice.values)
+              (mode, t(['focus', 'breathe', 'journey'][mode.index])),
+          ],
+          onChanged: (mode) => setState(() {
+            _mode = mode;
+            _message = null;
+          }),
+        ),
+      );
+
+      if (!widget.wide) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            segmented,
+            const SizedBox(height: 20),
+            panel(practiceBody(withFigure: true)),
+            if (history != null) ...[const SizedBox(height: 32), history],
+          ],
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Align(alignment: AlignmentDirectional.centerStart, child: segmented),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: panel(practiceBody(withFigure: false))),
+              const SizedBox(width: 24),
+              SizedBox(
+                width: 400,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    panel([figure]),
+                    if (_mode == Practice.focus) ...[
+                      const SizedBox(height: 28),
+                      history ??
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SectionHead(t('history')),
+                              Text(
+                                t('asideNote'),
+                                style: const TextStyle(color: soft),
+                              ),
+                            ],
+                          ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      );
     },
+  );
+}
+
+/// A minutes value with large − and + targets, read as an adjustable value.
+class _Stepper extends StatelessWidget {
+  const _Stepper({
+    required this.label,
+    required this.value,
+    required this.limit,
+    required this.format,
+    required this.onChanged,
+  });
+  final String label;
+  final int value, limit;
+  final String Function(int n) format;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    void step(int by) {
+      final next = (value + by).clamp(1, limit);
+      if (next != value) onChanged(next);
+    }
+
+    return Semantics(
+      label: label,
+      value: format(value),
+      increasedValue: value < limit ? format(value + 1) : null,
+      decreasedValue: value > 1 ? format(value - 1) : null,
+      onIncrease: value < limit ? () => step(1) : null,
+      onDecrease: value > 1 ? () => step(-1) : null,
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: 52,
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(label, style: const TextStyle(fontSize: 15)),
+              ),
+              IconButton.outlined(
+                tooltip: '−',
+                onPressed: value > 1 ? () => step(-1) : null,
+                icon: const Icon(Icons.remove_rounded, size: 20),
+              ),
+              SizedBox(
+                width: 76,
+                child: Text(
+                  format(value),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    fontFeatures: figures,
+                  ),
+                ),
+              ),
+              IconButton.outlined(
+                tooltip: '+',
+                onPressed: value < limit ? () => step(1) : null,
+                icon: const Icon(Icons.add_rounded, size: 20),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The focus plan as it will run: four focus blocks, the breaks between, and
+/// the long break, at their real proportions. Running, it fills to now.
+class _PlanBar extends StatelessWidget {
+  const _PlanBar({
+    required this.plan,
+    required this.elapsed,
+    required this.start,
+    required this.end,
+  });
+  final FocusPlan plan;
+  final int? elapsed;
+  final String start, end;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 14,
+          child: CustomPaint(painter: _PlanPainter(plan, elapsed)),
+        ),
+        const SizedBox(height: 6),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(start, style: _tick),
+            Text(end, style: _tick),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+const _tick = TextStyle(fontSize: 12, color: soft, fontFeatures: figures);
+
+class _PlanPainter extends CustomPainter {
+  _PlanPainter(this.plan, this.elapsed);
+  final FocusPlan plan;
+  final int? elapsed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final parts = <(int, bool)>[
+      for (var round = 1; round <= 4; round++) ...[
+        (plan.work, true),
+        (round == 4 ? plan.longRest : plan.rest, false),
+      ],
+    ];
+    const gap = 3.0;
+    final usable = size.width - gap * (parts.length - 1);
+    var x = 0.0, cursor = 0;
+    final now = elapsed;
+    for (final (seconds, work) in parts) {
+      final w = usable * seconds / plan.duration;
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(x, 2, w, size.height - 4),
+        const Radius.circular(4),
+      );
+      final base = work ? amber : const Color(0xff4a4550);
+      final done = now != null && now >= cursor + seconds;
+      final paint = Paint()
+        ..color = now == null || done ? base : base.withValues(alpha: .35);
+      canvas.drawRRect(rect, paint);
+      if (now != null && now > cursor && now < cursor + seconds) {
+        final fill = w * (now - cursor) / seconds;
+        canvas.save();
+        canvas.clipRect(Rect.fromLTWH(x, 0, fill, size.height));
+        canvas.drawRRect(rect, Paint()..color = base);
+        canvas.restore();
+        canvas.drawRect(
+          Rect.fromLTWH(x + fill - 1, 0, 2, size.height),
+          Paint()..color = paper,
+        );
+      }
+      x += w + gap;
+      cursor += seconds;
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PlanPainter old) =>
+      old.elapsed != elapsed ||
+      old.plan.work != plan.work ||
+      old.plan.rest != plan.rest ||
+      old.plan.longRest != plan.longRest;
+}
+
+/// The journey's three stages on one axis, with where the session is now.
+class _StageBar extends StatelessWidget {
+  const _StageBar({
+    required this.names,
+    required this.times,
+    required this.stage,
+    required this.progress,
+  });
+  final List<String> names, times;
+  final int? stage;
+  final double? progress;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SizedBox(
+        height: 14,
+        child: LayoutBuilder(
+          builder: (context, box) => Stack(
+            children: [
+              Row(
+                children: [
+                  for (var i = 0; i < 3; i++) ...[
+                    if (i > 0) const SizedBox(width: 3),
+                    Expanded(
+                      child: AnimatedContainer(
+                        duration: timed(context, travel),
+                        curve: ease,
+                        margin: const EdgeInsets.symmetric(vertical: 2),
+                        decoration: BoxDecoration(
+                          color: stage == null || stage == i
+                              ? mint
+                              : mint.withValues(alpha: stage! > i ? .7 : .25),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              if (progress != null)
+                Positioned(
+                  left: (box.maxWidth * progress!.clamp(0.0, 1.0)) - 1,
+                  top: 0,
+                  bottom: 0,
+                  width: 2,
+                  child: const ColoredBox(color: paper),
+                ),
+            ],
+          ),
+        ),
+      ),
+      const SizedBox(height: 8),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < 3; i++) ...[
+            if (i > 0) const SizedBox(width: 3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(times[i], style: _tick),
+                  Text(
+                    names[i],
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: stage == i ? FontWeight.w600 : null,
+                      color: stage == null || stage == i ? paper : soft,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    ],
+  );
+}
+
+/// The breathing cue as a circle that fills on the in-breath and empties on
+/// the out-breath, timed to the real phase boundary. Static on reduced motion.
+class _BreathOrb extends StatefulWidget {
+  const _BreathOrb({
+    required this.running,
+    required this.box,
+    required this.elapsed,
+    required this.cue,
+  });
+  final bool running, box;
+  final int elapsed;
+  final String? cue;
+
+  @override
+  State<_BreathOrb> createState() => _BreathOrbState();
+}
+
+class _BreathOrbState extends State<_BreathOrb>
+    with SingleTickerProviderStateMixin {
+  late final _scale = AnimationController(vsync: this, value: .55);
+  int? _phase;
+
+  // (phase index, seconds left in the phase, target scale)
+  (int, int, double) _now() {
+    if (widget.box) {
+      final beat = widget.elapsed % 16;
+      final phase = beat ~/ 4;
+      return (phase, 4 - beat % 4, const [1.0, 1.0, .55, .55][phase]);
+    }
+    final beat = widget.elapsed % 10;
+    return beat < 4 ? (0, 4 - beat, 1.0) : (1, 10 - beat, .55);
+  }
+
+  @override
+  void didUpdateWidget(_BreathOrb old) {
+    super.didUpdateWidget(old);
+    if (!widget.running) {
+      _phase = null;
+      if (_scale.value != .55) {
+        _scale.animateTo(.55, duration: timed(context, settle));
+      }
+      return;
+    }
+    final (phase, left, target) = _now();
+    final cycle = widget.elapsed ~/ (widget.box ? 16 : 10);
+    final key = cycle * 4 + phase;
+    if (key == _phase) return;
+    _phase = key;
+    if (!motionOf(context)) {
+      _scale.value = target;
+      return;
+    }
+    _scale.animateTo(
+      target,
+      duration: Duration(seconds: math.max(1, left)),
+      curve: Curves.easeInOutSine,
+    );
+  }
+
+  @override
+  void dispose() {
+    _scale.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 200,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: 200,
+          height: 200,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: raised,
+          ),
+        ),
+        RepaintBoundary(
+          child: ScaleTransition(
+            scale: _scale,
+            child: Container(
+              width: 196,
+              height: 196,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: mint.withValues(alpha: .28),
+              ),
+            ),
+          ),
+        ),
+        if (widget.cue case final cue?)
+          AnimatedSwitcher(
+            duration: timed(context, settle),
+            child: Text(cue, key: ValueKey(cue), style: display(24)),
+          ),
+      ],
+    ),
+  );
+}
+
+class _HistoryRow extends StatelessWidget {
+  const _HistoryRow({
+    required this.title,
+    required this.detail,
+    required this.figure,
+  });
+  final String title, detail, figure;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    child: Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontSize: 15)),
+              const SizedBox(height: 2),
+              Text(detail, style: const TextStyle(fontSize: 13, color: soft)),
+            ],
+          ),
+        ),
+        Text(
+          figure,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+            fontFeatures: figures,
+          ),
+        ),
+      ],
+    ),
   );
 }

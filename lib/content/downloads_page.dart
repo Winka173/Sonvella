@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../audio_transport.dart';
 import '../design.dart';
+import '../ui/common.dart';
 import '../session.dart';
 import 'catalog.dart';
 import 'delivery.dart';
@@ -25,6 +26,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
   bool _busy = false;
   String? _message;
   final _trackLimit = <String, int>{};
+  final _expanded = <String>{};
   final _tracks = <String, List<DownloadAsset>>{};
   List<DownloadAsset>? _shownAssets;
 
@@ -264,65 +266,123 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     }
     final packs = _catalog.packs.values.toList();
     final provider = _provider;
+    final store = provider is StoreContentProvider ? provider : null;
+    final paid = store != null && packs.any((pack) => pack.productId != null);
+    final message = _message;
+    final good = const {
+      'contentSubscriptionActive',
+      'contentCatalogUpdated',
+      'contentCatalogCurrent',
+    }.contains(message);
+    final pending = message == 'contentSubscriptionPending';
     return Scaffold(
-      appBar: AppBar(
-        title: Text(tr(context, 'contentDownloads')),
-        actions: [
-          if (provider is StoreContentProvider && provider.catalogUpdates)
-            IconButton(
-              onPressed: _busy || widget.session.downloadedTrack != null
-                  ? null
-                  : () => _run(() async {
-                      final changed = await _delivery.updateCatalog();
-                      if (mounted) {
-                        setState(
-                          () => _message = changed
-                              ? 'contentCatalogUpdated'
-                              : 'contentCatalogCurrent',
-                        );
-                      }
-                    }, 'contentCatalogError'),
-              tooltip: tr(context, 'contentRefresh'),
-              icon: const Icon(Icons.refresh_rounded),
-            ),
-          if (provider is StoreContentProvider &&
-              packs.any((pack) => pack.productId != null))
-            IconButton(
-              onPressed: _busy ? null : () => _restore(provider),
-              tooltip: tr(context, 'contentRestorePurchases'),
-              icon: const Icon(Icons.restore_rounded),
-            ),
-        ],
-      ),
+      appBar: AppBar(title: Text(tr(context, 'contentDownloads'))),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 740),
+            constraints: const BoxConstraints(maxWidth: 760),
             child: ListenableBuilder(
               listenable: widget.session,
               builder: (context, _) => ListView.builder(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 36),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
                 itemCount: packs.length + 1,
                 itemBuilder: (context, index) {
                   if (index > 0) {
                     final pack = packs[index - 1];
-                    return _card(context, pack, _tracks[pack.id]!);
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: _card(context, pack, _tracks[pack.id] ?? const []),
+                    );
                   }
                   return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
                         tr(context, 'contentIntro'),
-                        style: const TextStyle(color: soft),
+                        style: const TextStyle(color: soft, fontSize: 15),
                       ),
-                      if (_message case final message?)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          child: Semantics(
-                            liveRegion: true,
-                            child: Text(tr(context, message)),
-                          ),
+                      AnimatedSize(
+                        duration: timed(context, settle),
+                        curve: ease,
+                        child: message == null
+                            ? const SizedBox(width: double.infinity)
+                            : Padding(
+                                padding: const EdgeInsets.only(top: 16),
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Panel(
+                                    color: raised,
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Icon(
+                                          good
+                                              ? Icons.check_circle_outline
+                                              : pending
+                                              ? Icons.schedule_rounded
+                                              : Icons.info_outline_rounded,
+                                          size: 20,
+                                          color: good
+                                              ? mint
+                                              : pending
+                                              ? amber
+                                              : negative,
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Text(tr(context, message)),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                      ),
+                      if (store != null) ...[
+                        const SizedBox(height: 16),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            if (paid)
+                              OutlinedButton.icon(
+                                onPressed: _busy ? null : () => _restore(store),
+                                icon: const Icon(
+                                  Icons.restore_rounded,
+                                  size: 19,
+                                ),
+                                label: Text(
+                                  tr(context, 'contentRestorePurchases'),
+                                ),
+                              ),
+                            if (store.catalogUpdates)
+                              OutlinedButton.icon(
+                                onPressed:
+                                    _busy ||
+                                        widget.session.downloadedTrack != null
+                                    ? null
+                                    : () => _run(() async {
+                                        final changed = await _delivery
+                                            .updateCatalog();
+                                        if (mounted) {
+                                          setState(
+                                            () => _message = changed
+                                                ? 'contentCatalogUpdated'
+                                                : 'contentCatalogCurrent',
+                                          );
+                                        }
+                                      }, 'contentCatalogError'),
+                                icon: const Icon(
+                                  Icons.refresh_rounded,
+                                  size: 19,
+                                ),
+                                label: Text(tr(context, 'contentRefresh')),
+                              ),
+                          ],
                         ),
+                      ],
+                      const SizedBox(height: 8),
                     ],
                   );
                 },
@@ -342,6 +402,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     final session = widget.session;
     final native = _provider;
     final count = _trackLimit[pack.id] ?? 6;
+    final open = _expanded.contains(pack.id);
     final required = _required(pack);
     final pending = required.where((item) => !_status(item).ready).toList();
     final ready = pending.isEmpty;
@@ -354,7 +415,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       }.contains(_status(item).state),
     );
     final busy = _busy || session.busy;
-    final label = switch (progress?.state ?? _status(pack).state) {
+    final state = progress?.state ?? _status(pack).state;
+    final label = switch (state) {
       PackState.queued => 'contentQueued',
       PackState.waitingForNetwork => 'contentWaiting',
       PackState.paused => 'contentPaused',
@@ -368,105 +430,255 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       PackState.unavailable => 'contentUnavailable',
       _ => null,
     };
-    return Card(
-      margin: const EdgeInsets.only(top: 14),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(pack.title, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text(
-              '${tr(context, tracks.length == 1 ? 'contentOneRecording' : 'contentRecordings').replaceAll('{count}', tracks.length.toString())} · ${_size(pack.bytes)}',
-              style: const TextStyle(color: soft),
-            ),
-            for (final track in tracks.take(count))
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(track.title),
-                subtitle: Text('${track.credit} · ${track.license}'),
-                trailing: ready
-                    ? IconButton(
-                        tooltip: tr(
-                          context,
-                          session.downloadedTrack?.id == track.id &&
-                                  session.playing
-                              ? 'pause'
-                              : 'contentPlayOffline',
-                        ),
-                        icon: Icon(
-                          session.downloadedTrack?.id == track.id &&
-                                  session.playing
-                              ? Icons.pause_rounded
-                              : Icons.play_arrow_rounded,
-                        ),
-                        onPressed: busy ? null : () => _play(track),
-                      )
-                    : null,
-              ),
-            if (tracks.length > count)
-              TextButton(
-                onPressed: () =>
-                    setState(() => _trackLimit[pack.id] = count + 12),
-                child: Text(tr(context, 'contentShowMore')),
-              ),
-            if (label != null)
-              Semantics(liveRegion: true, child: Text(tr(context, label))),
-            if (active.isNotEmpty && !confirmation)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: LinearProgressIndicator(
-                  value: progress != null && progress.total > 0
-                      ? (progress.received / progress.total).clamp(0.0, 1.0)
-                      : null,
-                  semanticsLabel: tr(context, 'contentProgress'),
+    final ratio = progress != null && progress.total > 0
+        ? (progress.received / progress.total).clamp(0.0, 1.0)
+        : null;
+    final problem = const {
+      PackState.failed,
+      PackState.unavailable,
+      PackState.paused,
+    }.contains(state);
+    return Panel(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      pack.title,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${tr(context, tracks.length == 1 ? 'contentOneRecording' : 'contentRecordings').replaceAll('{count}', tracks.length.toString())} · ${_size(pack.bytes)}',
+                      style: const TextStyle(
+                        color: soft,
+                        fontSize: 13,
+                        fontFeatures: figures,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                if (pack.productId != null && native is StoreContentProvider)
-                  TextButton(
-                    onPressed: busy ? null : () => _subscribe(native, pack),
-                    child: Text(tr(context, 'contentSubscription')),
+              if (ready && label != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2, left: 8),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.offline_pin_rounded,
+                        color: mint,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        tr(context, label),
+                        style: const TextStyle(fontSize: 13, color: mint),
+                      ),
+                    ],
                   ),
-                if (confirmation && _provider.canConfirm)
-                  FilledButton(
-                    onPressed: busy
-                        ? null
-                        : () => _run(_provider.confirm, 'contentDownloadError'),
-                    child: Text(tr(context, 'contentContinue')),
-                  ),
-                if (_status(pack).cancellable && _provider.canCancel)
-                  TextButton(
-                    onPressed: busy
-                        ? null
-                        : () => _run(
-                            () => _provider.cancel([pack.nativeId]),
-                            'contentDownloadError',
-                          ),
-                    child: Text(tr(context, 'cancel')),
-                  ),
-                if (!ready && active.isEmpty)
-                  FilledButton.tonalIcon(
-                    onPressed: busy ? null : () => _download(pack),
-                    icon: const Icon(Icons.download_rounded),
-                    label: Text(tr(context, 'contentDownload')),
-                  ),
-                if (ready &&
-                    _canRemove(pack) &&
-                    !(session.playing && _inPreview(pack)))
-                  TextButton(
-                    onPressed: busy ? null : () => _remove(pack),
-                    child: Text(tr(context, 'contentRemove')),
-                  ),
-              ],
+                ),
+            ],
+          ),
+          if (label != null && !ready) ...[
+            const SizedBox(height: 10),
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                ratio == null
+                    ? tr(context, label)
+                    : '${tr(context, label)} · ${(ratio * 100).round()}%',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: problem ? negative : soft,
+                  fontFeatures: figures,
+                ),
+              ),
             ),
           ],
-        ),
+          if (active.isNotEmpty && !confirmation)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(2),
+                child: ratio == null
+                    ? LinearProgressIndicator(
+                        semanticsLabel: tr(context, 'contentProgress'),
+                      )
+                    : TweenAnimationBuilder<double>(
+                        tween: Tween(end: ratio),
+                        duration: timed(
+                          context,
+                          const Duration(milliseconds: 900),
+                        ),
+                        builder: (context, value, _) => LinearProgressIndicator(
+                          value: value,
+                          semanticsLabel: tr(context, 'contentProgress'),
+                        ),
+                      ),
+              ),
+            ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (!ready && active.isEmpty)
+                FilledButton.icon(
+                  onPressed: busy ? null : () => _download(pack),
+                  icon: const Icon(Icons.download_rounded, size: 19),
+                  label: Text(tr(context, 'contentDownload')),
+                ),
+              if (confirmation && _provider.canConfirm)
+                FilledButton(
+                  onPressed: busy
+                      ? null
+                      : () => _run(_provider.confirm, 'contentDownloadError'),
+                  child: Text(tr(context, 'contentContinue')),
+                ),
+              if (pack.productId != null && native is StoreContentProvider)
+                OutlinedButton(
+                  onPressed: busy ? null : () => _subscribe(native, pack),
+                  child: Text(tr(context, 'contentSubscription')),
+                ),
+              if (_status(pack).cancellable && _provider.canCancel)
+                TextButton(
+                  onPressed: busy
+                      ? null
+                      : () => _run(
+                          () => _provider.cancel([pack.nativeId]),
+                          'contentDownloadError',
+                        ),
+                  child: Text(tr(context, 'cancel')),
+                ),
+              if (ready &&
+                  _canRemove(pack) &&
+                  !(session.playing && _inPreview(pack)))
+                TextButton(
+                  style: TextButton.styleFrom(foregroundColor: negative),
+                  onPressed: busy ? null : () => _remove(pack),
+                  child: Text(tr(context, 'contentRemove')),
+                ),
+            ],
+          ),
+          if (tracks.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                ),
+                onPressed: () => setState(
+                  () =>
+                      open ? _expanded.remove(pack.id) : _expanded.add(pack.id),
+                ),
+                icon: AnimatedRotation(
+                  turns: open ? .5 : 0,
+                  duration: timed(context, settle),
+                  child: const Icon(Icons.expand_more_rounded, size: 20),
+                ),
+                label: Text(
+                  tr(
+                    context,
+                    open ? 'contentHideRecordings' : 'contentShowRecordings',
+                  ),
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: timed(context, settle),
+              curve: ease,
+              alignment: Alignment.topCenter,
+              child: !open
+                  ? const SizedBox(width: double.infinity)
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final track in tracks.take(count))
+                          _TrackRow(
+                            track: track,
+                            playing:
+                                session.downloadedTrack?.id == track.id &&
+                                session.playing,
+                            onPlay: ready && !busy ? () => _play(track) : null,
+                            showPlay: ready,
+                          ),
+                        if (tracks.length > count)
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton(
+                              onPressed: () => setState(
+                                () => _trackLimit[pack.id] = count + 12,
+                              ),
+                              child: Text(tr(context, 'contentShowMore')),
+                            ),
+                          ),
+                      ],
+                    ),
+            ),
+          ],
+        ],
       ),
     );
   }
+}
+
+class _TrackRow extends StatelessWidget {
+  const _TrackRow({
+    required this.track,
+    required this.playing,
+    required this.onPlay,
+    required this.showPlay,
+  });
+  final DownloadAsset track;
+  final bool playing, showPlay;
+  final VoidCallback? onPlay;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 6),
+    child: Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                track.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 15, color: playing ? mint : paper),
+              ),
+              Text(
+                '${track.credit} · ${track.license}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontSize: 12.5, color: soft),
+              ),
+            ],
+          ),
+        ),
+        if (showPlay)
+          IconButton(
+            tooltip: tr(context, playing ? 'pause' : 'contentPlayOffline'),
+            onPressed: onPlay,
+            icon: Icon(
+              playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+            ),
+          ),
+      ],
+    ),
+  );
 }

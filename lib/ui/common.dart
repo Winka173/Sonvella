@@ -1,0 +1,522 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../design.dart';
+import '../session.dart';
+
+/// Rebuilds only when [select] returns a different value, so a session that
+/// notifies every second (sleep timer) or on every fader event repaints just
+/// the widgets whose data changed. Return records of primitives so equality
+/// compares values.
+class SessionSelect<T> extends StatefulWidget {
+  const SessionSelect({
+    super.key,
+    required this.session,
+    required this.select,
+    required this.builder,
+  });
+  final ListeningSession session;
+  final T Function(ListeningSession session) select;
+  final Widget Function(BuildContext context, T value) builder;
+
+  @override
+  State<SessionSelect<T>> createState() => _SessionSelectState<T>();
+}
+
+class _SessionSelectState<T> extends State<SessionSelect<T>> {
+  late T _value = widget.select(widget.session);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(SessionSelect<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.session != widget.session) {
+      oldWidget.session.removeListener(_changed);
+      widget.session.addListener(_changed);
+    }
+    _value = widget.select(widget.session);
+  }
+
+  void _changed() {
+    final next = widget.select(widget.session);
+    if (next != _value) setState(() => _value = next);
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_changed);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _value);
+}
+
+String entryTitle(
+  BuildContext context,
+  ListeningVisual visual,
+  ListeningSession session,
+) => tr(context, switch (visual) {
+  ListeningVisual.aria => 'ariaTitle',
+  ListeningVisual.rain => session.rain.title,
+  _ => visual.title,
+});
+
+String entryDetail(
+  BuildContext context,
+  ListeningVisual visual,
+  ListeningSession session,
+) => tr(context, switch (visual) {
+  ListeningVisual.aria => 'ariaCredits',
+  ListeningVisual.rain => session.rain.detail,
+  _ => visual.subtitle,
+});
+
+String entryKind(BuildContext context, ListeningVisual visual) =>
+    tr(context, switch (visual) {
+      ListeningVisual.world => 'kindSoundscape',
+      ListeningVisual.aria => 'ariaRelease',
+      _ => 'fieldRecording',
+    });
+
+/// The artwork crop for one listening entry, decoded at its display size.
+class Cover extends StatelessWidget {
+  const Cover(this.visual, {super.key, required this.size, this.radius = 8});
+  final ListeningVisual visual;
+  final double size;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) {
+    final ratio = MediaQuery.devicePixelRatioOf(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: Image.asset(
+        visual.art,
+        width: size,
+        height: size,
+        // Decode a thumbnail rather than the full painting.
+        cacheHeight: (size * ratio * 1.2).round(),
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        alignment: Alignment(visual.crop, 0),
+        excludeFromSemantics: true,
+      ),
+    );
+  }
+}
+
+/// The one primary control: an inverted paper pill (or circle in a bar).
+class PlayControl extends StatelessWidget {
+  const PlayControl(
+    this.session, {
+    super.key,
+    this.entry,
+    this.round = false,
+    this.diameter = 48,
+    this.expand = false,
+  });
+  final ListeningSession session;
+  final ListeningVisual? entry;
+  final bool round;
+  final double diameter;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) => SessionSelect(
+    session: session,
+    select: (s) {
+      final current = entry == null || s.selectedLayer == entry!.layer;
+      return (
+        current: current,
+        playing: current && s.playing,
+        loading: current && s.busy,
+        busy: s.busy,
+        heard: s.heard,
+      );
+    },
+    builder: (context, v) {
+      final label = tr(
+        context,
+        v.loading
+            ? 'loading'
+            : v.playing
+            ? 'pause'
+            : v.current && v.heard
+            ? 'resume'
+            : 'listen',
+      );
+      final VoidCallback? action = v.busy
+          ? null
+          : entry == null
+          ? session.togglePlayback
+          : () => session.toggleEntry(entry!.layer);
+      final glyph = v.loading
+          ? SizedBox.square(
+              dimension: diameter * .38,
+              child: const CircularProgressIndicator(
+                strokeWidth: 2,
+                color: background,
+              ),
+            )
+          : _PlayGlyph(playing: v.playing, size: diameter * .5);
+      if (round) {
+        return Tooltip(
+          message: label,
+          child: Semantics(
+            button: true,
+            label: label,
+            child: SizedBox.square(
+              dimension: diameter,
+              child: Material(
+                color: paper,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: action,
+                  child: Center(child: ExcludeSemantics(child: glyph)),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+      final button = FilledButton.icon(
+        onPressed: action,
+        style: FilledButton.styleFrom(
+          minimumSize: Size(expand ? double.infinity : 148, 54),
+          disabledBackgroundColor: paper.withValues(alpha: .7),
+          disabledForegroundColor: background,
+        ),
+        icon: glyph,
+        label: AnimatedSwitcher(
+          duration: timed(context, quick),
+          child: Text(label, key: ValueKey(label)),
+        ),
+      );
+      return button;
+    },
+  );
+}
+
+/// Play and pause morph into each other instead of swapping.
+class _PlayGlyph extends StatelessWidget {
+  const _PlayGlyph({required this.playing, required this.size});
+  final bool playing;
+  final double size;
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(end: playing ? 1 : 0),
+    duration: timed(context, settle),
+    curve: ease,
+    builder: (context, t, _) => AnimatedIcon(
+      icon: AnimatedIcons.play_pause,
+      progress: AlwaysStoppedAnimation(t),
+      size: size,
+      color: background,
+    ),
+  );
+}
+
+class FavoriteToggle extends StatelessWidget {
+  const FavoriteToggle(this.session, {super.key, required this.entry});
+  final ListeningSession session;
+  final ListeningVisual entry;
+  @override
+  Widget build(BuildContext context) => SessionSelect(
+    session: session,
+    select: (s) => s.isFavorite(entry.layer),
+    builder: (context, saved) => IconButton(
+      tooltip: tr(context, saved ? 'unfavorite' : 'favorite'),
+      isSelected: saved,
+      onPressed: () => session.toggleFavorite(entry.layer),
+      icon: AnimatedSwitcher(
+        duration: timed(context, quick),
+        transitionBuilder: (child, a) =>
+            ScaleTransition(scale: a, child: child),
+        child: Icon(
+          saved ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+          key: ValueKey(saved),
+          color: saved ? entry.accent : soft,
+          size: 22,
+        ),
+      ),
+    ),
+  );
+}
+
+/// A section heading in the display face, with an optional trailing action.
+class SectionHead extends StatelessWidget {
+  const SectionHead(this.title, {super.key, this.trailing, this.size = 22});
+  final String title;
+  final Widget? trailing;
+  final double size;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: Text(title, style: display(size)),
+          ),
+        ),
+        ?trailing,
+      ],
+    ),
+  );
+}
+
+/// A surface panel: elevation by lightness, no border, no shadow.
+class Panel extends StatelessWidget {
+  const Panel({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(16),
+    this.color = surface,
+  });
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => Material(
+    color: color,
+    borderRadius: BorderRadius.circular(16),
+    clipBehavior: Clip.antiAlias,
+    child: Padding(padding: padding, child: child),
+  );
+}
+
+/// One playable entry as a row: cover, name, detail, favourite and play.
+class EntryRow extends StatefulWidget {
+  const EntryRow(
+    this.session,
+    this.visual, {
+    super.key,
+    required this.onOpen,
+    this.coverSize = 56,
+  });
+  final ListeningSession session;
+  final ListeningVisual visual;
+  final void Function(ListeningVisual visual, Rect? from) onOpen;
+  final double coverSize;
+
+  @override
+  State<EntryRow> createState() => _EntryRowState();
+}
+
+class _EntryRowState extends State<EntryRow> {
+  final coverKey = GlobalKey();
+
+  @override
+  Widget build(BuildContext context) {
+    final session = widget.session, visual = widget.visual;
+    return SessionSelect(
+      session: session,
+      select: (s) => (
+        current: s.selectedLayer == visual.layer && s.playing,
+        busy: s.busy,
+        rain: s.rain,
+      ),
+      builder: (context, v) => Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: v.busy
+              ? null
+              : () {
+                  final box =
+                      coverKey.currentContext?.findRenderObject() as RenderBox?;
+                  widget.onOpen(
+                    visual,
+                    box == null
+                        ? null
+                        : box.localToGlobal(Offset.zero) & box.size,
+                  );
+                },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+            child: Row(
+              children: [
+                Cover(visual, key: coverKey, size: widget.coverSize),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        entryTitle(context, visual, session),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      AnimatedSwitcher(
+                        duration: timed(context, quick),
+                        child: Text(
+                          v.current
+                              ? tr(context, 'nowPlaying')
+                              : entryDetail(context, visual, session),
+                          key: ValueKey(v.current),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: v.current ? visual.accent : soft,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                FavoriteToggle(session, entry: visual),
+                PlayControl(session, entry: visual, round: true, diameter: 40),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Saved mixes drawn as three tiny strands, one per layer, at their levels.
+class MixGlyph extends StatelessWidget {
+  const MixGlyph(this.levels, {super.key, this.size = const Size(44, 32)});
+  final List<double> levels;
+  final Size size;
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: CustomPaint(size: size, painter: _MixGlyphPainter(levels)),
+  );
+}
+
+class _MixGlyphPainter extends CustomPainter {
+  _MixGlyphPainter(this.levels);
+  final List<double> levels;
+  @override
+  void paint(Canvas canvas, Size s) {
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < levels.length && i < 3; i++) {
+      final y = s.height * (i + 1) / 4;
+      final level = levels[i].clamp(0.0, 1.0);
+      final end = 2 + (s.width - 4) * level;
+      pen.color = layerColors[i];
+      final path = Path()..moveTo(2, y);
+      for (var x = 2.0; x <= end; x += 1) {
+        path.lineTo(x, y + _wave(x, level));
+      }
+      if (level > 0) canvas.drawPath(path, pen);
+      canvas.drawLine(
+        Offset(end, y),
+        Offset(s.width - 2, y),
+        Paint()
+          ..strokeWidth = 1
+          ..color = line,
+      );
+    }
+  }
+
+  double _wave(double x, double level) => (1 + 2.4 * level) * math.sin(x / 5.5);
+
+  @override
+  bool shouldRepaint(_MixGlyphPainter old) => old.levels != levels;
+}
+
+/// A two-to-four option switch whose selected pill slides between options.
+class Segmented<T> extends StatelessWidget {
+  const Segmented({
+    super.key,
+    required this.value,
+    required this.options,
+    required this.onChanged,
+    this.enabled = true,
+  });
+  final T value;
+  final List<(T, String)> options;
+  final ValueChanged<T> onChanged;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final index = options.indexWhere((o) => o.$1 == value);
+    return Container(
+      height: 44,
+      padding: const EdgeInsets.all(3),
+      decoration: const ShapeDecoration(color: raised, shape: StadiumBorder()),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth / options.length;
+          return Stack(
+            children: [
+              AnimatedPositionedDirectional(
+                duration: timed(context, settle),
+                curve: ease,
+                start: w * (index < 0 ? 0 : index),
+                top: 0,
+                bottom: 0,
+                width: w,
+                child: const DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: paper,
+                    shape: StadiumBorder(),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  for (final (i, option) in options.indexed)
+                    Expanded(
+                      child: Semantics(
+                        button: true,
+                        selected: i == index,
+                        excludeSemantics: true,
+                        label: option.$2,
+                        child: InkWell(
+                          customBorder: const StadiumBorder(),
+                          onTap: enabled ? () => onChanged(option.$1) : null,
+                          child: Center(
+                            child: AnimatedDefaultTextStyle(
+                              duration: timed(context, quick),
+                              style: TextStyle(
+                                fontFamily: sans,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: i == index
+                                    ? background
+                                    : enabled
+                                    ? paper
+                                    : faint,
+                              ),
+                              child: Text(
+                                option.$2,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

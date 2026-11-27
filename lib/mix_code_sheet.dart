@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'design.dart';
+import 'ui/common.dart';
 import 'mix_code.dart';
 import 'session.dart';
 
@@ -61,41 +62,76 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          tr(context, 'mixTransfer'),
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        const SizedBox(height: 12),
-        Text(tr(context, 'mixTransferIntro')),
-        const SizedBox(height: 12),
-        SelectableText(_code, maxLines: 3),
-        TextButton.icon(
-          onPressed: _copy,
-          icon: const Icon(Icons.copy_rounded),
-          label: Text(tr(context, 'mixCopy')),
-        ),
-        if (_copyStatus != null)
-          Semantics(liveRegion: true, child: Text(tr(context, _copyStatus!))),
-        const SizedBox(height: 12),
-        TextField(
-          controller: _input,
-          maxLength: MixCode.maxLength,
-          maxLines: 2,
-          onChanged: (_) {
-            if (_error != null) setState(() => _error = null);
-          },
-          decoration: InputDecoration(
-            labelText: tr(context, 'mixPaste'),
-            errorText: _error == null ? null : tr(context, _error!),
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text(tr(context, 'mixTransfer'), style: display(28)),
+      const SizedBox(height: 6),
+      Text(
+        tr(context, 'mixTransferIntro'),
+        style: const TextStyle(color: soft),
+      ),
+      const SizedBox(height: 16),
+      Panel(
+        color: raised,
+        child: SelectableText(
+          _code,
+          maxLines: 3,
+          style: const TextStyle(
+            fontFamily: 'monospace',
+            fontSize: 13.5,
+            height: 1.45,
           ),
         ),
-        FilledButton(onPressed: _apply, child: Text(tr(context, 'mixApply'))),
-      ],
-    );
-  }
+      ),
+      const SizedBox(height: 8),
+      Row(
+        children: [
+          OutlinedButton.icon(
+            onPressed: _copy,
+            icon: const Icon(Icons.copy_rounded, size: 18),
+            label: Text(tr(context, 'mixCopy')),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: timed(context, quick),
+              child: _copyStatus == null
+                  ? const SizedBox.shrink()
+                  : Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        tr(context, _copyStatus!),
+                        key: ValueKey(_copyStatus),
+                        style: const TextStyle(fontSize: 13, color: soft),
+                      ),
+                    ),
+            ),
+          ),
+        ],
+      ),
+      const SizedBox(height: 24),
+      TextField(
+        controller: _input,
+        maxLength: MixCode.maxLength,
+        maxLines: 2,
+        onChanged: (_) {
+          if (_error != null) setState(() => _error = null);
+        },
+        decoration: InputDecoration(
+          labelText: tr(context, 'mixPaste'),
+          errorText: _error == null ? null : tr(context, _error!),
+        ),
+      ),
+      const SizedBox(height: 8),
+      Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: FilledButton(
+          onPressed: _apply,
+          child: Text(tr(context, 'mixApply')),
+        ),
+      ),
+    ],
+  );
 }

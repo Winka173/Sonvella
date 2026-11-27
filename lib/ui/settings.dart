@@ -1,0 +1,224 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../controls.dart';
+import '../design.dart';
+import '../session.dart';
+import '../sync/drive_sync.dart';
+import '../sync/drive_sync_tile.dart';
+import 'common.dart';
+
+/// How is Sonvella set up on this device?
+class SettingsView extends StatelessWidget {
+  const SettingsView(
+    this.session, {
+    super.key,
+    required this.sync,
+    required this.openDownloads,
+    required this.wide,
+  });
+  final ListeningSession session;
+  final DriveSyncController sync;
+  final VoidCallback? openDownloads;
+  final bool wide;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _Section(
+        title: tr(context, 'language'),
+        note: tr(context, 'languageNote'),
+        wide: wide,
+        child: SessionSelect(
+          session: session,
+          select: (s) => s.locale,
+          builder: (context, locale) => Column(
+            children: [
+              for (final (value, label) in [
+                (null, tr(context, 'system')),
+                ('en', 'English'),
+                ('vi', 'Tiếng Việt'),
+              ])
+                _Choice(
+                  label: label,
+                  selected: locale == value,
+                  onTap: () => session.changeLocale(value),
+                ),
+            ],
+          ),
+        ),
+      ),
+      _Section(
+        title: tr(context, 'syncSection'),
+        note: tr(context, 'syncNote'),
+        wide: wide,
+        child: DriveSyncTile(controller: sync),
+      ),
+      _Section(
+        title: tr(context, 'contentDownloads'),
+        note: tr(context, 'packsDetail'),
+        wide: wide,
+        padding: EdgeInsets.zero,
+        child: _Link(
+          icon: Icons.download_for_offline_outlined,
+          label: tr(
+            context,
+            openDownloads == null ? 'packsUnavailable' : 'packsManage',
+          ),
+          onTap: openDownloads,
+        ),
+      ),
+      _Section(
+        title: tr(context, 'about'),
+        note: tr(context, 'privacy'),
+        wide: wide,
+        padding: EdgeInsets.zero,
+        last: true,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+              child: Row(
+                children: [
+                  const Brand(size: 24),
+                  const Spacer(),
+                  Text(
+                    tr(context, 'version'),
+                    style: const TextStyle(fontSize: 13, color: soft),
+                  ),
+                ],
+              ),
+            ),
+            for (final (label, asset) in const [
+              ('privacyPolicy', 'docs/PRIVACY_POLICY.md'),
+              ('termsOfService', 'docs/TERMS_OF_SERVICE.md'),
+            ])
+              _Link(
+                label: tr(context, label),
+                onTap: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LegalPage(label, asset),
+                  ),
+                ),
+              ),
+            _Link(
+              label: tr(context, 'credits'),
+              onTap: () => modal(context, const CreditsSheet()),
+            ),
+            _Link(
+              label: tr(context, 'licenses'),
+              onTap: () => showLicensePage(
+                context: context,
+                applicationName: 'Sonvella',
+                applicationVersion: '0.1.0',
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+/// A settings section: its name and what it does beside (or above) its panel.
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.title,
+    required this.note,
+    required this.child,
+    required this.wide,
+    this.padding = const EdgeInsets.all(16),
+    this.last = false,
+  });
+  final String title, note;
+  final Widget child;
+  final bool wide, last;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(title, style: display(22))),
+        const SizedBox(height: 4),
+        Text(note, style: const TextStyle(fontSize: 14, color: soft)),
+      ],
+    );
+    final panel = Panel(padding: padding, child: child);
+    return Padding(
+      padding: EdgeInsets.only(bottom: last ? 0 : 32),
+      child: wide
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 300,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 8, right: 32),
+                    child: label,
+                  ),
+                ),
+                Expanded(child: panel),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [label, const SizedBox(height: 12), panel],
+            ),
+    );
+  }
+}
+
+class _Choice extends StatelessWidget {
+  const _Choice({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    inMutuallyExclusiveGroup: true,
+    checked: selected,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(10),
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48),
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Row(
+          children: [
+            Expanded(child: Text(label, style: const TextStyle(fontSize: 15))),
+            AnimatedSwitcher(
+              duration: timed(context, quick),
+              child: selected
+                  ? const Icon(Icons.check_rounded, color: paper, size: 20)
+                  : const SizedBox(width: 20),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _Link extends StatelessWidget {
+  const _Link({required this.label, required this.onTap, this.icon});
+  final String label;
+  final VoidCallback? onTap;
+  final IconData? icon;
+  @override
+  Widget build(BuildContext context) => ListTile(
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+    enabled: onTap != null,
+    leading: icon == null ? null : Icon(icon, color: soft),
+    title: Text(label, style: const TextStyle(fontSize: 15)),
+    trailing: onTap == null ? null : const Icon(Icons.chevron_right_rounded),
+    onTap: onTap,
+  );
+}

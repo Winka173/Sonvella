@@ -13,6 +13,13 @@ const soft = Color(0xffc4bbc6);
 const mint = Color(0xffbfd7ce);
 const amber = Color(0xfff7c89e);
 const line = Color(0xff3d3541);
+const raised = Color(0xff27252d);
+const faint = Color(0xffa39aa6);
+const negative = Color(0xffef8f8a);
+
+/// Styles that replace the inherited one (chips, animated labels) name the
+/// face, or the platform default would show instead.
+const sans = 'DM Sans';
 const artPath = 'assets/art/rain_observatory.webp';
 const ariaArtPath = 'assets/art/aria_studio.webp';
 const layerKeys = ['rain', 'air', 'score'];
@@ -53,17 +60,26 @@ TextStyle display(double size) => TextStyle(
   fontFamily: 'Baskervville',
   fontSize: size,
   height: 1.08,
-  letterSpacing: -0.8,
+  letterSpacing: size >= 28 ? -0.6 : -0.2,
   color: paper,
 );
-TextStyle get caption => const TextStyle(
-  fontSize: 11,
-  fontWeight: FontWeight.w700,
-  letterSpacing: 1.7,
-  color: soft,
-  height: 1.4,
-);
+
+/// Figures that update in place (times, levels) keep one width per digit.
+const figures = [FontFeature.tabularFigures()];
+
 String tr(BuildContext context, String key) => Strings.of(context)[key];
+
+/// Motion tokens. Every transition reads [motionOf] so the OS reduced-motion
+/// setting turns travel off without removing the change itself.
+const quick = Duration(milliseconds: 160);
+const settle = Duration(milliseconds: 280);
+const travel = Duration(milliseconds: 420);
+const ease = Curves.easeOutCubic;
+bool motionOf(BuildContext context) => !MediaQuery.disableAnimationsOf(context);
+// One millisecond rather than zero: a zero-length AnimatedSize completes
+// inside its own layout and asserts.
+Duration timed(BuildContext context, Duration value) =>
+    motionOf(context) ? value : const Duration(milliseconds: 1);
 
 ThemeData makeTheme() {
   final scheme =
@@ -71,44 +87,139 @@ ThemeData makeTheme() {
         seedColor: amber,
         brightness: Brightness.dark,
       ).copyWith(
-        primary: amber,
+        primary: paper,
         onPrimary: background,
-        surface: surface,
+        secondary: mint,
+        surface: background,
         onSurface: paper,
-        surfaceContainerHighest: const Color(0xff302732),
+        surfaceContainerLowest: background,
+        surfaceContainerLow: surface,
+        surfaceContainer: surface,
+        surfaceContainerHigh: raised,
+        surfaceContainerHighest: raised,
         onSurfaceVariant: soft,
         outline: line,
+        outlineVariant: line,
+        error: negative,
       );
+  final pill = WidgetStateProperty.all<OutlinedBorder>(const StadiumBorder());
   return ThemeData(
     brightness: Brightness.dark,
     colorScheme: scheme,
     fontFamily: 'DM Sans',
     scaffoldBackgroundColor: background,
+    canvasColor: background,
     dividerColor: line,
-    focusColor: amber.withValues(alpha: 0.22),
+    dividerTheme: const DividerThemeData(color: line, space: 1, thickness: 1),
+    focusColor: paper.withValues(alpha: .14),
+    hoverColor: paper.withValues(alpha: .05),
+    splashFactory: InkSparkle.splashFactory,
+    textTheme: const TextTheme(
+      bodyLarge: TextStyle(fontSize: 16, height: 1.45, color: paper),
+      bodyMedium: TextStyle(fontSize: 15, height: 1.45, color: paper),
+      bodySmall: TextStyle(fontSize: 13, height: 1.4, color: soft),
+      labelLarge: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: background,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      titleTextStyle: display(24),
+    ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
         foregroundColor: background,
-        backgroundColor: amber,
+        backgroundColor: paper,
+        disabledBackgroundColor: raised,
+        disabledForegroundColor: faint,
         minimumSize: const Size(48, 48),
         textStyle: const TextStyle(
           fontFamily: 'DM Sans',
           fontWeight: FontWeight.w700,
           fontSize: 15,
         ),
-      ),
+      ).copyWith(shape: pill),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: paper,
+        side: const BorderSide(color: line),
+        minimumSize: const Size(48, 44),
+        padding: const EdgeInsets.symmetric(horizontal: 18),
+        textStyle: const TextStyle(
+          fontFamily: 'DM Sans',
+          fontWeight: FontWeight.w600,
+          fontSize: 14,
+        ),
+      ).copyWith(shape: pill),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: paper,
+        minimumSize: const Size(48, 44),
+        textStyle: const TextStyle(
+          fontFamily: 'DM Sans',
+          fontWeight: FontWeight.w600,
+          fontSize: 14,
+        ),
+      ).copyWith(shape: pill),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
+      style: IconButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        foregroundColor: paper,
+      ),
+    ),
+    chipTheme: ChipThemeData(
+      backgroundColor: background,
+      selectedColor: raised,
+      disabledColor: background,
+      side: const BorderSide(color: line),
+      shape: const StadiumBorder(),
+      labelStyle: const TextStyle(fontFamily: sans, fontSize: 14, color: paper),
+      secondaryLabelStyle: const TextStyle(
+        fontFamily: sans,
+        fontSize: 14,
+        color: paper,
+      ),
+      showCheckmark: false,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
     ),
     sliderTheme: const SliderThemeData(
       trackHeight: 3,
-      thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6),
-      overlayShape: RoundSliderOverlayShape(overlayRadius: 18),
-      activeTrackColor: amber,
-      thumbColor: amber,
+      thumbShape: RoundSliderThumbShape(enabledThumbRadius: 7),
+      overlayShape: RoundSliderOverlayShape(overlayRadius: 20),
+      activeTrackColor: paper,
+      thumbColor: paper,
       inactiveTrackColor: line,
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: mint,
+      linearTrackColor: raised,
+      linearMinHeight: 4,
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: surface,
+      surfaceTintColor: Colors.transparent,
+      dragHandleColor: line,
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: surface,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    ),
+    snackBarTheme: const SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      backgroundColor: paper,
+      contentTextStyle: TextStyle(
+        fontFamily: sans,
+        color: background,
+        fontSize: 14,
+      ),
+    ),
+    tooltipTheme: const TooltipThemeData(
+      waitDuration: Duration(milliseconds: 500),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -117,21 +228,32 @@ ThemeData makeTheme() {
         borderSide: const BorderSide(color: line),
         borderRadius: BorderRadius.circular(12),
       ),
+      enabledBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: line),
+        borderRadius: BorderRadius.circular(12),
+      ),
     ),
   );
 }
 
 class Brand extends StatelessWidget {
-  const Brand({super.key});
+  const Brand({super.key, this.size = 31, this.name = true});
+  final double size;
+  final bool name;
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const ExcludeSemantics(
-        child: CustomPaint(size: Size(33, 35), painter: _Mark()),
+      ExcludeSemantics(
+        child: CustomPaint(
+          size: Size(size * 1.06, size * 1.13),
+          painter: const _Mark(),
+        ),
       ),
-      const SizedBox(width: 10),
-      Text('Sonvella', style: display(31)),
+      if (name) ...[
+        SizedBox(width: size * .3),
+        Text('Sonvella', style: display(size)),
+      ],
     ],
   );
 }
@@ -140,6 +262,7 @@ class _Mark extends CustomPainter {
   const _Mark();
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 33, size.height / 35);
     final paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.65
@@ -254,6 +377,7 @@ class _AtmosphereState extends State<Atmosphere>
         Image.asset(
           widget.visual.art,
           fit: BoxFit.cover,
+          gaplessPlayback: true,
           alignment: widget.alignment ?? Alignment(widget.visual.crop, 0),
         ),
         if (widget.animate && !MediaQuery.disableAnimationsOf(context))
@@ -362,15 +486,6 @@ class _Motion extends CustomPainter {
       phase != oldDelegate.phase ||
       visual != oldDelegate.visual ||
       rain != oldDelegate.rain;
-}
-
-class Eyebrow extends StatelessWidget {
-  const Eyebrow(this.text, {super.key, this.color});
-  final String text;
-  final Color? color;
-  @override
-  Widget build(BuildContext context) =>
-      Text(text.toUpperCase(), style: caption.copyWith(color: color));
 }
 
 class LevelSlider extends StatelessWidget {
