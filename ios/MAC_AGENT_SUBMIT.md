@@ -101,12 +101,13 @@ cd ios && fastlane deliver --app_identifier studio.sonvella.sonvella --metadata_
 Then on the website, version page:
 - **Build**: select build `<N>`.
 - **In-App Purchases and Subscriptions**: add `sonvella_premium_monthly`.
-- **App Privacy** (App Store Connect > the app > App Privacy). Answer "Yes, we collect data" with
+- **App Privacy** (App Store Connect > the app > App Privacy). **Already set and published on
+  2026-11-28**; only check it still reads like this. It says "Yes, we collect data" with
   exactly these types; for each: *not* linked to the user's identity, *not* used for tracking,
   purpose **App Functionality** only. The data leaves the device only when the user turns on
   Google Drive sync and is stored in their own Drive:
   - User Content: Other User Content (saved mixes, listening settings and rituals, only when the user connects Google Drive)
-  Publish the privacy answers. Keep "Data Not Collected" nowhere else.
+  If it differs, fix it and Publish.
 - **App Review Information**: Sign-in required **off**; contact Quoc Nguyen, +84 phone, email
   apps.winka.studio@gmail.com; Notes:
 
