@@ -85,18 +85,19 @@ String entryKind(BuildContext context, ListeningVisual visual) =>
       _ => 'fieldRecording',
     });
 
-/// The artwork crop for one listening entry, decoded at its display size.
+/// The artwork crop for one listening entry as a small moon, decoded at its
+/// display size. Pass [radius] for a rounded square instead.
 class Cover extends StatelessWidget {
-  const Cover(this.visual, {super.key, required this.size, this.radius = 8});
+  const Cover(this.visual, {super.key, required this.size, this.radius});
   final ListeningVisual visual;
   final double size;
-  final double radius;
+  final double? radius;
 
   @override
   Widget build(BuildContext context) {
     final ratio = MediaQuery.devicePixelRatioOf(context);
     return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
+      borderRadius: BorderRadius.circular(radius ?? size / 2),
       child: Image.asset(
         visual.art,
         width: size,

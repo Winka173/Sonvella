@@ -294,8 +294,8 @@ class PlayerPanelState extends State<PlayerPanel> {
       rect: rect,
       child: IgnorePointer(
         child: RepaintBoundary(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(lerpDouble(8, 20, t)!),
+          // The moon flies from the bar's cover to the sky, circle to circle.
+          child: ClipOval(
             child: Image.asset(
               visual.art,
               fit: BoxFit.cover,

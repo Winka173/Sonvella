@@ -81,6 +81,8 @@ app.*.map.json
 *.[Mm][Oo][Vv]
 *.[Ww][Ee][Bb][Mm]
 *.[Tt][Tt][Ff]
+# The UI faces ship in git (owner, 2026-11-28): Vietnamese must never fall back.
+!/assets/fonts/*.ttf
 *.[Oo][Tt][Ff]
 *.[Ww][Oo][Ff][Ff]
 *.[Ww][Oo][Ff][Ff]2

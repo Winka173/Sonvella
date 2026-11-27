@@ -4,7 +4,7 @@
 
 ## Repository and legal documents
 
-Git contains source, platform configuration, tests and content metadata. Audio, artwork, fonts and preview captures are kept locally. To build after cloning, restore the local assets and the evidence referenced by the registries at their documented paths. See the [source archive](docs/SOURCE_ARCHIVE.md), [content setup](docs/STORE_CONTENT_SETUP.md) and [asset registry](docs/ASSET_REGISTRY.md).
+Git contains source, platform configuration, tests and content metadata. Audio, artwork and preview captures are kept locally. The UI fonts (Be Vietnam Pro, Spectral) are tracked in `assets/fonts/` with their OFL notices, so Vietnamese never falls back to a face without its letters. To build after cloning, restore the local assets and the evidence referenced by the registries at their documented paths. See the [source archive](docs/SOURCE_ARCHIVE.md), [content setup](docs/STORE_CONTENT_SETUP.md) and [asset registry](docs/ASSET_REGISTRY.md).
 
 The app includes the [Privacy Policy](docs/PRIVACY_POLICY.md) and [Terms of Service](docs/TERMS_OF_SERVICE.md) in English and Vietnamese. Open **About Sonvella** to read them offline.
 
