@@ -158,7 +158,7 @@
   "contentSubscriptionActive": "Gói đăng ký của bạn đang có hiệu lực.",
   "contentSubscriptionPending": "Cửa hàng ứng dụng đang chờ xác nhận thanh toán.",
   "contentSubscriptionMissing": "Chưa tìm thấy gói đăng ký còn hiệu lực cho bộ sưu tập này.",
-  "contentSubscriptionTerms": "Xem chu kỳ thanh toán và điều khoản gia hạn trong cửa hàng trước khi xác nhận.",
+  "contentSubscriptionTerms": "Tiền được trừ vào tài khoản cửa hàng khi bạn xác nhận. Huỷ bất cứ lúc nào trong mục gói đăng ký của App Store hoặc Google Play, ít nhất 24 giờ trước ngày gia hạn, để không bị trừ kỳ tiếp theo.",
   "contentSubscriptionContinue": "Tiếp tục trong cửa hàng",
   "contentSubscriptionUnavailable": "Cửa hàng chưa xác minh được gói đăng ký. Vui lòng thử lại sau.",
   "contentRestorePurchases": "Khôi phục giao dịch",
@@ -202,5 +202,6 @@
   "contentHideRecordings": "Ẩn các bản ghi",
   "strandRain": "Mưa",
   "strandAir": "Gió",
-  "strandScore": "Piano"
+  "strandScore": "Piano",
+  "contentSubscriptionPrice": "{price} mỗi tháng. Tự động gia hạn hằng tháng cho đến khi bạn huỷ."
 }

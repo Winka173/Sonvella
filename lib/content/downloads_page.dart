@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../audio_transport.dart';
+import '../controls.dart';
 import '../design.dart';
 import '../ui/common.dart';
 import '../session.dart';
@@ -208,8 +209,40 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
           context: context,
           builder: (context) => AlertDialog(
             title: Text(offer.title),
-            content: Text(
-              '${offer.price}\n${tr(context, 'contentSubscriptionTerms')}',
+            // App Store 3.1.2 and Play: price, period, auto-renewal, how to
+            // cancel and the legal links, all before the store sheet opens.
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr(
+                    context,
+                    'contentSubscriptionPrice',
+                  ).replaceAll('{price}', offer.price),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 8),
+                Text(tr(context, 'contentSubscriptionTerms')),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 4,
+                  children: [
+                    for (final (label, asset) in const [
+                      ('termsOfService', 'docs/TERMS_OF_SERVICE.md'),
+                      ('privacyPolicy', 'docs/PRIVACY_POLICY.md'),
+                    ])
+                      TextButton(
+                        onPressed: () => Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => LegalPage(label, asset),
+                          ),
+                        ),
+                        child: Text(tr(context, label)),
+                      ),
+                  ],
+                ),
+              ],
             ),
             actions: [
               TextButton(

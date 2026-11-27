@@ -158,7 +158,7 @@
   "contentSubscriptionActive": "Your subscription is active.",
   "contentSubscriptionPending": "The store is waiting for payment confirmation.",
   "contentSubscriptionMissing": "No active subscription was found for this collection.",
-  "contentSubscriptionTerms": "Review the billing period and renewal terms in the store before confirming.",
+  "contentSubscriptionTerms": "Payment is charged to your store account when you confirm. Cancel any time in your App Store or Google Play subscriptions, at least 24 hours before the renewal date, to avoid the next charge.",
   "contentSubscriptionContinue": "Continue to store",
   "contentSubscriptionUnavailable": "The store could not verify this subscription. Try again later.",
   "contentRestorePurchases": "Restore purchases",
@@ -202,5 +202,6 @@
   "contentHideRecordings": "Hide recordings",
   "strandRain": "Rain",
   "strandAir": "Wind",
-  "strandScore": "Piano"
+  "strandScore": "Piano",
+  "contentSubscriptionPrice": "{price} per month. Renews automatically each month until you cancel."
 }

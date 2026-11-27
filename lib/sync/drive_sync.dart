@@ -1,20 +1,262 @@
-import 'package:flutter/foundation.dart';
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'drive_folder.dart';
 
-/// Stub with the public API of the Drive sync controller. The `drive-sync`
-/// branch replaces the body; the settings tile depends only on this surface.
 enum DriveSyncPhase { unsupported, off, working, ready, failed }
 
-class DriveSyncController extends ChangeNotifier {
-  DriveSyncPhase phase = DriveSyncPhase.unsupported;
+/// The preferences that travel between devices: saved mixes and listening
+/// settings, and rituals. Audio packs never do; the store downloads them.
+const syncedKeys = ['sonvella.listening.v1', 'sonvella.rituals.v1'];
+
+const syncFileName = 'sonvella-sync.json';
+const _schema = 1;
+const _enabledKey = 'sonvella.sync.drive';
+const _baseKey = 'sonvella.sync.base';
+const _lastKey = 'sonvella.sync.last';
+
+/// Small key-value view of the device's preferences, so tests can swap it.
+abstract interface class SyncPrefs {
+  Future<String?> get(String key);
+  Future<void> set(String key, String? value);
+}
+
+class DevicePrefs implements SyncPrefs {
+  DevicePrefs() : _p = SharedPreferencesAsync();
+  final SharedPreferencesAsync _p;
+  @override
+  Future<String?> get(String key) => _p.getString(key);
+  @override
+  Future<void> set(String key, String? value) =>
+      value == null ? _p.remove(key) : _p.setString(key, value);
+}
+
+/// Three-way merge of one value: what this device has, what both sides had
+/// after the last sync, and what Drive has now. Returns the agreed value.
+/// When both sides changed it keeps this device's value.
+String? mergeValue(String? local, String? base, String? remote) {
+  if (local == remote) return local;
+  if (local == base) return remote;
+  return local;
+}
+
+/// Keeps [syncedKeys] in one JSON file in the listener's Drive app folder.
+/// Listening never needs it; it is off until the listener connects.
+class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
+  DriveSyncController({
+    DriveAuth auth = const GoogleDriveAuth(),
+    AppFolder? folder,
+    SyncPrefs? prefs,
+    DateTime Function()? clock,
+    this.onApplied,
+  }) : _auth = auth,
+       _folder = folder ?? DriveAppFolder(auth: auth),
+       _prefs = prefs ?? DevicePrefs(),
+       _clock = clock ?? DateTime.now,
+       phase = auth.supported ? DriveSyncPhase.off : DriveSyncPhase.unsupported;
+
+  final DriveAuth _auth;
+  final AppFolder _folder;
+  final SyncPrefs _prefs;
+  final DateTime Function() _clock;
+
+  /// Called with the keys Drive changed on this device, so the screens that
+  /// own them can reload.
+  final void Function(Set<String> keys)? onApplied;
+
+  DriveSyncPhase phase;
   DateTime? lastSync;
   String? account;
   String? error;
   DriveFailure? failure;
 
-  Future<void> start() async {}
-  Future<void> connect() async {}
-  Future<void> syncNow() async {}
-  Future<void> disconnect() async {}
+  Future<void>? _running;
+  bool _observing = false;
+
+  /// Reads whether sync is on; when it is, syncs once and again whenever the
+  /// app returns to or leaves the foreground.
+  Future<void> start() async {
+    if (phase == DriveSyncPhase.unsupported) return;
+    final last = await _prefs.get(_lastKey);
+    lastSync = last == null ? null : DateTime.tryParse(last);
+    if (await _prefs.get(_enabledKey) != 'on') {
+      phase = DriveSyncPhase.off;
+      notifyListeners();
+      return;
+    }
+    _observe();
+    await syncNow();
+  }
+
+  void _observe() {
+    if (_observing) return;
+    WidgetsBinding.instance.addObserver(this);
+    _observing = true;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed ||
+        state == AppLifecycleState.paused) {
+      unawaited(syncNow());
+    }
+  }
+
+  Future<void> connect() async {
+    if (phase == DriveSyncPhase.unsupported) return;
+    phase = DriveSyncPhase.working;
+    error = null;
+    notifyListeners();
+    try {
+      account = await _auth.authorize();
+    } catch (e) {
+      phase = DriveSyncPhase.off;
+      error = '$e';
+      notifyListeners();
+      return;
+    }
+    await _prefs.set(_enabledKey, 'on');
+    _observe();
+    await syncNow();
+  }
+
+  Future<void> disconnect() async {
+    if (_observing) WidgetsBinding.instance.removeObserver(this);
+    _observing = false;
+    await _auth.revoke();
+    await _prefs.set(_enabledKey, null);
+    await _prefs.set(_baseKey, null);
+    await _prefs.set(_lastKey, null);
+    phase = DriveSyncPhase.off;
+    account = null;
+    lastSync = null;
+    error = null;
+    failure = null;
+    notifyListeners();
+  }
+
+  Future<void> syncNow() {
+    if (phase == DriveSyncPhase.unsupported) return Future.value();
+    return _running ??= _sync().whenComplete(() => _running = null);
+  }
+
+  Future<void> _sync() async {
+    if (await _prefs.get(_enabledKey) != 'on') return;
+    phase = DriveSyncPhase.working;
+    notifyListeners();
+    try {
+      for (var attempt = 0; ; attempt++) {
+        try {
+          await _once();
+          break;
+        } on DriveConflict {
+          if (attempt >= 2) rethrow;
+        }
+      }
+      lastSync = _clock();
+      await _prefs.set(_lastKey, lastSync!.toIso8601String());
+      phase = DriveSyncPhase.ready;
+      error = null;
+      failure = null;
+    } on DriveException catch (e) {
+      phase = DriveSyncPhase.failed;
+      failure = e.failure;
+      error = '$e';
+    } catch (e) {
+      phase = DriveSyncPhase.failed;
+      failure = DriveFailure.other;
+      error = '$e';
+    }
+    notifyListeners();
+  }
+
+  Future<void> _once() async {
+    final remoteFile = await _folder.read(syncFileName);
+    final remote = remoteFile == null
+        ? const <String, String?>{}
+        : _decode(remoteFile.bytes);
+    final baseRaw = await _prefs.get(_baseKey);
+    final base = _decodeMap(baseRaw);
+    final local = {for (final k in syncedKeys) k: await _prefs.get(k)};
+
+    // The first sync of a device that joins an existing Drive copy takes that
+    // copy: a new phone's defaults must not overwrite the listener's mixes.
+    final joining = baseRaw == null && remoteFile != null;
+    final merged = {
+      for (final k in syncedKeys)
+        k: joining
+            ? remote[k] ?? local[k]
+            : mergeValue(local[k], base[k], remote[k]),
+    };
+    final pull = {
+      for (final k in syncedKeys)
+        if (merged[k] != local[k]) k,
+    };
+    final push =
+        remoteFile == null || syncedKeys.any((k) => merged[k] != remote[k]);
+    if (push) {
+      final body = jsonEncode({
+        'schema': _schema,
+        'app': 'sonvella',
+        'updatedAt': _clock().toUtc().toIso8601String(),
+        'values': {
+          for (final k in syncedKeys)
+            if (merged[k] != null) k: merged[k],
+        },
+      });
+      await _folder.write(
+        syncFileName,
+        Uint8List.fromList(utf8.encode(body)),
+        ifMatch: remoteFile?.version,
+      );
+    }
+    for (final k in pull) {
+      await _prefs.set(k, merged[k]);
+    }
+    await _prefs.set(_baseKey, jsonEncode(merged));
+    if (pull.isNotEmpty) onApplied?.call(pull);
+  }
+
+  /// The values in a sync file; a file from a newer schema or another app is
+  /// refused rather than half-read.
+  static Map<String, String?> _decode(Uint8List bytes) {
+    final json = jsonDecode(utf8.decode(bytes));
+    if (json is! Map || json['app'] != 'sonvella') {
+      throw const DriveException(DriveFailure.other, 'not a Sonvella file');
+    }
+    if (json['schema'] is! int || (json['schema'] as int) > _schema) {
+      throw const DriveException(DriveFailure.other, 'newer sync format');
+    }
+    final values = json['values'];
+    if (values is! Map) return const {};
+    return {
+      for (final k in syncedKeys)
+        if (values[k] is String) k: values[k] as String,
+    };
+  }
+
+  static Map<String, String?> _decodeMap(String? raw) {
+    if (raw == null) return const {};
+    try {
+      final m = jsonDecode(raw);
+      if (m is Map) {
+        return {
+          for (final e in m.entries)
+            if (e.value is String || e.value == null)
+              '${e.key}': e.value as String?,
+        };
+      }
+    } catch (_) {}
+    return const {};
+  }
+
+  @override
+  void dispose() {
+    if (_observing) WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 }
