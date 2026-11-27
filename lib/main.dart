@@ -1,23 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'audio_backend.dart';
 import 'content/delivery.dart';
 import 'content/downloads_page.dart';
 import 'controls.dart';
 import 'design.dart';
-import 'listening.dart';
 import 'media_transport.dart';
 import 'rituals/rituals_view.dart';
-import 'rooms.dart';
 import 'session.dart';
 import 'strings.dart';
+import 'sync/drive_sync.dart';
+import 'ui/frame_log.dart';
+import 'ui/library.dart';
+import 'ui/player.dart';
+import 'ui/router.dart';
+import 'ui/settings.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  if (frameLogEnabled) startFrameLog();
   LicenseRegistry.addLicense(() async* {
     for (final entry in {
       'DM Sans': 'assets/fonts/DM_Sans_OFL.txt',
@@ -42,19 +47,58 @@ Future<void> main() async {
   } catch (error) {
     debugPrint('Sonvella content configuration: $error');
   }
-  runApp(Sonvella(session: session, content: content));
+  final sync = DriveSyncController(
+    // Drive brought newer mixes or settings from another device. Reload them
+    // now unless sound is playing; mid-listen levels must not jump, and the
+    // next launch reads them anyway.
+    onApplied: (keys) {
+      if (keys.contains(syncedKeys.first) && !session.playing) {
+        unawaited(session.restore());
+      }
+    },
+  );
+  unawaited(sync.start());
+  runApp(Sonvella(session: session, content: content, sync: sync));
 }
 
 class Sonvella extends StatefulWidget {
-  const Sonvella({super.key, required this.session, this.content});
+  const Sonvella({
+    super.key,
+    required this.session,
+    required this.sync,
+    this.content,
+    this.initialRoute,
+  });
   final ListeningSession session;
   final ContentDelivery? content;
+  final DriveSyncController sync;
+
+  /// Starts somewhere other than the platform's route (tests, deep links).
+  final String? initialRoute;
+
   @override
   State<Sonvella> createState() => _SonvellaState();
 }
 
 class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   String? _locale;
+  late final _delegate = PlaceDelegate(
+    (delegate) => Shell(
+      widget.session,
+      delegate: delegate,
+      content: widget.content,
+      sync: widget.sync,
+    ),
+  );
+  late final _provider = PlatformRouteInformationProvider(
+    initialRouteInformation: RouteInformation(
+      uri: Uri.parse(
+        widget.initialRoute ??
+            WidgetsBinding.instance.platformDispatcher.defaultRouteName,
+      ),
+    ),
+  );
+
   @override
   void initState() {
     super.initState();
@@ -82,11 +126,13 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   void dispose() {
     widget.session.removeListener(_syncLocale);
     WidgetsBinding.instance.removeObserver(this);
+    _delegate.dispose();
+    _provider.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => MaterialApp.router(
     debugShowCheckedModeBanner: false,
     title: 'Sonvella',
     theme: makeTheme(),
@@ -96,34 +142,107 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
       Strings.delegate,
       ...GlobalMaterialLocalizations.delegates,
     ],
-    home: Shell(widget.session, content: widget.content),
+    routerDelegate: _delegate,
+    routeInformationParser: const PlaceParser(),
+    routeInformationProvider: _provider,
+    backButtonDispatcher: RootBackButtonDispatcher(),
   );
 }
 
-const _destinations = ['home', 'explore', 'studio', 'rituals', 'library'];
-const _sectionTitles = ['room', 'explore', 'studio', 'rituals', 'library'];
-const _icons = [
-  Icons.home_outlined,
-  Icons.explore_outlined,
-  Icons.tune_rounded,
-  Icons.spa_outlined,
-  Icons.bookmarks_outlined,
+const _sections = [
+  (Section.library, 'library', Icons.library_music_outlined),
+  (Section.rituals, 'rituals', Icons.spa_outlined),
+  (Section.settings, 'settings', Icons.settings_outlined),
 ];
 
 class Shell extends StatefulWidget {
-  const Shell(this.session, {super.key, this.content});
+  const Shell(
+    this.session, {
+    super.key,
+    required this.delegate,
+    required this.sync,
+    this.content,
+  });
   final ListeningSession session;
+  final PlaceDelegate delegate;
+  final DriveSyncController sync;
   final ContentDelivery? content;
   @override
   State<Shell> createState() => _ShellState();
 }
 
-class _ShellState extends State<Shell> {
-  int tab = 0;
-  void select(int i) => setState(() => tab = i);
-  bool _playerOpen = false;
-  Future<void> openDownloads() async {
-    final session = widget.session;
+class _ShellState extends State<Shell> with TickerProviderStateMixin {
+  final _panel = GlobalKey<PlayerPanelState>();
+  late final _player = AnimationController(
+    vsync: this,
+    value: widget.delegate.place.stage ? 1 : 0,
+  );
+  late final _fade = AnimationController(
+    vsync: this,
+    duration: settle,
+    value: 1,
+  );
+  late Section _section = widget.delegate.place.section;
+  Section? _previous;
+  bool _precached = false;
+
+  PlaceDelegate get _router => widget.delegate;
+  ListeningSession get session => widget.session;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_precached) {
+      _precached = true;
+      // The stage and the flight draw these at once; decode them up front.
+      for (final path in [artPath, ariaArtPath]) {
+        unawaited(precacheImage(AssetImage(path), context));
+      }
+    }
+  }
+
+  @override
+  void didUpdateWidget(Shell oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final place = _router.place;
+    if (place.section != _section) _show(place.section);
+    final panel = _panel.currentState;
+    if (panel != null && place.stage != panel.expanded) {
+      place.stage ? panel.open() : panel.close();
+    }
+  }
+
+  @override
+  void dispose() {
+    _player.dispose();
+    _fade.dispose();
+    super.dispose();
+  }
+
+  void _show(Section next) {
+    if (next == _section) return;
+    _previous = _section;
+    _section = next;
+    if (motionOf(context)) {
+      _fade.forward(from: 0);
+    } else {
+      _fade.value = 1;
+    }
+  }
+
+  void _go(Section section) {
+    if (_router.place.stage) _panel.currentState?.close();
+    _router.section(section);
+  }
+
+  void _openStage({Rect? from}) => _panel.currentState?.open(from: from);
+
+  void _openEntry(ListeningVisual visual, Rect? from) {
+    unawaited(session.listenTo(visual.layer));
+    _openStage(from: from);
+  }
+
+  Future<void> _openDownloads() async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ContentDownloadsPage(widget.content!, session),
@@ -132,652 +251,403 @@ class _ShellState extends State<Shell> {
     await session.closeDownloadPreview();
   }
 
-  Future<void> openPlayer([ListeningVisual? entry]) async {
-    if (_playerOpen) return;
-    if (entry != null) unawaited(widget.session.listenTo(entry.layer));
-    _playerOpen = true;
-    final reduced = MediaQuery.disableAnimationsOf(context);
-    final studio = await Navigator.of(context).push<bool>(
-      PageRouteBuilder(
-        transitionDuration: Duration(milliseconds: reduced ? 0 : 240),
-        reverseTransitionDuration: Duration(milliseconds: reduced ? 0 : 190),
-        pageBuilder: (_, _, _) => ImmersivePlayer(widget.session),
-        transitionsBuilder: (context, a, _, child) =>
-            FadeTransition(opacity: a, child: child),
-      ),
-    );
-    _playerOpen = false;
-    if (mounted && studio == true) select(2);
+  Map<ShortcutActivator, VoidCallback> get _shortcuts {
+    final apple =
+        defaultTargetPlatform == TargetPlatform.macOS ||
+        defaultTargetPlatform == TargetPlatform.iOS;
+    SingleActivator key(LogicalKeyboardKey k) =>
+        SingleActivator(k, control: !apple, meta: apple);
+    return {
+      const SingleActivator(LogicalKeyboardKey.space): () {
+        if (!session.busy) unawaited(session.togglePlayback());
+      },
+      const SingleActivator(LogicalKeyboardKey.escape): () {
+        final panel = _panel.currentState;
+        if (panel == null) return;
+        if (panel.immersive) {
+          panel.toggleImmersive();
+        } else if (panel.expanded) {
+          panel.close();
+        }
+      },
+      const SingleActivator(LogicalKeyboardKey.keyF): () {
+        final panel = _panel.currentState;
+        if (panel != null && panel.expanded) panel.toggleImmersive();
+      },
+      key(LogicalKeyboardKey.keyL): _openStage,
+      key(LogicalKeyboardKey.digit1): () => _go(Section.library),
+      key(LogicalKeyboardKey.digit2): () => _go(Section.rituals),
+      key(LogicalKeyboardKey.digit3): () => _go(Section.settings),
+    };
   }
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: widget.session,
-    builder: (context, _) {
-      final session = widget.session;
-      final width = MediaQuery.sizeOf(context).width;
-      final scaled = MediaQuery.textScalerOf(context).scale(16);
-      final desktop = width >= 940 && scaled < 25;
-      final narrow = width < 600;
-      final pages = [
-        ListeningRoom(session, openPlayer, () => select(1)),
-        ExploreRoom(session, openPlayer),
-        StudioRoom(session),
-        RitualsView(locale: Localizations.localeOf(context), session: session),
-        LibraryRoom(
-          session,
-          openPlayer,
-          () => select(2),
-          openDownloads: widget.content == null ? null : openDownloads,
-        ),
-      ];
-      final body = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: EdgeInsets.fromLTRB(
-              narrow ? 18 : 32,
-              narrow ? 8 : 18,
-              narrow ? 8 : 24,
-              narrow ? 0 : 8,
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: desktop
-                      ? Text(
-                          tr(context, 'offline'),
-                          style: const TextStyle(color: soft, fontSize: 13),
-                        )
-                      : const Brand(),
+  Widget build(BuildContext context) => CallbackShortcuts(
+    bindings: _shortcuts,
+    child: Focus(
+      autofocus: true,
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final w = box.maxWidth;
+          final big = MediaQuery.textScalerOf(context).scale(16) >= 25;
+          final phone = w < 600;
+          final desktop = w >= 1024 && !big;
+          final pad = MediaQuery.paddingOf(context);
+          final barH = desktop ? 76.0 : 64.0;
+          final navH = phone ? 64.0 + pad.bottom : 0.0;
+          final gap = desktop ? 0.0 : 8.0;
+          final contentWidth = w - (phone ? 0 : (desktop ? 232 : 88));
+          final content = Stack(
+            children: [
+              Positioned.fill(
+                bottom: barH + gap + navH,
+                child: _sectionsView(phone: phone, width: contentWidth),
+              ),
+              Positioned.fill(
+                child: PlayerPanel(
+                  session,
+                  key: _panel,
+                  progress: _player,
+                  onSettled: _router.stage,
+                  barHeight: barH,
+                  bottomReserve: navH + gap,
+                  barInset: desktop ? 0 : 8,
+                  wide: contentWidth >= 900 && !big,
+                  desktop: desktop,
                 ),
-                TimerButton(session),
-                PopupMenuButton<String>(
-                  tooltip: tr(context, 'language'),
-                  icon: const Icon(Icons.translate_rounded, size: 21),
-                  initialValue: session.locale ?? 'device',
-                  onSelected: (value) =>
-                      session.changeLocale(value == 'device' ? null : value),
-                  itemBuilder: (ctx) => [
-                    PopupMenuItem(
-                      value: 'device',
-                      child: Text(tr(ctx, 'system')),
+              ),
+              if (phone)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: navH,
+                  child: AnimatedBuilder(
+                    animation: _player,
+                    builder: (context, child) => Transform.translate(
+                      offset: Offset(0, _player.value * navH),
+                      child: child,
                     ),
-                    const PopupMenuItem(value: 'en', child: Text('English')),
-                    const PopupMenuItem(value: 'vi', child: Text('Tiếng Việt')),
+                    child: _BottomNav(
+                      current: _section,
+                      onSelect: _go,
+                      bottom: pad.bottom,
+                    ),
+                  ),
+                ),
+            ],
+          );
+          return Scaffold(
+            body: phone
+                ? content
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _SideNav(
+                        current: _section,
+                        stage: _router.place.stage,
+                        wide: desktop,
+                        onSelect: _go,
+                        onListen: _openStage,
+                      ),
+                      Expanded(child: content),
+                    ],
+                  ),
+          );
+        },
+      ),
+    ),
+  );
+
+  Widget _page(Section section, {required bool phone, required double width}) {
+    final wide = width >= 900;
+    final body = switch (section) {
+      Section.library => LibraryView(
+        session,
+        onOpen: _openEntry,
+        onOpenStage: _openStage,
+        openDownloads: widget.content == null ? null : _openDownloads,
+        wide: wide,
+      ),
+      Section.rituals => RitualsView(
+        locale: Localizations.localeOf(context),
+        session: session,
+        wide: wide,
+      ),
+      Section.settings => SettingsView(
+        session,
+        sync: widget.sync,
+        openDownloads: widget.content == null ? null : _openDownloads,
+        wide: wide,
+      ),
+    };
+    final side = phone ? 16.0 : 32.0;
+    final title = Semantics(
+      header: true,
+      child: Text(tr(context, section.name), style: display(phone ? 30 : 34)),
+    );
+    return SafeArea(
+      bottom: false,
+      child: SingleChildScrollView(
+        key: PageStorageKey(section),
+        padding: EdgeInsets.fromLTRB(side, phone ? 8 : 28, side, 32),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1120),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    if (phone) ...[
+                      const Brand(size: 22),
+                      const Spacer(),
+                    ] else
+                      Expanded(child: title),
+                    TimerButton(session),
                   ],
                 ),
-                if (!desktop)
-                  IconButton(
-                    tooltip: tr(context, 'about'),
-                    onPressed: () => modal(context, const AboutSheet()),
-                    icon: const Icon(Icons.info_outline_rounded, size: 21),
-                  ),
+                if (phone) ...[const SizedBox(height: 14), title],
+                SizedBox(height: phone ? 16 : 24),
+                body,
               ],
             ),
           ),
-          if (session.issue != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  const Icon(Icons.info_outline, size: 18),
-                  const SizedBox(width: 10),
-                  Expanded(child: Text(tr(context, session.issue!))),
-                  if (session.issue == 'playError')
-                    TextButton(
-                      onPressed: session.busy ? null : session.start,
-                      child: Text(tr(context, 'retry')),
-                    ),
-                ],
-              ),
-            ),
-          Expanded(
-            child: IndexedStack(
-              index: tab,
-              children: [
-                for (var i = 0; i < pages.length; i++)
-                  TickerMode(
-                    enabled: i == tab,
-                    child: SingleChildScrollView(
-                      key: PageStorageKey(_destinations[i]),
-                      padding: EdgeInsets.fromLTRB(
-                        narrow ? 16 : 32,
-                        narrow ? 16 : 10,
-                        narrow ? 16 : 32,
-                        28,
-                      ),
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 1320),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Semantics(
-                                header: true,
-                                child: Text(
-                                  tr(context, _sectionTitles[i]),
-                                  style: display(narrow ? 37 : 48),
-                                ),
-                              ),
-                              SizedBox(height: narrow ? 18 : 20),
-                              pages[i],
-                            ],
-                          ),
+        ),
+      ),
+    );
+  }
+
+  /// Sections fade through each other; all three keep their state.
+  Widget _sectionsView({required bool phone, required double width}) {
+    final enter = CurvedAnimation(
+      parent: _fade,
+      curve: const Interval(.3, 1, curve: Curves.easeOut),
+    );
+    final leave = CurvedAnimation(
+      parent: _fade,
+      curve: const Interval(0, .3, curve: Curves.easeIn),
+    );
+    // Built once per shell build; the fade reuses the same widgets per frame.
+    final pages = {
+      for (final (section, _, _) in _sections)
+        section: _page(section, phone: phone, width: width),
+    };
+    return AnimatedBuilder(
+      animation: _fade,
+      builder: (context, _) {
+        final fading = _fade.isAnimating;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            for (final (section, _, _) in _sections)
+              KeyedSubtree(
+                key: ValueKey(section),
+                child: Offstage(
+                  offstage:
+                      section != _section && !(fading && section == _previous),
+                  child: TickerMode(
+                    enabled: section == _section,
+                    child: IgnorePointer(
+                      ignoring: section != _section,
+                      child: FadeTransition(
+                        opacity: section == _section
+                            ? enter
+                            : ReverseAnimation(leave),
+                        child: SlideTransition(
+                          position: Tween(
+                            begin: Offset(0, section == _section ? .012 : 0),
+                            end: Offset.zero,
+                          ).animate(enter),
+                          child: pages[section]!,
                         ),
                       ),
                     ),
                   ),
-              ],
-            ),
-          ),
-          if (session.heard || session.playing)
-            _MiniPlayer(session, openPlayer),
-          if (!desktop) _BottomNav(index: tab, onSelect: select),
-        ],
-      );
-      return Scaffold(
-        body: SafeArea(
-          child: desktop
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      width: 198,
-                      decoration: const BoxDecoration(
-                        color: Color(0xff15141a),
-                        border: BorderDirectional(end: BorderSide(color: line)),
-                      ),
-                      padding: const EdgeInsets.fromLTRB(15, 28, 15, 18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const Padding(
-                            padding: EdgeInsets.only(left: 9),
-                            child: Brand(),
-                          ),
-                          const SizedBox(height: 42),
-                          for (var i = 0; i < 5; i++)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 5),
-                              child: ListTile(
-                                visualDensity: VisualDensity.compact,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                selected: i == tab,
-                                selectedColor: amber,
-                                selectedTileColor: const Color(0xff322631),
-                                textColor: soft,
-                                iconColor: soft,
-                                leading: Icon(_icons[i], size: 21),
-                                title: Text(
-                                  tr(context, _destinations[i]),
-                                  style: const TextStyle(fontSize: 15),
-                                ),
-                                onTap: () => select(i),
-                              ),
-                            ),
-                          const Spacer(),
-                          const Divider(),
-                          ListTile(
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                            ),
-                            leading: const Icon(Icons.info_outline, size: 20),
-                            title: Text(
-                              tr(context, 'about'),
-                              style: const TextStyle(fontSize: 13, color: soft),
-                            ),
-                            onTap: () => modal(context, const AboutSheet()),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Expanded(child: body),
-                  ],
-                )
-              : body,
-        ),
-      );
-    },
-  );
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 class _BottomNav extends StatelessWidget {
-  const _BottomNav({required this.index, required this.onSelect});
-  final int index;
-  final ValueChanged<int> onSelect;
+  const _BottomNav({
+    required this.current,
+    required this.onSelect,
+    required this.bottom,
+  });
+  final Section current;
+  final ValueChanged<Section> onSelect;
+  final double bottom;
+
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const BoxDecoration(
-      color: Color(0xff15141a),
-      border: Border(top: BorderSide(color: line)),
-    ),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (var i = 0; i < 5; i++)
-          Expanded(
-            child: Semantics(
-              selected: i == index,
-              button: true,
-              child: InkWell(
-                onTap: () => onSelect(i),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 2,
-                    vertical: 9,
-                  ),
-                  child: Column(
-                    children: [
-                      Icon(
-                        _icons[i],
-                        color: i == index ? amber : soft,
-                        size: 22,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        tr(context, _destinations[i]),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: i == index
-                              ? FontWeight.w700
-                              : FontWeight.w400,
-                          color: i == index ? amber : soft,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+  Widget build(BuildContext context) => ColoredBox(
+    color: background,
+    child: Padding(
+      padding: EdgeInsets.only(bottom: bottom),
+      child: Row(
+        children: [
+          for (final (section, key, icon) in _sections)
+            Expanded(
+              child: _NavItem(
+                label: tr(context, key),
+                icon: icon,
+                selected: section == current,
+                onTap: () => onSelect(section),
+                vertical: true,
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
   );
 }
 
-class _MiniPlayer extends StatelessWidget {
-  const _MiniPlayer(this.session, this.open);
-  final ListeningSession session;
-  final VoidCallback open;
+/// Navigation recedes: the active item brightens on a neutral pill.
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+    this.vertical = false,
+  });
+  final String label;
+  final IconData icon;
+  final bool selected, vertical;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final visual = ListeningVisual.forLayer(session.selectedLayer);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 3, 12, 7),
-      child: Material(
-        color: const Color(0xff25212a),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15),
-          side: const BorderSide(color: line),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Row(
-          children: [
-            Expanded(
-              child: GestureDetector(
-                onVerticalDragEnd: (event) {
-                  if ((event.primaryVelocity ?? 0) < -100) open();
-                },
-                child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                  leading: ReleaseCover(visual, size: 43, radius: 7),
-                  title: Text(
-                    tr(
-                      context,
-                      visual == ListeningVisual.rain
-                          ? session.rain.title
-                          : visual.title,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  subtitle: Text(
-                    session.sleepEnd == null
-                        ? tr(context, visual.subtitle)
-                        : countdown(session.remaining),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: soft, fontSize: 12),
-                  ),
-                  onTap: open,
+    final color = selected ? paper : soft;
+    final glyph = AnimatedContainer(
+      duration: timed(context, settle),
+      curve: ease,
+      width: vertical ? 56 : 28,
+      height: 30,
+      decoration: ShapeDecoration(
+        color: selected && vertical ? raised : Colors.transparent,
+        shape: const StadiumBorder(),
+      ),
+      child: Icon(icon, size: 21, color: color),
+    );
+    final text = AnimatedDefaultTextStyle(
+      duration: timed(context, quick),
+      style: TextStyle(
+        fontFamily: sans,
+        fontSize: vertical ? 12 : 15,
+        fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+        color: color,
+      ),
+      child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: vertical
+            ? SizedBox(
+                height: 64,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [glyph, const SizedBox(height: 4), text],
+                ),
+              )
+            : AnimatedContainer(
+                duration: timed(context, settle),
+                curve: ease,
+                height: 44,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                decoration: BoxDecoration(
+                  color: selected ? raised : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    glyph,
+                    const SizedBox(width: 8),
+                    Expanded(child: text),
+                  ],
                 ),
               ),
-            ),
-            IconButton(
-              tooltip: tr(context, 'openPlayer'),
-              icon: const Icon(Icons.keyboard_arrow_up_rounded),
-              onPressed: open,
-            ),
-            PlayButton(session, small: true, entry: visual),
-            const SizedBox(width: 9),
-          ],
-        ),
       ),
     );
   }
 }
 
-class ImmersivePlayer extends StatefulWidget {
-  const ImmersivePlayer(this.session, {super.key});
-  final ListeningSession session;
+/// Tablet rail (labels under icons) or desktop sidebar (labels beside).
+class _SideNav extends StatelessWidget {
+  const _SideNav({
+    required this.current,
+    required this.stage,
+    required this.wide,
+    required this.onSelect,
+    required this.onListen,
+  });
+  final Section current;
+  final bool stage, wide;
+  final ValueChanged<Section> onSelect;
+  final VoidCallback onListen;
 
   @override
-  State<ImmersivePlayer> createState() => _ImmersivePlayerState();
-}
-
-class _ImmersivePlayerState extends State<ImmersivePlayer> {
-  bool minimal = false;
-
-  @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: widget.session,
-    builder: (context, _) {
-      final session = widget.session;
-      final visual = ListeningVisual.forLayer(session.selectedLayer);
-      return Scaffold(
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            Atmosphere(
-              visual: visual,
-              rain: session.rain,
-              animate: session.playing,
-            ),
-            if (!minimal)
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0xbb131016),
-                      Color(0xc6151117),
-                      Color(0xfa141116),
-                    ],
-                    stops: [0, .50, 1],
-                  ),
+  Widget build(BuildContext context) {
+    final items = [
+      _NavItem(
+        label: tr(context, 'listenNav'),
+        icon: Icons.graphic_eq_rounded,
+        selected: stage,
+        vertical: !wide,
+        onTap: onListen,
+      ),
+      for (final (section, key, icon) in _sections)
+        _NavItem(
+          label: tr(context, key),
+          icon: icon,
+          selected: !stage && section == current,
+          vertical: !wide,
+          onTap: () => onSelect(section),
+        ),
+    ];
+    return SafeArea(
+      right: false,
+      child: SizedBox(
+        width: wide ? 232 : 88,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(wide ? 16 : 8, 24, wide ? 16 : 8, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(left: wide ? 8 : 0, bottom: 28),
+                child: Align(
+                  alignment: wide
+                      ? AlignmentDirectional.centerStart
+                      : Alignment.center,
+                  child: Brand(size: wide ? 26 : 30, name: wide),
                 ),
               ),
-            SafeArea(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 4, 10, 2),
-                    child: Row(
-                      children: [
-                        IconButton(
-                          tooltip: tr(context, 'back'),
-                          icon: const Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            size: 30,
-                          ),
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                        Expanded(
-                          child: Text(
-                            tr(context, 'nowPlaying'),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: tr(
-                            context,
-                            minimal ? 'showControls' : 'hideControls',
-                          ),
-                          icon: Icon(
-                            minimal
-                                ? Icons.visibility_outlined
-                                : Icons.visibility_off_outlined,
-                          ),
-                          onPressed: () => setState(() => minimal = !minimal),
-                        ),
-                      ],
-                    ),
+              for (final item in items)
+                Padding(padding: const EdgeInsets.only(bottom: 4), child: item),
+              const Spacer(),
+              if (wide)
+                Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: Text(
+                    tr(context, 'offline'),
+                    style: const TextStyle(fontSize: 12, color: faint),
                   ),
-                  if (!minimal)
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, box) {
-                          final wide =
-                              box.maxWidth >= 760 &&
-                              box.maxHeight >= 390 &&
-                              MediaQuery.textScalerOf(context).scale(16) < 23;
-                          final coverSize =
-                              (wide ? box.maxWidth * .34 : box.maxHeight * .43)
-                                  .clamp(148.0, 390.0);
-                          final cover = DecoratedBox(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(19),
-                              boxShadow: const [
-                                BoxShadow(
-                                  color: Color(0x66000000),
-                                  blurRadius: 38,
-                                  offset: Offset(0, 14),
-                                ),
-                              ],
-                            ),
-                            child: ReleaseCover(
-                              visual,
-                              size: coverSize,
-                              radius: 19,
-                            ),
-                          );
-                          final details = ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 520),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Eyebrow(
-                                  tr(
-                                    context,
-                                    visual == ListeningVisual.aria
-                                        ? 'ariaRelease'
-                                        : visual == ListeningVisual.world
-                                        ? 'sounds'
-                                        : 'fieldRecording',
-                                  ),
-                                  color: visual.accent,
-                                ),
-                                const SizedBox(height: 9),
-                                Text(
-                                  tr(
-                                    context,
-                                    visual == ListeningVisual.aria
-                                        ? 'ariaTitle'
-                                        : visual == ListeningVisual.rain
-                                        ? session.rain.title
-                                        : visual.title,
-                                  ),
-                                  style: display(wide ? 60 : 42),
-                                ),
-                                const SizedBox(height: 8),
-                                Text(
-                                  tr(
-                                    context,
-                                    visual == ListeningVisual.aria
-                                        ? 'ariaCredits'
-                                        : visual == ListeningVisual.rain
-                                        ? session.rain.detail
-                                        : visual.subtitle,
-                                  ),
-                                  style: const TextStyle(
-                                    color: soft,
-                                    fontSize: 15,
-                                  ),
-                                ),
-                                const SizedBox(height: 12),
-                                if (visual.layer != null)
-                                  TrackProgress(
-                                    session,
-                                    key: ValueKey(visual),
-                                    accent: visual.accent,
-                                  ),
-                                const SizedBox(height: 12),
-                                Wrap(
-                                  spacing: 6,
-                                  runSpacing: 8,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    PlayButton(session, entry: visual),
-                                    if (visual.layer != null)
-                                      IconButton(
-                                        tooltip: tr(context, 'restartTrack'),
-                                        onPressed:
-                                            session.busy ||
-                                                session.duration ==
-                                                    Duration.zero
-                                            ? null
-                                            : () => session.seek(Duration.zero),
-                                        icon: const Icon(Icons.replay_rounded),
-                                      ),
-                                    TimerButton(session),
-                                    FavoriteButton(session, entry: visual),
-                                    IconButton(
-                                      tooltip: tr(context, 'master'),
-                                      icon: const Icon(
-                                        Icons.volume_up_outlined,
-                                      ),
-                                      onPressed: () => modal(
-                                        context,
-                                        ListenableBuilder(
-                                          listenable: session,
-                                          builder: (context, _) => Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text(
-                                                tr(context, 'master'),
-                                                style: display(28),
-                                              ),
-                                              LevelSlider(
-                                                label: tr(context, 'master'),
-                                                value: session.master,
-                                                onChanged: session.changeMaster,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 13),
-                                if (visual == ListeningVisual.world ||
-                                    visual == ListeningVisual.rain)
-                                  TextButton.icon(
-                                    icon: const Icon(
-                                      Icons.water_drop_outlined,
-                                      size: 19,
-                                    ),
-                                    label: Text(
-                                      tr(context, session.rain.title),
-                                    ),
-                                    onPressed: () => modal(
-                                      context,
-                                      ListenableBuilder(
-                                        listenable: session,
-                                        builder: (context, _) =>
-                                            RainEditionPicker(session),
-                                      ),
-                                    ),
-                                  ),
-                                TextButton.icon(
-                                  label: Text(
-                                    tr(
-                                      context,
-                                      visual == ListeningVisual.world
-                                          ? 'openStudio'
-                                          : 'returnToMix',
-                                    ),
-                                  ),
-                                  icon: const Icon(
-                                    Icons.tune_rounded,
-                                    size: 19,
-                                  ),
-                                  onPressed: () {
-                                    if (visual != ListeningVisual.world) {
-                                      session.selectMix();
-                                    }
-                                    Navigator.pop(context, true);
-                                  },
-                                ),
-                              ],
-                            ),
-                          );
-                          return SingleChildScrollView(
-                            padding: EdgeInsets.fromLTRB(
-                              wide ? 42 : 24,
-                              22,
-                              wide ? 42 : 24,
-                              32,
-                            ),
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minHeight: (box.maxHeight - 54).clamp(
-                                  0.0,
-                                  double.infinity,
-                                ),
-                              ),
-                              child: Center(
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: 1120,
-                                  ),
-                                  child: wide
-                                      ? Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            cover,
-                                            const SizedBox(width: 48),
-                                            Flexible(child: details),
-                                          ],
-                                        )
-                                      : Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.stretch,
-                                          children: [
-                                            Center(child: cover),
-                                            const SizedBox(height: 23),
-                                            details,
-                                          ],
-                                        ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    )
-                  else
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        label: tr(context, 'showControls'),
-                        child: InkWell(
-                          onTap: () => setState(() => minimal = false),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
+                ),
+            ],
+          ),
         ),
-      );
-    },
-  );
+      ),
+    );
+  }
 }

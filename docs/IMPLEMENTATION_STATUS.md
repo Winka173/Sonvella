@@ -1,6 +1,6 @@
 # Implementation status
 
-The music-first UI revision adds the Aria release cover, separated discovery categories, recording favorites, a contextual mini-player and an immersive player with real seek/restart. Motion follows the selected work and the device reduced-motion setting. [Design system](DESIGN_SYSTEM.md) · [Motion policy](MOTION_GUIDELINES.md)
+The 28 November 2026 UI flow rebuild (branch `ui-flow-redesign`) makes the player persistent: the app opens on the stage, collapses to a bar over Library, Rituals and Settings, and mixes with the three strands. Status: coded and host-tested at 390, 840 and 1280 px; Android emulator run recorded in the [performance report](PERFORMANCE_REPORT.md); iOS, macOS and physical devices not yet run. [UX contract](UX_REDESIGN.md) · [Design system](DESIGN_SYSTEM.md) · [Motion policy](MOTION_GUIDELINES.md)
 
 Rain Observatory now offers six locally stored rain recordings with distinct motion. A live selection crossfades inside the rain slot. Named presets, local settings and share codes store the recording and listening perspective. [Content catalog](CONTENT_CATALOG.md) · [License evidence](AUDIO_LICENSE_REGISTRY.md)
 

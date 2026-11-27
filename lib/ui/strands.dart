@@ -1,0 +1,411 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../design.dart';
+import '../session.dart';
+import 'common.dart';
+
+/// The signature element: the brand mark's three lines become the mixer.
+/// Each layer is a strand whose wave height is its level, and the strand is
+/// the slider. Drift and easing are painted from controllers, so dragging or
+/// a journey ramp never rebuilds widgets per frame.
+class StrandMixer extends StatefulWidget {
+  const StrandMixer(this.session, {super.key});
+  final ListeningSession session;
+
+  static const names = ['strandRain', 'strandAir', 'strandScore'];
+
+  @override
+  State<StrandMixer> createState() => _StrandMixerState();
+}
+
+class _StrandMixerState extends State<StrandMixer>
+    with SingleTickerProviderStateMixin {
+  late final _drift = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 7),
+  );
+
+  @override
+  void dispose() {
+    _drift.dispose();
+    super.dispose();
+  }
+
+  void _sync(bool playing) {
+    final run =
+        playing && motionOf(context) && TickerMode.valuesOf(context).enabled;
+    if (run && !_drift.isAnimating) {
+      _drift.repeat();
+    } else if (!run && _drift.isAnimating) {
+      _drift.stop();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = widget.session;
+    return SessionSelect(
+      session: session,
+      select: (s) => (
+        playing: s.playing,
+        g0: s.gains[0],
+        g1: s.gains[1],
+        g2: s.gains[2],
+        m0: s.muted.contains(0),
+        m1: s.muted.contains(1),
+        m2: s.muted.contains(2),
+        solo: s.solo,
+        master: s.master,
+      ),
+      builder: (context, v) {
+        _sync(v.playing);
+        final gains = [v.g0, v.g1, v.g2];
+        final muted = [v.m0, v.m1, v.m2];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < 3; i++)
+              _StrandRow(
+                title: tr(context, StrandMixer.names[i]),
+                detail: tr(context, layerKeys[i]),
+                value: gains[i],
+                color: layerColors[i],
+                drift: _drift,
+                offset: i / 3,
+                silent: muted[i] || (v.solo != null && v.solo != i),
+                onChanged: (value) => session.changeGain(i, value),
+                toggles: [
+                  _Toggle(
+                    label: tr(context, 'mute'),
+                    semantic:
+                        '${tr(context, 'mute')} · ${tr(context, StrandMixer.names[i])}',
+                    selected: muted[i],
+                    onTap: () => session.toggleMute(i),
+                  ),
+                  _Toggle(
+                    label: tr(context, 'solo'),
+                    semantic:
+                        '${tr(context, 'solo')} · ${tr(context, StrandMixer.names[i])}',
+                    selected: v.solo == i,
+                    onTap: () => session.toggleSolo(i),
+                  ),
+                ],
+              ),
+            _StrandRow(
+              title: tr(context, 'master'),
+              value: v.master,
+              color: paper,
+              drift: _drift,
+              offset: .5,
+              thin: true,
+              onChanged: session.changeMaster,
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _Toggle extends StatelessWidget {
+  const _Toggle({
+    required this.label,
+    required this.semantic,
+    required this.selected,
+    required this.onTap,
+  });
+  final String label, semantic;
+  final bool selected;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    toggled: selected,
+    label: semantic,
+    excludeSemantics: true,
+    child: Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Material(
+        color: selected ? paper : raised,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: AnimatedDefaultTextStyle(
+            duration: timed(context, quick),
+            style: TextStyle(
+              fontFamily: sans,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? background : soft,
+            ),
+            child: Container(
+              constraints: const BoxConstraints(minWidth: 52, minHeight: 34),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text(label),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _StrandRow extends StatelessWidget {
+  const _StrandRow({
+    required this.title,
+    required this.value,
+    required this.color,
+    required this.drift,
+    required this.offset,
+    required this.onChanged,
+    this.detail,
+    this.silent = false,
+    this.thin = false,
+    this.toggles = const [],
+  });
+  final String title;
+  final String? detail;
+  final double value;
+  final Color color;
+  final Animation<double> drift;
+  final double offset;
+  final bool silent, thin;
+  final ValueChanged<double> onChanged;
+  final List<Widget> toggles;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.only(top: thin ? 14 : 10),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: silent ? soft : paper,
+                    ),
+                  ),
+                  if (detail != null)
+                    Text(
+                      detail!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 12.5, color: faint),
+                    ),
+                ],
+              ),
+            ),
+            SizedBox(
+              width: 46,
+              child: Text(
+                '${(value * 100).round()}%',
+                textAlign: TextAlign.end,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: silent ? faint : paper,
+                  fontFeatures: figures,
+                  decoration: silent ? TextDecoration.lineThrough : null,
+                  decorationColor: faint,
+                ),
+              ),
+            ),
+            ...toggles,
+          ],
+        ),
+        Strand(
+          label: title,
+          value: value,
+          color: color,
+          drift: drift,
+          offset: offset,
+          silent: silent,
+          thin: thin,
+          onChanged: onChanged,
+        ),
+      ],
+    ),
+  );
+}
+
+/// One strand: a real [Slider] for touch, keyboard and screen readers, with
+/// the wave painted behind it. Programmatic level changes (a journey stage, a
+/// loaded mix, reset) ease; a drag follows the finger exactly.
+class Strand extends StatefulWidget {
+  const Strand({
+    super.key,
+    required this.label,
+    required this.value,
+    required this.color,
+    required this.drift,
+    required this.onChanged,
+    this.offset = 0,
+    this.silent = false,
+    this.thin = false,
+  });
+  final String label;
+  final double value;
+  final Color color;
+  final Animation<double> drift;
+  final ValueChanged<double> onChanged;
+  final double offset;
+  final bool silent, thin;
+
+  @override
+  State<Strand> createState() => _StrandState();
+}
+
+class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
+  late final _level = AnimationController(vsync: this, value: widget.value);
+  bool _dragging = false;
+
+  @override
+  void didUpdateWidget(Strand oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.value == _level.value) return;
+    if (_dragging || !motionOf(context)) {
+      _level.value = widget.value;
+    } else {
+      _level.animateTo(
+        widget.value,
+        duration: const Duration(milliseconds: 650),
+        curve: ease,
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _level.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: 44,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        RepaintBoundary(
+          child: CustomPaint(
+            painter: _StrandPainter(
+              level: _level,
+              drift: widget.drift,
+              offset: widget.offset,
+              color: widget.color,
+              silent: widget.silent,
+              thin: widget.thin,
+            ),
+          ),
+        ),
+        SliderTheme(
+          data: SliderTheme.of(context).copyWith(
+            trackHeight: 0,
+            activeTrackColor: Colors.transparent,
+            inactiveTrackColor: Colors.transparent,
+            thumbColor: Colors.transparent,
+            overlayColor: widget.color.withValues(alpha: .14),
+            thumbShape: const RoundSliderThumbShape(
+              enabledThumbRadius: 9,
+              elevation: 0,
+              pressedElevation: 0,
+            ),
+          ),
+          child: Semantics(
+            label: widget.label,
+            child: Slider(
+              padding: const EdgeInsets.symmetric(horizontal: 7),
+              value: widget.value.clamp(0.0, 1.0),
+              semanticFormatterCallback: (v) => '${(v * 100).round()}%',
+              onChangeStart: (_) => _dragging = true,
+              onChangeEnd: (_) => _dragging = false,
+              onChanged: widget.onChanged,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _StrandPainter extends CustomPainter {
+  _StrandPainter({
+    required this.level,
+    required this.drift,
+    required this.offset,
+    required this.color,
+    required this.silent,
+    required this.thin,
+  }) : super(repaint: Listenable.merge([level, drift]));
+  final Animation<double> level, drift;
+  final double offset;
+  final Color color;
+  final bool silent, thin;
+
+  static const _thumb = 7.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final mid = size.height / 2;
+    final value = level.value.clamp(0.0, 1.0);
+    // Match the slider's own geometry: the thumb travels inside the padding.
+    final start = _thumb, width = size.width - 2 * _thumb;
+    final end = start + width * value;
+    final track = Paint()
+      ..color = line
+      ..strokeWidth = 1.5
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(end, mid), Offset(start + width, mid), track);
+    final amp = silent || thin ? 0.0 : 2 + 9 * value;
+    final phase = (drift.value + offset) * math.pi * 2;
+    final path = Path()..moveTo(start, mid);
+    const step = 3.0;
+    for (var x = start; x <= end; x += step) {
+      final rise = math.min(1.0, (x - start) / 24);
+      path.lineTo(
+        x,
+        mid +
+            amp *
+                rise *
+                math.sin((x - start) / 17 + phase) *
+                (0.75 + 0.25 * math.sin((x - start) / 53 - phase)),
+      );
+    }
+    path.lineTo(end, mid);
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = thin ? 2 : 2.2
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = silent ? color.withValues(alpha: .35) : color;
+    canvas.drawPath(path, pen);
+    canvas.drawCircle(
+      Offset(end, mid),
+      _thumb,
+      Paint()..color = silent ? soft : paper,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StrandPainter old) =>
+      old.color != color ||
+      old.silent != silent ||
+      old.thin != thin ||
+      old.offset != offset ||
+      old.level != level ||
+      old.drift != drift;
+}

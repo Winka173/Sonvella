@@ -31,3 +31,15 @@ The first invocation fetches and verifies the single-header source into a local 
 ## Device qualification
 
 On low-, mid- and high-tier phones, record hardware, platform build, engine configuration, channels and sample rate, connection type and thermal state. Test cold start to first audio, memory high-water mark, 1/6/12/24 voices, a high-DSP mix, position automation, Infinite Music, animated worlds, background playback and a real overnight run. Measure actual hardware underruns and device CPU, battery and heat. Re-run after lifecycle and power changes. Web also needs a browser gesture start, offline relaunch, tab background/suspension and quota/eviction tests.
+
+## UI flow rebuild, 28 November 2026
+
+Profile APK (`--target-platform android-x64 --dart-define=SONVELLA_FRAME_LOG=true`) on the Android 9 x86_64 emulator `emulator-5554` (1920×1080, Skia through the host GPU because the manifest opts out of Impeller), driven with `adb input` (no physical mouse). `lib/ui/frame_log.dart` prints build and raster percentiles per 240 frames. Local stand-in art, fonts and silent WAVs replaced the git-ignored media for this run.
+
+| Window | Build p50 / p99 | Raster p50 / p99 | Frames over 16.7 ms |
+|---|---|---|---|
+| Launch, first play (stage at rest) | 0.3 / 4.2 ms | 16.5 / 17.1 ms | 20 of 242 (raster, warm-up) |
+| Eight stage open/close cycles, sidebar and bar | 0.3 / 4.6 ms | 1.3–1.4 / 2.5–16.4 ms | 1 of 976 |
+| Stage at rest, playing, rain atmosphere animating | 0.2 / 0.7 ms | 1.7 / 2.8 ms | 0 of 490 |
+
+Build work never exceeded 4.6 ms. The only slow window is first-launch raster warm-up on the emulator. Status: emulator-measured. Physical Android/iPhone frame profiles, 120 Hz devices and Impeller remain open.
