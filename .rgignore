@@ -1,0 +1,10 @@
+/build/
+/.dart_tool/
+/content/production_masters/
+/content/artwork_sources/
+/docs/evidence/screenshots/
+*.wav
+*.webp
+*.zip
+*.ttf
+__pycache__/

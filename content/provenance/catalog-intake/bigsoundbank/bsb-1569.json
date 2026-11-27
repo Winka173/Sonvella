@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1569",
+  "title": "Grandfather clock, hour #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/grandfather-clock-hour-1-s1569.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1569.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "home",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1569.wav",
+  "sha256": "043141f2e82ca66d4d17b24bd85f45656515f38393a417ea685beaf41f6a8166",
+  "seconds": 22.521,
+  "channels": 1,
+  "sampleRate": 48000
+}

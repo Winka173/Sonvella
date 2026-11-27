@@ -1,0 +1,23 @@
+{
+  "serial": "emulator-5562",
+  "api": "36",
+  "checks": [
+    "Selected window rain and rendered through AudioFlinger in airplane mode",
+    "Sonvella's AudioFlinger output advanced after screen-off",
+    "Android system media pause released Sonvella's output track",
+    "System media play resumed the session after waking",
+    "One-minute sleep timer released the audio track with the screen off"
+  ],
+  "trackPlaying": {
+    "sampleRate": 48000,
+    "serverFrames": 231752,
+    "underruns": 0
+  },
+  "trackScreenOff": {
+    "sampleRate": 48000,
+    "serverFrames": 464584,
+    "underruns": 0
+  },
+  "sleepTimerSeconds": 62.87,
+  "initialPlaybackState": "state=PlaybackState {state=PLAYING(3), position=0, buffered position=0, speed=1.0, updated=2821687, actions=3669711, custom actions=[Action:mName='Stop, mIcon=2131165276, mExtras=null], active item id=-1, error=null}"
+}

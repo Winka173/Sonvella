@@ -1,0 +1,22 @@
+{
+  "id": "ambient_floating",
+  "title": "Floating in Space",
+  "author": "Umplix",
+  "category": "Music",
+  "subcategory": "Ambient",
+  "sourceUrl": "https://opengameart.org/content/floating-in-space",
+  "mediaUrl": "https://opengameart.org/sites/default/files/empty_space.wav",
+  "sourceFile": "content/sources/benchmark-v2/ambient_floating.wav",
+  "originalSha256": "1faf12617cc77fe277c9de8ea014b2f967c08335138b4c2e4d4d3f104e73df7d",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/floating-in-space.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published space ambience composition",
+  "acousticEnvironment": "Ambient",
+  "sourcePerspective": "Published space ambience composition",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

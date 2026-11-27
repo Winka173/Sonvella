@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0126",
+  "title": "Computer 2 (Ventilation)",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/computer-2-ventilation-s0126.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0126.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "machines-fans",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0126.wav",
+  "sha256": "b65f8bc701b0f9115bb5fa1aa86d1b648e8d8e59c7792ec29aebec5b5c2988d2",
+  "seconds": 9.543,
+  "channels": 1,
+  "sampleRate": 44100
+}

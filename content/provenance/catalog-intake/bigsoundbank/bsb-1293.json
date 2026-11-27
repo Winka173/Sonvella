@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1293",
+  "title": "Rain on car roof",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rain-on-car-roof-s1293.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1293.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1293.wav",
+  "sha256": "b46877a7fa4ed9f7e55fa18e36f4206844b24ec113f5f7225c522a52761801d0",
+  "seconds": 109.086,
+  "channels": 1,
+  "sampleRate": 48000
+}

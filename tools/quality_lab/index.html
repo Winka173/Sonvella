@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Phòng thẩm âm · Sonvella</title>
+  <link rel="stylesheet" href="lab.css"><script defer src="lab.js"></script>
+</head>
+<body>
+<header><span class="wordmark">Sonvella</span><span>Phòng thẩm âm nội bộ</span></header>
+<main>
+  <h1>Nghe đối chiếu</h1>
+  <p id="status" role="status">Đang đọc danh mục…</p>
+  <section aria-label="So sánh hai bản" id="comparison">
+    <div class="slots">
+      <label>Bản A<select id="pick-a"></select></label>
+      <label>Bản B<select id="pick-b"></select></label>
+    </div>
+    <div class="actions"><button data-slot="0" aria-pressed="true">Nghe A</button><button data-slot="1" aria-pressed="false">Nghe B</button>
+    <label class="inline"><input type="checkbox" id="match" checked> Cân mức âm lượng</label></div>
+    <p id="level-info"></p>
+    <div class="audio-row" id="players"><audio controls preload="metadata" aria-label="Trình phát A"></audio><audio controls preload="metadata" aria-label="Trình phát B" hidden></audio></div>
+    <p class="tip">Chọn một lớp âm thanh riêng ở A hoặc B để nghe độc lập. Khi chuyển bản, trình phát giữ vị trí theo giây nếu bản tiếp theo đủ dài.</p>
+  </section>
+  <div class="columns">
+    <section>
+      <h2>Bản đang chọn</h2>
+      <h3 id="title"></h3>
+      <dl id="details"></dl><div id="links"></div>
+    </section>
+    <section>
+      <h2>Phiếu nghe</h2>
+      <p class="tip">Phiếu lưu trong trình duyệt theo mã băm của tệp. Quyết định ở đây ghi nhận chất lượng nghe.</p>
+      <label>Người nghe<input id="reviewer" maxlength="100" autocomplete="off"></label>
+      <label>Thiết bị nghe<input id="device" maxlength="180" autocomplete="off"></label>
+      <div id="scores" class="slots"></div>
+      <label>Ghi chú<textarea id="notes" rows="3" maxlength="4000"></textarea></label>
+      <label>Kết quả<select id="verdict"><option value="pending">Chờ đánh giá</option><option value="revise">Cần chỉnh sửa</option><option value="reject">Loại bản này</option><option value="accept">Duyệt chất lượng nghe</option></select></label>
+      <button id="save">Lưu phiếu</button> <button id="export">Xuất các phiếu JSON</button>
+      <p id="saved" role="status"></p>
+    </section>
+  </div>
+  <details><summary>Tiến độ bộ mẫu V2</summary><p class="tip">Mỗi nguồn môi trường chỉ được tính một lần. Nhạc thu sẵn dùng để tham khảo khi đánh giá chất lượng trình diễn. Mục tiêu nhạc của Sonvella yêu cầu tác phẩm gốc.</p>
+    <table><thead><tr><th>Nhóm</th><th>Ứng viên</th><th>Nhạc tham khảo</th><th>Mục tiêu</th></tr></thead><tbody id="coverage"></tbody></table>
+  </details>
+</main>
+</body>
+</html>

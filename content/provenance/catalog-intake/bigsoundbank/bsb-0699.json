@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0699",
+  "title": "Forests of Gironde, France",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/forests-of-gironde-france-s0699.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0699.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0699.wav",
+  "sha256": "9d578b7031c2873bdfeb9e69db73d26832a73ff456a158c4087d93c12309e109",
+  "seconds": 40.13,
+  "channels": 2,
+  "sampleRate": 48000
+}

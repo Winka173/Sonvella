@@ -1,0 +1,94 @@
+{
+  "pageid": 206793,
+  "ns": 6,
+  "title": "File:White noise.ogg",
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 201371,
+      "width": 0,
+      "height": 0,
+      "duration": 10,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/White_noise.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:White_noise.ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/206793",
+      "sha1": "0764af7fac8a3bd328dbeee715168d9d50c9deb3",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2010-04-03 22:42:52",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "White noise",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "PD ineligible|White noise|Media of the day|Audio files of 2008|Sounds of noise|Audio files with closed captioning in English",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Random white noise file with average level at -18 dBFS. 160 kbps, mono. Generated with Cool Edit Pro as a WAV file, compressed as OGG with Blaze Media Pro. <a href=\"//commons.wikimedia.org/wiki/User:Binksternet\" title=\"User:Binksternet\">Binksternet</a> (<a href=\"//commons.wikimedia.org/wiki/User_talk:Binksternet\" title=\"User talk:Binksternet\"><span class=\"signature-talk\">talk</span></a>) 22:46, 3 April 2010 (UTC)<br>\n<dl><dt>Previous version</dt>\n<dd></dd></dl>\n10 seconds of <a href=\"https://en.wikipedia.org/wiki/Uniform_distribution\" class=\"extiw\" title=\"w:Uniform distribution\">uniformly distributed</a> <a href=\"https://en.wikipedia.org/wiki/white_noise\" class=\"extiw\" title=\"w:white noise\">white noise</a> with an RMS value of -4.8 dB.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "2008-04-21",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "Generated with <a href=\"https://en.wikipedia.org/wiki/GNU_Octave\" class=\"extiw\" title=\"w:GNU Octave\">GNU Octave</a>'s random number generator rand(), which generates uniformly distributed random values in the interval [0,1). The wavwrite() function expects values in [-1.0, 1.0), so we multiply by 2 and shift down by 1. So to generate 10 seconds of noise sampled at 48 kHz: <code class=\"mw-highlight mw-highlight-lang-matlab mw-content-ltr\" dir=\"ltr\"><span class=\"n\">white</span><span class=\"p\">=</span><span class=\"nb\">rand</span><span class=\"p\">(</span><span class=\"mi\">48000</span><span class=\"o\">*</span><span class=\"mi\">10</span><span class=\"p\">,</span><span class=\"mi\">1</span><span class=\"p\">)</span><span class=\"o\">*</span><span class=\"mi\">2</span><span class=\"o\">-</span><span class=\"mi\">1</span><span class=\"p\">;</span></code> I'm not sure about the inner workings of /dev/urandom, but I used the \"reseed\" command to feed it data from random.org, so this should be pretty random.  To export this to a 16-bit, 48 kHz .wav file in our home directory, the command is: <code class=\"mw-highlight mw-highlight-lang-matlab mw-content-ltr\" dir=\"ltr\"><span class=\"n\">wavwrite</span><span class=\"p\">(</span><span class=\"n\">white</span><span class=\"p\">,</span><span class=\"mi\">48000</span><span class=\"p\">,</span><span class=\"mi\">16</span><span class=\"p\">,</span><span class=\"s\">'white noise uniform.wav'</span><span class=\"p\">);</span></code> Then I converted the .wav file to a FLAC-encoded Ogg (.oga) file: <div class=\"mw-highlight mw-highlight-lang-bash mw-content-ltr mw-highlight-copy\" dir=\"ltr\"><pre><span></span>flac<span class=\"w\"> </span>--ogg<span class=\"w\"> </span><span class=\"s2\">\"white noise uniform.wav\"</span>\n</pre></div> (The \"compressed\" FLAC file is actually larger than the .wav file.)  :)  Then I generated a lossily-compressed .ogg Vorbis file: <div class=\"mw-highlight mw-highlight-lang-bash mw-content-ltr mw-highlight-copy\" dir=\"ltr\"><pre><span></span>oggenc<span class=\"w\"> </span><span class=\"s2\">\"white noise uniform.wav\"</span>\n</pre></div> This allows the pristine, lossless file to be downloaded directly from <a href=\"#filehistory\">File history</a>, while the smaller lossy file is the one included in articles.\nRMS value derived from: <div class=\"mw-highlight mw-highlight-lang-bash mw-content-ltr mw-highlight-copy\" dir=\"ltr\"><pre><span></span>sox<span class=\"w\"> </span><span class=\"s2\">\"white noise uniform.wav\"</span><span class=\"w\"> </span>-e<span class=\"w\"> </span>stat\n</pre></div> and then in dB is <math class=\"mwe-math-element mwe-math-element-inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow data-mjx-texclass=\"ORD\"><mstyle displaystyle=\"true\" scriptlevel=\"0\"><mn>20</mn><msub><mi>log</mi><mrow data-mjx-texclass=\"ORD\"><mn>10</mn></mrow></msub><mo stretchy=\"false\">(</mo><mrow data-mjx-texclass=\"ORD\"><mrow data-mjx-texclass=\"ORD\"><mi mathvariant=\"normal\">R</mi><mi mathvariant=\"normal\">M</mi><mi mathvariant=\"normal\">S</mi><mtext> </mtext><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">p</mi><mi mathvariant=\"normal\">l</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">t</mi><mi mathvariant=\"normal\">u</mi><mi mathvariant=\"normal\">d</mi><mi mathvariant=\"normal\">e</mi></mrow></mrow><mo stretchy=\"false\">)</mo></mstyle></mrow></math>\nHistogram derived from <div class=\"mw-highlight mw-highlight-lang-matlab mw-content-ltr mw-highlight-copy\" dir=\"ltr\"><pre><span></span><span class=\"n\">hist</span><span class=\"p\">(</span><span class=\"n\">white</span><span class=\"p\">,</span><span class=\"mi\">100</span><span class=\"p\">,</span><span class=\"mi\">1</span><span class=\"p\">)</span>\n</pre></div>\nFrequency analysis in <a href=\"https://en.wikipedia.org/wiki/Audacity\" class=\"extiw\" title=\"w:Audacity\">Audacity</a>.",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "<a href=\"//commons.wikimedia.org/wiki/User:Omegatron\" title=\"User:Omegatron\">Omegatron</a>",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "<table class=\"licensetpl\" style=\"display:none\">\n<tbody><tr>\n<td><span class=\"licensetpl_short\">Public domain</span><span class=\"licensetpl_long\">Public domain</span><span class=\"licensetpl_link_req\">false</span><span class=\"licensetpl_attr_req\">false</span>\n</td></tr></tbody></table>\n<table style=\"width: 100%; clear: both; margin: 0.5em auto; background-color: var(--background-color-progressive-subtle, #f7f8ff); color: var(--color-base, #202122); border: var(--border-subtle, 2px solid #8888aa); border-spacing: 8px; padding: 0px;\" dir=\"ltr\" class=\"layouttemplate\" lang=\"en\">\n<tbody><tr>\n<td><span typeof=\"mw:File\"><span><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/120px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"64\" height=\"64\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/PD-icon.svg/250px-PD-icon.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"196\" data-file-height=\"196\"></span></span>\n</td>\n<td><i>This work is <b>ineligible for <a href=\"https://en.wikipedia.org/wiki/copyrights\" class=\"extiw\" title=\"w:copyrights\">copyright</a></b> and therefore in the <b><a href=\"https://en.wikipedia.org/wiki/public_domain\" class=\"extiw\" title=\"w:public domain\">public domain</a></b> because it consists entirely of information that is <a href=\"//commons.wikimedia.org/wiki/Commons:Threshold_of_originality\" title=\"Commons:Threshold of originality\">common property and contains no original authorship</a>.</i>\n</td></tr></tbody></table>",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

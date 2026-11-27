@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "User transport produced nonzero Web Audio output",
+    "Offline reload and fresh playback from the starter cache",
+    "Offline asset range request returned exactly the requested bytes",
+    "Track player exposes duration, restart and seek, animates and respects reduced motion, and returns to the scene mixer",
+    "Invalid mix code rejected and valid offline import changed mixer levels",
+    "Music discovery filters the catalog and finds a recording by performer",
+    "Favorites, Studio, focus history, breathing cues and authored journey exercised offline",
+    "Compact Vietnamese player opens directly from a fresh session",
+    "Captured 1320x880 and 390x844 layouts in English and a compact Vietnamese layout"
+  ],
+  "runtimeErrors": [],
+  "externalRequests": [],
+  "audioBackend": "mt",
+  "firstAudioMsIncludingHarness": 9343,
+  "firstAudioPeak": 0.00013404559285845608,
+  "cachedResources": 54,
+  "browser": "158.0.8127.37"
+}

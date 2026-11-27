@@ -1,0 +1,138 @@
+{
+  "L0068": [
+    "In progress",
+    "Visual identity, launch assets, typography and one original scene; wider brand qualification pending"
+  ],
+  "L0121": [
+    "Tested",
+    "Current internal build surfaces and dependency inventory contain no ads; rerun at release"
+  ],
+  "L0125": [
+    "Tested",
+    "Current locked package audit and browser requests"
+  ],
+  "L0127": [
+    "Tested",
+    "First run and playback executed without an account"
+  ],
+  "L0128": [
+    "Tested",
+    "Chrome and Firefox service-worker starter reload and playback; Android 36 emulator in airplane mode"
+  ],
+  "L1164": [
+    "Implemented",
+    "Shared media adapter; Android 36 AudioFlinger output and system controls tested; iOS configuration awaits Xcode"
+  ],
+  "L1228": [
+    "Tested",
+    "Android 36 emulator retained an active 48 kHz track after screen-off and resumed through system media controls after waking"
+  ],
+  "L2929": [
+    "Implemented",
+    "iOS audio background mode and media transport registered in source; Mac and iPhone verification pending"
+  ],
+  "L0130": [
+    "Tested",
+    "Chrome playback remained local with zero external requests"
+  ],
+  "L0132": [
+    "Implemented",
+    "No personal data transmission in current app; release privacy audit open"
+  ],
+  "L2866": [
+    "Tested",
+    "Play Asset Delivery bundletool local testing on Android API 36 verified pack SHA-256, audible frames after an offline force-stop and reopen, and dependency-safe pack removal. Live store delivery and subscriptions remain unverified."
+  ],
+  "L0274": [
+    "Implemented",
+    "Competitor research matrix with 18 products; external feature claims and review limits documented"
+  ],
+  "L0457": [
+    "Tested",
+    "Build wrapper blocks unapproved assets; five production pipeline tests"
+  ],
+  "L0469": [
+    "Implemented",
+    "Generated Sound Credits data and Flutter license screen; audit platform binary notices before release"
+  ],
+  "L0471": [
+    "Tested",
+    "Runtime asset registry, exact upstream grants and source quarantine, local SHA-256 and content-addressed archive paths, subcategory coverage and decode evidence"
+  ],
+  "L1144": [
+    "Tested",
+    "Three independent layers in current Chrome app; studio evidenced"
+  ],
+  "L1145": [
+    "Implemented",
+    "Linked to real SoLoud global gain"
+  ],
+  "L1621": [
+    "Tested",
+    "Three independent mixer slots; the rain slot crossfades between six recordings in Chrome; versioned mix import updates control levels"
+  ],
+  "L1697": [
+    "Tested",
+    "SV1 supports legacy gains as well as optional rain recording and perspective; domain round trip and offline Chrome validation"
+  ],
+  "L1789": [
+    "Tested",
+    "One-minute timer stopped emitted audio in offline Chrome at 60.71 seconds and released the Android 36 emulator output track with the screen off at 62.87 seconds"
+  ],
+  "L1791": [
+    "Implemented",
+    "Master gain ramps in final 20 seconds; exact recorded fade curve and native lifecycle remain open"
+  ],
+  "L1836": [
+    "Tested",
+    "Work/break timeline unit tests and active focus session executed in Chrome"
+  ],
+  "L1838": [
+    "Implemented",
+    "Short/long break controls and calculation"
+  ],
+  "L1846": [
+    "Tested",
+    "Activity tag persisted in recent focus row"
+  ],
+  "L1849": [
+    "Tested",
+    "Logged a distraction during an offline Chrome session"
+  ],
+  "L1878": [
+    "Tested",
+    "First breathing cue and stop control exercised in Chrome"
+  ],
+  "L1879": [
+    "Implemented",
+    "Separate 4/4/4/4 box mode"
+  ],
+  "L2448": [
+    "Tested",
+    "Favorited scene appears in local library in Chrome"
+  ],
+  "L2477": [
+    "In progress",
+    "Starter title search; scale, tags and filters pending"
+  ],
+  "L2664": [
+    "Implemented",
+    "Audio credits generated from provenance data"
+  ],
+  "L2665": [
+    "Implemented",
+    "Flutter license screen and native notice text"
+  ],
+  "L2961": [
+    "Tested",
+    "Desktop and compact Chrome English captures"
+  ],
+  "L2963": [
+    "In progress",
+    "Resources and Vietnamese lint pass; native editorial review pending"
+  ],
+  "L3252": [
+    "Implemented",
+    "Windows, web, Android and iOS mark exports. Apple/Android launcher verification pending"
+  ]
+}

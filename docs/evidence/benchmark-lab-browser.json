@@ -1,0 +1,100 @@
+{
+  "editionsDecoded": 97,
+  "targets": 51,
+  "browserErrors": [],
+  "verified": [
+    "A/B playback and playhead continuity",
+    "solo audition",
+    "local review restore",
+    "hash-specific export",
+    "compact layout width"
+  ],
+  "browserVersion": "158.0.8127.37",
+  "preparedEditionsPlayed": [
+    "woodland_brook",
+    "hearth_pagdev",
+    "dark_cavern",
+    "scifi_depths",
+    "lofi_chills"
+  ],
+  "coverage": [
+    [
+      "Rain",
+      "6",
+      "0",
+      "5"
+    ],
+    [
+      "Nature",
+      "5",
+      "0",
+      "5"
+    ],
+    [
+      "Cozy",
+      "5",
+      "0",
+      "5"
+    ],
+    [
+      "Fantasy",
+      "5",
+      "0",
+      "5"
+    ],
+    [
+      "Science fiction",
+      "5",
+      "0",
+      "5"
+    ],
+    [
+      "Piano",
+      "0",
+      "4",
+      "3"
+    ],
+    [
+      "Lo-fi",
+      "0",
+      "3",
+      "3"
+    ],
+    [
+      "Medieval",
+      "0",
+      "3",
+      "3"
+    ],
+    [
+      "Ambient music",
+      "0",
+      "3",
+      "3"
+    ],
+    [
+      "Cinematic",
+      "0",
+      "3",
+      "3"
+    ],
+    [
+      "Living Worlds",
+      "0",
+      "0",
+      "5"
+    ],
+    [
+      "Infinite Music",
+      "0",
+      "0",
+      "3"
+    ],
+    [
+      "Spatial demonstrations",
+      "0",
+      "0",
+      "3"
+    ]
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "os": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "miniaudio": "0.11.26",
+  "offline": [
+    {
+      "layers": 1,
+      "meanUs": 4.007,
+      "p99Us": 4.8,
+      "maxUs": 285.4,
+      "blocksPastDeadline": 0,
+      "blocks": 9000,
+      "sampleRate": 48000,
+      "framesPerBlock": 256
+    },
+    {
+      "layers": 6,
+      "meanUs": 16.248,
+      "p99Us": 20.2,
+      "maxUs": 46.6,
+      "blocksPastDeadline": 0,
+      "blocks": 9000,
+      "sampleRate": 48000,
+      "framesPerBlock": 256
+    },
+    {
+      "layers": 12,
+      "meanUs": 29.145,
+      "p99Us": 34.4,
+      "maxUs": 71.5,
+      "blocksPastDeadline": 0,
+      "blocks": 9000,
+      "sampleRate": 48000,
+      "framesPerBlock": 256
+    },
+    {
+      "layers": 24,
+      "meanUs": 58.566,
+      "p99Us": 74.8,
+      "maxUs": 255.6,
+      "blocksPastDeadline": 0,
+      "blocks": 9000,
+      "sampleRate": 48000,
+      "framesPerBlock": 256
+    }
+  ],
+  "device": {
+    "backend": "WASAPI",
+    "framesRendered": 107520,
+    "sampleRate": 48000
+  }
+}

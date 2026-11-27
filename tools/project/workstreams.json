@@ -1,0 +1,310 @@
+[
+  {
+    "section": 0,
+    "phase": 0,
+    "name": "Stewardship",
+    "task": "Establish source baseline, assign workstreams and maintain evidence checkpoints.",
+    "accept": "Audit preserved input hash, handoff and release claims after each milestone."
+  },
+  {
+    "section": 1,
+    "phase": 3,
+    "name": "Brand and experience pillars",
+    "task": "Define voice, eight pillars, brand mark and introductory surfaces.",
+    "accept": "Review name, tagline, brand independence and coverage across navigation and editorial material."
+  },
+  {
+    "section": 2,
+    "phase": 0,
+    "name": "Product constraints",
+    "task": "Map hard constraints to build checks, runtime inspection and commercial review.",
+    "accept": "Exercise a fresh offline session and audit manifests, SDKs, consent, billing copy, rights and asset gates."
+  },
+  {
+    "section": 3,
+    "phase": 0,
+    "name": "Platform feasibility",
+    "task": "Compare shared DSP and platform backends, review dependencies, build representative targets.",
+    "accept": "Record a measured playback path and limitations for each platform before final engine selection."
+  },
+  {
+    "section": 4,
+    "phase": 0,
+    "name": "Market evidence",
+    "task": "Audit named competitors, product demos, listings and user feedback, derive design decisions.",
+    "accept": "Trace each market observation to a dated source and distinguish unmeasured hands-on questions."
+  },
+  {
+    "section": 5,
+    "phase": 0,
+    "name": "Production capabilities",
+    "task": "Inventory hardware, model licenses, output restrictions and attribution before generation.",
+    "accept": "Keep model/tier evidence, seeds or unexposed-field notes and measured device constraints."
+  },
+  {
+    "section": 6,
+    "phase": 2,
+    "name": "Asset rights and identity",
+    "task": "Track original and distributed binaries, audit sources, generate credits and block restricted builds.",
+    "accept": "Corrupt a digest or omit evidence in a fixture and require validation to fail. Require signed reviews for shipped inventory."
+  },
+  {
+    "section": 7,
+    "phase": 4,
+    "name": "Content inventory",
+    "task": "Produce genre and subcategory batches, curate combinations, deduplicate, listen and approve.",
+    "accept": "Compare approved distinct IDs with each source-line quota. Verify category subtotals and independent review of each batch."
+  },
+  {
+    "section": 8,
+    "phase": 2,
+    "name": "Music production",
+    "task": "Write genre briefs, arrange motifs and dynamics, synthesize or clear instruments, mix stems and master.",
+    "accept": "Inspect MIDI, rendered stems, phrase and loop boundaries, mix peak and mono compatibility. Audition full pieces on two output classes."
+  },
+  {
+    "section": 9,
+    "phase": 2,
+    "name": "Production toolchain",
+    "task": "Create resumable commands for creation, mastering, registries, packs, validation and inventory.",
+    "accept": "Rebuild a known seed, compare manifests, run failure cases and demonstrate approved masters survive a rerun."
+  },
+  {
+    "section": 10,
+    "phase": 1,
+    "name": "Audio engine",
+    "task": "Mix independently clocked loops, add smoothing, DSP, session recovery and capability tiers.",
+    "accept": "Capture render output and callback times at 1, 6, 12 and 24 layers. Exercise service interruption, routing and resumes."
+  },
+  {
+    "section": 11,
+    "phase": 8,
+    "name": "Living Worlds",
+    "task": "Author weather/time states, compatible weighted events and user controls; produce 50 worlds.",
+    "accept": "Replay seeds, verify cooldowns and exclusivity; audition long sessions for style, transitions and sleep-safe dynamics."
+  },
+  {
+    "section": 12,
+    "phase": 10,
+    "name": "Spatial studio",
+    "task": "Implement positions, movement, accessible numeric controls, room IRs and a licensed binaural path.",
+    "accept": "Measure channel/impulse responses, test headphones and stereo fallback, compare audible motion with editor coordinates."
+  },
+  {
+    "section": 13,
+    "phase": 9,
+    "name": "Journeys",
+    "task": "Build elapsed-time stage scheduling, smooth parameter automation, editable timelines and 40 authored journeys.",
+    "accept": "Sample stage boundaries, resume after time jumps, compare audible transitions and complete accessible edit/export round trips."
+  },
+  {
+    "section": 14,
+    "phase": 11,
+    "name": "Infinite Music",
+    "task": "Implement harmonic graphs, constrained motifs, genre arrangements and phrase-boundary controls.",
+    "accept": "Check deterministic seeds, repeated-phrase rates and audible transitions over long sessions in each of 15 modes."
+  },
+  {
+    "section": 15,
+    "phase": 6,
+    "name": "Soundscape Studio",
+    "task": "Implement layer editing, gestures and direct controls, personal imports, project formats and sharing.",
+    "accept": "Round-trip a saved mix, listen after editing each property, validate missing/private media handling and keyboard alternatives."
+  },
+  {
+    "section": 16,
+    "phase": 6,
+    "name": "Smart generator",
+    "task": "Index local catalog tags, resolve intent, select compatible assets and support locked regeneration.",
+    "accept": "Run requests offline, preserve locks, constrain gains/density, explain sparse and unmatched requests."
+  },
+  {
+    "section": 17,
+    "phase": 7,
+    "name": "Sleep Lab",
+    "task": "Build custom fade timers, night display, reminders, sleep routines and journal, validate platform wake behavior.",
+    "accept": "Test expiration across suspension and a real night, inspect fade capture, verify journal privacy and device-specific claims."
+  },
+  {
+    "section": 18,
+    "phase": 7,
+    "name": "Focus Lab",
+    "task": "Build configurable work/break cycles, long breaks, session history, goals and distraction tracking.",
+    "accept": "Compare deadlines after background/resume/restart; verify counts, labeling and summaries against session records."
+  },
+  {
+    "section": 19,
+    "phase": 7,
+    "name": "Calm Lab",
+    "task": "Build breathing patterns, optional cues, timed reflection, journal and accessible guidance.",
+    "accept": "Check cue phase boundaries, immediate stop, independently disabled cues and local-only entries."
+  },
+  {
+    "section": 20,
+    "phase": 7,
+    "name": "Rituals and discovery",
+    "task": "Build user-authored routines, listening ledger, local suggestions, insights and reset controls.",
+    "accept": "Walk a returning-user flow, inspect recommendation inputs and verify clearing history/reset removes derived personalization."
+  },
+  {
+    "section": 21,
+    "phase": 5,
+    "name": "Visual collections",
+    "task": "Art-direct illustrated families with foreground depth, mobile crops, thumbnails and style reviews.",
+    "accept": "Inspect each image at smallest and largest target crops for legibility, geometry, text, artifacts and rights evidence."
+  },
+  {
+    "section": 22,
+    "phase": 5,
+    "name": "Visual rendering",
+    "task": "Implement layered scene renderer, authored weather and movement, quality tiers and lifecycle controls.",
+    "accept": "Capture effect variants, measure frame pacing, verify static/reduced motion and zero background animation work."
+  },
+  {
+    "section": 23,
+    "phase": 3,
+    "name": "Design system",
+    "task": "Build type, color, spacing, component and breakpoint tokens for responsive and contextual surfaces.",
+    "accept": "Review actual screens at compact/tablet/wide widths, light/dark, high text scale, with focus and contrast checks."
+  },
+  {
+    "section": 24,
+    "phase": 3,
+    "name": "Interaction and motion",
+    "task": "Create navigation continuity, playback feedback, direct controls, gestures and optional haptics.",
+    "accept": "Exercise actions with touch, mouse and keyboard; profile animations and inspect disabled-motion behavior."
+  },
+  {
+    "section": 25,
+    "phase": 3,
+    "name": "Information architecture",
+    "task": "Build five destinations, persistent player and their listening and creation paths.",
+    "accept": "Navigate during playback, return to the player, verify state continuity and test each destination's actionable controls."
+  },
+  {
+    "section": 26,
+    "phase": 5,
+    "name": "Now Playing",
+    "task": "Build immersive display, timer/mixer access, contextual music, journey and spatial controls.",
+    "accept": "Verify controls over each crop, switch modes in active sessions and exercise accessible hide/restore controls."
+  },
+  {
+    "section": 27,
+    "phase": 3,
+    "name": "Local discovery",
+    "task": "Build searchable titles, categories, aliases, tags, filters and empty states.",
+    "accept": "Test multilingual queries and intersecting filters offline; measure search latency on a representative thousands-item index."
+  },
+  {
+    "section": 28,
+    "phase": 13,
+    "name": "Onboarding",
+    "task": "Create skippable personalization and hands-on quiet previews, defer permission prompts.",
+    "accept": "Install fresh, skip or complete, reach first playback before any paywall, verify retained choices."
+  },
+  {
+    "section": 29,
+    "phase": 13,
+    "name": "Settings and Help",
+    "task": "Expose actual playback/appearance/storage/privacy/backup options and searchable, accurate guidance.",
+    "accept": "Walk every setting, restart and confirm persistence; check support links, terms, credits and guidance against runtime."
+  },
+  {
+    "section": 30,
+    "phase": 12,
+    "name": "Subscriptions",
+    "task": "Implement platform catalogs, purchases, restore, expiration, transparent pricing and cached entitlements.",
+    "accept": "Run store sandbox scenarios, reject unknown products, preserve projects after expiry and verify offline access limits."
+  },
+  {
+    "section": 31,
+    "phase": 12,
+    "name": "Content packs",
+    "task": "Version, verify and install independent content packs, provide recovery and storage controls.",
+    "accept": "Interrupt a download, retry, validate digests, simulate low storage and remove a pack without breaking starter playback."
+  },
+  {
+    "section": 32,
+    "phase": 12,
+    "name": "Local data and backup",
+    "task": "Version schemas, write atomically, export backups, preview/merge/restore and recover from corruption.",
+    "accept": "Round-trip old and current fixtures and demonstrate failed restore leaves the prior library intact."
+  },
+  {
+    "section": 33,
+    "phase": 12,
+    "name": "System integrations",
+    "task": "Implement media services and controls, evaluate widgets, shortcuts, casting and future remotes.",
+    "accept": "Exercise actual system controls/routes on each claimed platform, document unsupported capabilities."
+  },
+  {
+    "section": 34,
+    "phase": 13,
+    "name": "Internationalization",
+    "task": "Build English/Vietnamese resources and locale-safe formatting, prepare expansion and RTL.",
+    "accept": "Check every key, typography, durations, plurals and translated layouts, then obtain native-language product review."
+  },
+  {
+    "section": 35,
+    "phase": 13,
+    "name": "Inclusive interaction",
+    "task": "Audit semantics, keyboard, focus, contrast, dynamic type, reduced motion and gesture alternatives.",
+    "accept": "Perform representative tasks with keyboard and screen reader, large text and animation disabled."
+  },
+  {
+    "section": 36,
+    "phase": 14,
+    "name": "Performance qualification",
+    "task": "Measure startup, first audio, DSP, memory, battery, sustained background sessions and visual load.",
+    "accept": "Archive hardware, build mode, duration and measurement method for each scenario, compare before/after regressions."
+  },
+  {
+    "section": 37,
+    "phase": 12,
+    "name": "Privacy and import safety",
+    "task": "Minimize permissions and data, validate local input, pack sizes, checksums, external links and consent.",
+    "accept": "Inspect app network/permission behavior, check malformed input rejection and privacy text against runtime."
+  },
+  {
+    "section": 38,
+    "phase": 14,
+    "name": "Regression testing",
+    "task": "Maintain domain, integration, UI, visual and audio regressions across representative device classes.",
+    "accept": "Run the linked scenario with captured evidence, platform and result; explicitly retain untested configurations."
+  },
+  {
+    "section": 39,
+    "phase": 14,
+    "name": "Release collateral",
+    "task": "Create store icons, screenshots, artwork, metadata, original copy and promotional concepts.",
+    "accept": "Compare every marketing claim with a validated build, verify current store formats and review provenance."
+  },
+  {
+    "section": 40,
+    "phase": 0,
+    "name": "Delivery milestones",
+    "task": "Apply the ordered phase plan and track dependencies, scope and decisions.",
+    "accept": "Require phase-specific evidence before closing the milestone, carry outstanding requirements forward."
+  },
+  {
+    "section": 41,
+    "phase": 0,
+    "name": "Persistent project memory",
+    "task": "Maintain domain documents, tests, status, decisions, unresolved gates and resumption instructions.",
+    "accept": "Verify required files, executable commands, matrix coverage, current phase and next task against disk."
+  },
+  {
+    "section": 42,
+    "phase": 14,
+    "name": "Commercial release gates",
+    "task": "Qualify every stated completion condition with real evidence before submission.",
+    "accept": "Obtain an evidence link and accountable review for each gate in the release checklist."
+  },
+  {
+    "section": 43,
+    "phase": 14,
+    "name": "Creative sign-off",
+    "task": "Audition and review flagship listening journeys for continuity, originality and premium fit.",
+    "accept": "Review the full product with sound and visuals together on target devices and record subjective approval."
+  }
+]

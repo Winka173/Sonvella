@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0321",
+  "title": "Switch #5",
+  "author": "DavidGreck",
+  "sourceUrl": "https://bigsoundbank.com/switch-5-s0321.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0321.html",
+  "credit": "DavidGreck",
+  "family": "asmr",
+  "subcategory": "soft-mechanical",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0321.wav",
+  "sha256": "b155a53781380a0d0d5737b265b7b0c24baf59575b824c9cfea5f587725be416",
+  "seconds": 2.873,
+  "channels": 2,
+  "sampleRate": 44100
+}

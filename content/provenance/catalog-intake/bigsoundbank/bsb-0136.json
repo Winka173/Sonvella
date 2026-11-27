@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0136",
+  "title": "Rambouillet forest",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rambouillet-forest-s0136.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0136.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0136.wav",
+  "sha256": "928b76857208e76effa3cf0fbdfb7b868c8647c87e9bf7ce22f173580aa083d2",
+  "seconds": 152.411,
+  "channels": 2,
+  "sampleRate": 44100
+}

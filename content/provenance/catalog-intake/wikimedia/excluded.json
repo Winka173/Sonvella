@@ -1,0 +1,22 @@
+[
+  {
+    "id": "commons-24614359",
+    "title": "White-noise-sound-20sec-mono-44100Hz",
+    "author": "Jorge Stolfi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White-noise-sound-20sec-mono-44100Hz.ogg",
+    "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/White-noise-sound-20sec-mono-44100Hz.ogg",
+    "license": "Public-Domain-Verified",
+    "licenseEvidence": "content/provenance/catalog-intake/wikimedia/commons-24614359.json",
+    "credit": "Jorge Stolfi",
+    "family": "noise-frequency",
+    "subcategory": "white",
+    "sourceKind": "published existing tone or noise sample",
+    "sourceFile": "content/sources/catalog-intake/wikimedia/commons-24614359.ogg",
+    "sha256": "71e135a9dd89dc56018d3778a5bd1a6169d057279a724f779e25558365a8e647",
+    "seconds": 20.016,
+    "channels": 1,
+    "sampleRate": 44100,
+    "measuredPowerSlopeDbPerOctave": -0.03,
+    "exclusion": "The file page has conflicting public domain and CC BY-SA 3.0 metadata. No unambiguous grant was established for this intake."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0908",
+  "title": "Wind in Tall Grass",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/wind-in-tall-grass-s0908.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0908.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0908.wav",
+  "sha256": "e45986e15436ea41af289fb929524df889c1f3204e263fd6b1231d4140b11da1",
+  "seconds": 85.107,
+  "channels": 2,
+  "sampleRate": 48000
+}

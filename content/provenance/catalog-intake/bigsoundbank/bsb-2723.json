@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2723",
+  "title": "Train in Station #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/train-in-station-1-s2723.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2723.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "transportation",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2723.wav",
+  "sha256": "552dc375590cffeeb549c4a9a60bc821c7963f22aa51485981b09295e63b7be5",
+  "seconds": 112.117,
+  "channels": 2,
+  "sampleRate": 48000
+}

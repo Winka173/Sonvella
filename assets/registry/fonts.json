@@ -1,0 +1,133 @@
+{
+    "schemaVersion":  1,
+    "assets":  [
+                   {
+                       "id":  "font.dmsans",
+                       "title":  "DM Sans",
+                       "kind":  "font",
+                       "category":  "Typography",
+                       "subcategory":  "Variable font",
+                       "sourceType":  "third-party",
+                       "sourceUrl":  "https://raw.githubusercontent.com/google/fonts/6ebe737e44fd64ee736bbc6feed6136a6dbfd222/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf",
+                       "author":  "The DM Sans Project Authors",
+                       "license":  "OFL-1.1",
+                       "licenseEvidence":  "assets/fonts/DM_Sans_OFL.txt",
+                       "commercialUse":  "verified",
+                       "redistribution":  "verified",
+                       "attributionRequired":  true,
+                       "attribution":  {
+                                           "value":  "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
+                                           "PSPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\DM_Sans_OFL.txt",
+                                           "PSParentPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
+                                           "PSChildName":  "DM_Sans_OFL.txt",
+                                           "PSDrive":  {
+                                                           "CurrentLocation":  "Users\\LEGION\\Documents\\Sonvella",
+                                                           "Name":  "C",
+                                                           "Provider":  "Microsoft.PowerShell.Core\\FileSystem",
+                                                           "Root":  "C:\\",
+                                                           "Description":  "",
+                                                           "MaximumSize":  null,
+                                                           "Credential":  "System.Management.Automation.PSCredential",
+                                                           "DisplayRoot":  null
+                                                       },
+                                           "PSProvider":  {
+                                                              "ImplementingType":  "Microsoft.PowerShell.Commands.FileSystemProvider",
+                                                              "HelpFile":  "System.Management.Automation.dll-Help.xml",
+                                                              "Name":  "FileSystem",
+                                                              "PSSnapIn":  "Microsoft.PowerShell.Core",
+                                                              "ModuleName":  "Microsoft.PowerShell.Core",
+                                                              "Module":  null,
+                                                              "Description":  "",
+                                                              "Capabilities":  52,
+                                                              "Home":  "C:\\Users\\LEGION",
+                                                              "Drives":  "C D"
+                                                          },
+                                           "ReadCount":  1
+                                       },
+                       "acquired":  "2026-11-26",
+                       "verified":  "2026-11-26",
+                       "originalFile":  "assets/fonts/DMSans.ttf",
+                       "originalSha256":  "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+                       "file":  "assets/fonts/DMSans.ttf",
+                       "sha256":  "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
+                       "modifications":  [
+                                             "Unmodified upstream TTF; filename normalized."
+                                         ],
+                       "model":  null,
+                       "version":  null,
+                       "prompt":  null,
+                       "seed":  null,
+                       "qualityReview":  "pending",
+                       "licenseReview":  "approved",
+                       "reviewer":  "Checked pinned upstream OFL-1.1 text and archived notices.",
+                       "restrictions":  [
+                                            "Include license and copyright notice; do not sell the font alone."
+                                        ],
+                       "placeholder":  false
+                   },
+                   {
+                       "id":  "font.baskervville",
+                       "title":  "Baskervville",
+                       "kind":  "font",
+                       "category":  "Typography",
+                       "subcategory":  "Variable font",
+                       "sourceType":  "third-party",
+                       "sourceUrl":  "https://raw.githubusercontent.com/google/fonts/6ebe737e44fd64ee736bbc6feed6136a6dbfd222/ofl/baskervville/Baskervville%5Bwght%5D.ttf",
+                       "author":  "The Baskervville Project Authors",
+                       "license":  "OFL-1.1",
+                       "licenseEvidence":  "assets/fonts/Baskervville_OFL.txt",
+                       "commercialUse":  "verified",
+                       "redistribution":  "verified",
+                       "attributionRequired":  true,
+                       "attribution":  {
+                                           "value":  "Copyright 2018 The Baskervville Project Authors (https://github.com/anrt-type/ANRT-Baskervville)",
+                                           "PSPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\Baskervville_OFL.txt",
+                                           "PSParentPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
+                                           "PSChildName":  "Baskervville_OFL.txt",
+                                           "PSDrive":  {
+                                                           "CurrentLocation":  "Users\\LEGION\\Documents\\Sonvella",
+                                                           "Name":  "C",
+                                                           "Provider":  "Microsoft.PowerShell.Core\\FileSystem",
+                                                           "Root":  "C:\\",
+                                                           "Description":  "",
+                                                           "MaximumSize":  null,
+                                                           "Credential":  "System.Management.Automation.PSCredential",
+                                                           "DisplayRoot":  null
+                                                       },
+                                           "PSProvider":  {
+                                                              "ImplementingType":  "Microsoft.PowerShell.Commands.FileSystemProvider",
+                                                              "HelpFile":  "System.Management.Automation.dll-Help.xml",
+                                                              "Name":  "FileSystem",
+                                                              "PSSnapIn":  "Microsoft.PowerShell.Core",
+                                                              "ModuleName":  "Microsoft.PowerShell.Core",
+                                                              "Module":  null,
+                                                              "Description":  "",
+                                                              "Capabilities":  52,
+                                                              "Home":  "C:\\Users\\LEGION",
+                                                              "Drives":  "C D"
+                                                          },
+                                           "ReadCount":  1
+                                       },
+                       "acquired":  "2026-11-26",
+                       "verified":  "2026-11-26",
+                       "originalFile":  "assets/fonts/Baskervville.ttf",
+                       "originalSha256":  "a08bcf988383b344aacfd34365a8cd408a4a9665caaf19dc0d716a93833a0fa7",
+                       "file":  "assets/fonts/Baskervville.ttf",
+                       "sha256":  "a08bcf988383b344aacfd34365a8cd408a4a9665caaf19dc0d716a93833a0fa7",
+                       "modifications":  [
+                                             "Unmodified upstream TTF; filename normalized."
+                                         ],
+                       "model":  null,
+                       "version":  null,
+                       "prompt":  null,
+                       "seed":  null,
+                       "qualityReview":  "pending",
+                       "licenseReview":  "approved",
+                       "reviewer":  "Checked pinned upstream OFL-1.1 text and archived notices.",
+                       "restrictions":  [
+                                            "Include license and copyright notice; do not sell the font alone."
+                                        ],
+                       "placeholder":  false
+                   }
+               ]
+}

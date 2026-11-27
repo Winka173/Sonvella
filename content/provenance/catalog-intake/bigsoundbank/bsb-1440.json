@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1440",
+  "title": "Forest, France #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/chene-fauteuil-from-senonches-france-s1440.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1440.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1440.wav",
+  "sha256": "7edd0af3888c6b7eccbf1a3179fa5004de768ee11168461425a0438bf3f39b97",
+  "seconds": 273.355,
+  "channels": 2,
+  "sampleRate": 48000
+}

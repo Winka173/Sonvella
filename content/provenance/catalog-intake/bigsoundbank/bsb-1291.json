@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1291",
+  "title": "Rain on wheelbarrow",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rain-on-wheelbarrow-s1291.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1291.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1291.wav",
+  "sha256": "195c014d374c93cc5a06fbb4272334e356c7c72c9cf85954fff4f2dae96a2f78",
+  "seconds": 125.032,
+  "channels": 1,
+  "sampleRate": 48000
+}

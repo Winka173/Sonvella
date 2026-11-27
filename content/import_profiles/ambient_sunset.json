@@ -1,0 +1,22 @@
+{
+  "id": "ambient_sunset",
+  "title": "Sunset Plains",
+  "author": "Yoiyami",
+  "category": "Music",
+  "subcategory": "Ambient",
+  "sourceUrl": "https://opengameart.org/content/sunset-plains",
+  "mediaUrl": "https://opengameart.org/sites/default/files/sunset_plains.wav",
+  "sourceFile": "content/sources/benchmark-v2/ambient_sunset.wav",
+  "originalSha256": "f3750f8eda8bf42662b12f5726404675689b50f05ccaa968c5cb2e33d9172a62",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/sunset-plains.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published New Age ambient arrangement",
+  "acousticEnvironment": "Ambient",
+  "sourcePerspective": "Published New Age ambient arrangement",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

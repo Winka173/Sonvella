@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Library restoration made no content request",
+    "Signed pointer, hashed segment and WAV fetched over the local static origin",
+    "Invalid signed pointer preserved the previously catalogued recording",
+    "Offline reload restored IndexedDB audio and produced nonzero mixer output",
+    "Removing downloaded audio returned its control to Download"
+  ],
+  "pageErrors": [],
+  "requests": [
+    "/catalog.json",
+    "/manifests/1e8307703a26eb44ceb0c5afb9748a7523e5f3bfe1e80e646df7d1cdd0e9194b.json",
+    "/objects/audio/593b56db15ed40010633c46bdbfa517b28c4becf7135adb3b637b7e309fd0551.wav",
+    "/catalog.json"
+  ],
+  "chrome": "158.0.8127.37",
+  "offlinePeak": 0.005926073528826237,
+  "audioBackend": "mt"
+}

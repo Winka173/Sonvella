@@ -1,0 +1,350 @@
+{
+  "inventory": "content/source-manifest.json",
+  "inventorySha256": "ae244973cbe8698a1f770364bf7e9690fb7f91b92ec59a2fed5df1fea4ef0d41",
+  "filesInArchive": 999,
+  "criterion": "Candidate coverage for audition. Counts exclude known comparisons, aliases and short immersive effects. All music files are external references.",
+  "publisherApproved": 0,
+  "families": {
+    "natural": {
+      "rain": {
+        "target": 30,
+        "sourceFilesForEvaluation": 30,
+        "providerPreviewFiles": 4,
+        "comparisonOrSceneEventFiles": 4,
+        "unfilledSourceSlots": 0
+      },
+      "thunder-storm": {
+        "target": 15,
+        "sourceFilesForEvaluation": 16,
+        "providerPreviewFiles": 10,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "ocean-water": {
+        "target": 25,
+        "sourceFilesForEvaluation": 25,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "forest-jungle": {
+        "target": 25,
+        "sourceFilesForEvaluation": 27,
+        "providerPreviewFiles": 14,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "birds-animals": {
+        "target": 25,
+        "sourceFilesForEvaluation": 45,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 1,
+        "unfilledSourceSlots": 0
+      },
+      "wind-weather": {
+        "target": 20,
+        "sourceFilesForEvaluation": 21,
+        "providerPreviewFiles": 4,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "earth-seasons": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 5,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      }
+    },
+    "cozy": {
+      "fireplace": {
+        "target": 15,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 11,
+        "comparisonOrSceneEventFiles": 3,
+        "unfilledSourceSlots": 0
+      },
+      "cafe": {
+        "target": 15,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 10,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "library": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 10,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "home": {
+        "target": 15,
+        "sourceFilesForEvaluation": 20,
+        "providerPreviewFiles": 5,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "transportation": {
+        "target": 15,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "city-night": {
+        "target": 15,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 9,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "machines-fans": {
+        "target": 15,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 5,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      }
+    },
+    "immersive": {
+      "medieval": {
+        "target": 20,
+        "sourceFilesForEvaluation": 20,
+        "providerPreviewFiles": 16,
+        "comparisonOrSceneEventFiles": 132,
+        "unfilledSourceSlots": 0
+      },
+      "high-fantasy": {
+        "target": 20,
+        "sourceFilesForEvaluation": 23,
+        "providerPreviewFiles": 17,
+        "comparisonOrSceneEventFiles": 97,
+        "unfilledSourceSlots": 0
+      },
+      "dark-fantasy": {
+        "target": 15,
+        "sourceFilesForEvaluation": 19,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 2,
+        "unfilledSourceSlots": 0
+      },
+      "science-fiction": {
+        "target": 20,
+        "sourceFilesForEvaluation": 35,
+        "providerPreviewFiles": 7,
+        "comparisonOrSceneEventFiles": 25,
+        "unfilledSourceSlots": 0
+      },
+      "cyberpunk": {
+        "target": 15,
+        "sourceFilesForEvaluation": 16,
+        "providerPreviewFiles": 14,
+        "comparisonOrSceneEventFiles": 1,
+        "unfilledSourceSlots": 0
+      },
+      "mythology": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 10,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      }
+    },
+    "noise-frequency": {
+      "white": {
+        "target": 10,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "pink": {
+        "target": 10,
+        "sourceFilesForEvaluation": 11,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "brown": {
+        "target": 10,
+        "sourceFilesForEvaluation": 13,
+        "providerPreviewFiles": 7,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "green-style": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 1,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "blue-violet": {
+        "target": 10,
+        "sourceFilesForEvaluation": 7,
+        "providerPreviewFiles": 3,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 3
+      },
+      "binaural": {
+        "target": 15,
+        "sourceFilesForEvaluation": 9,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 6
+      },
+      "isochronic": {
+        "target": 5,
+        "sourceFilesForEvaluation": 0,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 1,
+        "unfilledSourceSlots": 5
+      },
+      "ambient-frequency": {
+        "target": 10,
+        "sourceFilesForEvaluation": 20,
+        "providerPreviewFiles": 9,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      }
+    },
+    "asmr": {
+      "tapping": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "brushing": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 3,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "scratching": {
+        "target": 10,
+        "sourceFilesForEvaluation": 10,
+        "providerPreviewFiles": 7,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "paper-books": {
+        "target": 10,
+        "sourceFilesForEvaluation": 24,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "fabric": {
+        "target": 10,
+        "sourceFilesForEvaluation": 17,
+        "providerPreviewFiles": 9,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      },
+      "water-drops": {
+        "target": 10,
+        "sourceFilesForEvaluation": 11,
+        "providerPreviewFiles": 6,
+        "comparisonOrSceneEventFiles": 1,
+        "unfilledSourceSlots": 0
+      },
+      "soft-mechanical": {
+        "target": 10,
+        "sourceFilesForEvaluation": 14,
+        "providerPreviewFiles": 8,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 0
+      }
+    },
+    "music": {
+      "ambient": {
+        "target": 15,
+        "sourceFilesForEvaluation": 12,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 15
+      },
+      "lo-fi": {
+        "target": 15,
+        "sourceFilesForEvaluation": 48,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 15
+      },
+      "soft-piano": {
+        "target": 10,
+        "sourceFilesForEvaluation": 7,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 10
+      },
+      "cinematic-ambient": {
+        "target": 10,
+        "sourceFilesForEvaluation": 9,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 10
+      },
+      "medieval-celtic": {
+        "target": 10,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 10
+      },
+      "fantasy-rpg": {
+        "target": 10,
+        "sourceFilesForEvaluation": 15,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 10
+      },
+      "space": {
+        "target": 10,
+        "sourceFilesForEvaluation": 13,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 10
+      },
+      "synthwave": {
+        "target": 5,
+        "sourceFilesForEvaluation": 9,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 5
+      },
+      "zen": {
+        "target": 5,
+        "sourceFilesForEvaluation": 1,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 5
+      },
+      "acoustic-jazz": {
+        "target": 5,
+        "sourceFilesForEvaluation": 14,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 5
+      },
+      "dreamscape": {
+        "target": 5,
+        "sourceFilesForEvaluation": 5,
+        "providerPreviewFiles": 0,
+        "comparisonOrSceneEventFiles": 0,
+        "unfilledSourceSlots": 5
+      }
+    }
+  },
+  "unmappedArchiveFiles": [
+    {
+      "family": "cozy",
+      "subcategory": "canvas-shelter-storm",
+      "files": 1
+    }
+  ]
+}

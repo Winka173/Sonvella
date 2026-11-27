@@ -1,0 +1,675 @@
+{
+  "date": "2026-11-27",
+  "schema": 1,
+  "inventory": "content/source-manifest.json",
+  "filesDecoded": 999,
+  "totalBytes": 7797037640,
+  "sourceFilesByFamily": {
+    "natural": 179,
+    "cozy": 109,
+    "immersive": 380,
+    "noise-frequency": 86,
+    "asmr": 97,
+    "music": 148
+  },
+  "productionTarget": 600,
+  "publisherApproved": 0,
+  "sourceMinutes": 1364.75,
+  "formats": {
+    "WAV": 491,
+    "MP3": 390,
+    "OGG": 114,
+    "FLAC": 4
+  },
+  "channels": {
+    "1": 195,
+    "2": 804
+  },
+  "licenses": {
+    "CC0-1.0": 887,
+    "CC-BY-4.0": 38,
+    "CC-BY-3.0": 11,
+    "Public-Domain-Verified": 63
+  },
+  "sourceHosts": {
+    "bigsoundbank.com": 156,
+    "freesound.org": 242,
+    "opengameart.org": 513,
+    "commons.wikimedia.org": 14,
+    "archive.org": 1,
+    "lpc.opengameart.org": 1,
+    "www.nps.gov": 50,
+    "geouug.itch.io": 5,
+    "sfxjar.com": 11,
+    "www.wnoise.org": 6
+  },
+  "fileRoles": [
+    {
+      "family": "asmr",
+      "role": "short sensory event",
+      "files": 26
+    },
+    {
+      "family": "asmr",
+      "role": "source comparison",
+      "files": 1
+    },
+    {
+      "family": "asmr",
+      "role": "source evaluation (preview encoding)",
+      "files": 39
+    },
+    {
+      "family": "asmr",
+      "role": "sourced candidate",
+      "files": 31
+    },
+    {
+      "family": "cozy",
+      "role": "environment candidate",
+      "files": 5
+    },
+    {
+      "family": "cozy",
+      "role": "full publisher download",
+      "files": 4
+    },
+    {
+      "family": "cozy",
+      "role": "mechanical or room layer",
+      "files": 5
+    },
+    {
+      "family": "cozy",
+      "role": "source comparison",
+      "files": 3
+    },
+    {
+      "family": "cozy",
+      "role": "source evaluation (preview encoding)",
+      "files": 56
+    },
+    {
+      "family": "cozy",
+      "role": "sourced candidate",
+      "files": 36
+    },
+    {
+      "family": "immersive",
+      "role": "environment candidate",
+      "files": 10
+    },
+    {
+      "family": "immersive",
+      "role": "full publisher download",
+      "files": 30
+    },
+    {
+      "family": "immersive",
+      "role": "short scene event",
+      "files": 254
+    },
+    {
+      "family": "immersive",
+      "role": "source comparison",
+      "files": 2
+    },
+    {
+      "family": "immersive",
+      "role": "source evaluation (preview encoding)",
+      "files": 70
+    },
+    {
+      "family": "immersive",
+      "role": "sourced candidate",
+      "files": 14
+    },
+    {
+      "family": "music",
+      "role": "benchmark reference",
+      "files": 15
+    },
+    {
+      "family": "music",
+      "role": "development source",
+      "files": 1
+    },
+    {
+      "family": "music",
+      "role": "external music reference",
+      "files": 132
+    },
+    {
+      "family": "natural",
+      "role": "decoder comparison",
+      "files": 1
+    },
+    {
+      "family": "natural",
+      "role": "development source",
+      "files": 7
+    },
+    {
+      "family": "natural",
+      "role": "environment candidate",
+      "files": 4
+    },
+    {
+      "family": "natural",
+      "role": "full publisher download",
+      "files": 3
+    },
+    {
+      "family": "natural",
+      "role": "source comparison",
+      "files": 4
+    },
+    {
+      "family": "natural",
+      "role": "source evaluation (preview encoding)",
+      "files": 37
+    },
+    {
+      "family": "natural",
+      "role": "sourced candidate",
+      "files": 123
+    },
+    {
+      "family": "noise-frequency",
+      "role": "full publisher download",
+      "files": 23
+    },
+    {
+      "family": "noise-frequency",
+      "role": "short publisher loop",
+      "files": 5
+    },
+    {
+      "family": "noise-frequency",
+      "role": "source comparison",
+      "files": 1
+    },
+    {
+      "family": "noise-frequency",
+      "role": "source evaluation (preview encoding)",
+      "files": 38
+    },
+    {
+      "family": "noise-frequency",
+      "role": "sourced candidate",
+      "files": 19
+    }
+  ],
+  "exactByteAliases": 27,
+  "identicalDecodedAudio": [
+    {
+      "id": "bsb-1386",
+      "sameDecodedAudioAs": "bsb-1385"
+    }
+  ],
+  "sourcePeaksAboveFullScale": [
+    {
+      "id": "fs-879759",
+      "decodedPeak": 1.13
+    },
+    {
+      "id": "fs-346321",
+      "decodedPeak": 1.029
+    },
+    {
+      "id": "oga-the-shop-01-legit-audio-theshopcollection-convenience-store-drinks-fridge-drone",
+      "decodedPeak": 1.003
+    },
+    {
+      "id": "wws-38181126",
+      "decodedPeak": 1.144
+    },
+    {
+      "id": "dark_cavern",
+      "decodedPeak": 1.357
+    },
+    {
+      "id": "dark_cavern-alternate",
+      "decodedPeak": 1.34
+    },
+    {
+      "id": "fs-846923",
+      "decodedPeak": 1.018
+    },
+    {
+      "id": "oga-ancient-caverns-horror-ambient-loop-caverns-0",
+      "decodedPeak": 1.001
+    },
+    {
+      "id": "fs-133086",
+      "decodedPeak": 1.009
+    },
+    {
+      "id": "fs-260852",
+      "decodedPeak": 1.34
+    },
+    {
+      "id": "fs-151808",
+      "decodedPeak": 1.003
+    },
+    {
+      "id": "oga-50-cc0-sci-fi-sfx-retro-laser-01",
+      "decodedPeak": 1.146
+    },
+    {
+      "id": "lofi_chills",
+      "decodedPeak": 1.068
+    },
+    {
+      "id": "oga-basically-not-fusion-jazz-fusion-jazz-0",
+      "decodedPeak": 1.019
+    },
+    {
+      "id": "oga-frets-frets",
+      "decodedPeak": 1.098
+    },
+    {
+      "id": "oga-just-you-and-me-guitar-just-you-and-me-2",
+      "decodedPeak": 1.057
+    },
+    {
+      "id": "oga-jrpg-pack-4-calm-calm3-peaceful-days",
+      "decodedPeak": 1.004
+    },
+    {
+      "id": "oga-icy-realm-seven-and-eight-019-seven-and-eight-7-8-combined-0",
+      "decodedPeak": 1.0
+    },
+    {
+      "id": "oga-alison-night-alison-night-0",
+      "decodedPeak": 1.149
+    },
+    {
+      "id": "oga-chillout-instrumentals-collection-01-holiznacc0-dreams",
+      "decodedPeak": 1.02
+    },
+    {
+      "id": "oga-chillout-instrumentals-collection-02-holiznacc0-day-jobs",
+      "decodedPeak": 1.018
+    },
+    {
+      "id": "oga-chillout-instrumentals-collection-02-holiznacc0-deja-vu",
+      "decodedPeak": 1.017
+    },
+    {
+      "id": "oga-chillout-instrumentals-collection-03-holiznacc0-childhood",
+      "decodedPeak": 1.012
+    },
+    {
+      "id": "oga-chillout-instrumentals-collection-06-holiznacc0-advertisements",
+      "decodedPeak": 1.062
+    },
+    {
+      "id": "oga-hypnotic-chill-extended-4-minute-mix-2010-june-hypnoticchill-17",
+      "decodedPeak": 1.228
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-01-holiznacc0-first-snow-mp3",
+      "decodedPeak": 1.014
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-01-holiznacc0-laundry-on-the-wire-mp3",
+      "decodedPeak": 1.015
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-02-holiznacc0-keeping-cool",
+      "decodedPeak": 1.094
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-02-holiznacc0-snow-drift",
+      "decodedPeak": 1.031
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-02-holiznacc0-windows-down-mp3",
+      "decodedPeak": 1.022
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-03-holiznacc0-2-hour-delay",
+      "decodedPeak": 1.031
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-03-holiznacc0-pretty-little-lies",
+      "decodedPeak": 1.022
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-03-holiznacc0-so-broke",
+      "decodedPeak": 1.072
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-04-holiznacc0-come-again",
+      "decodedPeak": 1.069
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-04-holiznacc0-something-in-the-air",
+      "decodedPeak": 1.023
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-04-holiznacc0-waves-mp3",
+      "decodedPeak": 1.026
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-07-holiznacc0-glad-to-be-stuck-inside-mp3",
+      "decodedPeak": 1.019
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-08-holiznacc0-vintage-mp3",
+      "decodedPeak": 1.017
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-09-holiznacc0-morning-coffee",
+      "decodedPeak": 1.029
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-10-holiznacc0-a-little-shade",
+      "decodedPeak": 1.069
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-12-holiznacc0-ghosts",
+      "decodedPeak": 1.026
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-14-holiznacc0-whatever",
+      "decodedPeak": 1.041
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-20-holiznacc0-ramen-mp3",
+      "decodedPeak": 1.037
+    },
+    {
+      "id": "oga-lo-fi-and-chill-collection-27-holiznacc0-foggy-headed",
+      "decodedPeak": 1.081
+    },
+    {
+      "id": "oga-lofi-compilation-a-cup-of-tea-0",
+      "decodedPeak": 1.075
+    },
+    {
+      "id": "oga-lofi-compilation-morning-rain-0",
+      "decodedPeak": 1.0
+    },
+    {
+      "id": "oga-medieval-harvest-season-harvestseason-2",
+      "decodedPeak": 1.003
+    },
+    {
+      "id": "oga-calm-relax-1-synthwave-421k-007-synthwave-421k",
+      "decodedPeak": 1.0
+    },
+    {
+      "id": "oga-synth-wave-synth-wave-0",
+      "decodedPeak": 1.014
+    },
+    {
+      "id": "nps-sounds-bald-eagle",
+      "decodedPeak": 1.001
+    },
+    {
+      "id": "nps-sounds-bison",
+      "decodedPeak": 1.001
+    },
+    {
+      "id": "nps-sounds-canada-geese",
+      "decodedPeak": 1.06
+    },
+    {
+      "id": "nps-sounds-common-poorwill",
+      "decodedPeak": 1.001
+    },
+    {
+      "id": "nps-sounds-elk",
+      "decodedPeak": 1.01
+    },
+    {
+      "id": "nps-sounds-killdeer",
+      "decodedPeak": 1.051
+    },
+    {
+      "id": "nps-sounds-peregrine-raven_bryce",
+      "decodedPeak": 1.055
+    },
+    {
+      "id": "nps-avalanche",
+      "decodedPeak": 1.027
+    },
+    {
+      "id": "nps-sounds-stream",
+      "decodedPeak": 1.386
+    },
+    {
+      "id": "nps-sounds-thunder",
+      "decodedPeak": 1.002
+    },
+    {
+      "id": "commons-150097021",
+      "decodedPeak": 1.011
+    },
+    {
+      "id": "fs-719418",
+      "decodedPeak": 1.18
+    },
+    {
+      "id": "fs-846713",
+      "decodedPeak": 1.053
+    },
+    {
+      "id": "fs-874356",
+      "decodedPeak": 1.442
+    },
+    {
+      "id": "fs-874357",
+      "decodedPeak": 1.29
+    },
+    {
+      "id": "commons-98720644",
+      "decodedPeak": 1.034
+    },
+    {
+      "id": "fs-165057",
+      "decodedPeak": 1.03
+    },
+    {
+      "id": "fs-165058",
+      "decodedPeak": 1.316
+    },
+    {
+      "id": "fs-253883",
+      "decodedPeak": 1.074
+    },
+    {
+      "id": "fs-361849",
+      "decodedPeak": 1.329
+    },
+    {
+      "id": "sfxjar-white-noise",
+      "decodedPeak": 1.077
+    }
+  ],
+  "inventorySha256": "ef4f67759c48afd50c3e5a3a5cf237fcd678d882ddd7d3cbd70c5a4787c40e78",
+  "previousPass": {
+    "filesDecoded": 934,
+    "totalBytes": 7198473503,
+    "strictFfmpegMp3": {
+      "files": 340,
+      "failures": []
+    },
+    "quarantinedRightsConflicts": 3,
+    "newDistinctSourceFiles": 253
+  },
+  "secondIntake": {
+    "date": "2026-11-27",
+    "inventorySha256": "ef4f67759c48afd50c3e5a3a5cf237fcd678d882ddd7d3cbd70c5a4787c40e78",
+    "baselineSha256": "42b1fe7c04c80c82bf52667fb31148265f971d779a980dd2622d7cf1459c697a",
+    "newDistinctFiles": 68,
+    "newBytes": 617722895,
+    "newFilesByCategory": {
+      "cyberpunk": 10,
+      "high-fantasy": 21,
+      "medieval": 12,
+      "binaural": 1,
+      "blue-violet": 3,
+      "brown": 5,
+      "green-style": 5,
+      "isochronic": 1,
+      "white": 10
+    },
+    "fullLengthProviderPreviews": 47,
+    "strictFfmpegFullDecodes": 68,
+    "sameCreatorSameCategoryChecks": [
+      {
+        "files": [
+          "fs-560546",
+          "fs-593692"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0221
+      },
+      {
+        "files": [
+          "fs-559389",
+          "fs-559471"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0276
+      },
+      {
+        "files": [
+          "fs-714699",
+          "fs-870202"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0093
+      },
+      {
+        "files": [
+          "fs-759487",
+          "fs-844041"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0178
+      },
+      {
+        "files": [
+          "oga-stream-sounds-waterfall1",
+          "oga-stream-sounds-waterfall2"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0224
+      },
+      {
+        "files": [
+          "oga-stream-sounds-waterfall1",
+          "oga-stream-sounds-waterfall3"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0198
+      },
+      {
+        "files": [
+          "oga-stream-sounds-waterfall2",
+          "oga-stream-sounds-waterfall3"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0225
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static10",
+          "oga-frequency-static-sound-effects-static5"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0087
+      },
+      {
+        "files": [
+          "wnoise-045-dryer-hair",
+          "wnoise-060-river-1"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0181
+      },
+      {
+        "files": [
+          "wnoise-045-dryer-hair",
+          "wnoise-063-river-2"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0237
+      },
+      {
+        "files": [
+          "wnoise-045-dryer-hair",
+          "wnoise-067-river-4"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0153
+      },
+      {
+        "files": [
+          "wnoise-060-river-1",
+          "wnoise-063-river-2"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.02
+      },
+      {
+        "files": [
+          "wnoise-060-river-1",
+          "wnoise-067-river-4"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0155
+      },
+      {
+        "files": [
+          "wnoise-063-river-2",
+          "wnoise-067-river-4"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0203
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static1",
+          "oga-frequency-static-sound-effects-static11"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.019
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static1",
+          "oga-frequency-static-sound-effects-static13"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.03
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static1",
+          "oga-frequency-static-sound-effects-static7"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0354
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static11",
+          "oga-frequency-static-sound-effects-static13"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.038
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static11",
+          "oga-frequency-static-sound-effects-static7"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0767
+      },
+      {
+        "files": [
+          "oga-frequency-static-sound-effects-static13",
+          "oga-frequency-static-sound-effects-static7"
+        ],
+        "first14sMaxNormalizedCrossCorrelation": 0.0511
+      }
+    ],
+    "originalLibraryEntriesUnchanged": 931,
+    "originalLibraryEntriesQuarantined": [
+      "fs-186707",
+      "fs-186708",
+      "fs-568005"
+    ],
+    "newUnresolvedLayeredSource": "content/provenance/catalog-intake/freesound/excluded-round2-layered-audio.json",
+    "licenseConflicts": "content/provenance/catalog-intake/freesound/excluded-round2-rights.json",
+    "referenceTone": "Wikimedia Commons #1345826, 500 Hz carrier, 5.99 Hz smooth amplitude modulation; source comparison",
+    "decoderNotes": "The full-archive libsndfile audit retained the previous NPS orca comparison warning. mpg123 emitted an ID3 metadata warning for wnoise-001-brown-noise-1. Strict FFmpeg decoding of the new files passed."
+  }
+}

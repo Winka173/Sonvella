@@ -1,0 +1,22 @@
+{
+  "id": "lofi_still_waiting",
+  "title": "Still Waiting. Player 2",
+  "author": "Holizna",
+  "category": "Music",
+  "subcategory": "Lo-fi",
+  "sourceUrl": "https://opengameart.org/content/we-drove-all-night-game-soundtrack",
+  "mediaUrl": "https://opengameart.org/sites/default/files/still_waiting._player_2.wav",
+  "sourceFile": "content/sources/benchmark-v2/lofi_still_waiting.wav",
+  "originalSha256": "cf9374a8d9afd64fbfd89e8e690b67df2addda3e1d5b1b9797009d1c04ae82ee",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/we-drove-all-night-game-soundtrack.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Holizna soundtrack edition in the author-published lo-fi collection",
+  "acousticEnvironment": "Lo-fi",
+  "sourcePerspective": "Holizna soundtrack edition in the author-published lo-fi collection",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

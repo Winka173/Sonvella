@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0100",
+  "title": "Forest",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/forest-s0100.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0100.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0100.wav",
+  "sha256": "32f942fce9840c60f662f653605e81c1eb7a8b9662981cccc1a56c25252587de",
+  "seconds": 54.355,
+  "channels": 2,
+  "sampleRate": 48000
+}

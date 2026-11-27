@@ -1,0 +1,28 @@
+# Resume Sonvella
+
+Current checkpoints are store-hosted delivery under [Master V3](../SONVELLA_MASTER_PROMPT_3.md) and [Audio Quality Overhaul V2 P0](../SONVELLA_MASTER_PROMPT_2.md). Read [the context index](CONTEXT_INDEX.md) and [implementation status](IMPLEMENTATION_STATUS.md). Follow [TOKEN_OPTIMIZATION.md](../TOKEN_OPTIMIZATION.md).
+
+## Working files and evidence
+
+- The migrated Web starter is available at [localhost:8794](http://127.0.0.1:8794/). Six rain recordings share the rain fader, with their own motion, credits and stored selection. See the [test report](CONTENT_TEST_REPORT.md) and [license evidence](AUDIO_LICENSE_REGISTRY.md).
+- The Android development APK is in `build/app/outputs/flutter-apk/app-debug.apk`. The Android 36 emulator exercised offline playback, screen-off audio, system media commands and a locked-screen sleep timer. The iOS Simulator build entry requires a Mac and Xcode. [Platform evidence](TEST_REPORT.md)
+
+- Runtime is in `lib/`. The journey, breathing and focus code sits in `lib/rituals/`. Share code encoding is in `lib/mix_code.dart`.
+- Actual candidate media is indexed in `assets/registry/`. Sources, generated masters and MIDI are in `content/`. Preserve the original artwork generation prompt and review records on hash-identical runs.
+- Rebuild and run with [the README](../README.md). Prior source benchmarks remain historical. See the [V2 performance report](AUDIO_PERFORMANCE_REPORT.md) and [benchmark](AUDIO_BENCHMARK_REPORT.md) for the source-only edition.
+- The local [Audio Quality Lab](http://127.0.0.1:8782/) has candidates for all 25 environment slots and 15 new music references. Keep source files and their license snapshots together. [Intake evidence](evidence/benchmark-source-intake.json)
+- The local inventory contains 999 source recordings. Measure and audition them before distribution approval. [Source archive](SOURCE_ARCHIVE.md) · [Gap ledger](evidence/source-gap-coverage.json)
+- A local AAB exercised two on-demand rain packs, integrity checks, offline playback and dependency-safe removal on API 36. On macOS, verify the Apple downloader target and archives with Xcode and a signed test device. The first hosted release also needs approved content and owner store configuration. [Store setup](STORE_CONTENT_SETUP.md) · [Test report](CONTENT_TEST_REPORT.md)
+- The Play listing has [privacy](PRIVACY_POLICY.md) and [terms](TERMS_OF_SERVICE.md) documents in EN/VI. Publish the approved support contact in App support before submitting the listing. [Data safety notes](PRIVACY.md)
+- Research is cached in domain docs. The master remains read-only. Recheck the trace with `py -3.14 tools/project/trace.py --check`.
+
+## Next executable work
+
+Review the V2 environment candidates and complete reference tracks in Audio Quality Lab. Audition the joins, check for incidental speech or music and review headphones and mono. Record hash-specific ratings. Continue the eleven benchmark experiences with cleared existing recordings. The 15 music slots require original Sonvella tracks. Bulk production requires V2 approval.
+
+1. Exercise interruption, route loss and lock-screen controls on a physical Android phone. Build and run on iOS using macOS and Xcode, then repeat the same tests on an iPhone and test Safari Web playback. Follow [platform support](PLATFORM_SUPPORT.md).
+2. Add an event scheduler with deterministic seeds and audio clock scheduling to Rain Observatory. Author separate low-intensity foreground events, respect cooldowns and reduce density during sleep. Review this increment against §11.1 and test elapsed interruptions.
+3. Extend the versioned config to portable saved projects and validate a local backup round trip with invalid and future versions before adding personal audio.
+4. Stage the next audio/visual collection only with distinct arrangement and acoustic briefs, review metadata and the incumbent batch held intact.
+
+The [release checklist](RELEASE_CHECKLIST.md) tracks the complete commercial scope. Preserve the passing development preview while advancing platform and content work. The production rights gate stays closed pending actual approval.

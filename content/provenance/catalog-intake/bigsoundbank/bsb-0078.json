@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0078",
+  "title": "Electric fan #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/electric-fan-1-s0078.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0078.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "machines-fans",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0078.wav",
+  "sha256": "719a268f568863167537c9ea4cd97601a0a0679ae7dd5f84082009ae8da80c94",
+  "seconds": 9.328,
+  "channels": 1,
+  "sampleRate": 44100
+}

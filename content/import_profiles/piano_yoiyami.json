@@ -1,0 +1,22 @@
+{
+  "id": "piano_yoiyami",
+  "title": "Yoiyami Core Theme \u2013 Deep Blue Ambient Piano",
+  "author": "Yoiyami",
+  "category": "Music",
+  "subcategory": "Piano",
+  "sourceUrl": "https://opengameart.org/content/yoiyami-core-theme-%E2%80%93-deep-blue-ambient-piano",
+  "mediaUrl": "https://opengameart.org/sites/default/files/yoiyami_core_theme_0.wav",
+  "sourceFile": "content/sources/benchmark-v2/piano_yoiyami.wav",
+  "originalSha256": "613d462f5229568ad98dcbe870036ccdf858f5ae33c63386cace86548809cb60",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/yoiyami-core-theme---deep-blue-ambient-piano.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published deep-blue ambient piano composition",
+  "acousticEnvironment": "Piano",
+  "sourcePerspective": "Published deep-blue ambient piano composition",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "track.goldberg-aria.art",
+      "title": "Goldberg Variations · Aria",
+      "kind": "art",
+      "category": "Track covers",
+      "subcategory": "Piano",
+      "file": "assets/art/aria_studio.webp",
+      "originalFile": "content/artwork_sources/aria_studio.png",
+      "originalSha256": "1f1f2cb74300fede4555a93361bd1944ebd9ba893d2951c0f0554df9e258ceee",
+      "sha256": "f55353bd46c256726ac0e6486f0bce512c941ed2cd6f4f23342a7be004061018",
+      "sourceType": "AI-generated",
+      "sourceUrl": "https://openai.com/policies/row-terms-of-use/",
+      "author": "Sonvella / OpenAI image generation",
+      "license": "LicenseRef-OpenAI-Output",
+      "licenseEvidence": "content/provenance/aria-art.md",
+      "commercialUse": "pending",
+      "redistribution": "pending",
+      "licenseReview": "pending",
+      "attributionRequired": false,
+      "attribution": null,
+      "acquired": "2026-11-26",
+      "verified": null,
+      "modifications": [
+        "Encoded generated PNG to WebP at quality 88."
+      ],
+      "model": "OpenAI built-in image generation",
+      "version": null,
+      "prompt": "Use case: photorealistic-natural. Album artwork for Sonvella's Goldberg Variations Aria, original photographic editorial art, exact horizontal 16:9 landscape. A single elegant black grand piano viewed from slightly above and behind in an empty late-evening recital studio, its raised lid and a few ivory keys catching a thin warm amber shaft of light, piano placed from center to right with substantial real dark negative space on left for remote app overlaid text. Soft matte warm charcoal burgundy-black shadows, tobacco brown wood floor, illuminated amber haze and sheer curtains on far right. Precise instrument geometry, no extra instruments, restrained cinematic realism, tactile subtle film grain, quiet natural warm light. Frame the piano so it also reads in a center-right square crop. No text, characters, words, brand marks, people, framing panels, or typography.",
+      "seed": null,
+      "qualityReview": "pending",
+      "reviewer": "Developer checked composition and crop; publisher review pending",
+      "restrictions": [
+        "Publisher review pending before commercial distribution."
+      ],
+      "placeholder": false
+    }
+  ]
+}

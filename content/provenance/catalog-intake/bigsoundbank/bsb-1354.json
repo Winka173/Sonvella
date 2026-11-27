@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1354",
+  "title": "Small Stream #4",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/small-stream-4-s1354.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1354.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "ocean-water",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1354.wav",
+  "sha256": "6f1a83ee0d199dd70e8b06c4026a22433ca02e46307d5f514e68619933e40419",
+  "seconds": 104.872,
+  "channels": 2,
+  "sampleRate": 48000
+}

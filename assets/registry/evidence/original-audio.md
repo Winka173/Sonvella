@@ -1,0 +1,7 @@
+# Rain Observatory production record
+
+The music and two environmental beds originate in the Sonvella workspace. The written notes, instrumentation, arrangement and synthesis programs are in `tools/audio/score.py` and `tools/audio/synthesis.py`. The production path consumes numeric events and deterministic pseudorandom values. It reads no samples, soundfonts, recordings, external songs, model weights, voices or convolution recordings. The room impulse is synthesized at render time. General MIDI instrument numbers are suggestions for auditioning the editable MIDI in a DAW. The distributed audio uses the in-repository instruments.
+
+`assets/registry/audio.json` binds each output, lossless source and score to a SHA-256 digest. The named producer is the Sonvella project. `LicenseRef-Sonvella-Original` records the declared internal source. This document records the production chain. The project owner must confirm applicable ownership, commercial distribution authority and approval before commercial packaging. The registry keeps those decisions pending until recorded by a reviewer.
+
+NumPy, SciPy, SoundFile, libsndfile, Mido and FFmpeg are production tools installed on the workstation. The mobile and desktop bundles contain the rendered PCM files. No production executable, model or third-party instrument library is embedded in those files. The project does not assert exclusivity or copyright registration for generated material.

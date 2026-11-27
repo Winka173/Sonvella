@@ -1,0 +1,22 @@
+{
+  "id": "medieval_lute",
+  "title": "Medieval Theme",
+  "author": "Umplix",
+  "category": "Music",
+  "subcategory": "Medieval",
+  "sourceUrl": "https://opengameart.org/content/medieval-theme",
+  "mediaUrl": "https://opengameart.org/sites/default/files/medieval_theme_music.wav",
+  "sourceFile": "content/sources/benchmark-v2/medieval_lute.wav",
+  "originalSha256": "e05ff6d605a162435a7d00bfb6e7cadce8f53039754239edc20deee067c3b010",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/medieval-theme.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published medieval theme",
+  "acousticEnvironment": "Medieval",
+  "sourcePerspective": "Published medieval theme",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

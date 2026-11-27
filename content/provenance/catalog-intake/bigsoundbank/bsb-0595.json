@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0595",
+  "title": "Wind",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/wind-s0595.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0595.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0595.wav",
+  "sha256": "38452331ec079f5cc67e98d154642deeab13629ebf0e0ffd971bd4fdc25a2f71",
+  "seconds": 89.428,
+  "channels": 1,
+  "sampleRate": 48000
+}

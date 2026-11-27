@@ -1,0 +1,131 @@
+{
+  "segmentSeconds": 20,
+  "rate": 32000,
+  "targetLufs": -27,
+  "currentMixIsolatedLayerEnergyPercent": {
+    "rain": 14.1,
+    "wind": 3.6,
+    "score": 82.3
+  },
+  "samples": {
+    "a-observatory-current": {
+      "measurement": {
+        "input_i": -27.05,
+        "input_tp": -15.94,
+        "input_lra": 2.7
+      },
+      "priorLufs": -30.1,
+      "halfSecondLevelVariationDb": 5.34,
+      "bandSharePercent": {
+        "0-125Hz": 18.33,
+        "125-500Hz": 63.55,
+        "500-2000Hz": 7.36,
+        "2000-6000Hz": 8.83,
+        "6000-16000Hz": 1.94
+      },
+      "stereoCorrelation": 0.87
+    },
+    "b-observatory-no-score": {
+      "measurement": {
+        "input_i": -27.05,
+        "input_tp": -17.69,
+        "input_lra": 1.7
+      },
+      "priorLufs": -34.82,
+      "halfSecondLevelVariationDb": 2.1,
+      "bandSharePercent": {
+        "0-125Hz": 0.48,
+        "125-500Hz": 5.66,
+        "500-2000Hz": 33.49,
+        "2000-6000Hz": 49.49,
+        "6000-16000Hz": 10.87
+      },
+      "stereoCorrelation": 0.39
+    },
+    "c-field-recording-trial": {
+      "measurement": {
+        "input_i": -27.03,
+        "input_tp": -4.37,
+        "input_lra": 1.5
+      },
+      "priorLufs": -33.36,
+      "halfSecondLevelVariationDb": 2.01,
+      "bandSharePercent": {
+        "0-125Hz": 14.48,
+        "125-500Hz": 53.44,
+        "500-2000Hz": 22.43,
+        "2000-6000Hz": 8.31,
+        "6000-16000Hz": 1.33
+      },
+      "stereoCorrelation": 0.34
+    },
+    "reference-current-rain": {
+      "measurement": {
+        "input_i": -27.05,
+        "input_tp": -17.52,
+        "input_lra": 2.3
+      },
+      "priorLufs": -29.84,
+      "halfSecondLevelVariationDb": 3.25,
+      "bandSharePercent": {
+        "0-125Hz": 0.0,
+        "125-500Hz": 1.34,
+        "500-2000Hz": 25.8,
+        "2000-6000Hz": 59.26,
+        "6000-16000Hz": 13.6
+      },
+      "stereoCorrelation": 0.32
+    },
+    "reference-window-aderumoro": {
+      "measurement": {
+        "input_i": -27.02,
+        "input_tp": -4.15,
+        "input_lra": 1.7
+      },
+      "priorLufs": -33.65,
+      "halfSecondLevelVariationDb": 2.2,
+      "bandSharePercent": {
+        "0-125Hz": 14.62,
+        "125-500Hz": 54.18,
+        "500-2000Hz": 20.94,
+        "2000-6000Hz": 8.84,
+        "6000-16000Hz": 1.43
+      },
+      "stereoCorrelation": 0.38
+    },
+    "reference-window-signature": {
+      "measurement": {
+        "input_i": -27.04,
+        "input_tp": -4.5,
+        "input_lra": 1.4
+      },
+      "priorLufs": -39.18,
+      "halfSecondLevelVariationDb": 2.37,
+      "bandSharePercent": {
+        "0-125Hz": 1.89,
+        "125-500Hz": 63.67,
+        "500-2000Hz": 25.4,
+        "2000-6000Hz": 8.4,
+        "6000-16000Hz": 0.64
+      },
+      "stereoCorrelation": 1.0
+    },
+    "reference-wind-akacie": {
+      "measurement": {
+        "input_i": -27.04,
+        "input_tp": -8.37,
+        "input_lra": 0.5
+      },
+      "priorLufs": -45.3,
+      "halfSecondLevelVariationDb": 0.98,
+      "bandSharePercent": {
+        "0-125Hz": 48.16,
+        "125-500Hz": 13.02,
+        "500-2000Hz": 18.49,
+        "2000-6000Hz": 9.61,
+        "6000-16000Hz": 10.71
+      },
+      "stereoCorrelation": -0.31
+    }
+  }
+}

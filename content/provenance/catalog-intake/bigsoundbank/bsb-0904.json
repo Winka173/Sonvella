@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0904",
+  "title": "Wind in the Trees",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/forest-wind-in-the-trees-s0904.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0904.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0904.wav",
+  "sha256": "0977950ade4efe3c1a975c4c7c983b1487bfeb4adb456895e4d0b637ba81373b",
+  "seconds": 218.441,
+  "channels": 2,
+  "sampleRate": 48000
+}

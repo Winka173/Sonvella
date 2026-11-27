@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0624",
+  "title": "Restaurant",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/restaurant-s0624.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0624.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "cafe",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0624.wav",
+  "sha256": "7a5632be6350d26bc99c68730128602db852eeca727ea14b18bedbe33747322c",
+  "seconds": 90.439,
+  "channels": 2,
+  "sampleRate": 48000
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "fs-723696",
+    "title": "City Ambience, Night",
+    "author": "HECKFRICKER",
+    "sourceUrl": "https://freesound.org/people/HECKFRICKER/sounds/723696/",
+    "mediaUrl": "https://cdn.freesound.org/previews/723/723696_12863902-hq.mp3",
+    "license": "CC0-1.0",
+    "licenseEvidence": "content/provenance/catalog-intake/freesound/fs-723696.html",
+    "credit": "HECKFRICKER",
+    "family": "cozy",
+    "subcategory": "city-night",
+    "sourceKind": "published high-quality Freesound preview",
+    "reviewRole": "source evaluation (preview encoding)",
+    "sourceFile": "content/sources/catalog-intake/freesound/fs-723696.mp3",
+    "sha256": "0db4c6aaea48502a4c1e7db94b51b834a6ddbb5f50421afa0e9ab866335cae6e",
+    "seconds": 176.138,
+    "channels": 2,
+    "sampleRate": 44100,
+    "publisherOriginalDurationSeconds": 176.138
+  },
+  {
+    "id": "fs-151808",
+    "title": "Ancient Pana Lhakhang Prayer Wheels-Bhutan.wav",
+    "author": "RTB45",
+    "sourceUrl": "https://freesound.org/people/RTB45/sounds/151808/",
+    "mediaUrl": "https://cdn.freesound.org/previews/151/151808_2409224-hq.mp3",
+    "license": "CC-BY-4.0",
+    "licenseEvidence": "content/provenance/catalog-intake/freesound/fs-151808.html",
+    "credit": "RTB45",
+    "family": "immersive",
+    "subcategory": "mythology",
+    "sourceKind": "published high-quality Freesound preview",
+    "reviewRole": "source evaluation (preview encoding)",
+    "sourceFile": "content/sources/catalog-intake/freesound/fs-151808.mp3",
+    "sha256": "e136b31ab861d644b0ff9c804847edd4daa4f3e5b5b3d9f1ea39a4d20691a175",
+    "seconds": 196.07,
+    "channels": 2,
+    "sampleRate": 44100,
+    "publisherOriginalDurationSeconds": 196.07
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "pageid": 24614359,
+  "ns": 6,
+  "title": "File:White-noise-sound-20sec-mono-44100Hz.ogg",
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 225581,
+      "width": 0,
+      "height": 0,
+      "duration": 20.01560090702948,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/White-noise-sound-20sec-mono-44100Hz.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:White-noise-sound-20sec-mono-44100Hz.ogg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/24614359",
+      "sha1": "19a4cad2eb64ce5815900f16d72921ae1b401f2b",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2013-02-12 07:36:47",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "White-noise-sound-20sec-mono-44100Hz",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "PD ineligible|White noise|Files by Jorge Stolfi",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "20 seconds of white noise sound (44100 Hz sampling, 22050 Hz max freq, 32-bit). Created by J.Stolfi with Audacity's white noise generator",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "2013-02-12 05:35:18",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "<a href=\"//commons.wikimedia.org/wiki/User:Jorge_Stolfi\" title=\"User:Jorge Stolfi\">Jorge Stolfi</a>",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "Public domain",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Public domain",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Copyrighted": {
+          "value": "False",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "pd",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

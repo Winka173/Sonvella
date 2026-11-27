@@ -1,0 +1,22 @@
+{
+  "id": "ambient_i_do_know",
+  "title": "I Do Know",
+  "author": "You're Perfect Studio",
+  "category": "Music",
+  "subcategory": "Ambient",
+  "sourceUrl": "https://opengameart.org/content/i-do-know",
+  "mediaUrl": "https://opengameart.org/sites/default/files/I_Do_Know_by_Memoraphile_CC0.wav",
+  "sourceFile": "content/sources/benchmark-v2/ambient_i_do_know.wav",
+  "originalSha256": "b1bcf83793af0590098ce4fe0ac4583a73d9c5bbfc6805149eef9e165fdf53e1",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/i-do-know.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published ambient composition",
+  "acousticEnvironment": "Ambient",
+  "sourcePerspective": "Published ambient composition",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

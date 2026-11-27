@@ -1,0 +1,60 @@
+{
+  "checks": [
+    "User transport produced nonzero Web Audio output",
+    "Offline reload and fresh playback from the starter cache",
+    "Offline asset range request returned exactly the requested bytes",
+    "Track player exposes duration, restart and seek, animates and respects reduced motion, and returns to the scene mixer",
+    "Invalid mix code rejected and valid offline import changed mixer levels",
+    "Music discovery filters the catalog and finds a recording by performer",
+    "Favorites, Studio, focus history, breathing cues and authored journey exercised offline",
+    "Six rain recordings switched offline with monitored rain output; reload, saved mix and share code restored the selected edition",
+    "Compact Vietnamese player opens directly from a fresh session",
+    "Compact Vietnamese Studio exposes the rain recording picker",
+    "Captured 1320x880 and 390x844 layouts in English and a compact Vietnamese layout"
+  ],
+  "runtimeErrors": [],
+  "externalRequests": [],
+  "audioBackend": "mt",
+  "firstAudioMsIncludingHarness": 6450,
+  "firstAudioPeak": 0.00013404559285845608,
+  "cachedResources": 58,
+  "rainTransitions": [
+    {
+      "edition": "Terrace",
+      "samples": 66,
+      "minimumPeak": 0.00968199409544468,
+      "maximumPeak": 0.040851034224033356
+    },
+    {
+      "edition": "Window",
+      "samples": 41,
+      "minimumPeak": 0.009047325700521469,
+      "maximumPeak": 0.03345958888530731
+    },
+    {
+      "edition": "Roof",
+      "samples": 95,
+      "minimumPeak": 0.016950443387031555,
+      "maximumPeak": 0.037331439554691315
+    },
+    {
+      "edition": "Close gutter",
+      "samples": 68,
+      "minimumPeak": 0.012084132991731167,
+      "maximumPeak": 0.03067641146481037
+    },
+    {
+      "edition": "Roof and gutter",
+      "samples": 42,
+      "minimumPeak": 0.009501093998551369,
+      "maximumPeak": 0.02944483421742916
+    },
+    {
+      "edition": "Outdoor rain",
+      "samples": 95,
+      "minimumPeak": 0.007629997096955776,
+      "maximumPeak": 0.03704896569252014
+    }
+  ],
+  "browser": "158.0.8127.37"
+}

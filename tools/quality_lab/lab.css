@@ -1,0 +1,13 @@
+:root{color-scheme:dark;background:#101715;color:#f4efe4;font:16px/1.5 "Segoe UI",system-ui,sans-serif;--border:#435349;--pale:#bbd8c1}
+*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem max(5vw,1rem);border-bottom:1px solid var(--border);color:#bbc6bc}
+.wordmark,h1,h2{font-family:Georgia,serif;font-weight:400}.wordmark{font-size:1.65rem;color:#f4efe4}main{max-width:1140px;padding:clamp(1rem,4vw,3rem);margin:auto}h1{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;margin:.3em 0}
+h2{font-size:1.7rem;margin:0 0 1rem}h3{font-weight:600}p{max-width:75ch}#status,.tip,#level-info,#saved{color:#becbc1}
+#comparison{background:#1a2620;padding:clamp(1rem,3vw,2rem);border-top:2px solid #bbd8c1}
+.slots,.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.columns{padding:2rem 0;gap:clamp(1.4rem,5vw,4rem)}label{display:grid;gap:.3rem;margin:0 0 .8rem;color:#c8d5cb;font-size:.93rem;font-weight:600}
+select,input,textarea,button{font:inherit;background:#18241d;color:#f4efe4;border:1px solid var(--border);border-radius:.4rem;padding:.55rem .7rem;max-width:100%;min-height:42px}
+button{cursor:pointer}button[aria-pressed=true],#save{background:#bbd8c1;color:#15231a;border-color:#bbd8c1}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #f1cb83;outline-offset:3px}
+.inline,.actions{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}.inline{margin:0 .5rem}.inline input{min-height:0;width:1rem;height:1rem}
+audio{width:100%}dl{display:grid;grid-template-columns:minmax(100px,1fr) 1.6fr;gap:.55rem .85rem}dt{color:#becbc1}dd{margin:0;overflow-wrap:anywhere}details{border-top:1px solid var(--border);padding-top:1rem}summary{cursor:pointer}a{color:#c2dfc8;margin-right:.75rem}table{border-collapse:collapse}td,th{text-align:left;padding:.4rem 1rem .4rem 0}
+@media(max-width:720px){.columns,#comparison .slots{grid-template-columns:1fr}.slots{gap:.4rem}.columns{padding-top:1.5rem}header{font-size:.85rem}}
+#comparison label,#comparison select{min-width:0}#comparison select{width:100%}

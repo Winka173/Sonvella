@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>So sánh tiếng mưa · Sonvella</title>
+  <style>
+    :root{color-scheme:dark;background:#101715;color:#f4efe4;font:16px/1.55 system-ui,sans-serif}
+    body{max-width:44rem;margin:auto;padding:2.5rem 1.2rem 4rem}
+    h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.08}
+    h2{font-size:1.15rem} p{color:#b7c2b9} section{padding:.4rem 0 1.3rem;border-bottom:1px solid #34453c}
+    audio{width:100%;max-width:32rem} a{color:#bbd8c1}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>So sánh tiếng mưa</h1>
+    <p>Ba đoạn dài 20 giây ở cùng mức âm lượng đo được. Giữ nguyên âm lượng thiết bị khi chuyển đoạn.</p>
+    <section>
+      <h2 id="a">A · Rain Observatory hiện tại</h2>
+      <p>Mưa, gió và nhạc ở mức phối mặc định.</p>
+      <audio controls preload="metadata" aria-labelledby="a" src="a-observatory-current.wav"></audio>
+    </section>
+    <section>
+      <h2 id="b">B · Rain Observatory tắt nhạc</h2>
+      <p>Cùng đoạn mưa và gió như A.</p>
+      <audio controls preload="metadata" aria-labelledby="b" src="b-observatory-no-score.wav"></audio>
+    </section>
+    <section>
+      <h2 id="c">C · Thử phối bằng bản thu thực địa</h2>
+      <p>Mưa thu từ trong phòng và một lớp gió qua tán thông đã lọc nhẹ.</p>
+      <audio controls preload="metadata" aria-labelledby="c" src="c-field-recording-trial.wav"></audio>
+      <p><a href="https://freesound.org/people/AderuMoro/sounds/845591/">Nguồn mưa của AderuMoro</a> · <a href="https://freesound.org/people/Akacie/sounds/73708/">Nguồn gió của Akacie</a></p>
+    </section>
+    <h2>Clip YouTube tham chiếu</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=1eUtTW4XTpg">Cozy Rain on Window in England</a></li>
+      <li><a href="https://www.youtube.com/watch?v=x2DUx_HiY94">Real Rain, No Thunder</a></li>
+    </ul>
+  </main>
+  <script>
+    const clips = [...document.querySelectorAll("audio")];
+    for (const clip of clips) {
+      clip.addEventListener("play", () => {
+        for (const other of clips) if (other !== clip) other.pause();
+      });
+    }
+  </script>
+</body>
+</html>

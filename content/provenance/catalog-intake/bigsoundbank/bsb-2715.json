@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2715",
+  "title": "Forest #3",
+  "author": "Pierre SIBANARCO",
+  "sourceUrl": "https://bigsoundbank.com/forest-3-s2715.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2715.html",
+  "credit": "Pierre SIBANARCO",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2715.wav",
+  "sha256": "79ca81aa11e27173ab83df44a53a0969a99f3c6a4d54a461f5a82e81cfd6317c",
+  "seconds": 160.6,
+  "channels": 2,
+  "sampleRate": 48000
+}

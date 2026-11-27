@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+SONVELLA_MASTER_PROMPT*.md -text
+TOKEN_OPTIMIZATION.md -text
+tools/project/visuals.py -text

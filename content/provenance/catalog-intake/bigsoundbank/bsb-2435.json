@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2435",
+  "title": "Ventilation #4",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/ventilation-4-s2435.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2435.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "machines-fans",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2435.wav",
+  "sha256": "4ca4fb324b2fc880b883661fbbf46b24ef2e011c245c005cf1e6b34871086ef3",
+  "seconds": 12.482,
+  "channels": 1,
+  "sampleRate": 48000
+}

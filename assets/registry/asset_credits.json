@@ -1,0 +1,401 @@
+[
+  {
+    "id": "font.baskervville",
+    "title": "Baskervville",
+    "author": "The Baskervville Project Authors",
+    "license": "OFL-1.1",
+    "attribution": {
+      "value": "Copyright 2018 The Baskervville Project Authors (https://github.com/anrt-type/ANRT-Baskervville)",
+      "PSPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\Baskervville_OFL.txt",
+      "PSParentPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
+      "PSChildName": "Baskervville_OFL.txt",
+      "PSDrive": {
+        "CurrentLocation": "Users\\LEGION\\Documents\\Sonvella",
+        "Name": "C",
+        "Provider": "Microsoft.PowerShell.Core\\FileSystem",
+        "Root": "C:\\",
+        "Description": "",
+        "MaximumSize": null,
+        "Credential": "System.Management.Automation.PSCredential",
+        "DisplayRoot": null
+      },
+      "PSProvider": {
+        "ImplementingType": "Microsoft.PowerShell.Commands.FileSystemProvider",
+        "HelpFile": "System.Management.Automation.dll-Help.xml",
+        "Name": "FileSystem",
+        "PSSnapIn": "Microsoft.PowerShell.Core",
+        "ModuleName": "Microsoft.PowerShell.Core",
+        "Module": null,
+        "Description": "",
+        "Capabilities": 52,
+        "Home": "C:\\Users\\LEGION",
+        "Drives": "C D"
+      },
+      "ReadCount": 1
+    }
+  },
+  {
+    "id": "font.dmsans",
+    "title": "DM Sans",
+    "author": "The DM Sans Project Authors",
+    "license": "OFL-1.1",
+    "attribution": {
+      "value": "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
+      "PSPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\DM_Sans_OFL.txt",
+      "PSParentPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
+      "PSChildName": "DM_Sans_OFL.txt",
+      "PSDrive": {
+        "CurrentLocation": "Users\\LEGION\\Documents\\Sonvella",
+        "Name": "C",
+        "Provider": "Microsoft.PowerShell.Core\\FileSystem",
+        "Root": "C:\\",
+        "Description": "",
+        "MaximumSize": null,
+        "Credential": "System.Management.Automation.PSCredential",
+        "DisplayRoot": null
+      },
+      "PSProvider": {
+        "ImplementingType": "Microsoft.PowerShell.Commands.FileSystemProvider",
+        "HelpFile": "System.Management.Automation.dll-Help.xml",
+        "Name": "FileSystem",
+        "PSSnapIn": "Microsoft.PowerShell.Core",
+        "ModuleName": "Microsoft.PowerShell.Core",
+        "Module": null,
+        "Description": "",
+        "Capabilities": 52,
+        "Home": "C:\\Users\\LEGION",
+        "Drives": "C D"
+      },
+      "ReadCount": 1
+    }
+  },
+  {
+    "id": "goldberg_aria",
+    "title": "Goldberg Variations · Aria",
+    "author": "J. S. Bach · Kimiko Ishizaka",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "mark.0849ffd91698",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.0f18d4f89cc4",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.12033a41c256",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.12c1aed80788",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.14922901c502",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.16a0da3e6f75",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.1779e559913d",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.1cd05a4d3050",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.29eee8aaa3eb",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.2fc1f7e09616",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.3a61ebf3dc3b",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.3f58de644e96",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.427fa7799840",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.42826bcb1a33",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.4425af5c0f65",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.48efb38364de",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.4e912dc49018",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.562ff901f6f1",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.6819f1f3ea20",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.744956bd9133",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.755753ce6ce2",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.75db0378c9ea",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.7853ae83929e",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.7aacc03822c5",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.8373b5d3af4d",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.982fc0670f42",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.a3accb1d8c98",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.a4a40cb71322",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.af235130fe09",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.d311ed3c6ebe",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.d570fae6c95d",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.df034f9b8800",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.e1cc1f677c1e",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.f83b99876fc4",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.f89d2e957e57",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.fac757965429",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mark.fc200a9996f5",
+    "title": "Observatory mark",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null
+  },
+  {
+    "id": "mountain_air",
+    "title": "Field wind",
+    "author": "Thimras",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "rain_glass",
+    "title": "Rainfall",
+    "author": "Kresiek The Furry",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "rain_gutter_close",
+    "title": "Rain Gutter Close",
+    "author": "DaniloSFX",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "rain_roof",
+    "title": "Stereo Interior Rain on Roof",
+    "author": "AderuMoro",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "rain_terrace",
+    "title": "Summer Rain on Terrace",
+    "author": "Joseph Sardin",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "rain_window",
+    "title": "Rain on Window Loop",
+    "author": "alxl",
+    "license": "CC0-1.0",
+    "attribution": null
+  },
+  {
+    "id": "roof_gutter",
+    "title": "Rain on roof and gutter",
+    "author": "Ogrebane",
+    "license": "CC0-1.0",
+    "attribution": "Rain in the Gutter Loop by Ogrebane, OpenGameArt, CC0."
+  },
+  {
+    "id": "track.goldberg-aria.art",
+    "title": "Goldberg Variations · Aria",
+    "author": "Sonvella / OpenAI image generation",
+    "license": "LicenseRef-OpenAI-Output",
+    "attribution": null
+  },
+  {
+    "id": "world.rain-observatory.art",
+    "title": "Rain Observatory",
+    "author": "Sonvella / OpenAI image generation",
+    "license": "LicenseRef-OpenAI-Output",
+    "attribution": null
+  }
+]

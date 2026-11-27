@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2434",
+  "title": "Ventilation #3",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/ventilation-3-s2434.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2434.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "machines-fans",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2434.wav",
+  "sha256": "8dc76583a9cf3c83e2d68e8377d6e76a122999431d2bcfca2a184d1cacf82b42",
+  "seconds": 9.764,
+  "channels": 1,
+  "sampleRate": 48000
+}

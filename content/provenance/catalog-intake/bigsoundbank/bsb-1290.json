@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1290",
+  "title": "Rain on Puddle",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rain-on-puddle-s1290.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1290.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1290.wav",
+  "sha256": "412c59465f8b2c1e0d6f5d44b5a38d3b916347d2de2f38f4c2c360cf6788c06c",
+  "seconds": 77.964,
+  "channels": 1,
+  "sampleRate": 48000
+}

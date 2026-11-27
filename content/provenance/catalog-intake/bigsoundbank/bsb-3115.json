@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3115",
+  "title": "Thunder #4",
+  "author": "Joseph SARDIN & Axeline T.",
+  "sourceUrl": "https://bigsoundbank.com/thunder-4-s3115.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3115.html",
+  "credit": "Joseph SARDIN & Axeline T.",
+  "family": "natural",
+  "subcategory": "thunder-storm",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3115.wav",
+  "sha256": "97c045a16f104b89b3c50e012f349e3ab5c92e31b02b40f9bdd6aef510bf9895",
+  "seconds": 17.196,
+  "channels": 1,
+  "sampleRate": 48000
+}

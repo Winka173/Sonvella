@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2727",
+  "title": "Train car",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/train-car-s2727.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2727.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "transportation",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2727.wav",
+  "sha256": "b361c0e0a74d790cdd9b1a78a385e170b4f008249ee3fec28b67b8611dbae924",
+  "seconds": 250.476,
+  "channels": 2,
+  "sampleRate": 48000
+}

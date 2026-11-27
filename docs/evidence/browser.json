@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "User transport produced nonzero Web Audio output",
+    "Offline reload and fresh playback from the starter cache",
+    "Offline asset range request returned exactly the requested bytes",
+    "Invalid mix code rejected and valid offline import changed mixer levels",
+    "Favorites, Studio, focus history, breathing cues and authored journey exercised offline",
+    "Captured 1320x880 and 390x844 layouts in English and a compact Vietnamese layout"
+  ],
+  "runtimeErrors": [],
+  "externalRequests": [],
+  "firstAudioMsIncludingHarness": 1790,
+  "firstAudioPeak": 0.001143034314736724,
+  "cachedResources": 52,
+  "soak": {
+    "seconds": 170,
+    "samples": 340,
+    "minimumPeak": 0.019843002781271935,
+    "maximumPeak": 0.08799485862255096,
+    "nearSilentSamples": 0
+  },
+  "browser": "158.0.8127.37"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3040",
+  "title": "Old metro, interior",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/old-metro-interior-s3040.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3040.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "transportation",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3040.wav",
+  "sha256": "f490788455f8ade5e8200792c063776d7bee7d459501b2a1637d2057f86332f8",
+  "seconds": 163.174,
+  "channels": 2,
+  "sampleRate": 48000
+}

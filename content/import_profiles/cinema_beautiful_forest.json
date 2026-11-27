@@ -1,0 +1,22 @@
+{
+  "id": "cinema_beautiful_forest",
+  "title": "Beautiful Forest [Orchestra]",
+  "author": "nene",
+  "category": "Music",
+  "subcategory": "Cinematic",
+  "sourceUrl": "https://opengameart.org/content/beautiful-forest-orchestra",
+  "mediaUrl": "https://opengameart.org/sites/default/files/beautiful_forest_16bit_44.1khz_1.wav",
+  "sourceFile": "content/sources/benchmark-v2/cinema_beautiful_forest.wav",
+  "originalSha256": "4fc2e7fc561faac71c57da436aa5a910fa25cbfaf3124f8f65d26af4018d916a",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/beautiful-forest-orchestra.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published orchestral soundtrack",
+  "acousticEnvironment": "Cinematic",
+  "sourcePerspective": "Published orchestral soundtrack",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

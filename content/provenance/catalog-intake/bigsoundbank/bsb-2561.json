@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2561",
+  "title": "Coffee Shop at the Capucins",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2561.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "cafe",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2561.wav",
+  "sha256": "0c50141979ccdbd4884e51b06bddefd1d6161959b8aa113cf21fe67b87b60105",
+  "seconds": 242.779,
+  "channels": 2,
+  "sampleRate": 48000
+}

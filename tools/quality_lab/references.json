@@ -1,0 +1,67 @@
+[
+  {
+    "id": "a-observatory-current",
+    "title": "Rain Observatory · previous mix",
+    "sha256": "6dc13d788fc1721336ae1d8f022ccf5a2a2a7606d454e1f3d1138cb7ff821df1",
+    "kind": "Legacy mix",
+    "author": "Sonvella",
+    "sources": []
+  },
+  {
+    "id": "c-field-recording-trial",
+    "title": "Window rain and forest wind · recording trial",
+    "sha256": "224055af2811235588d661efb7bb9aee42be8a3e96301a64c0fd9e3fa442acda",
+    "kind": "Recorded mix",
+    "author": "AderuMoro and Akacie",
+    "sources": [
+      "https://freesound.org/people/AderuMoro/sounds/845591/",
+      "https://freesound.org/people/Akacie/sounds/73708/"
+    ]
+  },
+  {
+    "id": "b-observatory-no-score",
+    "title": "Rain Observatory · previous mix without score",
+    "sha256": "a4ccb3bd534e54dbb7f2d0170fec467c732a400e12977c20522fecb6e331eab9",
+    "kind": "Legacy mix",
+    "author": "Sonvella",
+    "sources": []
+  },
+  {
+    "id": "reference-current-rain",
+    "title": "Dome rain · isolated synthesis",
+    "sha256": "11fcd98dda0a473bb136ff651b2fc2e84e783433389a3cb3519176a3f3c58942",
+    "kind": "Isolated layer",
+    "author": "Sonvella",
+    "sources": []
+  },
+  {
+    "id": "reference-window-aderumoro",
+    "title": "Window rain · interior stereo pair",
+    "sha256": "ebc943a923ce52a159bdaea73581fc7430c2b3f4de92140bff6a258dd96d6687",
+    "kind": "Isolated layer",
+    "author": "AderuMoro",
+    "sources": [
+      "https://freesound.org/people/AderuMoro/sounds/845591/"
+    ]
+  },
+  {
+    "id": "reference-window-signature",
+    "title": "Rain hitting glass · Signature Sounds",
+    "sha256": "891e082933bd2af26ea9af2629959550d05451b76d86574495fa3c8770dddc1d",
+    "kind": "Isolated layer",
+    "author": "SignatureSoundsOrg",
+    "sources": [
+      "https://freesound.org/people/SignatureSoundsOrg/sounds/869851/"
+    ]
+  },
+  {
+    "id": "reference-wind-akacie",
+    "title": "Wind in wet pine forest · outdoor stereo",
+    "sha256": "17c136cbba98abceccabb106f2155bf2f2dc198f57c269d46cf5cacd4b40a3c3",
+    "kind": "Isolated layer",
+    "author": "Akacie",
+    "sources": [
+      "https://freesound.org/people/Akacie/sounds/73708/"
+    ]
+  }
+]

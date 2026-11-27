@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0208",
+  "title": "Footstep in the Snow #1",
+  "author": "gamin",
+  "sourceUrl": "https://bigsoundbank.com/on-snow-s0208.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0208.html",
+  "credit": "gamin",
+  "family": "natural",
+  "subcategory": "earth-seasons",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0208.wav",
+  "sha256": "2930dfe1989b89ecca6df926c5c52c923590b9b16c7e3b4ab8918a3dbd1537f4",
+  "seconds": 38.324,
+  "channels": 1,
+  "sampleRate": 44100
+}

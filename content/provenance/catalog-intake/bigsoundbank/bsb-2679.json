@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2679",
+  "title": "Rain Under an Umbrella",
+  "author": "Pierre SIBANARCO",
+  "sourceUrl": "https://bigsoundbank.com/rain-under-an-umbrella-s2679.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2679.html",
+  "credit": "Pierre SIBANARCO",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2679.wav",
+  "sha256": "117386e62d251facb60a308a66fabd72f063439a3ab4911505c467adf3bf2f7b",
+  "seconds": 31.238,
+  "channels": 2,
+  "sampleRate": 48000
+}

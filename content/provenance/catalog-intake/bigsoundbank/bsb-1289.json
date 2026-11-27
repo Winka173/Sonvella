@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1289",
+  "title": "Rain on concrete",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rain-on-concrete-s1289.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1289.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1289.wav",
+  "sha256": "e4876e37514c40728637c6caaed6068209c00f77b80557752f237bb02c7bdbef",
+  "seconds": 80.776,
+  "channels": 1,
+  "sampleRate": 48000
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "wnoise-001-brown-noise-1",
+    "title": "Brown Noise 1",
+    "author": "wNoise.org",
+    "credit": "wNoise.org",
+    "sourceUrl": "https://www.wnoise.org/white-noise-sounds.html",
+    "mediaUrl": "https://cdn.wnoise.org/audiospubdom/001-Brown-Noise-1.mp3",
+    "license": "Public-Domain-Verified",
+    "licenseEvidence": "content/provenance/catalog-intake/wnoise/white-noise-sounds.html",
+    "family": "noise-frequency",
+    "subcategory": "brown",
+    "sourceKind": "publisher public-domain loop",
+    "sourceFile": "content/sources/catalog-intake/wnoise/wnoise-001-brown-noise-1.mp3",
+    "sha256": "1ce8fbefec8e3bfc9e9a8cf91d806081da805e041d997c06ba710f28b0a246c6",
+    "seconds": 300.055,
+    "channels": 2,
+    "sampleRate": 44100,
+    "reviewRole": "full publisher download",
+    "measuredPowerSlopeDbPerOctave": -5.95
+  },
+  {
+    "id": "wnoise-016-white-noise-1",
+    "title": "White Noise 1",
+    "author": "wNoise.org",
+    "credit": "wNoise.org",
+    "sourceUrl": "https://www.wnoise.org/white-noise-sounds.html",
+    "mediaUrl": "https://cdn.wnoise.org/audiospubdom/016-White-Noise-1.mp3",
+    "license": "Public-Domain-Verified",
+    "licenseEvidence": "content/provenance/catalog-intake/wnoise/white-noise-sounds.html",
+    "family": "noise-frequency",
+    "subcategory": "white",
+    "sourceKind": "publisher public-domain loop",
+    "sourceFile": "content/sources/catalog-intake/wnoise/wnoise-016-white-noise-1.mp3",
+    "sha256": "cafe78758446529ac6e35aa0483f3a13eed8ba03374d49e34bd464ef02934dbe",
+    "seconds": 300.286,
+    "channels": 1,
+    "sampleRate": 48000,
+    "reviewRole": "full publisher download",
+    "measuredPowerSlopeDbPerOctave": 0.01
+  }
+]

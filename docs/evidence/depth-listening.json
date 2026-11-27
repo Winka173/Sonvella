@@ -1,0 +1,86 @@
+{
+  "targetLUFS": -38.35,
+  "captures": [
+    {
+      "mode": "Open air",
+      "file": "build/qa/depth-captures/open.wav",
+      "seconds": 16,
+      "audioBackend": "mt",
+      "peak": 0.09817684441804886,
+      "liveSwitch": null,
+      "raw": {
+        "input_i": -34.17,
+        "input_tp": -20.1,
+        "input_lra": 5.0
+      },
+      "stereo": {
+        "stereoCorrelation": 0.7504,
+        "monoFoldDownLossDb": -0.6,
+        "spectralCentroidHz": 1785.4,
+        "twoToSixKhzEnergyPercent": 29.48,
+        "clippedSamples": 0
+      },
+      "matched": {
+        "input_i": -38.35,
+        "input_tp": -24.28,
+        "input_lra": 5.1
+      },
+      "matchedFile": "build/qa/depth-captures/open-matched.wav",
+      "matchedSha256": "b1046afd8ab8146f8bb2fde0134bd8239cdeef7f169a482b850c457fdddf3dd9"
+    },
+    {
+      "mode": "Under shelter",
+      "file": "build/qa/depth-captures/sheltered.wav",
+      "seconds": 16,
+      "audioBackend": "mt",
+      "peak": 0.0598517507314682,
+      "liveSwitch": {
+        "windowMs": 20,
+        "windows": 150,
+        "minimumPeak": 0.020710952579975128,
+        "maximumPeak": 0.06509684771299362
+      },
+      "raw": {
+        "input_i": -38.35,
+        "input_tp": -24.46,
+        "input_lra": 3.9
+      },
+      "stereo": {
+        "stereoCorrelation": 0.8352,
+        "monoFoldDownLossDb": -0.4,
+        "spectralCentroidHz": 1023.6,
+        "twoToSixKhzEnergyPercent": 10.42,
+        "clippedSamples": 0
+      },
+      "matched": {
+        "input_i": -38.35,
+        "input_tp": -24.46,
+        "input_lra": 3.9
+      },
+      "matchedFile": "build/qa/depth-captures/sheltered-matched.wav",
+      "matchedSha256": "00620b3239f702db8b2a6379283e20552cd00bee930f4316704d8b12cebf7cfb"
+    }
+  ],
+  "musicTransfer": {
+    "captureFile": "build/qa/depth-captures/aria.wav",
+    "sampleRate": 48000,
+    "audioBackend": "mt",
+    "durationSeconds": 12.0,
+    "sourceOffsetSeconds": 2.2853125,
+    "sourceChannelAgreement": [
+      1.0,
+      1.0
+    ],
+    "playbackGainDb": [
+      -10.37,
+      -10.37
+    ],
+    "stereo": {
+      "stereoCorrelation": 0.3067,
+      "monoFoldDownLossDb": -1.9,
+      "spectralCentroidHz": 500.1,
+      "twoToSixKhzEnergyPercent": 0.15,
+      "clippedSamples": 0
+    }
+  }
+}

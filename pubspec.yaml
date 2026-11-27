@@ -1,0 +1,51 @@
+name: sonvella
+description: An offline-first immersive soundscape studio.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.11.1
+  flutter_soloud: 5.3.2
+  audio_service: 0.18.19
+  audio_session: ^0.2.2
+  shared_preferences: ^2.5.6
+  crypto: 3.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+hooks:
+  user_defines:
+    flutter_soloud:
+      no_xiph_libs: true
+      enable_vst3: false
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/audio/
+    - assets/art/rain_observatory.webp
+    - assets/art/aria_studio.webp
+    - assets/registry/sound_credits.json
+    - assets/registry/native_notices.txt
+    - assets/l10n/
+    - docs/PRIVACY_POLICY.md
+    - docs/TERMS_OF_SERVICE.md
+    - assets/fonts/DM_Sans_OFL.txt
+    - assets/fonts/Baskervville_OFL.txt
+  fonts:
+    - family: DM Sans
+      fonts:
+        - asset: assets/fonts/DMSans.ttf
+    - family: Baskervville
+      fonts:
+        - asset: assets/fonts/Baskervville.ttf

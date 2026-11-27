@@ -1,0 +1,66 @@
+{
+  "checks": [
+    "User transport produced nonzero Web Audio output",
+    "Offline reload and fresh playback from the starter cache",
+    "Offline asset range request returned exactly the requested bytes",
+    "Track player exposes duration, restart and seek, animates and respects reduced motion, and returns to the scene mixer",
+    "Invalid mix code rejected and valid offline import changed mixer levels",
+    "Music discovery filters the catalog and finds a recording by performer",
+    "Favorites, Studio, focus history, breathing cues and authored journey exercised offline",
+    "Six rain recordings switched offline with monitored rain output; reload, saved mix and share code restored the selected edition",
+    "One-minute offline sleep timer paused actual audio on schedule",
+    "Compact Vietnamese player opens directly from a fresh session",
+    "Compact Vietnamese Studio exposes the rain recording picker",
+    "Captured 1320x880 and 390x844 layouts in English and a compact Vietnamese layout"
+  ],
+  "runtimeErrors": [],
+  "externalRequests": [],
+  "audioBackend": "mt",
+  "firstAudioMsIncludingHarness": 30523,
+  "firstAudioPeak": 0.00013404559285845608,
+  "cachedResources": 58,
+  "rainTransitions": [
+    {
+      "edition": "Terrace",
+      "samples": 98,
+      "minimumPeak": 0.007718377746641636,
+      "maximumPeak": 0.07543685287237167
+    },
+    {
+      "edition": "Window",
+      "samples": 43,
+      "minimumPeak": 0.010615280829370022,
+      "maximumPeak": 0.04472654312849045
+    },
+    {
+      "edition": "Roof",
+      "samples": 162,
+      "minimumPeak": 0.015199084766209126,
+      "maximumPeak": 0.05586722493171692
+    },
+    {
+      "edition": "Close gutter",
+      "samples": 77,
+      "minimumPeak": 0.012157576158642769,
+      "maximumPeak": 0.03560836613178253
+    },
+    {
+      "edition": "Roof and gutter",
+      "samples": 20,
+      "minimumPeak": 0.009880855679512024,
+      "maximumPeak": 0.02944483421742916
+    },
+    {
+      "edition": "Outdoor rain",
+      "samples": 161,
+      "minimumPeak": 0.008202973753213882,
+      "maximumPeak": 0.04451751708984375
+    }
+  ],
+  "sleepTimer": {
+    "requestedSeconds": 60,
+    "observedSeconds": 60.71,
+    "signalSilent": true
+  },
+  "browser": "158.0.8127.37"
+}

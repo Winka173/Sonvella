@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3376",
+  "title": "Restaurant #2",
+  "author": "Joseph SARDIN & Axeline T.",
+  "sourceUrl": "https://bigsoundbank.com/restaurant-2-s3376.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3376.html",
+  "credit": "Joseph SARDIN & Axeline T.",
+  "family": "cozy",
+  "subcategory": "cafe",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3376.wav",
+  "sha256": "c1fe737b1eaf791e08f209bec63d53a70bbc756d604bc000a11fca6d35f3aa71",
+  "seconds": 157.978,
+  "channels": 2,
+  "sampleRate": 48000
+}

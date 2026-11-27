@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3085",
+  "title": "Forest #5",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/forest-5-s3085.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3085.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3085.wav",
+  "sha256": "d97863a70391211911224355ec61bb465ec135ec3bd444001b43c359ef5bc8a8",
+  "seconds": 97.239,
+  "channels": 2,
+  "sampleRate": 48000
+}

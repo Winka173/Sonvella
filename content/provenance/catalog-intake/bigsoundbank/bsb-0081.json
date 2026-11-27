@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0081",
+  "title": "Paris Apartment. Open Window",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/paris-apartment-open-window-s0081.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0081.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "home",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0081.wav",
+  "sha256": "b162ec12e3b0c5e3781fa205b75740930b5ac7d5873e15b07f8d9871df682ee6",
+  "seconds": 243.311,
+  "channels": 2,
+  "sampleRate": 44100
+}

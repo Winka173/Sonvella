@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3322",
+  "title": "Fire, Foley",
+  "author": "Joseph SARDIN & Axeline T.",
+  "sourceUrl": "https://bigsoundbank.com/fire-foley-s3322.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3322.html",
+  "credit": "Joseph SARDIN & Axeline T.",
+  "family": "cozy",
+  "subcategory": "fireplace",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3322.wav",
+  "sha256": "7c3e2c968bcf9199259462d027fd6f69fff310720de638705aca6b56de407a37",
+  "seconds": 36.31,
+  "channels": 1,
+  "sampleRate": 48000
+}

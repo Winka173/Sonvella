@@ -1,0 +1,22 @@
+{
+  "id": "medieval_inn",
+  "title": "Medieval: The Old Tower Inn",
+  "author": "RandomMind",
+  "category": "Music",
+  "subcategory": "Medieval",
+  "sourceUrl": "https://opengameart.org/content/medieval-the-old-tower-inn",
+  "mediaUrl": "https://opengameart.org/sites/default/files/Loop_The_Old_Tower_Inn.wav",
+  "sourceFile": "content/sources/benchmark-v2/medieval_inn.wav",
+  "originalSha256": "e18b497fb0edde74a745c4b5a0b90b3fc346c44555f33e3a1485411bbcc171bc",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/medieval-the-old-tower-inn.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published inn composition by its original author",
+  "acousticEnvironment": "Medieval",
+  "sourcePerspective": "Published inn composition by its original author",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "commons-1345826",
+    "title": "500 Hz amplitude modulation at 6 Hz",
+    "author": "Reinhard",
+    "credit": "Reinhard",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amplitudenmodulation.ogg",
+    "mediaUrl": "https://upload.wikimedia.org/wikipedia/commons/9/93/Amplitudenmodulation.ogg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public-Domain-Verified",
+    "licenseEvidence": "content/provenance/catalog-intake/wikimedia/1345826-first-party.json",
+    "family": "noise-frequency",
+    "subcategory": "isochronic",
+    "sourceKind": "publisher demonstration of repeated sinusoidal amplitude modulation",
+    "reviewRole": "source comparison",
+    "sourceFile": "content/sources/catalog-intake/wikimedia/commons-1345826.ogg",
+    "sha256": "631737ca7055851284e1b4d3ec218e07cf4b1c2fd491606332fd6ef9973e66c8",
+    "seconds": 8.011,
+    "channels": 2,
+    "sampleRate": 44100,
+    "measuredEnvelopePulseHz": 5.99,
+    "measuredCarrierHz": 500.0,
+    "measuredEnvelopeP10ToP90Ratio": 0.027
+  }
+]

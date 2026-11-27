@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1633",
+  "title": "Flag in the Wind #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/flag-in-the-wind-2-s1633.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1633.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1633.wav",
+  "sha256": "59fc00590ba36f94f88b8d11283362907be7a399db5120dd57594526fbf30398",
+  "seconds": 63.354,
+  "channels": 1,
+  "sampleRate": 48000
+}

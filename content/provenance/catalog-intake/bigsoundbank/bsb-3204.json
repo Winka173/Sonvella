@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3204",
+  "title": "Mountain, evening #2",
+  "author": "Joseph SARDIN & Axeline T.",
+  "sourceUrl": "https://bigsoundbank.com/mountain-evening-2-s3204.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3204.html",
+  "credit": "Joseph SARDIN & Axeline T.",
+  "family": "cozy",
+  "subcategory": "city-night",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3204.wav",
+  "sha256": "22c26662b7f366674f315518d175260f5d1f8821bba3fd96f1ad13e7cd0a46cb",
+  "seconds": 102.459,
+  "channels": 2,
+  "sampleRate": 48000
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2458",
+  "title": "Sound Atmosphere in a House",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/sound-atmosphere-in-a-house-s2458.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2458.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "home",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2458.wav",
+  "sha256": "e3eee75adbc4c13bcd5cf6c7bc398f49c9a8a5a4b211d3f3fa6b4392b23e6843",
+  "seconds": 106.035,
+  "channels": 2,
+  "sampleRate": 48000
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1450",
+  "title": "Strong wind and trees #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/strong-wind-and-trees-1-s1450.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1450.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1450.wav",
+  "sha256": "73036fbdeb690497f37769d07054fa8cf100988f151258838111aef68f4289fb",
+  "seconds": 118.149,
+  "channels": 2,
+  "sampleRate": 48000
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0013",
+  "title": "Cloth",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/cloth-s0013.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0013.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "fabric",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0013.wav",
+  "sha256": "7427de6e911d52a966c8a1106c160358f8703e71689637b7e86add909a8ff91e",
+  "seconds": 9.833,
+  "channels": 1,
+  "sampleRate": 44100
+}

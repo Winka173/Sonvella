@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2130",
+  "title": "Halloween Soundscape #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/halloween-soundscape-2-s2130.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2130.html",
+  "credit": "Joseph SARDIN",
+  "family": "immersive",
+  "subcategory": "dark-fantasy",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2130.wav",
+  "sha256": "4f0b8a72be865be114204862a2086e339e3ebe73ae7024803a3468548abed0c6",
+  "seconds": 496.152,
+  "channels": 2,
+  "sampleRate": 48000
+}

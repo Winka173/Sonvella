@@ -1,0 +1,22 @@
+{
+  "id": "lofi_extra_life",
+  "title": "Extra Life I Never Used",
+  "author": "Holizna",
+  "category": "Music",
+  "subcategory": "Lo-fi",
+  "sourceUrl": "https://opengameart.org/content/we-drove-all-night-game-soundtrack",
+  "mediaUrl": "https://opengameart.org/sites/default/files/extra_life_i_never_used.wav",
+  "sourceFile": "content/sources/benchmark-v2/lofi_extra_life.wav",
+  "originalSha256": "b44a4d49f627eea967e5591a760093ee6d5e0dd69a62ee96d9a89eb18f1480e3",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/we-drove-all-night-game-soundtrack.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Holizna soundtrack edition in the author-published lo-fi collection",
+  "acousticEnvironment": "Lo-fi",
+  "sourcePerspective": "Holizna soundtrack edition in the author-published lo-fi collection",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

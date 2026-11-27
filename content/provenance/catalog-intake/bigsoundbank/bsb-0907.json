@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0907",
+  "title": "Wind in shrub",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/wind-in-shrub-s0907.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0907.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0907.wav",
+  "sha256": "b475ae35034865ecfdf1468886a0618adc960155c8a66924ed9b10025f3236c9",
+  "seconds": 180.109,
+  "channels": 2,
+  "sampleRate": 48000
+}

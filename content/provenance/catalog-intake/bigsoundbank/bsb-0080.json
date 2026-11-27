@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0080",
+  "title": "Paris Apartment. Closed Window.",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/paris-apartment-closed-window-s0080.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0080.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "home",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0080.wav",
+  "sha256": "10b3f01a34839b5823ac67a4547e8b77dab79f8663982ecc260c128195f47bfe",
+  "seconds": 241.579,
+  "channels": 2,
+  "sampleRate": 44100
+}

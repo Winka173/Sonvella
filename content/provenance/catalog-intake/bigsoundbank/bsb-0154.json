@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0154",
+  "title": "Strong wind #4",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/strong-wind-4-s0154.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0154.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0154.wav",
+  "sha256": "953247552fe55ea12f1fb81cb9f9c2f76040bb077d65e7357f3ae692adab3990",
+  "seconds": 51.318,
+  "channels": 2,
+  "sampleRate": 44100
+}

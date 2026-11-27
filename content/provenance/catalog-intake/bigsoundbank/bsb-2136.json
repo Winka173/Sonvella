@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2136",
+  "title": "Cave #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/cave-2-s2136.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2136.html",
+  "credit": "Joseph SARDIN",
+  "family": "immersive",
+  "subcategory": "dark-fantasy",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2136.wav",
+  "sha256": "1e3aef5d86262b597901590866c2149727a6eb8b4bf1674121f1b61432e59a77",
+  "seconds": 71.304,
+  "channels": 2,
+  "sampleRate": 48000
+}

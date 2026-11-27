@@ -1,0 +1,94 @@
+{
+  "pageid": 153590536,
+  "ns": 6,
+  "title": "File:Brown noise 15-00 69kbps.mp3",
+  "imagerepository": "local",
+  "imageinfo": [
+    {
+      "size": 10800901,
+      "width": 0,
+      "height": 0,
+      "duration": 900.049,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Brown_noise_15-00_69kbps.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Brown_noise_15-00_69kbps.mp3",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/153590536",
+      "sha1": "e912c30a43b34f82005ed4cb3de172467af72773",
+      "extmetadata": {
+        "DateTime": {
+          "value": "2024-10-06 05:33:55",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Brown noise 15-00 69kbps",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "CC-Zero|PD tag needs updating|Brown noise|Self-published work",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "for those WCNA2024 sleepers. Its utterly impossible for this to be copyrighted. 96kbps bitrate version (it's brown noise so why should bitrate matter?)",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "Audacity",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "JPxG",
+          "source": "commons-desc-page"
+        },
+        "Permission": {
+          "value": "<b><i>Note:</i> This tag is obsolete, and if you add it to an image after October 10 2008, it is liable to be tagged as {{<a href=\"//commons.wikimedia.org/wiki/Template:Nsd\" title=\"Template:Nsd\">nsd</a>}} or {{<a href=\"//commons.wikimedia.org/wiki/Template:Npd\" title=\"Template:Npd\">npd</a>}} as appropriate – this will result in deletion after 7 days.</b>\n<ul><li><a href=\"//commons.wikimedia.org/wiki/Template:PD-old\" title=\"Template:PD-old\"><span style=\"font-family:monospace,monospace;\">{{PD-old}}</span></a> (for works out of copyright where the author has been dead for over 70 years),</li>\n<li><a href=\"//commons.wikimedia.org/wiki/Template:PD-Art\" title=\"Template:PD-Art\"><span style=\"font-family:monospace,monospace;\">{{PD-Art}}</span></a> (for photos of old paintings and art out of copyright),</li>\n<li><a href=\"//commons.wikimedia.org/wiki/Template:PD-ineligible\" title=\"Template:PD-ineligible\"><span style=\"font-family:monospace,monospace;\">{{PD-ineligible}}</span></a> (for trivial work),</li>\n<li><a href=\"//commons.wikimedia.org/wiki/Template:PD-USGov\" title=\"Template:PD-USGov\"><span style=\"font-family:monospace,monospace;\">{{PD-USGov}}</span></a> (for work by the U.S. federal government),</li>\n<li><a href=\"//commons.wikimedia.org/wiki/Template:PD-self\" title=\"Template:PD-self\"><span style=\"font-family:monospace,monospace;\">{{PD-self}}</span></a> (if the uploader and creator releases the rights),</li>\n<li><span style=\"white-space:nowrap\">{{<a href=\"//commons.wikimedia.org/wiki/Template:PD-user\" title=\"Template:PD-user\">PD-user</a>|<i>user</i>}}</span> (if another user released his/her rights), or <a href=\"//commons.wikimedia.org/wiki/Template:Copyrighted_free_use\" title=\"Template:Copyrighted free use\"><span style=\"font-family:monospace,monospace;\">{{Copyrighted free use}}</span></a>.\n<ul><li>use <span style=\"white-space:nowrap\">{{<a href=\"//commons.wikimedia.org/wiki/Template:PD-user-w\" title=\"Template:PD-user-w\">PD-user-w</a>|<i><a href=\"https://meta.wikimedia.org/wiki/Interlanguage_link#Prefixes\" class=\"extiw\" title=\"m:Interlanguage link\">projectcode</a></i>|<i>projectname</i>|<i>username</i>}}</span> for users with no account on Commons.</li></ul></li>\n<li><span style=\"white-space:nowrap\">{{<a href=\"//commons.wikimedia.org/wiki/Template:PD-author\" title=\"Template:PD-author\">PD-author</a>|<i>Author's name</i>}}</span> - for works released into the public domain by non-Wikimedia users.</li>\n<li>If the work is PD for another reason, check the <a href=\"//commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain\" title=\"Commons:Copyright tags\">copyright tag page</a> or use <span style=\"white-space:nowrap\">{{<a href=\"//commons.wikimedia.org/wiki/Template:PD-because\" title=\"Template:PD-because\">PD-because</a>|<i>reason</i>}}</span>.</li></ul>",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseShortName": {
+          "value": "CC0",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Creative Commons Zero, Public Domain Dedication",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "false",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseUrl": {
+          "value": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+          "value": "True",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "cc0",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    }
+  ]
+}

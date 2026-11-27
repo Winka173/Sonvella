@@ -1,0 +1,105 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+/ios/StoreHosted/
+/macos/StoreHosted/
+
+# Local media and production evidence
+/assets/art/
+/assets/audio/
+/content/acquired_music/
+/content/artwork_sources/
+/content/distribution/
+/content/midi/
+/content/production_masters/
+/content/production_stems/
+/content/quarantine/
+/content/sources/
+/content/provenance/**/*.html
+*.[Ww][Aa][Vv]
+*.[Mm][Pp]3
+*.[Oo][Gg][Gg]
+*.[Ff][Ll][Aa][Cc]
+*.[Mm]4[Aa]
+*.[Aa][Aa][Cc]
+*.[Oo][Pp][Uu][Ss]
+*.[Aa][Ii][Ff]
+*.[Aa][Ii][Ff][Ff]
+*.[Mm][Ii][Dd]
+*.[Mm][Ii][Dd][Ii]
+*.[Pp][Nn][Gg]
+*.[Jj][Pp][Gg]
+*.[Jj][Pp][Ee][Gg]
+*.[Ww][Ee][Bb][Pp]
+*.[Gg][Ii][Ff]
+*.[Aa][Vv][Ii][Ff]
+*.[Ii][Cc][Oo]
+*.[Ss][Vv][Gg]
+*.[Mm][Pp]4
+*.[Mm][Oo][Vv]
+*.[Ww][Ee][Bb][Mm]
+*.[Tt][Tt][Ff]
+*.[Oo][Tt][Ff]
+*.[Ww][Oo][Ff][Ff]
+*.[Ww][Oo][Ff][Ff]2
+*.part
+
+# Local credentials and machine configuration
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.mobileprovision
+*.p8
+*.p12
+*.pem
+*.key
+key.properties
+local.properties
+**/.kotlin/
+
+# Widget Preview related
+.widget_preview/

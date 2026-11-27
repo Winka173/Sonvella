@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2212",
+  "title": "Pages that Turn #5",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/pages-that-turn-5-s2212.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2212.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "paper-books",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2212.wav",
+  "sha256": "24defd28f3166c0188708dfab4fcb0df01e8ef9e0c69ed02fed73b389223b049",
+  "seconds": 1.77,
+  "channels": 1,
+  "sampleRate": 48000
+}

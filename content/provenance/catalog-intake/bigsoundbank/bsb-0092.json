@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0092",
+  "title": "Metro, Paris #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/metro-paris-2-s0092.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0092.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "transportation",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0092.wav",
+  "sha256": "836e8bbd1b6300ea8c77af8f133da1f8454e28b3c103121485e129da0f96bbc3",
+  "seconds": 54.441,
+  "channels": 2,
+  "sampleRate": 48000
+}

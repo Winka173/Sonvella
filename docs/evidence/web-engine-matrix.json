@@ -1,0 +1,22 @@
+[
+  {
+    "engine": "firefox",
+    "checks": [
+      "Selected the window recording in compact Studio",
+      "Window recording produced Web Audio output",
+      "Reopened offline and resumed audio from the bundled cache"
+    ],
+    "runtimeErrors": [],
+    "version": "159.0",
+    "audioBackend": "mt",
+    "onlinePeak": 0.0378989577293396,
+    "offlinePeak": 0.025517869740724564
+  },
+  {
+    "engine": "webkit",
+    "checks": [],
+    "runtimeErrors": [],
+    "version": "27.2",
+    "status": "This browser harness does not expose Web Audio"
+  }
+]

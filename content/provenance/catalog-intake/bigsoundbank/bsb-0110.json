@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0110",
+  "title": "Campaign at night #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/campaign-at-night-1-s0110.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0110.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "city-night",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0110.wav",
+  "sha256": "ff4c557d7a017f54381d3d7544208c68787631fa4890e5fe384cd561a26ea450",
+  "seconds": 75.492,
+  "channels": 2,
+  "sampleRate": 48000
+}

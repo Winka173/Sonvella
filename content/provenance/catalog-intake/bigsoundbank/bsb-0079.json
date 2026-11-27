@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0079",
+  "title": "Electric fan #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/electric-fan-2-s0079.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0079.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "machines-fans",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0079.wav",
+  "sha256": "b9b51c41f44e10e8ea54203d887b583eced1967843fbbbb43a8dce72d93cbc9f",
+  "seconds": 9.638,
+  "channels": 1,
+  "sampleRate": 44100
+}

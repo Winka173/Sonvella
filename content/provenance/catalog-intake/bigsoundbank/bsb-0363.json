@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0363",
+  "title": "Great page that turns #1",
+  "author": "DenisChardonnet",
+  "sourceUrl": "https://bigsoundbank.com/great-page-that-turns-1-s0363.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0363.html",
+  "credit": "DenisChardonnet",
+  "family": "asmr",
+  "subcategory": "paper-books",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0363.wav",
+  "sha256": "5466912f427930849ab0de1e9f6de2db020e0feb0c58cbc9765028b1300f6a18",
+  "seconds": 1.437,
+  "channels": 2,
+  "sampleRate": 44100
+}

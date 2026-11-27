@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0785",
+  "title": "Paper",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/paper-s0785.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0785.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "paper-books",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0785.wav",
+  "sha256": "d39ec62e16243b1b9ccb1f0f7f1176449900061cb0a0b48de4957d063cac7599",
+  "seconds": 29.93,
+  "channels": 1,
+  "sampleRate": 48000
+}

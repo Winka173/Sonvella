@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0718",
+  "title": "Toothbrush",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/toothbrush-s0718.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0718.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "brushing",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0718.wav",
+  "sha256": "7cd6ab1b48dcd0c3f65106358175483a960c9321f5bfef7d92327271d1e563a3",
+  "seconds": 25.995,
+  "channels": 1,
+  "sampleRate": 48000
+}

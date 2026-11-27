@@ -1,0 +1,268 @@
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import 'catalog.dart';
+
+enum PackState {
+  missing,
+  queued,
+  waitingForNetwork,
+  paused,
+  needsConfirmation,
+  downloading,
+  installing,
+  ready,
+  updateAvailable,
+  failed,
+  cancelled,
+  unavailable,
+}
+
+class PackStatus {
+  const PackStatus(
+    this.state, {
+    this.received = 0,
+    this.total = 0,
+    this.error,
+    this.cancellable = false,
+  });
+  final PackState state;
+  final int received, total;
+  final int? error;
+  final bool cancellable;
+
+  bool get ready =>
+      state == PackState.ready || state == PackState.updateAvailable;
+  bool get active => const {
+    PackState.queued,
+    PackState.waitingForNetwork,
+    PackState.paused,
+    PackState.needsConfirmation,
+    PackState.downloading,
+    PackState.installing,
+  }.contains(state);
+
+  static PackStatus parse(Map<Object?, Object?>? value) => PackStatus(
+    PackState.values.firstWhere(
+      (state) => state.name == value?['state'],
+      orElse: () => PackState.unavailable,
+    ),
+    received: value?['received'] as int? ?? 0,
+    total: value?['total'] as int? ?? 0,
+    error: value?['error'] as int?,
+    cancellable: value?['cancellable'] == true,
+  );
+}
+
+abstract interface class ContentDeliveryProvider {
+  bool get canCancel;
+  bool get canConfirm;
+  Future<Map<String, PackStatus>> status(
+    List<String> ids, {
+    bool online = false,
+  });
+  Future<void> request(List<String> ids);
+  Future<void> cancel(List<String> ids);
+  Future<void> confirm();
+  Future<void> remove(String id);
+  Future<Uint8List?> read(String pack, String path, int maxBytes);
+  Future<bool> entitled(String productId);
+}
+
+class StoreContentProvider implements ContentDeliveryProvider {
+  const StoreContentProvider(this.platform, {this.catalogUpdates = false});
+
+  static const channel = MethodChannel('studio.sonvella/store-content');
+  final String platform;
+  final bool catalogUpdates;
+
+  @override
+  bool get canCancel => true;
+  @override
+  bool get canConfirm => platform == 'android';
+
+  static Future<ContentDelivery?> open() async {
+    if (kIsWeb ||
+        !const {
+          TargetPlatform.android,
+          TargetPlatform.iOS,
+          TargetPlatform.macOS,
+        }.contains(defaultTargetPlatform)) {
+      return null;
+    }
+    try {
+      final response = await channel.invokeMapMethod<String, Object?>(
+        'catalog',
+      );
+      final platform = response?['platform'];
+      final bytes = response?['bytes'];
+      if (platform is! String || bytes is! Uint8List) return null;
+      var catalog = await compute(
+        (data) => ContentCatalog.parse(data, platform, kDebugMode),
+        bytes,
+      );
+      final updates = platform == 'apple' && response?['updates'] == true;
+      final cached = response?['cached'];
+      if (updates && cached is Uint8List) {
+        try {
+          final candidate = await compute(
+            (data) => ContentCatalog.parse(data, platform, kDebugMode),
+            cached,
+          );
+          if (candidate.extendsCatalog(catalog)) catalog = candidate;
+        } on FormatException {
+          // An invalid optional catalog leaves the bundled catalog available.
+        }
+      }
+      return ContentDelivery(
+        catalog,
+        StoreContentProvider(platform, catalogUpdates: updates),
+      );
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  @override
+  Future<Map<String, PackStatus>> status(
+    List<String> ids, {
+    bool online = false,
+  }) async {
+    if (ids.isEmpty) return const {};
+    final data = await channel.invokeMapMethod<String, Object?>('status', {
+      'packs': ids,
+      'online': online,
+    });
+    return {
+      for (final id in ids)
+        id: PackStatus.parse(data?[id] as Map<Object?, Object?>?),
+    };
+  }
+
+  @override
+  Future<void> request(List<String> ids) =>
+      channel.invokeMethod('request', ids);
+  @override
+  Future<void> cancel(List<String> ids) => channel.invokeMethod('cancel', ids);
+  @override
+  Future<void> confirm() => channel.invokeMethod('confirm');
+  @override
+  Future<void> remove(String id) => channel.invokeMethod('remove', id);
+
+  @override
+  Future<Uint8List?> read(String pack, String path, int maxBytes) => channel
+      .invokeMethod('read', {'pack': pack, 'path': path, 'maxBytes': maxBytes});
+
+  @override
+  Future<bool> entitled(String productId) async =>
+      await channel.invokeMethod<bool>('entitled', productId) ?? false;
+
+  Future<int?> availableBytes() => channel.invokeMethod<int>('disk');
+
+  Future<void> syncPurchases() async {
+    if (platform == 'apple') await channel.invokeMethod<void>('restore');
+  }
+
+  Map<String, String?> _plan(ContentPack pack) => {
+    'product': pack.productId,
+    'basePlan': pack.basePlanId,
+  };
+
+  Future<({String title, String price})?> offer(ContentPack pack) async {
+    final offer = await channel.invokeMapMethod<String, String>(
+      'offer',
+      _plan(pack),
+    );
+    if (offer == null) return null;
+    final title = offer['title'];
+    final price = offer['price'];
+    return title != null && price != null ? (title: title, price: price) : null;
+  }
+
+  Future<String?> purchase(ContentPack pack) =>
+      channel.invokeMethod<String>('purchase', _plan(pack));
+
+  Future<Uint8List?> updateCandidate() =>
+      channel.invokeMethod<Uint8List>('updateCandidate');
+
+  Future<void> activateCandidate(
+    Uint8List bytes,
+    Iterable<ContentPack> packs,
+  ) => channel.invokeMethod<void>('activateCandidate', {
+    'bytes': bytes,
+    'packs': packs.map((pack) => pack.nativeId).toList(),
+  });
+}
+
+class ContentDelivery {
+  ContentDelivery(this._catalog, this.provider);
+  ContentCatalog _catalog;
+  ContentCatalog get catalog => _catalog;
+  final ContentDeliveryProvider provider;
+  List<DownloadAsset> get assets => catalog.assets;
+
+  Future<bool> updateCatalog() async {
+    final store = provider;
+    if (store is! StoreContentProvider || !store.catalogUpdates) return false;
+    final bytes = await store.updateCandidate();
+    if (bytes == null) return false;
+    final candidate = await compute(
+      (data) => ContentCatalog.parse(data, store.platform, kDebugMode),
+      bytes,
+    );
+    if (candidate.version == catalog.version) return false;
+    if (!candidate.extendsCatalog(catalog)) {
+      throw const FormatException('Incompatible independent catalog update');
+    }
+    await store.activateCandidate(bytes, candidate.packs.values);
+    _catalog = candidate;
+    return true;
+  }
+
+  Future<bool> allowed(ContentPack pack) async {
+    final product = pack.productId;
+    if (product == null) return true;
+    try {
+      return await provider.entitled(product);
+    } on PlatformException {
+      return false;
+    }
+  }
+
+  Future<Uint8List?> local(DownloadAsset asset) async {
+    final packs = catalog.requiredPacks(asset.pack);
+    if (!await allowed(packs.last)) throw const ContentLocked();
+    final states = await provider.status(
+      packs.map((pack) => pack.nativeId).toList(),
+    );
+    if (states.values.any((status) => !status.ready)) return null;
+    final data = await provider.read(
+      packs.last.nativeId,
+      asset.path,
+      asset.bytes,
+    );
+    if (data == null ||
+        data.length != asset.bytes ||
+        !await compute(
+          (bytes) =>
+              asset.readableWav(bytes) &&
+              sha256.convert(bytes).toString() == asset.hash,
+          data,
+        )) {
+      return null;
+    }
+    return data;
+  }
+
+  Future<void> request(List<ContentPack> packs) async {
+    for (final pack in packs) {
+      if (!await allowed(pack)) throw const ContentLocked();
+    }
+    await provider.request(packs.map((pack) => pack.nativeId).toList());
+  }
+}
+
+class ContentLocked implements Exception {
+  const ContentLocked();
+}

@@ -1,0 +1,307 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+const contentAppVersion = String.fromEnvironment(
+  'FLUTTER_BUILD_NAME',
+  defaultValue: '0.1.0',
+);
+const maxCatalogBytes = 32 * 1024 * 1024;
+const maxAudioBytes = 32 * 1024 * 1024;
+final _hashPattern = RegExp(r'^[a-f0-9]{64}$');
+final _idPattern = RegExp(r'^[a-z0-9][a-z0-9._-]{0,79}$');
+
+bool isContentHash(String value) => _hashPattern.hasMatch(value);
+
+Map<String, dynamic> _object(Object? value) {
+  if (value is! Map<String, dynamic>) throw const FormatException();
+  return value;
+}
+
+String _text(Object? value, [int limit = 160]) {
+  if (value is! String || value.trim().isEmpty || value.length > limit) {
+    throw const FormatException();
+  }
+  return value;
+}
+
+String _hash(Object? value) {
+  final hash = _text(value, 64);
+  if (!isContentHash(hash)) throw const FormatException();
+  return hash;
+}
+
+bool _compatible(String minimum) {
+  final pattern = RegExp(r'^\d{1,6}\.\d{1,6}\.\d{1,6}$');
+  if (!pattern.hasMatch(minimum)) return false;
+  final current = contentAppVersion.split('.').map(int.parse).toList();
+  final target = minimum.split('.').map(int.parse).toList();
+  for (var i = 0; i < current.length; i++) {
+    if (current[i] != target[i]) return current[i] > target[i];
+  }
+  return true;
+}
+
+class ContentPack {
+  const ContentPack(
+    this.id,
+    this.nativeId,
+    this.title,
+    this.bytes,
+    this.dependencies,
+    this.productId,
+    this.basePlanId,
+  );
+
+  final String id, nativeId, title;
+  final int bytes;
+  final List<String> dependencies;
+  final String? productId, basePlanId;
+}
+
+class ContentCatalog {
+  ContentCatalog._(this.version, this.packs, this.assets);
+
+  final int version;
+  final Map<String, ContentPack> packs;
+  final List<DownloadAsset> assets;
+
+  bool extendsCatalog(ContentCatalog installed) {
+    if (version <= installed.version) return false;
+    final newAssets = {for (final asset in assets) asset.id: asset};
+    for (final asset in installed.assets) {
+      final replacement = newAssets[asset.id];
+      if (replacement == null ||
+          replacement.hash != asset.hash ||
+          replacement.version != asset.version ||
+          replacement.pack != asset.pack) {
+        return false;
+      }
+    }
+    for (final entry in installed.packs.entries) {
+      final old = entry.value;
+      final next = packs[entry.key];
+      if (next == null ||
+          next.nativeId != old.nativeId ||
+          next.bytes != old.bytes ||
+          next.productId != old.productId ||
+          next.basePlanId != old.basePlanId ||
+          next.dependencies.join(',') != old.dependencies.join(',')) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  static ContentCatalog parse(Uint8List bytes, String platform, bool debug) {
+    if (bytes.length > maxCatalogBytes) throw const FormatException();
+    final data = _object(jsonDecode(utf8.decode(bytes)));
+    final version = data['version'];
+    final packRows = data['packs'];
+    final assetRows = data['assets'];
+    if (data['schema'] != 2 ||
+        (data['mode'] != 'store' &&
+            !(debug && data['mode'] == 'development')) ||
+        version is! int ||
+        version < 1 ||
+        !_compatible(_text(data['minAppVersion'])) ||
+        packRows is! List ||
+        packRows.length > 200 ||
+        assetRows is! List ||
+        assetRows.length > 20000) {
+      throw const FormatException('Incompatible content catalog');
+    }
+    final packs = <String, ContentPack>{};
+    final nativeIds = <String>{};
+    final nativePattern = platform == 'android'
+        ? RegExp(r'^[a-z][a-z0-9_]{0,49}$')
+        : RegExp(r'^[a-z][a-z0-9.]{0,79}$');
+    for (final value in packRows) {
+      final row = _object(value);
+      final id = _text(row['id'], 80);
+      final native = _text(row[platform], 80);
+      final size = row['bytes'];
+      final dependencies = row['dependencies'];
+      if (!_idPattern.hasMatch(id) ||
+          !nativePattern.hasMatch(native) ||
+          packs.containsKey(id) ||
+          !nativeIds.add(native) ||
+          size is! int ||
+          size < 1 ||
+          dependencies is! List) {
+        throw const FormatException('Invalid pack mapping');
+      }
+      packs[id] = ContentPack(
+        id,
+        native,
+        _text(row['title']),
+        size,
+        List.unmodifiable(dependencies.map((id) => _text(id, 80))),
+        row['productId'] == null ? null : _text(row['productId'], 100),
+        row['basePlanId'] == null ? null : _text(row['basePlanId'], 63),
+      );
+    }
+    final catalog = ContentCatalog._(
+      version,
+      Map.unmodifiable(packs),
+      List.unmodifiable(
+        assetRows.map((row) => DownloadAsset.parse(_object(row))),
+      ),
+    );
+    final ids = <String>{};
+    final sizes = <String, int>{};
+    final hashes = <String>{};
+    for (final asset in catalog.assets) {
+      if (!ids.add(asset.id) ||
+          !hashes.add(asset.hash) ||
+          !packs.containsKey(asset.pack)) {
+        throw const FormatException('Invalid asset reference');
+      }
+      sizes.update(
+        asset.pack,
+        (size) => size + asset.bytes,
+        ifAbsent: () => asset.bytes,
+      );
+    }
+    for (final pack in packs.values) {
+      if (sizes[pack.id] != pack.bytes) {
+        throw const FormatException('Invalid pack size');
+      }
+      final chain = catalog.requiredPacks(pack.id);
+      if (chain.any(
+        (dependency) =>
+            dependency.productId != null &&
+            dependency.productId != pack.productId,
+      )) {
+        throw const FormatException('Incompatible pack entitlements');
+      }
+    }
+    return catalog;
+  }
+
+  List<ContentPack> requiredPacks(String id) {
+    final result = <ContentPack>[];
+    final visiting = <String>{};
+    final visited = <String>{};
+    void visit(String key) {
+      if (visited.contains(key)) return;
+      final pack = packs[key];
+      if (pack == null || !visiting.add(key)) {
+        throw const FormatException('Invalid pack dependencies');
+      }
+      for (final dependency in pack.dependencies) {
+        visit(dependency);
+      }
+      visiting.remove(key);
+      visited.add(key);
+      result.add(pack);
+    }
+
+    visit(id);
+    return result;
+  }
+}
+
+class DownloadAsset {
+  const DownloadAsset._({
+    required this.id,
+    required this.hash,
+    required this.bytes,
+    required this.sampleRate,
+    required this.frames,
+    required this.category,
+    required this.title,
+    required this.author,
+    required this.credit,
+    required this.license,
+    required this.source,
+    required this.pack,
+    required this.version,
+  });
+
+  final String id, hash, category, title, author, credit, license, source, pack;
+  final int bytes, sampleRate, frames, version;
+  String get path => 'sonvella/audio/$hash.wav';
+
+  static DownloadAsset parse(Map<String, dynamic> row) {
+    final id = _text(row['id'], 80);
+    final size = row['bytes'];
+    final rate = row['sampleRate'];
+    final frames = row['frames'];
+    final version = row['version'];
+    final source = Uri.tryParse(_text(row['source'], 1024));
+    if (!_idPattern.hasMatch(id) ||
+        size is! int ||
+        size < 44 ||
+        size > maxAudioBytes ||
+        rate is! int ||
+        !const [44100, 48000].contains(rate) ||
+        frames is! int ||
+        frames < 1 ||
+        frames > size ~/ 4 ||
+        row['codec'] != 'pcm_s16le' ||
+        row['mime'] != 'audio/wav' ||
+        row['channels'] != 2 ||
+        version is! int ||
+        version < 1 ||
+        source == null ||
+        source.scheme != 'https' ||
+        source.host.isEmpty) {
+      throw const FormatException('Unsupported distribution profile');
+    }
+    return DownloadAsset._(
+      id: id,
+      hash: _hash(row['sha256']),
+      bytes: size,
+      sampleRate: rate,
+      frames: frames,
+      category: _text(row['category'], 80),
+      title: _text(row['title']),
+      author: _text(row['author']),
+      credit: _text(row['credit'], 1024),
+      license: _text(row['license'], 80),
+      source: source.toString(),
+      pack: _text(row['pack'], 80),
+      version: version,
+    );
+  }
+
+  bool readableWav(Uint8List bytes) {
+    if (bytes.length != this.bytes) return false;
+    final data = ByteData.sublistView(bytes);
+    int u32(int offset) => data.getUint32(offset, Endian.little);
+    int u16(int offset) => data.getUint16(offset, Endian.little);
+    bool matches(int start, String text) => List.generate(
+      4,
+      (i) => bytes[start + i] == text.codeUnitAt(i),
+    ).every((value) => value);
+    if (!matches(0, 'RIFF') ||
+        !matches(8, 'WAVE') ||
+        u32(4) + 8 != bytes.length) {
+      return false;
+    }
+    var format = false;
+    var sound = false;
+    for (var p = 12; p <= bytes.length - 8;) {
+      final length = u32(p + 4);
+      final next = p + 8 + length + (length & 1);
+      if (next > bytes.length) return false;
+      if (matches(p, 'fmt ')) {
+        if (format ||
+            length < 16 ||
+            u16(p + 8) != 1 ||
+            u16(p + 10) != 2 ||
+            u32(p + 12) != sampleRate ||
+            u16(p + 20) != 4 ||
+            u16(p + 22) != 16) {
+          return false;
+        }
+        format = true;
+      } else if (matches(p, 'data')) {
+        if (sound || !format || length != frames * 4) return false;
+        sound = true;
+      }
+      p = next;
+    }
+    return format && sound;
+  }
+}

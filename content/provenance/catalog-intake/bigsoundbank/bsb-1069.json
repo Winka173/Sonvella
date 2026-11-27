@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1069",
+  "title": "Quartz clock",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/quartz-clock-s1069.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1069.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "home",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1069.wav",
+  "sha256": "f387f35cb998279b0c8cdeee9d8f861037a8cda3f901e7cdc08692fdaec9e124",
+  "seconds": 28.951,
+  "channels": 1,
+  "sampleRate": 48000
+}

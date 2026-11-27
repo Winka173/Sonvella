@@ -1,0 +1,42 @@
+[
+  {
+    "id": "fs-191852",
+    "title": "Kaiju Lab Interior Ambience #1.wav",
+    "author": "Vortex4",
+    "sourceUrl": "https://freesound.org/people/Vortex4/sounds/191852/",
+    "mediaUrl": "https://cdn.freesound.org/previews/191/191852_303946-hq.mp3",
+    "license": "CC0-1.0",
+    "licenseEvidence": "content/provenance/catalog-intake/freesound/fs-191852.html",
+    "credit": "Vortex4",
+    "family": "immersive",
+    "subcategory": "cyberpunk",
+    "sourceKind": "published high-quality Freesound preview",
+    "reviewRole": "source evaluation (preview encoding)",
+    "sourceFile": "content/sources/catalog-intake/freesound/fs-191852.mp3",
+    "sha256": "b5c9f1dc7e3a58122ac9a631c4a7ba03c66f25e20fb2fedf0a4a32cec6658216",
+    "seconds": 61.428,
+    "channels": 2,
+    "sampleRate": 44100,
+    "publisherOriginalDurationSeconds": 61.4284
+  },
+  {
+    "id": "fs-429188",
+    "title": "Electrical server room",
+    "author": "OSFX",
+    "sourceUrl": "https://freesound.org/people/OSFX/sounds/429188/",
+    "mediaUrl": "https://cdn.freesound.org/previews/429/429188_7583126-hq.mp3",
+    "license": "CC0-1.0",
+    "licenseEvidence": "content/provenance/catalog-intake/freesound/fs-429188.html",
+    "credit": "MSFX (OSFX on Freesound)",
+    "family": "immersive",
+    "subcategory": "cyberpunk",
+    "sourceKind": "published high-quality Freesound preview",
+    "reviewRole": "source evaluation (preview encoding)",
+    "sourceFile": "content/sources/catalog-intake/freesound/fs-429188.mp3",
+    "sha256": "a8a5b44ad1bf8d240ef7580e157353394351a0d38e25f4d85813fa5147157f5a",
+    "seconds": 32.0,
+    "channels": 2,
+    "sampleRate": 44100,
+    "publisherOriginalDurationSeconds": 32.0
+  }
+]

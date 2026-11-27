@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0823",
+  "title": "Small Stream",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/small-stream-s0823.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0823.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "ocean-water",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0823.wav",
+  "sha256": "4d041c51e98443ddae8a9655f84cb06efc2772299bf062d6571ba12a73696cd0",
+  "seconds": 96.364,
+  "channels": 2,
+  "sampleRate": 48000
+}

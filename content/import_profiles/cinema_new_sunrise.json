@@ -1,0 +1,22 @@
+{
+  "id": "cinema_new_sunrise",
+  "title": "New Sunrise",
+  "author": "nene",
+  "category": "Music",
+  "subcategory": "Cinematic",
+  "sourceUrl": "https://opengameart.org/content/new-sunrise",
+  "mediaUrl": "https://opengameart.org/sites/default/files/New%20Sunrise.wav",
+  "sourceFile": "content/sources/benchmark-v2/cinema_new_sunrise.wav",
+  "originalSha256": "2cdeaf5b65784117e09d10cde1c5a8fb26716751413a35e3b609b928701226d4",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/new-sunrise.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published composition originally written for a film",
+  "acousticEnvironment": "Cinematic",
+  "sourcePerspective": "Published composition originally written for a film",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

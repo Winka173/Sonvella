@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2754",
+  "title": "Mountain stream #1",
+  "author": "Pierre SIBANARCO",
+  "sourceUrl": "https://bigsoundbank.com/mountain-stream-1-s2754.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2754.html",
+  "credit": "Pierre SIBANARCO",
+  "family": "natural",
+  "subcategory": "ocean-water",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2754.wav",
+  "sha256": "439aa87570e54e2d5e19e4f56a4da6c8fe57c1dac34066dbbc62c595b8d74224",
+  "seconds": 321.563,
+  "channels": 2,
+  "sampleRate": 48000
+}

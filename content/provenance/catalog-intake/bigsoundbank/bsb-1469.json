@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1469",
+  "title": "Campaign at night #3",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/campaign-at-night-3-s1469.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1469.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "city-night",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1469.wav",
+  "sha256": "67676df32cbe2db2ce2084c3055eb7529c9796b6e6bd87f847458db2bc10383a",
+  "seconds": 150.406,
+  "channels": 2,
+  "sampleRate": 48000
+}

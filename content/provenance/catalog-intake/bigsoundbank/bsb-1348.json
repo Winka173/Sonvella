@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1348",
+  "title": "Forest #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/forest-2-s1348.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1348.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "forest-jungle",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1348.wav",
+  "sha256": "e55dd48467b97afcb61e028ffd8efc43465c57a111bc2ebcb5d8b3372e209834",
+  "seconds": 411.577,
+  "channels": 2,
+  "sampleRate": 48000
+}

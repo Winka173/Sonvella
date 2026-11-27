@@ -1,0 +1,23 @@
+{
+  "androidApi": "36",
+  "provider": "bundletool local testing",
+  "checks": [
+    "Both on-demand packs matched catalog digests in Play asset pack storage",
+    "AudioFlinger advanced after offline force-stop, reopen and pack playback"
+  ],
+  "assetPacks": {
+    "terrace": {
+      "sha256": "3bfca95603a290619d1c6c1837e6e325b72439ce6ce1ccf0259b097338d8e86b",
+      "bytes": 10560044
+    },
+    "window": {
+      "sha256": "593b56db15ed40010633c46bdbfa517b28c4becf7135adb3b637b7e309fd0551",
+      "bytes": 1920044
+    }
+  },
+  "audioFrames": [
+    127296,
+    129472
+  ],
+  "removal": "Removed the dependent pack through PAD and retained its separate dependency"
+}

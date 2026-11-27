@@ -1,0 +1,22 @@
+{
+  "id": "lofi_chills",
+  "title": "Chills",
+  "author": "Holizna",
+  "category": "Music",
+  "subcategory": "Lo-fi",
+  "sourceUrl": "https://opengameart.org/content/chills",
+  "mediaUrl": "https://opengameart.org/sites/default/files/01_holiznacc0_-_chills.ogg",
+  "sourceFile": "content/sources/benchmark-v2/lofi_chills.ogg",
+  "originalSha256": "703501819bf90f1432d64ea7f0c20243fa899c4030b682a420923c112498494a",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/chills.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published chillhop recording",
+  "acousticEnvironment": "Lo-fi",
+  "sourcePerspective": "Published chillhop recording",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

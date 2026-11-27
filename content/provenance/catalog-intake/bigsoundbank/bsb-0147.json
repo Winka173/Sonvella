@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0147",
+  "title": "Whistling of the Wind #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/whistling-of-the-wind-1-s0147.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0147.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0147.wav",
+  "sha256": "b30aa107a7503cac3b294f422405ea7dfff9fc5352d3a0891bee1aa614a3636b",
+  "seconds": 105.001,
+  "channels": 1,
+  "sampleRate": 44100
+}

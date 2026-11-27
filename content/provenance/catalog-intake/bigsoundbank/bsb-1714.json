@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1714",
+  "title": "Wind from inside #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/wind-from-inside-1-s1714.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1714.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1714.wav",
+  "sha256": "d702f14bf95bcb1c3af15c9193d43712295e03208eabce9926e0d82f3e8b2172",
+  "seconds": 112.668,
+  "channels": 2,
+  "sampleRate": 48000
+}

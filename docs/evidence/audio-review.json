@@ -1,0 +1,57 @@
+{
+  "audioTarget": 600,
+  "registered": 3,
+  "processed": 3,
+  "rejected": 0,
+  "licensed": 0,
+  "releaseReady": 0,
+  "pairs": [
+    {
+      "assets": [
+        "rain_glass",
+        "mountain_air"
+      ],
+      "similarity": 0.70705,
+      "flag": false
+    },
+    {
+      "assets": [
+        "rain_glass",
+        "sidereal_hours"
+      ],
+      "similarity": 0.0,
+      "flag": false
+    },
+    {
+      "assets": [
+        "mountain_air",
+        "sidereal_hours"
+      ],
+      "similarity": 0.42941,
+      "flag": false
+    }
+  ],
+  "listeningQueue": [
+    {
+      "id": "rain_glass",
+      "sha256": "e6b90b593bcb97def185a0c958e580ca918ee2ed9f9e13d5dc6c772bb9587634",
+      "title": "Dome rain",
+      "qualityReview": "pending",
+      "licenseReview": "pending"
+    },
+    {
+      "id": "mountain_air",
+      "sha256": "d1d9266dc60911a5ec3dfb54751834ffedca053dcb02a699b67c9a50466443ac",
+      "title": "Mountain air",
+      "qualityReview": "pending",
+      "licenseReview": "pending"
+    },
+    {
+      "id": "sidereal_hours",
+      "sha256": "505de48f2e2675dc026beab7f3b196e194bd1a3d4b4c440a001ce9fad30fb8da",
+      "title": "Sidereal Hours",
+      "qualityReview": "pending",
+      "licenseReview": "pending"
+    }
+  ]
+}

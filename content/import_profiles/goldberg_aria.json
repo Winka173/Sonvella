@@ -1,0 +1,22 @@
+{
+  "id": "goldberg_aria",
+  "title": "Goldberg Variations · Aria",
+  "category": "Music",
+  "subcategory": "Solo classical piano",
+  "author": "J. S. Bach · Kimiko Ishizaka",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://archive.org/details/OpenGoldbergVariations",
+  "mediaUrl": "https://archive.org/download/OpenGoldbergVariations/Kimiko%20Ishizaka%20-%20J.S.%20Bach-%20-Open-%20Goldberg%20Variations%2C%20BWV%20988%20%28Piano%29%20-%2001%20Aria.flac",
+  "sourceFile": "content/acquired_music/goldberg_aria/aria.flac",
+  "originalSha256": "ea6b2443f39a017ca9ca7306287a02c0e6df078c711b0a5dbe33adcb2784d89f",
+  "licenseEvidence": "content/acquired_music/goldberg_aria/RIGHTS.md",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Kimiko Ishizaka at a Bösendorfer Imperial, Teldex Studio in Berlin",
+  "sourcePerspective": "Studio piano performance",
+  "acousticEnvironment": "Studio recital",
+  "distributionSampleRate": 48000,
+  "targetLufs": -25,
+  "peakCeilingDbtp": -9,
+  "mode": "whole-performance",
+  "acquired": "2026-11-26"
+}

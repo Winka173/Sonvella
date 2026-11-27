@@ -1,0 +1,14 @@
+{
+  "androidApi": "36",
+  "checks": [
+    "Downloaded WAV matched the signed SHA-256 in application-private storage",
+    "AudioFlinger advanced after force-stop, offline reopen and playback",
+    "The app could remove the downloaded object while offline"
+  ],
+  "audioSha256": "593b56db15ed40010633c46bdbfa517b28c4becf7135adb3b637b7e309fd0551",
+  "verifiedBytes": 1920044,
+  "audioFrames": [
+    91400,
+    93576
+  ]
+}

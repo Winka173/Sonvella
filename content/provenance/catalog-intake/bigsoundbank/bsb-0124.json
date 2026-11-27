@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0124",
+  "title": "Rain and Thunder #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rain-and-storm-s0124.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0124.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0124.wav",
+  "sha256": "d37affc216bd76b5f1964fbafacb19644ac057b00a099d96dff061ec2b5a2643",
+  "seconds": 42.771,
+  "channels": 2,
+  "sampleRate": 44100
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-2858",
+  "title": "Vinyl Scratch #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/vinyl-scratch-1-s2858.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-2858.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "scratching",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-2858.wav",
+  "sha256": "c7cb47b66bf9cbff9c856dea224b2ea6396d538521536d93dc0db733b2322820",
+  "seconds": 1.227,
+  "channels": 1,
+  "sampleRate": 48000
+}

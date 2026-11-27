@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0030",
+  "title": "Fireplace #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/fireplace-1-s0030.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0030.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "fireplace",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0030.wav",
+  "sha256": "6cf5849f19c9360e182abc33f2673dd9c46a108a47bfaf31bb4a62dfe4b5c171",
+  "seconds": 62.0,
+  "channels": 2,
+  "sampleRate": 44100
+}

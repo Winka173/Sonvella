@@ -1,0 +1,57 @@
+{
+  "audioTarget": 600,
+  "registered": 3,
+  "processed": 3,
+  "rejected": 0,
+  "licensed": 0,
+  "releaseReady": 0,
+  "pairs": [
+    {
+      "assets": [
+        "rain_glass",
+        "mountain_air"
+      ],
+      "similarity": 0.85965,
+      "flag": false
+    },
+    {
+      "assets": [
+        "rain_glass",
+        "goldberg_aria"
+      ],
+      "similarity": 0.48159,
+      "flag": false
+    },
+    {
+      "assets": [
+        "mountain_air",
+        "goldberg_aria"
+      ],
+      "similarity": 0.51516,
+      "flag": false
+    }
+  ],
+  "listeningQueue": [
+    {
+      "id": "rain_glass",
+      "sha256": "6b6493a1e921a2494a84eb529fff212f565ff8c9fd60243940bf5ec214cb0b4c",
+      "title": "Rainfall",
+      "qualityReview": "pending",
+      "licenseReview": "pending"
+    },
+    {
+      "id": "mountain_air",
+      "sha256": "6ee807c3e82890ce5d7680fffce409185c929ff38c58c9fb825c5cf1e655cd47",
+      "title": "Field wind",
+      "qualityReview": "pending",
+      "licenseReview": "pending"
+    },
+    {
+      "id": "goldberg_aria",
+      "sha256": "a9f6876aab6d3a09e3b30a9996f1242d82c34ded35192bd9bfbf5e2d64b9dd53",
+      "title": "Goldberg Variations \u00b7 Aria",
+      "qualityReview": "pending",
+      "licenseReview": "pending"
+    }
+  ]
+}

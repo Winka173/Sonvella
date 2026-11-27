@@ -1,0 +1,25 @@
+[
+  {
+    "id": "bsb-3219",
+    "title": "Mountain stream #6",
+    "author": "Joseph SARDIN & Axeline T.",
+    "sourceUrl": "https://bigsoundbank.com/mountain-stream-6-s3219.html",
+    "mediaUrl": "https://bigsoundbank.com/download.php",
+    "license": "CC0-1.0",
+    "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3219.html",
+    "credit": "Joseph SARDIN & Axeline T.",
+    "family": "noise-frequency",
+    "subcategory": "green-style",
+    "sourceKind": "published existing audio",
+    "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3219.wav",
+    "sha256": "cd3795b81f91a18196ae14e6060a8ee95097119988f5e247d9c26e2647c9605b",
+    "seconds": 107.172,
+    "channels": 2,
+    "sampleRate": 48000,
+    "measuredPowerSlopeDbPerOctave": -2.38,
+    "measuredMidBandVsLowDb": 14.95,
+    "measuredMidBandVsHighDb": 8.61,
+    "measuredRmsP90MinusP10Db": 0.7,
+    "reviewRole": "full publisher download"
+  }
+]

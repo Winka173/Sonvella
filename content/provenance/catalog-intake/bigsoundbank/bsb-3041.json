@@ -1,0 +1,18 @@
+{
+  "id": "bsb-3041",
+  "title": "Metro: Stopping and starting #2",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/metro-stopping-and-starting-2-s3041.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-3041.html",
+  "credit": "Joseph SARDIN",
+  "family": "cozy",
+  "subcategory": "transportation",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-3041.wav",
+  "sha256": "6d7f3c2cd076e7cd69604b6e288a275b939c72006f05bc89f9f73dbbc553ffea",
+  "seconds": 69.264,
+  "channels": 2,
+  "sampleRate": 48000
+}

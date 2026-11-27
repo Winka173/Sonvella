@@ -1,0 +1,22 @@
+{
+  "id": "piano_regret",
+  "title": "Regret - Short Emotional Piano",
+  "author": "Wolfgang_",
+  "category": "Music",
+  "subcategory": "Piano",
+  "sourceUrl": "https://opengameart.org/content/regret-short-emotional-piano",
+  "mediaUrl": "https://opengameart.org/sites/default/files/piano_nostalgia.wav",
+  "sourceFile": "content/sources/benchmark-v2/piano_regret.wav",
+  "originalSha256": "8333e323023758c82b2eb92893a23432757fe3af1c30afcae4d21658404cb51a",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/regret-short-emotional-piano.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published piano composition",
+  "acousticEnvironment": "Piano",
+  "sourcePerspective": "Published piano composition",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

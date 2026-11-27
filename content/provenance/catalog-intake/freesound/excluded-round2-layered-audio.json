@@ -1,0 +1,36 @@
+{
+  "id": "fs-251624",
+  "title": "Dark-City_futuristic_ambient(near-machinery-vents)_by_OnlyTheGhosts.ogg",
+  "author": "OnlyTheGhosts",
+  "sourceUrl": "https://freesound.org/people/OnlyTheGhosts/sounds/251624/",
+  "mediaUrl": "https://cdn.freesound.org/previews/251/251624_3971441-hq.mp3",
+  "license": "CC-BY-4.0",
+  "licenseEvidence": "content/provenance/catalog-intake/freesound/fs-251624.html",
+  "credit": "OnlyTheGhosts",
+  "family": "immersive",
+  "subcategory": "cyberpunk",
+  "sourceKind": "published high-quality Freesound preview",
+  "reviewRole": "source evaluation (preview encoding)",
+  "sourceFile": "content/sources/catalog-intake/freesound/fs-251624.mp3",
+  "sha256": "a0cfee11c1238ad02c71fd7a632763e0b7f40d95ce0883515e73da2eccaa96bd",
+  "seconds": 1943.259,
+  "channels": 2,
+  "sampleRate": 48000,
+  "publisherOriginalDurationSeconds": 1943.26,
+  "quarantinedFile": "content/quarantine/gap-intake/fs-251624.mp3",
+  "reason": "The author identifies five underlying recordings. The original grant for Freesound #203724 and the exact source for Anton’s wind1.wav were unavailable.",
+  "verifiedUnderlyingProofs": [
+    {
+      "id": 130519,
+      "snapshot": "content/provenance/catalog-intake/freesound/fs-130519.html"
+    },
+    {
+      "id": 130520,
+      "snapshot": "content/provenance/catalog-intake/freesound/fs-130520.html"
+    },
+    {
+      "id": 135162,
+      "snapshot": "content/provenance/catalog-intake/freesound/fs-135162.html"
+    }
+  ]
+}

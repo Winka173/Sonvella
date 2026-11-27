@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0095",
+  "title": "Door Knock",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/door-knock-s0095.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0095.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "tapping",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0095.wav",
+  "sha256": "9564e16c82ca724996b144a933bcc22ca5f1f99f9e5bf8f92249ea3949be13e5",
+  "seconds": 10.063,
+  "channels": 1,
+  "sampleRate": 48000
+}

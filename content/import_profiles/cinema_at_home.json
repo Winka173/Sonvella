@@ -1,0 +1,22 @@
+{
+  "id": "cinema_at_home",
+  "title": "At Home - Orchestral",
+  "author": "Wolfgang_",
+  "category": "Music",
+  "subcategory": "Cinematic",
+  "sourceUrl": "https://opengameart.org/content/at-home-orchestral",
+  "mediaUrl": "https://opengameart.org/sites/default/files/cinematic-calm.wav",
+  "sourceFile": "content/sources/benchmark-v2/cinema_at_home.wav",
+  "originalSha256": "2977b4e410edc2d21269406b0d464f3602c4678fbd81d81d6b8b36e30963360f",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/benchmark-v2/at-home-orchestral.html",
+  "licenseText": "content/provenance/field-recordings/CC0-1.0.txt",
+  "recordingMethod": "Published calm orchestral soundtrack",
+  "acousticEnvironment": "Cinematic",
+  "sourcePerspective": "Published calm orchestral soundtrack",
+  "acquired": "2026-11-27",
+  "mode": "whole-performance",
+  "distributionSampleRate": 48000,
+  "targetLufs": -23,
+  "peakCeilingDbtp": -3
+}

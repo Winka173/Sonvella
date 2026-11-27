@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1051",
+  "title": "Wind and tree squeaks",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/wind-and-tree-squeaks-s1051.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1051.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "wind-weather",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1051.wav",
+  "sha256": "f9f9290c47c22ff1d18a7aa9330f3ba7b65a17cc376761e53e3929b56ba38e53",
+  "seconds": 152.684,
+  "channels": 1,
+  "sampleRate": 48000
+}

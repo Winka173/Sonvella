@@ -1,0 +1,18 @@
+{
+  "id": "bsb-1961",
+  "title": "Brush",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/brush-s1961.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1961.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "brushing",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1961.wav",
+  "sha256": "0ed59df35ecd431cbf59be2388999fc3bb6823a71142ef220db68bf288851ffb",
+  "seconds": 13.464,
+  "channels": 1,
+  "sampleRate": 48000
+}

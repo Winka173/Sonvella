@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0464",
+  "title": "Rain stick",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/rain-stick-s0464.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0464.html",
+  "credit": "Joseph SARDIN",
+  "family": "natural",
+  "subcategory": "rain",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0464.wav",
+  "sha256": "d5eae7b30898e2bb3839a949cc4bcfc88f73b0546f5bbe66c191730ebdcb8d38",
+  "seconds": 111.884,
+  "channels": 1,
+  "sampleRate": 48000
+}

@@ -1,0 +1,18 @@
+{
+  "id": "bsb-0493",
+  "title": "Pages that turn #1",
+  "author": "Joseph SARDIN",
+  "sourceUrl": "https://bigsoundbank.com/pages-that-turn-s0493.html",
+  "mediaUrl": "https://bigsoundbank.com/download.php",
+  "license": "CC0-1.0",
+  "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0493.html",
+  "credit": "Joseph SARDIN",
+  "family": "asmr",
+  "subcategory": "paper-books",
+  "sourceKind": "published existing audio",
+  "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0493.wav",
+  "sha256": "c5d2fd808e9f356f4c75bdba26e946b66f2e298009b919a1f3985850862b67a4",
+  "seconds": 12.72,
+  "channels": 1,
+  "sampleRate": 48000
+}
