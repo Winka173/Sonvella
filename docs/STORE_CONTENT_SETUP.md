@@ -1,5 +1,7 @@
 # Store asset delivery setup
 
+What is already configured in Play Console and App Store Connect: [store console state](STORE_CONSOLE_STATE.md).
+
 Verified against official sources on 27 November 2026. Current project artifacts are local test inputs. Store access, release signing, publisher approvals and native store validation remain owner-controlled.
 
 ## Google Play Asset Delivery
