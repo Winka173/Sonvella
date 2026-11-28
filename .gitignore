@@ -47,10 +47,8 @@ app.*.map.json
 /macos/StoreHosted/
 
 # Local media and production evidence
-/assets/art/
 /assets/audio/
 /content/acquired_music/
-/content/artwork_sources/
 /content/distribution/
 /content/midi/
 /content/production_masters/

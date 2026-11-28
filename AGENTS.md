@@ -16,7 +16,7 @@ Apply [the token-efficient development protocol](TOKEN_OPTIMIZATION.md) in every
 - Count meaningful originals with quality and rights approvals. Maintain separate candidate, reviewed and released counts. Preserve the 600-asset, 400-soundscape, 100-music-within-600, 50-world, 40-journey, 15-mode and 30-theme targets.
 - Use real audio and real interactions. Never substitute randomized notes for arranged music, panning for measured binaural rendering, timer ticks for elapsed time, or playback duration for sleep measurement.
 - Keep composition, production masters and evidence outside the app bundle. Register shipped binaries, artwork and fonts. A production build must pass the asset gate and credits checks. Never bypass a gate to produce a store artifact.
-- Keep media and local credentials outside Git. Track code, platform build inputs, structured metadata and documentation. Verify the staged file types and hash-preserved specifications before pushing.
+- Keep audio media and local credentials outside Git. Images (app artwork in `assets/art/`, their PNG masters in `content/artwork_sources/`, icons, splash and store graphics) and the UI fonts are tracked in Git, as in the Handy apps (owner decision, 28 November 2026); register each in the asset registry. Track code, platform build inputs, structured metadata and documentation. Verify the staged file types and hash-preserved specifications before pushing.
 - Do not incur paid costs, publish, register accounts, sign legal declarations, upload private material or accept store agreements on the owner's behalf. Work locally on independent milestones when those gates require an owner.
 
 ## Working agreement
