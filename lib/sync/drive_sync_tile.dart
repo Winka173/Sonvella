@@ -31,7 +31,10 @@ class DriveSyncTile extends StatelessWidget {
       final last = controller.lastSync;
       final status = switch (phase) {
         DriveSyncPhase.unsupported => tr(context, 'syncUnsupported'),
-        DriveSyncPhase.off => tr(context, 'syncOff'),
+        DriveSyncPhase.off => tr(
+          context,
+          controller.error == null ? 'syncOff' : 'syncConnectFailed',
+        ),
         DriveSyncPhase.working => tr(context, 'syncWorking'),
         DriveSyncPhase.ready =>
           last == null

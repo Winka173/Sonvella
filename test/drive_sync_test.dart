@@ -58,8 +58,13 @@ class FakeAuth implements DriveAuth {
   @override
   final bool supported;
   bool revoked = false;
+  Object? refusal;
   @override
-  Future<String?> authorize() async => null;
+  Future<String?> authorize() async {
+    if (refusal case final error?) throw error;
+    return null;
+  }
+
   @override
   Future<void> forget(String token) async {}
   @override
@@ -117,6 +122,23 @@ void main() {
     await c.syncNow();
     expect(folder.writes, 0);
   });
+
+  test(
+    'a refused connection is said; closing the Google sheet is not',
+    () async {
+      auth.refusal = Exception('UNREGISTERED_ON_API_CONSOLE');
+      final c = make();
+      await c.connect();
+      expect(c.phase, DriveSyncPhase.off);
+      expect(c.error, contains('UNREGISTERED_ON_API_CONSOLE'));
+      expect(folder.writes, 0);
+
+      auth.refusal = const DriveException(DriveFailure.canceled);
+      await c.connect();
+      expect(c.phase, DriveSyncPhase.off);
+      expect(c.error, isNull);
+    },
+  );
 
   test('connecting uploads this device and remembers the sync', () async {
     prefs.values[mixes] = 'm1';

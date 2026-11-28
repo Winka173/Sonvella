@@ -114,8 +114,14 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
     try {
       account = await _auth.authorize();
     } catch (e) {
+      // Closing Google's sheet is a choice, not a failure; anything else
+      // (for example an OAuth client that does not match the app's
+      // signature) is said in Settings instead of silently staying off.
+      debugPrint('Drive connect failed: $e');
       phase = DriveSyncPhase.off;
-      error = '$e';
+      error = e is DriveException && e.failure == DriveFailure.canceled
+          ? null
+          : '$e';
       notifyListeners();
       return;
     }

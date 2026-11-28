@@ -17,7 +17,7 @@ Project `sonvella-studio` (Sonvella), Drive API enabled, Google Auth Platform: E
 
 | Client | ID (`.apps.googleusercontent.com`) |
 |---|---|
-| Android, Play app signing SHA-1 `95:4A:99:FE:4B:25:DC:07:08:C7:60:E2:76:83:F3:2A:44:BE:C4:C3` | `1001691126019-aj9gu3sr3d9ip7gbu40ekll3vpukqr9s` |
+| Android, Play app signing, registered with `95:4A:99:FE:4B:25:DC:07:08:C7:60:E2:76:83:F3:2A:44:BE:C4:C3`, which is the first 20 bytes of the certificate's SHA-256, not its SHA-1. Google refuses the Play build (`UNREGISTERED_ON_API_CONSOLE`, device test 2026-11-28). Owner: set this client's SHA-1 to `7F:D7:B4:6E:0F:A0:35:2E:B5:1E:23:C4:11:D2:91:F7:12:D7:E6:AD` (the Play signing certificate's SHA-1, SHA-256 `95:4A:99:FE:…:7D:32`). | `1001691126019-aj9gu3sr3d9ip7gbu40ekll3vpukqr9s` |
 | Android, upload key SHA-1 `05:AF:B7:8D:9B:E7:87:DE:5C:F5:25:33:EC:0F:57:96:74:28:4D:CE` | `1001691126019-l1rhf1nhe6tmlabt6g487lbr42gqjmgp` |
 | iOS and macOS, bundle `studio.sonvella.sonvella` | `1001691126019-ico8erq10mfb5i1jjqre1i08va1md7of` |
 

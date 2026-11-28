@@ -6,7 +6,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 
 /// Why a Drive sync could not finish, in terms Settings can explain.
-enum DriveFailure { offline, authNeeded, quota, other }
+enum DriveFailure { offline, authNeeded, quota, canceled, other }
 
 class DriveException implements Exception {
   const DriveException(this.failure, [this.detail = '']);
@@ -78,7 +78,14 @@ class GoogleDriveAuth implements DriveAuth {
   @override
   Future<String?> authorize() async {
     await _init();
-    await GoogleSignIn.instance.authorizationClient.authorizeScopes([scope]);
+    try {
+      await GoogleSignIn.instance.authorizationClient.authorizeScopes([scope]);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        throw const DriveException(DriveFailure.canceled);
+      }
+      rethrow;
+    }
     return null;
   }
 

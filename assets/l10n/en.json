@@ -190,6 +190,7 @@
   "syncWhat": "Keeps your mixes, rituals and settings in a hidden folder in your own Drive. Audio packs are never uploaded.",
   "syncUnsupported": "Not available on this device.",
   "syncOff": "Off. Everything stays on this device.",
+  "syncConnectFailed": "Couldn’t connect to Google Drive. Try again later; everything stays on this device.",
   "syncWorking": "Syncing…",
   "syncReady": "Up to date.",
   "syncLast": "Last synced {time}.",
