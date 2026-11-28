@@ -32,3 +32,12 @@ Recorded 27 November 2026 by the owner's setup session (Play Console, App Store 
 ## Owner decisions
 
 - 27 November 2026: one monthly subscription at about US$4.99 (replaces the US$2.99 / US$19.99 targets in the product specification). Use `sonvella_premium_monthly` as `productId` and `monthly` as the Play `basePlanId` in the store plan.
+
+## 28 November 2026
+
+- Play closed test "Sonvella Closed Test": release 0.1.2 (version code 3), completed. Night-sky UI, Codex artwork, real starter audio (8 files, hashes match `assets/registry/audio.json`), R8 keep rule for WorkManager (0.1.1 could crash at launch).
+- Play listing vi and en-US: icon 512 and feature graphic from `store/`, five phone screenshots (1080x2160) of 0.1.2 on the emulator.
+- Play subscription `sonvella_premium_monthly`, base plan `monthly`: active, 174 regions, US$4.99, VN 129,000 ₫, 7-day grace.
+- Play Data safety: other user-generated content, collected, optional, App Functionality, encrypted in transit, deletion URL; sent for review.
+- App Store App Privacy: Other User Content, not linked, no tracking, App Functionality; published.
+- Google Cloud `sonvella-studio`: OAuth app in production, `drive.appdata` only (see `docs/DRIVE_SYNC.md`).
