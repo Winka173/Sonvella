@@ -64,7 +64,7 @@ class WorldAudio implements DownloadedAudioBackend {
         _sources.add(
           download == null
               ? await _engine.loadAsset('assets/audio/${_rain.asset}.wav')
-              : await _engine.loadMem('${download.hash}.wav', download.bytes),
+              : await _loadDownload(download),
         );
         for (final name in layerFiles.skip(1)) {
           _sources.add(await _engine.loadAsset('assets/audio/$name.wav'));
@@ -159,8 +159,20 @@ class WorldAudio implements DownloadedAudioBackend {
       _downloaded = track;
       return;
     }
-    final source = await _engine.loadMem('${track.hash}.wav', track.bytes);
+    final source = await _loadDownload(track);
     await _replaceRain(source, download: track);
+  }
+
+  /// A pack file streams from disk; in-memory FLAC also streams (compressed),
+  /// so a long bed never expands into hundreds of megabytes of PCM.
+  Future<AudioSource> _loadDownload(DownloadedTrack track) {
+    final path = track.path;
+    if (path != null) return _engine.loadFile(path, mode: LoadMode.disk);
+    return _engine.loadMem(
+      '${track.hash}.${track.extension}',
+      track.bytes!,
+      mode: track.extension == 'flac' ? LoadMode.disk : LoadMode.memory,
+    );
   }
 
   Future<void> _replaceRain(

@@ -203,5 +203,18 @@
   "strandRain": "Mưa",
   "strandAir": "Gió",
   "strandScore": "Piano",
-  "contentSubscriptionPrice": "{price} mỗi tháng. Tự động gia hạn hằng tháng cho đến khi bạn huỷ."
+  "contentSubscriptionPrice": "{price} mỗi tháng. Tự động gia hạn hằng tháng cho đến khi bạn huỷ.",
+  "contentFree": "Miễn phí",
+  "contentPremium": "Premium",
+  "contentFamilyNatural": "Thiên nhiên",
+  "contentFamilyCozy": "Không gian ấm cúng",
+  "contentFamilyImmersive": "Thế giới kỳ ảo và viễn tưởng",
+  "contentFamilyNoise": "Tiếng ồn và tần số",
+  "contentFamilyAsmr": "ASMR và chất liệu âm thanh",
+  "contentFamilyMusic": "Âm nhạc",
+  "contentFamilyOther": "Bộ sưu tập khác",
+  "contentMatchingRecordings": "Bản thu có thể tải về",
+  "contentInCollection": "Trong {pack}",
+  "contentLibrarySummary": "{packs} bộ sưu tập · {tracks} bản thu · {size}",
+  "contentPremiumNeedsSubscription": "Bộ sưu tập Premium cần gói Sonvella Premium. Bộ sưu tập miễn phí tải về không cần gói."
 }

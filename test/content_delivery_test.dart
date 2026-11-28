@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/content/catalog.dart';
 import 'package:sonvella/content/delivery.dart';
@@ -73,6 +74,7 @@ class FakeStore implements ContentDeliveryProvider {
   Uint8List? data;
   bool premium = false;
   bool usedNetwork = false;
+  String? filePath;
 
   @override
   bool get canCancel => false;
@@ -102,6 +104,8 @@ class FakeStore implements ContentDeliveryProvider {
   Future<void> remove(String id) async => installed.remove(id);
   @override
   Future<Uint8List?> read(String pack, String path, int maxBytes) async => data;
+  @override
+  Future<String?> path(String pack, String path, int bytes) async => filePath;
   @override
   Future<bool> entitled(String productId) async => premium;
 }
@@ -185,7 +189,7 @@ void main() {
       expect(await delivery.local(rain), isNull);
       store.installed.add('rain_terrace');
       store.data = File('assets/audio/rain_window.wav').readAsBytesSync();
-      expect((await delivery.local(rain))?.length, store.data!.length);
+      expect((await delivery.local(rain))?.bytes?.length, store.data!.length);
       expect(store.usedNetwork, false);
       store.data![100] ^= 1;
       expect(await delivery.local(rain), isNull);
@@ -213,4 +217,86 @@ void main() {
       expect(store.requested, ['rain_terrace', 'rain_window']);
     },
   );
+
+  /// A FLAC stream head: magic, STREAMINFO for stereo 16-bit audio, padding.
+  Uint8List flacBytes(int frames, int size) {
+    final bytes = Uint8List(size);
+    bytes.setAll(0, 'fLaC'.codeUnits);
+    bytes.setAll(4, [0x80, 0, 0, 34]);
+    final info = ByteData.sublistView(bytes, 18, 26);
+    info.setUint32(0, (48000 << 12) | (1 << 9) | (15 << 4) | (frames >> 32));
+    info.setUint32(4, frames & 0xffffffff);
+    for (var i = 42; i < size; i++) {
+      bytes[i] = i % 251;
+    }
+    return bytes;
+  }
+
+  test('long FLAC beds stream from the verified pack file', () async {
+    const frames = 48000 * 60 * 20;
+    final data = flacBytes(frames, 4096);
+    final raw = catalog();
+    raw['packs'][0]['titles'] = {'en': 'Window rain', 'vi': 'Mưa bên cửa sổ'};
+    raw['packs'][0]['family'] = 'natural';
+    raw['packs'][0]['bytes'] = data.length;
+    raw['assets'][0]
+      ..['codec'] = 'flac'
+      ..['mime'] = 'audio/flac'
+      ..['bytes'] = data.length
+      ..['frames'] = frames
+      ..['role'] = 'loop'
+      ..['sha256'] = sha256.convert(data).toString();
+    final parsed = ContentCatalog.parse(encode(raw), 'android', true);
+    final pack = parsed.packs['window']!;
+    expect(pack.titleIn('vi'), 'Mưa bên cửa sổ');
+    expect(pack.titleIn('fr'), 'Window rain');
+    expect(pack.family, 'natural');
+    expect(pack.premium, isFalse);
+    final rain = parsed.assets.first;
+    expect(rain.flac, isTrue);
+    expect(rain.path, endsWith('.flac'));
+    expect(rain.duration, const Duration(minutes: 20));
+    expect(rain.readableFlacHeader(data), isTrue);
+    expect(rain.readable(data), isTrue);
+
+    final folder = Directory.systemTemp.createTempSync('sonvella_flac');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final file = File('${folder.path}/${rain.hash}.flac')
+      ..writeAsBytesSync(data);
+    final store = FakeStore()
+      ..installed.addAll({'rain_window', 'rain_terrace'})
+      ..filePath = file.path;
+    final local = await ContentDelivery(parsed, store).local(rain);
+    expect(local?.path, file.path);
+    expect(local?.bytes, isNull);
+
+    data[100] ^= 1;
+    file.writeAsBytesSync(data);
+    expect(await ContentDelivery(parsed, store).local(rain), isNull);
+    data[100] ^= 1;
+    data[21] ^= 0x10; // a different bit depth in STREAMINFO
+    file.writeAsBytesSync(data);
+    expect(rain.readableFlacHeader(data), isFalse);
+    expect(await ContentDelivery(parsed, store).local(rain), isNull);
+  });
+
+  test('a FLAC row may exceed the in-memory WAV bound, a WAV row may not', () {
+    final raw = catalog();
+    raw['packs'][0]['bytes'] = 64 * 1024 * 1024;
+    raw['assets'][0]
+      ..['codec'] = 'flac'
+      ..['mime'] = 'audio/flac'
+      ..['bytes'] = 64 * 1024 * 1024;
+    expect(
+      ContentCatalog.parse(encode(raw), 'android', true).assets.first.bytes,
+      64 * 1024 * 1024,
+    );
+    raw['assets'][0]
+      ..['codec'] = 'pcm_s16le'
+      ..['mime'] = 'audio/wav';
+    expect(
+      () => ContentCatalog.parse(encode(raw), 'android', true),
+      throwsFormatException,
+    );
+  });
 }

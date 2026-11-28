@@ -4,6 +4,7 @@ Current checkpoints are store-hosted delivery under [Master V3](../SONVELLA_MAST
 
 ## Working files and evidence
 
+- Store library 0.2.0 (28 November 2026, branch `content-all`): the whole source archive as 50 on-demand Play packs (983 FLAC recordings, 5.34 GB; 100 free, the rest behind `sonvella_premium_monthly`). Regenerate with `tools/audio/distribute.py`, `plan_release.py` and `content_release.py --plan content/release-plan.json --play-key <file>`. Open: Play-hosted install and subscription test, pack covers (`docs/PACK_ART_BRIEF.md`), Apple file-path bridge (K11), art registry rows (K12).
 - Scene pictures and effects (28 November 2026, merged from `scenes`): one picture slot per rain recording, wind, ritual and journey stage with a fallback to the two paintings (`lib/scene/art.dart`, planned rows in `assets/registry/scene_art.json`, brief `docs/ART_BRIEF.md` §F for Codex); crossfade and Ken Burns, a live layer per recording, and a moon that wanes with the sleep timer (`docs/UX_REDESIGN.md` §9). Shots: `SHOTS_DIR=build/scenes-shots flutter test test/scenes_test.dart`. Unit and widget tested only; device frame profiling is still open.
 - Branch `night-sky` (not merged): the night-sky stage and three mixer variants for the owner to compare in `build/night-sky-shots/index.html` (render with `SHOTS_DIR=build/night-sky-shots flutter test test/night_sky_test.dart`). Run a variant with `--dart-define=SONVELLA_MIXER=scene|dials|lines`. After the choice, keep one, remove `mixerVariant` and merge.
 

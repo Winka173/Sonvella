@@ -10,10 +10,101 @@ import '../session.dart';
 import 'catalog.dart';
 import 'delivery.dart';
 
+const _families = [
+  'natural',
+  'cozy',
+  'immersive',
+  'noise-frequency',
+  'asmr',
+  'music',
+];
+
+/// The library family's label; unknown or missing families share one group.
+String familyLabel(BuildContext context, String? family) =>
+    tr(context, switch (family) {
+      'natural' => 'contentFamilyNatural',
+      'cozy' => 'contentFamilyCozy',
+      'immersive' => 'contentFamilyImmersive',
+      'noise-frequency' => 'contentFamilyNoise',
+      'asmr' => 'contentFamilyAsmr',
+      'music' => 'contentFamilyMusic',
+      _ => 'contentFamilyOther',
+    });
+
+/// Packs in library order: by family, free before premium, then by title.
+List<ContentPack> orderedPacks(ContentCatalog catalog, String language) {
+  int family(ContentPack pack) {
+    final index = _families.indexOf(pack.family ?? '');
+    return index < 0 ? _families.length : index;
+  }
+
+  return catalog.packs.values.toList()..sort(
+    (a, b) => family(a) != family(b)
+        ? family(a) - family(b)
+        : a.premium != b.premium
+        ? (a.premium ? 1 : 0) - (b.premium ? 1 : 0)
+        : a.titleIn(language).compareTo(b.titleIn(language)),
+  );
+}
+
+String languageOf(BuildContext context) =>
+    Localizations.localeOf(context).languageCode;
+
+String formatBytes(int bytes) => bytes >= 1000000000
+    ? '${(bytes / 1000000000).toStringAsFixed(2)} GB'
+    : '${(bytes / 1000000).toStringAsFixed(1)} MB';
+
+String formatDuration(Duration value) {
+  final minutes = value.inMinutes;
+  final seconds = (value.inSeconds % 60).toString().padLeft(2, '0');
+  return minutes >= 60
+      ? '${minutes ~/ 60}:${(minutes % 60).toString().padLeft(2, '0')}:$seconds'
+      : '$minutes:$seconds';
+}
+
+/// Free or Premium, said in words and colour so it never relies on hue alone.
+class PackBadge extends StatelessWidget {
+  const PackBadge(this.pack, {super.key});
+  final ContentPack pack;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = pack.premium ? amber : mint;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: color.withValues(alpha: .7)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (pack.premium) ...[
+            Icon(Icons.workspace_premium_outlined, size: 13, color: color),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            tr(context, pack.premium ? 'contentPremium' : 'contentFree'),
+            style: TextStyle(fontSize: 12, color: color, height: 1.3),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class ContentDownloadsPage extends StatefulWidget {
-  const ContentDownloadsPage(this.delivery, this.session, {super.key});
+  const ContentDownloadsPage(
+    this.delivery,
+    this.session, {
+    super.key,
+    this.focus,
+  });
   final ContentDelivery delivery;
   final ListeningSession session;
+
+  /// A pack opened from the Library: shown first with its recordings open.
+  final String? focus;
 
   @override
   State<ContentDownloadsPage> createState() => _ContentDownloadsPageState();
@@ -42,6 +133,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
   @override
   void initState() {
     super.initState();
+    final focus = widget.focus;
+    if (focus != null) _expanded.add(focus);
     WidgetsBinding.instance.addObserver(this);
     unawaited(_refresh());
     _poll = Timer.periodic(
@@ -96,7 +189,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     }
   }
 
-  String _size(int bytes) => '${(bytes / 1000000).toStringAsFixed(1)} MB';
+  String _size(int bytes) => formatBytes(bytes);
 
   Future<void> _download(ContentPack pack) => _run(() async {
     if (!await _delivery.allowed(pack)) throw const ContentLocked();
@@ -122,9 +215,9 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(pack.title),
+        title: Text(pack.titleIn(languageOf(context))),
         content: Text(
-          '${missing.map((item) => item.title).join(', ')}\n\n'
+          '${missing.map((item) => item.titleIn(languageOf(context))).join(', ')}\n\n'
           '${tr(context, 'contentInstalledSize')} ${_size(installed)}'
           '${transfer > 0 ? "\n${tr(context, 'contentTransferSize')} ${_size(transfer)}" : ""}'
           '${available != null ? "\n${tr(context, 'contentDiskFree')} ${_size(available)}" : ""}',
@@ -159,7 +252,9 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
             asset.hash,
             asset.title,
             asset.author,
-            data,
+            data.bytes,
+            path: data.path,
+            extension: asset.extension,
             art: asset.artIn(_catalog),
             canPlay: pack.productId == null
                 ? null
@@ -298,7 +393,24 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
         _tracks.putIfAbsent(track.pack, () => []).add(track);
       }
     }
-    final packs = _catalog.packs.values.toList();
+    final language = languageOf(context);
+    final packs = orderedPacks(_catalog, language);
+    final focus = _catalog.packs[widget.focus];
+    if (focus != null) {
+      packs
+        ..remove(focus)
+        ..insert(0, focus);
+    }
+    // Family headers between packs; the focused pack leads without one.
+    final entries = <Object>[];
+    String? group = '';
+    for (final (index, pack) in packs.indexed) {
+      if (!(index == 0 && focus != null) && pack.family != group) {
+        group = pack.family;
+        entries.add(familyLabel(context, group));
+      }
+      entries.add(pack);
+    }
     final provider = _provider;
     final store = provider is StoreContentProvider ? provider : null;
     final paid = store != null && packs.any((pack) => pack.productId != null);
@@ -319,10 +431,28 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
               listenable: widget.session,
               builder: (context, _) => ListView.builder(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                itemCount: packs.length + 1,
+                itemCount: entries.length + 1,
                 itemBuilder: (context, index) {
                   if (index > 0) {
-                    final pack = packs[index - 1];
+                    final entry = entries[index - 1];
+                    if (entry is String) {
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 28, bottom: 2),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            entry,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              letterSpacing: .4,
+                              color: soft,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      );
+                    }
+                    final pack = entry as ContentPack;
                     return Padding(
                       padding: const EdgeInsets.only(top: 12),
                       child: _card(context, pack, _tracks[pack.id] ?? const []),
@@ -335,6 +465,13 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                         tr(context, 'contentIntro'),
                         style: const TextStyle(color: soft, fontSize: 15),
                       ),
+                      if (paid) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          tr(context, 'contentPremiumNeedsSubscription'),
+                          style: const TextStyle(color: soft, fontSize: 13),
+                        ),
+                      ],
                       AnimatedSize(
                         duration: timed(context, settle),
                         curve: ease,
@@ -485,13 +622,15 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      pack.title,
+                      pack.titleIn(languageOf(context)),
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 6),
+                    PackBadge(pack),
+                    const SizedBox(height: 6),
                     Text(
                       '${tr(context, tracks.length == 1 ? 'contentOneRecording' : 'contentRecordings').replaceAll('{count}', tracks.length.toString())} · ${_size(pack.bytes)}',
                       style: const TextStyle(
@@ -696,7 +835,7 @@ class _TrackRow extends StatelessWidget {
                 style: TextStyle(fontSize: 15, color: playing ? mint : paper),
               ),
               Text(
-                '${track.credit} · ${track.license}',
+                '${formatDuration(track.duration)} · ${track.credit} · ${track.license}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(fontSize: 12.5, color: soft),

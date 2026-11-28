@@ -126,7 +126,7 @@ private final class AppleManagedContent {
         let args = try arguments(call)
         let id = try packId(args["pack"])
         guard let path = args["path"] as? String,
-          path.range(of: #"^sonvella/audio/[a-f0-9]{64}[.]wav$"#, options: .regularExpression) != nil,
+          path.range(of: #"^sonvella/audio/[a-f0-9]{64}[.](wav|flac)$"#, options: .regularExpression) != nil,
           let size = args["maxBytes"] as? Int, (44...32 * 1024 * 1024).contains(size)
         else { throw BridgeError.invalidInput }
         let manager = self.manager

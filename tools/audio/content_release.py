@@ -15,6 +15,10 @@ from validate import ROOT, validate_entry
 ID = re.compile(r"[a-z][a-z0-9_]{0,49}")
 HASH = re.compile(r"[a-f0-9]{64}")
 MAX_AUDIO = 32 * 1024 * 1024
+# Long beds and music ship as lossless stereo 16-bit FLAC, streamed from disk by SoLoud.
+MAX_FLAC = 512 * 1024 * 1024
+CODECS = {"pcm_s16le": (".wav", "audio/wav", MAX_AUDIO), "flac": (".flac", "audio/flac", MAX_FLAC)}
+ROLES = {"loop", "event", "track"}
 MAX_PLAY_PACK = 1_500_000_000
 MAX_PLAY_OPTIONAL = 30_000_000_000
 MAX_APPLE_TOTAL = 200_000_000_000
@@ -42,25 +46,34 @@ def distribution_row(entry, pack):
     analysis = entry["analysis"]
     size = source.stat().st_size
     version = entry.get("contentVersion", 1)
+    codec = entry.get("codec")
+    suffix, mime, limit = CODECS.get(codec, (None, None, 0))
     if (not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,79}", entry["id"])
-            or not 44 <= size <= MAX_AUDIO or analysis["sampleRate"] not in (44100, 48000)
-            or source.suffix.lower() != ".wav" or type(version) is not int or version < 1):
-        raise ValueError(f"Unsupported WAV distribution profile: {entry['id']}")
+            or not 44 <= size <= limit or analysis["sampleRate"] not in (44100, 48000)
+            or source.suffix.lower() != suffix or type(version) is not int or version < 1):
+        raise ValueError(f"Unsupported distribution profile: {entry['id']}")
     if entry["loop"].get("startFrame") != 0 or entry["loop"].get("endFrameExclusive") != analysis["frames"]:
         raise ValueError(f"Full-file loop required: {entry['id']}")
     return {
         "id": entry["id"], "version": version, "pack": pack,
         "title": entry["title"], "category": entry["category"], "subcategory": entry["subcategory"],
         "sha256": entry["sha256"], "bytes": size,
-        "codec": "pcm_s16le", "mime": "audio/wav", "channels": 2,
+        "codec": codec, "mime": mime, "channels": 2,
         "sampleRate": analysis["sampleRate"], "frames": analysis["frames"],
         "author": entry["author"], "credit": entry["attribution"] or entry["author"],
         "source": entry["sourceUrl"], "license": entry["license"],
+        **({"role": entry["role"]} if entry.get("role") in ROLES else {}),
+        **({"titleVi": entry["titleVi"]} if entry.get("titleVi") else {}),
+        **({"art": entry["art"]} if entry.get("art") else {}),
     }
 
 
+def audio_path(row):
+    return f"sonvella/audio/{row['sha256']}{CODECS[row['codec']][0]}"
+
+
 def paths(catalog):
-    return {row["id"]: f"sonvella/audio/{row['sha256']}.wav" for row in catalog["assets"]}
+    return {row["id"]: audio_path(row) for row in catalog["assets"]}
 
 
 def check_dependencies(packs):
@@ -101,6 +114,17 @@ def catalog_for(plan, development):
         product = pack.get("productId")
         base_plan = pack.get("basePlanId")
         dependencies = sorted(set(pack.get("dependencies", [])))
+        titles = pack.get("titles")
+        art = pack.get("art")
+        family = pack.get("family")
+        if titles is not None and (not isinstance(titles, dict) or set(titles) != {"en", "vi"}
+                                   or not all(isinstance(v, str) and v.strip() and len(v) <= 160
+                                              for v in titles.values())):
+            raise ValueError(f"Pack titles need en and vi: {name}")
+        if art is not None and not re.fullmatch(r"[a-z][a-z0-9.-]{0,39}", art):
+            raise ValueError(f"Invalid pack art slot: {name}")
+        if family is not None and not re.fullmatch(r"[a-z][a-z-]{0,39}", family):
+            raise ValueError(f"Invalid pack family: {name}")
         if (not ID.fullmatch(name) or name in packs or not title.strip() or len(title) > 160
                 or mode not in ("on-demand", "fast-follow")
                 or (product is not None and (not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}", product)
@@ -130,6 +154,8 @@ def catalog_for(plan, development):
             "id": name, "apple": f"sonvella.{name.replace('_', '.')}", "android": name, "title": title,
             "mode": mode, "bytes": pack_size, "dependencies": dependencies, "productId": product,
             **({"basePlanId": base_plan} if base_plan else {}),
+            **({"titles": titles} if titles else {}), **({"art": art} if art else {}),
+            **({"family": family} if family else {}),
         }
     check_dependencies(packs)
     total = sum(pack["bytes"] for pack in packs.values())
@@ -243,7 +269,17 @@ def approved_pack_rows():
             yield {**entry, "bytes": (ROOT / entry["file"]).stat().st_size}
 
 
-def materialize(output, catalog, sources, apple_tool):
+def play_key(path):
+    """The app's public Play licensing key (base64 X.509 RSA), never a signing secret."""
+    import base64
+    text = path.read_text(encoding="ascii").strip()
+    der = base64.b64decode(text, validate=True)
+    if not 200 <= len(der) <= 1000 or der[0] != 0x30 or bytes.fromhex("2a864886f70d010101") not in der:
+        raise ValueError("The Play key must be the base64 RSA public key from Play Console")
+    return (text + chr(10)).encode()
+
+
+def materialize(output, catalog, sources, apple_tool, key=None):
     catalog_bytes = canonical(catalog)
     # A different catalog can never leave obsolete media in a pack input directory.
     revision = sha256(catalog_bytes).hexdigest()[:16]
@@ -251,6 +287,8 @@ def materialize(output, catalog, sources, apple_tool):
     write(output / "mode.txt", (catalog["mode"] + "\n").encode())
     write(output / "android/packs.txt", ("\n".join(pack["android"] for pack in catalog["packs"]) + "\n").encode())
     write(output / "android/base/sonvella/catalog.json", catalog_bytes)
+    if key:
+        write(output / "android/base/sonvella/play-verification-key.txt", key)
     write(output / "apple/base/store-catalog.json", catalog_bytes)
     relative = paths(catalog)
     for pack in catalog["packs"]:
@@ -318,7 +356,7 @@ def verify_plan(folder, development):
         if catalog_pack.read_bytes() != base.read_bytes():
             raise ValueError("Independent Apple catalog input differs from the base catalog")
     for pack in catalog["packs"]:
-        pack_files = {f"sonvella/audio/{row['sha256']}.wav": row["sha256"]
+        pack_files = {audio_path(row): row["sha256"]
                       for row in catalog["assets"] if row["pack"] == pack["id"]}
         for directory in (folder / "android/packs" / pack["android"] / "src/main/assets",
                           folder / "apple/packs" / pack["apple"]):
@@ -348,6 +386,7 @@ def main():
     parser.add_argument("--apple-catalog", action="store_true", help="Generate the optional additive Apple catalog pack")
     parser.add_argument("--apple-archives", action="store_true", help="Use the installed official ba-package tool")
     parser.add_argument("--verify-development", action="store_true", help="Expect a debug-only plan when using --verify")
+    parser.add_argument("--play-key", type=Path, help="The app's public Play licensing key (base64)")
     args = parser.parse_args()
     output = args.output.resolve()
     if not output.is_relative_to(ROOT / "build"):
@@ -383,7 +422,11 @@ def main():
                     apple_tool = ["ba-package"]
                 else:
                     raise ValueError("Install Xcode or Apple's Managed Background Assets Developer Tools first")
-            folder = materialize(output, catalog, sources, apple_tool)
+            key = play_key(args.play_key) if args.play_key else None
+            if key is None and any(pack["productId"] for pack in catalog["packs"]) and not args.development:
+                print("Warning: premium packs without --play-key; Android entitlement checks will deny access",
+                      file=sys.stderr)
+            folder = materialize(output, catalog, sources, apple_tool, key)
             write(folder / "pack-report.json", canonical(report))
             print(f"Asset pack plan {folder}")
         print(canonical(report).decode().strip())

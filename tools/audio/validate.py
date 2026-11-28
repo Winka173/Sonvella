@@ -9,10 +9,29 @@ import re
 import sys
 import wave
 
+# Store packs carry stereo 16-bit FLAC (lossless; SoLoud decodes it with dr_flac).
+# Bundled starter audio stays PCM16 WAV.
+FLAC_ROOT = "content/distribution/"
+ATTRIBUTION_LICENSES = {"CC-BY-4.0", "CC-BY-3.0"}
+
+
+def flac_streaminfo(path):
+    """Read the mandatory STREAMINFO block: (rate, channels, bits, total frames)."""
+    with open(path, "rb") as stream:
+        head = stream.read(42)
+    if len(head) < 42 or head[:4] != b"fLaC" or head[4] & 0x7F != 0 or int.from_bytes(head[5:8], "big") != 34:
+        raise ValueError("Expected a FLAC stream with STREAMINFO first")
+    info = int.from_bytes(head[18:26], "big")
+    rate = info >> 44
+    channels = ((info >> 41) & 0x7) + 1
+    bits = ((info >> 36) & 0x1F) + 1
+    frames = info & 0xFFFFFFFFF
+    return rate, channels, bits, frames
+
 
 ROOT = Path(__file__).resolve().parents[2]
 ALLOWED = {
-    "LicenseRef-Sonvella-Original", "OFL-1.1", "CC0-1.0", "CC-BY-4.0",
+    "LicenseRef-Sonvella-Original", "OFL-1.1", "CC0-1.0", "CC-BY-4.0", "CC-BY-3.0",
     "Public-Domain-Verified", "LicenseRef-Commercial-Audio-Distribution",
     "LicenseRef-OpenAI-Output",
 }
@@ -54,19 +73,28 @@ def audio_checks(root, entry, path):
                 "monoFoldDownLossDB", "maxAbsDc", "wrapDelta", "wrapDeltaLimit")
     if not all(isinstance(stats.get(k), (float, int)) and math.isfinite(stats[k]) for k in required):
         raise ValueError("Missing numeric DSP analysis")
-    with wave.open(str(path), "rb") as wav:
-        frames, rate = wav.getnframes(), wav.getframerate()
-        if (wav.getsampwidth(), wav.getnchannels(), wav.getcomptype()) != (2, 2, "NONE"):
-            raise ValueError("Expected the stereo PCM16 distribution profile")
-        if (stats["frames"], stats["sampleRate"], stats["channels"]) != (frames, rate, 2):
-            raise ValueError("PCM metadata and registry disagree")
-        if frames <= 0 or rate <= 0 or abs(stats["duration"] - frames / rate) > .0001:
-            raise ValueError("Invalid duration")
+    if entry["codec"] == "flac":
+        if not entry["file"].startswith(FLAC_ROOT) or path.suffix != ".flac":
+            raise ValueError("FLAC is the store-pack profile under content/distribution/")
+        rate, channels, bits, frames = flac_streaminfo(path)
+        if (channels, bits) != (2, 16) or rate not in (44100, 48000):
+            raise ValueError("Expected the stereo 16-bit FLAC distribution profile")
+    elif entry["codec"] == "pcm_s16le":
+        with wave.open(str(path), "rb") as wav:
+            frames, rate = wav.getnframes(), wav.getframerate()
+            if (wav.getsampwidth(), wav.getnchannels(), wav.getcomptype()) != (2, 2, "NONE"):
+                raise ValueError("Expected the stereo PCM16 distribution profile")
+    else:
+        raise ValueError("Unexpected codec")
+    if (stats["frames"], stats["sampleRate"], stats["channels"]) != (frames, rate, 2):
+        raise ValueError("PCM metadata and registry disagree")
+    if frames <= 0 or rate <= 0 or abs(stats["duration"] - frames / rate) > .0001:
+        raise ValueError("Invalid duration")
     loop = entry["loop"]
     if not 0 <= loop["startFrame"] < loop["endFrameExclusive"] <= frames:
         raise ValueError("Loop outside decoded audio")
-    if entry["codec"] != "pcm_s16le" or entry["channelLayout"] != "stereo":
-        raise ValueError("Unexpected codec or channel layout")
+    if entry["channelLayout"] != "stereo":
+        raise ValueError("Unexpected channel layout")
     if stats["truePeakDBTP"] > -1 or stats["wrapDelta"] > stats["wrapDeltaLimit"]:
         raise ValueError("Peak or loop discontinuity exceeds QA limit")
     if entry.get("midiFile"):
@@ -97,11 +125,11 @@ def validate_entry(root, entry, release):
     for key in ("qualityReview", "licenseReview"):
         if entry[key] not in ("pending", "approved", "rejected"):
             raise ValueError(f"Invalid {key} status")
-    if entry["license"] == "CC-BY-4.0" and not entry["attributionRequired"]:
+    if entry["license"] in ATTRIBUTION_LICENSES and not entry["attributionRequired"]:
         raise ValueError("CC BY requires attribution")
     if entry["attributionRequired"] and not str(entry["attribution"] or "").strip():
         raise ValueError("Required attribution is missing")
-    if entry["license"] in {"CC-BY-4.0", "CC0-1.0", "OFL-1.1", "Public-Domain-Verified"}:
+    if entry["license"] in {*ATTRIBUTION_LICENSES, "CC0-1.0", "OFL-1.1", "Public-Domain-Verified"}:
         if not isinstance(entry["sourceUrl"], str) or not entry["sourceUrl"].startswith("https://"):
             raise ValueError("Upstream provenance URL required")
     if not safe_file(root, entry["licenseEvidence"]).stat().st_size:
@@ -116,7 +144,7 @@ def validate_entry(root, entry, release):
         if entry["sourceType"] not in {"Licensed field recording", "Licensed existing performance",
                                        "Licensed existing sound design"}:
             raise ValueError("Bundled audio must come from an existing licensed recording")
-        if entry["license"] not in {"CC0-1.0", "CC-BY-4.0", "Public-Domain-Verified",
+        if entry["license"] not in {"CC0-1.0", *ATTRIBUTION_LICENSES, "Public-Domain-Verified",
                                      "LicenseRef-Commercial-Audio-Distribution"}:
             raise ValueError("Bundled recordings require currently supported source evidence")
         if entry["commercialUse"] != "verified" or entry["redistribution"] != "verified" or not entry["verified"]:

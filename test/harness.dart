@@ -80,6 +80,8 @@ class FakePacks implements ContentDeliveryProvider {
   @override
   Future<Uint8List?> read(String pack, String path, int maxBytes) async => null;
   @override
+  Future<String?> path(String pack, String path, int bytes) async => null;
+  @override
   Future<bool> entitled(String productId) async => false;
 }
 
@@ -96,6 +98,7 @@ ContentDelivery fakeDelivery() {
     'android': 'rain_$id',
     'apple': 'sonvella.rain.$id',
     'dependencies': deps,
+    'family': 'natural',
   };
   Map<String, Object> asset(String id, String pack, String title, int bytes) =>
       {
@@ -127,7 +130,13 @@ ContentDelivery fakeDelivery() {
     'packs': [
       pack('terrace', 'Terrace rain', 10560044, []),
       pack('window', 'Window rain', 1920044, ['terrace']),
-      pack('harbour', 'Harbour at night', 24800088, []),
+      {
+        ...pack('harbour', 'Harbour at night', 24800088, []),
+        'titles': {'en': 'Harbour at night', 'vi': 'Bến cảng về đêm'},
+        'family': 'cozy',
+        'productId': 'sonvella_premium_monthly',
+        'basePlanId': 'monthly',
+      },
     ],
     'assets': [
       asset('rain_terrace', 'terrace', 'Summer rain on concrete', 10560044),

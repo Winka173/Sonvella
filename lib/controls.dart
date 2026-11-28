@@ -341,7 +341,13 @@ class CreditsSheet extends StatelessWidget {
       if (!snap.hasData) {
         return const Center(child: CircularProgressIndicator());
       }
-      final entries = jsonDecode(snap.data!) as List;
+      // Recordings whose licence requires a credit (CC BY) come first.
+      final entries = (jsonDecode(snap.data!) as List).cast<Map>().toList()
+        ..sort(
+          (a, b) =>
+              (a['attribution'] == null ? 1 : 0) -
+              (b['attribution'] == null ? 1 : 0),
+        );
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,

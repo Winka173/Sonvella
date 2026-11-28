@@ -33,8 +33,9 @@ class StorePackTests(unittest.TestCase):
                 self.assertEqual(manifest["downloadPolicy"], {"onDemand": {}})
             self.assertEqual(report_for(catalog, catalog)["estimatedChangedPackBytes"], 0)
 
-    def test_pending_asset_is_rejected_for_store(self):
-        with self.assertRaisesRegex(ValueError, "Release requires"):
+    def test_starter_or_pending_asset_is_rejected_for_store(self):
+        # Store packs take only approved audio registered under content/distribution/.
+        with self.assertRaisesRegex(ValueError, "Release requires|content/distribution"):
             catalog_for(DEVELOPMENT, False)
 
     def test_dependency_and_duplicate_guards(self):

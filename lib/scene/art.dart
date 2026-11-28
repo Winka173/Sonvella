@@ -137,6 +137,10 @@ class ArtShelf {
       final slot = ArtSlot.byId(art);
       if (slot != null) return resolve(slot);
       if (has(art)) return (path: art, crop: 0);
+      // A pack cover slot (`pack.nature-rain`) maps to its painting
+      // (`assets/art/pack_nature_rain.webp`, docs/PACK_ART_BRIEF.md) once drawn.
+      final cover = 'assets/art/${art.replaceAll(RegExp('[.-]'), '_')}.webp';
+      if (has(cover)) return (path: cover, crop: 0);
     }
     return resolve(fallback);
   }

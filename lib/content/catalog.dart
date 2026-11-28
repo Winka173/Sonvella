@@ -7,13 +7,18 @@ const contentAppVersion = String.fromEnvironment(
 );
 const maxCatalogBytes = 32 * 1024 * 1024;
 const maxAudioBytes = 32 * 1024 * 1024;
+
+/// Long beds and music ship as lossless stereo 16-bit FLAC and are streamed
+/// from the pack file, so they may be larger than an in-memory WAV.
+const maxFlacBytes = 512 * 1024 * 1024;
 final _hashPattern = RegExp(r'^[a-f0-9]{64}$');
 final _idPattern = RegExp(r'^[a-z0-9][a-z0-9._-]{0,79}$');
+final _familyPattern = RegExp(r'^[a-z][a-z-]{0,39}$');
 
 bool isContentHash(String value) => _hashPattern.hasMatch(value);
 
 final _artPattern = RegExp(
-  r'^(?:[a-z][a-z.-]{0,39}|assets/art/[a-z0-9_]{1,60}\.(?:webp|png))$',
+  r'^(?:[a-z][a-z0-9.-]{0,39}|assets/art/[a-z0-9_]{1,60}\.(?:webp|png))$',
 );
 
 /// The optional `art` of a pack or track row: a picture slot id or a bundled
@@ -61,6 +66,8 @@ class ContentPack {
     this.productId,
     this.basePlanId, {
     this.art,
+    this.titles = const {},
+    this.family,
   });
 
   final String id, nativeId, title;
@@ -70,6 +77,28 @@ class ContentPack {
 
   /// The pack's picture, shown for its tracks that name none.
   final String? art;
+
+  /// Localized titles by language code (`en`, `vi`); [title] is the fallback.
+  final Map<String, String> titles;
+
+  /// The library family (`natural`, `cozy`, `music`…) used to group packs.
+  final String? family;
+
+  bool get premium => productId != null;
+
+  String titleIn(String language) => titles[language] ?? title;
+}
+
+Map<String, String> _titles(Object? value) {
+  if (value is! Map) return const {};
+  return Map.unmodifiable({
+    for (final entry in value.entries)
+      if (entry.key is String &&
+          entry.value is String &&
+          (entry.value as String).trim().isNotEmpty &&
+          (entry.value as String).length <= 160)
+        entry.key as String: entry.value as String,
+  });
 }
 
 class ContentCatalog {
@@ -153,6 +182,11 @@ class ContentCatalog {
         row['productId'] == null ? null : _text(row['productId'], 100),
         row['basePlanId'] == null ? null : _text(row['basePlanId'], 63),
         art: optionalArt(row['art']),
+        titles: _titles(row['titles']),
+        family:
+            row['family'] is String && _familyPattern.hasMatch(row['family'])
+            ? row['family'] as String
+            : null,
       );
     }
     final catalog = ContentCatalog._(
@@ -231,18 +265,31 @@ class DownloadAsset {
     required this.source,
     required this.pack,
     required this.version,
+    this.codec = 'pcm_s16le',
+    this.role,
     this.art,
   });
 
   final String id, hash, category, title, author, credit, license, source, pack;
   final int bytes, sampleRate, frames, version;
 
+  /// `pcm_s16le` (WAV, read into memory) or `flac` (streamed from the file).
+  final String codec;
+
+  /// `loop`, `event` or `track` when the catalog names it.
+  final String? role;
+
   /// The track's own picture; null means the pack's (see [artIn]).
   final String? art;
 
+  bool get flac => codec == 'flac';
+  String get extension => flac ? 'flac' : 'wav';
+  Duration get duration =>
+      Duration(microseconds: frames * 1000000 ~/ sampleRate);
+
   /// The picture to show for this track: its own, else its pack's.
   String? artIn(ContentCatalog catalog) => art ?? catalog.packs[pack]?.art;
-  String get path => 'sonvella/audio/$hash.wav';
+  String get path => 'sonvella/audio/$hash.$extension';
 
   static DownloadAsset parse(Map<String, dynamic> row) {
     final id = _text(row['id'], 80);
@@ -251,17 +298,19 @@ class DownloadAsset {
     final frames = row['frames'];
     final version = row['version'];
     final source = Uri.tryParse(_text(row['source'], 1024));
+    final codec = row['codec'];
+    final flac = codec == 'flac' && row['mime'] == 'audio/flac';
+    final wav = codec == 'pcm_s16le' && row['mime'] == 'audio/wav';
     if (!_idPattern.hasMatch(id) ||
         size is! int ||
         size < 44 ||
-        size > maxAudioBytes ||
+        size > (flac ? maxFlacBytes : maxAudioBytes) ||
         rate is! int ||
         !const [44100, 48000].contains(rate) ||
         frames is! int ||
         frames < 1 ||
-        frames > size ~/ 4 ||
-        row['codec'] != 'pcm_s16le' ||
-        row['mime'] != 'audio/wav' ||
+        (wav && frames > size ~/ 4) ||
+        !(flac || wav) ||
         row['channels'] != 2 ||
         version is! int ||
         version < 1 ||
@@ -284,9 +333,42 @@ class DownloadAsset {
       source: source.toString(),
       pack: _text(row['pack'], 80),
       version: version,
+      codec: codec as String,
+      role: const {'loop', 'event', 'track'}.contains(row['role'])
+          ? row['role'] as String
+          : null,
       art: optionalArt(row['art']),
     );
   }
+
+  /// The FLAC STREAMINFO in the first 42 bytes must describe exactly the
+  /// catalog's stereo 16-bit audio: rate, channels, depth and frame count.
+  bool readableFlacHeader(Uint8List head) {
+    if (head.length < 42 ||
+        head[0] != 0x66 ||
+        head[1] != 0x4c ||
+        head[2] != 0x61 ||
+        head[3] != 0x43 ||
+        head[4] & 0x7f != 0 ||
+        head[5] != 0 ||
+        head[6] != 0 ||
+        head[7] != 34) {
+      return false;
+    }
+    final data = ByteData.sublistView(head, 18, 26);
+    final high = data.getUint32(0);
+    final low = data.getUint32(4);
+    final rate = high >> 12;
+    final channels = ((high >> 9) & 0x7) + 1;
+    final bits = ((high >> 4) & 0x1f) + 1;
+    final total = (high & 0xf) * 0x100000000 + low;
+    return rate == sampleRate && channels == 2 && bits == 16 && total == frames;
+  }
+
+  /// Exact bytes read into memory: the WAV structure or FLAC header matches.
+  bool readable(Uint8List bytes) =>
+      bytes.length == this.bytes &&
+      (flac ? readableFlacHeader(bytes) : readableWav(bytes));
 
   bool readableWav(Uint8List bytes) {
     if (bytes.length != this.bytes) return false;

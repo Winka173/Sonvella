@@ -17,6 +17,21 @@ The local benchmark intake has 39 downloaded CC0 source files. Nineteen new envi
 
 The expanded source archive has its own local object inventory and contains sound beds and foreground events. The latest intake adds historic field recordings, fantasy and cyberpunk ambiences, and noise variants with measured spectra. The coverage ledger shows remaining source slots and the number of provider previews. [Archive overview](SOURCE_ARCHIVE.md) · [Coverage ledger](evidence/source-gap-coverage.json) · [Source manifest](../content/source-manifest.json)
 
+## Store library release (0.2.0, 28 November 2026)
+
+The full source archive ships as 50 on-demand Play packs (owner bulk decision, no per-track listening review; see D20). Of 999 source files, 983 are distributed as stereo 16-bit FLAC (5.34 GB, about 22 hours) and 16 are excluded by the automated checks:
+
+| Family | Shipped | Excluded | Reasons |
+|---|---:|---:|---|
+| Natural | 172 | 7 | 7 originals of bundled starter audio |
+| Everyday/cozy | 109 | 0 | (one loop-seam failure was re-wrapped and ships) |
+| Immersive/fantasy | 380 | 0 | |
+| Noise/frequency | 84 | 2 | clipping beyond repair (1.6% and 2.0% of samples in flat full-scale runs) |
+| ASMR/sensory | 91 | 6 | 3 clipping beyond repair, 2 more than 99% silence, 1 same decoded audio as another file |
+| Music | 147 | 1 | 1 starter original (Goldberg Aria) |
+
+The 27 `exactByteAliases` were already folded out of the 999-file list. Free: 100 recordings (15 music) in nine free packs; premium: 883 in 41 packs behind `sonvella_premium_monthly`. Packs run 11.5 to 205 MB. Released counts: 983 store recordings plus 8 bundled. All 147 music tracks are existing published music (132 catalog references and 15 benchmark references), so the original-track target is unchanged; 238 recordings are publisher preview encodings. CC BY credits (50) lead the in-app credits. [Plan](../content/release-plan.json) · [Distribution manifest](../content/distribution-manifest.json) · [Pack covers](PACK_ART_BRIEF.md)
+
 ## First production session
 
 Rain Observatory offers six rain recordings. The outdoor, terrace, window, roof, close-gutter and roof-and-gutter loops run for 96, 55, 10, 100, 40 and 56 seconds. The 73-second wind and optional Goldberg Aria play independently. The sheltered perspective also uses the 56-second roof-and-gutter recording as a foreground layer for outdoor or terrace rain. All eight recordings are acquired. The illustrated scene, its two perspectives and a three-stage journey are development candidates. The complete dynamic Living World needs event work and review. Release-approved counts currently stand at zero.

@@ -21,7 +21,8 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
     private val states = mutableMapOf<String, AssetPackState>()
     private val listener = AssetPackStateUpdateListener { states[it.name()] = it }
     private val packName = Regex("[a-z][a-z0-9_]{0,49}")
-    private val audioPath = Regex("sonvella/audio/[a-f0-9]{64}[.]wav")
+    private val audioPath = Regex("sonvella/audio/[a-f0-9]{64}[.](wav|flac)")
+    private val maxStreamed = 512L * 1024 * 1024
     private val maxCatalog = 32 * 1024 * 1024
 
     init {
@@ -98,6 +99,17 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
                         } else null
                     }
                 }
+                "path" -> {
+                    // Play keeps on-demand packs as files: hand back the path so
+                    // long FLAC streams from the pack instead of a copy in memory.
+                    val pack = id(call.argument<String>("pack"))
+                    val path = requireNotNull(call.argument<String>("path"))
+                    val size = requireNotNull(call.argument<Number>("bytes")).toLong()
+                    require(audioPath.matches(path) && size in 44..maxStreamed)
+                    val folder = manager.getPackLocation(pack)?.assetsPath()
+                    val file = folder?.let { File(it, path) }
+                    result.success(file?.takeIf { it.isFile && it.length() == size }?.absolutePath)
+                }
                 "entitled" -> subscriptions.entitled(requireNotNull(call.arguments<String>()), result)
                 "offer", "purchase" -> {
                     val product = requireNotNull(call.argument<String>("product"))
@@ -167,7 +179,7 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
     }
 
     private fun failure(result: MethodChannel.Result, error: Exception) {
-        result.error("store_content", error.javaClass.simpleName, null)
+        result.error("store_content", error.javaClass.simpleName, error.message?.take(300))
     }
 
 }

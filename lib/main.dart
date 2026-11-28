@@ -244,10 +244,11 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     _openStage(from: from);
   }
 
-  Future<void> _openDownloads() async {
+  Future<void> _openDownloads([String? focus]) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ContentDownloadsPage(widget.content!, session),
+        builder: (_) =>
+            ContentDownloadsPage(widget.content!, session, focus: focus),
       ),
     );
     await session.closeDownloadPreview();
@@ -370,6 +371,8 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
         onOpenStage: _openStage,
         openDownloads: widget.content == null ? null : _openDownloads,
         wide: wide,
+        catalog: widget.content?.catalog,
+        openPack: widget.content == null ? null : _openDownloads,
       ),
       Section.rituals => RitualsView(
         locale: Localizations.localeOf(context),

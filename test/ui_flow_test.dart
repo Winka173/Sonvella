@@ -185,6 +185,11 @@ void main() {
     );
     await tester.ensureVisible(find.text('Collections to download'));
     await settle(tester);
+    // The Library lists every collection with its access and size.
+    expect(find.text('Harbour at night'), findsOneWidget);
+    expect(find.text('Premium'), findsOneWidget);
+    expect(find.text('Free'), findsNWidgets(2));
+    expect(find.textContaining('3 collections · 4 recordings'), findsOneWidget);
     await tester.tap(find.text('Collections to download'));
     await settle(tester);
     await tester.runAsync(

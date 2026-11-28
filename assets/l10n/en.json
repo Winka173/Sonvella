@@ -203,5 +203,18 @@
   "strandRain": "Rain",
   "strandAir": "Wind",
   "strandScore": "Piano",
-  "contentSubscriptionPrice": "{price} per month. Renews automatically each month until you cancel."
+  "contentSubscriptionPrice": "{price} per month. Renews automatically each month until you cancel.",
+  "contentFree": "Free",
+  "contentPremium": "Premium",
+  "contentFamilyNatural": "Nature",
+  "contentFamilyCozy": "Cozy places",
+  "contentFamilyImmersive": "Fantasy and sci-fi worlds",
+  "contentFamilyNoise": "Noise and frequencies",
+  "contentFamilyAsmr": "ASMR and textures",
+  "contentFamilyMusic": "Music",
+  "contentFamilyOther": "More collections",
+  "contentMatchingRecordings": "Recordings to download",
+  "contentInCollection": "In {pack}",
+  "contentLibrarySummary": "{packs} collections · {tracks} recordings · {size}",
+  "contentPremiumNeedsSubscription": "Premium collections need Sonvella Premium. Free collections download without one."
 }

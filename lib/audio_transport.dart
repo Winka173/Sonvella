@@ -11,11 +11,21 @@ class DownloadedTrack {
     this.title,
     this.author,
     this.bytes, {
+    this.path,
+    this.extension = 'wav',
     this.canPlay,
     this.art,
-  });
+  }) : assert(bytes != null || path != null);
   final String id, hash, title, author;
-  final Uint8List bytes;
+
+  /// Verified bytes in memory, or null when [path] streams the pack file.
+  final Uint8List? bytes;
+
+  /// The verified pack file, decoded while it plays (long FLAC beds and music).
+  final String? path;
+
+  /// `wav` or `flac`, so the decoder sees the right name for in-memory bytes.
+  final String extension;
 
   /// The catalog picture (slot id or bundled path) shown while it plays.
   final String? art;

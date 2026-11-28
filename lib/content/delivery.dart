@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -67,7 +69,35 @@ abstract interface class ContentDeliveryProvider {
   Future<void> confirm();
   Future<void> remove(String id);
   Future<Uint8List?> read(String pack, String path, int maxBytes);
+
+  /// The pack file's absolute path when the store keeps packs as files
+  /// (Play Asset Delivery does), so long audio streams without a copy.
+  Future<String?> path(String pack, String path, int bytes);
   Future<bool> entitled(String productId);
+}
+
+/// A verified downloaded recording: a file to stream, or bytes in memory.
+class LocalAudio {
+  const LocalAudio.file(String this.path) : bytes = null;
+  const LocalAudio.memory(Uint8List this.bytes) : path = null;
+  final String? path;
+  final Uint8List? bytes;
+}
+
+/// Size, header and SHA-256 of a pack file, streamed in chunks.
+Future<bool> verifyAudioFile(DownloadAsset asset, String path) async {
+  final file = File(path);
+  if (!file.existsSync() || file.lengthSync() != asset.bytes) return false;
+  if (asset.flac) {
+    final handle = file.openSync();
+    try {
+      if (!asset.readableFlacHeader(handle.readSync(42))) return false;
+    } finally {
+      handle.closeSync();
+    }
+  }
+  final digest = await sha256.bind(file.openRead()).first;
+  return digest.toString() == asset.hash;
 }
 
 class StoreContentProvider implements ContentDeliveryProvider {
@@ -155,6 +185,19 @@ class StoreContentProvider implements ContentDeliveryProvider {
       .invokeMethod('read', {'pack': pack, 'path': path, 'maxBytes': maxBytes});
 
   @override
+  Future<String?> path(String pack, String path, int bytes) async {
+    try {
+      return await channel.invokeMethod<String>('path', {
+        'pack': pack,
+        'path': path,
+        'bytes': bytes,
+      });
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  @override
   Future<bool> entitled(String productId) async =>
       await channel.invokeMethod<bool>('entitled', productId) ?? false;
 
@@ -230,13 +273,35 @@ class ContentDelivery {
     }
   }
 
-  Future<Uint8List?> local(DownloadAsset asset) async {
+  final _verified = <String>{};
+
+  Future<LocalAudio?> local(DownloadAsset asset) async {
     final packs = catalog.requiredPacks(asset.pack);
     if (!await allowed(packs.last)) throw const ContentLocked();
     final states = await provider.status(
       packs.map((pack) => pack.nativeId).toList(),
     );
     if (states.values.any((status) => !status.ready)) return null;
+    final file = await provider.path(
+      packs.last.nativeId,
+      asset.path,
+      asset.bytes,
+    );
+    if (file != null) {
+      // Pack locations can move after updates, so the cache keys the path.
+      final key = '$file|${asset.hash}';
+      if (_verified.contains(key) &&
+          File(file).existsSync() &&
+          File(file).lengthSync() == asset.bytes) {
+        return LocalAudio.file(file);
+      }
+      if (!await compute((path) => verifyAudioFile(asset, path), file)) {
+        return null;
+      }
+      _verified.add(key);
+      return LocalAudio.file(file);
+    }
+    if (asset.bytes > maxAudioBytes) return null;
     final data = await provider.read(
       packs.last.nativeId,
       asset.path,
@@ -246,13 +311,13 @@ class ContentDelivery {
         data.length != asset.bytes ||
         !await compute(
           (bytes) =>
-              asset.readableWav(bytes) &&
+              asset.readable(bytes) &&
               sha256.convert(bytes).toString() == asset.hash,
           data,
         )) {
       return null;
     }
-    return data;
+    return LocalAudio.memory(data);
   }
 
   Future<void> request(List<ContentPack> packs) async {

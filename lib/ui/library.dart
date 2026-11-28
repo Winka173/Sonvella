@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../content/catalog.dart';
+import '../content/downloads_page.dart';
 import '../design.dart';
 import '../session.dart';
 import 'common.dart';
@@ -30,12 +32,20 @@ class LibraryView extends StatefulWidget {
     required this.onOpenStage,
     required this.openDownloads,
     required this.wide,
+    this.catalog,
+    this.openPack,
   });
   final ListeningSession session;
   final void Function(ListeningVisual visual, Rect? from) onOpen;
   final VoidCallback onOpenStage;
   final VoidCallback? openDownloads;
   final bool wide;
+
+  /// Every downloadable collection and recording, when the store has packs.
+  final ContentCatalog? catalog;
+
+  /// Opens Downloads on one pack (download, play, remove happen there).
+  final ValueChanged<String>? openPack;
 
   @override
   State<LibraryView> createState() => _LibraryViewState();
@@ -84,6 +94,51 @@ class _LibraryViewState extends State<LibraryView> {
     ];
   }
 
+  /// Search reaches the downloadable library too: matching recordings link
+  /// to their collection in Downloads.
+  List<Widget> _downloadable(BuildContext context) {
+    final catalog = widget.catalog;
+    final open = widget.openPack;
+    final q = fold(_search.text);
+    if (catalog == null || open == null || q.isEmpty || _type != 'all') {
+      return const [];
+    }
+    final words = q.split(RegExp(r'\s+'));
+    final language = languageOf(context);
+    final found = [
+      for (final asset in catalog.assets)
+        if (words.every(
+          fold(
+            '${asset.title} ${asset.author} ${catalog.packs[asset.pack]?.titleIn(language) ?? ''}',
+          ).contains,
+        ))
+          asset,
+    ];
+    if (found.isEmpty) return const [];
+    return [
+      const SizedBox(height: 20),
+      SectionHead(
+        tr(context, 'contentMatchingRecordings'),
+        trailing: Text(
+          '${found.length}',
+          style: const TextStyle(
+            fontSize: 13,
+            color: soft,
+            fontFeatures: figures,
+          ),
+        ),
+      ),
+      for (final asset in found.take(40))
+        _PackRow(
+          title: asset.title,
+          detail:
+              '${tr(context, 'contentInCollection').replaceAll('{pack}', catalog.packs[asset.pack]!.titleIn(language))} · ${formatDuration(asset.duration)}',
+          pack: catalog.packs[asset.pack]!,
+          onTap: () => open(asset.pack),
+        ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final collection = _collection(context);
@@ -91,6 +146,8 @@ class _LibraryViewState extends State<LibraryView> {
       widget.session,
       onOpenStage: widget.onOpenStage,
       openDownloads: widget.openDownloads,
+      catalog: widget.catalog,
+      openPack: widget.openPack,
     );
     if (!widget.wide) {
       return Column(
@@ -216,6 +273,7 @@ class _LibraryViewState extends State<LibraryView> {
                     key: ValueKey(visual),
                     onOpen: widget.onOpen,
                   ),
+                ..._downloadable(context),
               ],
             ),
           ),
@@ -250,10 +308,70 @@ class _Kept extends StatelessWidget {
     this.session, {
     required this.onOpenStage,
     required this.openDownloads,
+    this.catalog,
+    this.openPack,
   });
   final ListeningSession session;
   final VoidCallback onOpenStage;
   final VoidCallback? openDownloads;
+  final ContentCatalog? catalog;
+  final ValueChanged<String>? openPack;
+
+  /// Every collection, grouped by family, each with its size and access.
+  List<Widget> _packs(BuildContext context) {
+    final catalog = this.catalog;
+    final open = openPack;
+    if (catalog == null || open == null || catalog.packs.isEmpty) {
+      return const [];
+    }
+    final language = languageOf(context);
+    final counts = <String, int>{};
+    for (final asset in catalog.assets) {
+      counts.update(asset.pack, (n) => n + 1, ifAbsent: () => 1);
+    }
+    final total = catalog.packs.values.fold(0, (sum, p) => sum + p.bytes);
+    String? group = '';
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: 12, bottom: 4),
+        child: Text(
+          tr(context, 'contentLibrarySummary')
+              .replaceAll('{packs}', '${catalog.packs.length}')
+              .replaceAll('{tracks}', '${catalog.assets.length}')
+              .replaceAll('{size}', formatBytes(total)),
+          style: const TextStyle(
+            fontSize: 13,
+            color: soft,
+            fontFeatures: figures,
+          ),
+        ),
+      ),
+      for (final pack in orderedPacks(catalog, language)) ...[
+        if (pack.family != group)
+          Padding(
+            padding: const EdgeInsets.only(top: 16, bottom: 2),
+            child: Semantics(
+              header: true,
+              child: Text(
+                familyLabel(context, group = pack.family),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: soft,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+        _PackRow(
+          title: pack.titleIn(language),
+          detail:
+              '${tr(context, counts[pack.id] == 1 ? 'contentOneRecording' : 'contentRecordings').replaceAll('{count}', '${counts[pack.id] ?? 0}')} · ${formatBytes(pack.bytes)}',
+          pack: pack,
+          onTap: () => open(pack.id),
+        ),
+      ],
+    ];
+  }
 
   @override
   Widget build(BuildContext context) => Column(
@@ -343,7 +461,61 @@ class _Kept extends StatelessWidget {
           onTap: openDownloads,
         ),
       ),
+      ..._packs(context),
     ],
+  );
+}
+
+/// One downloadable collection or recording: name, detail and access badge.
+class _PackRow extends StatelessWidget {
+  const _PackRow({
+    required this.title,
+    required this.detail,
+    required this.pack,
+    required this.onTap,
+  });
+  final String title, detail;
+  final ContentPack pack;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    borderRadius: BorderRadius.circular(12),
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 15),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  detail,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: soft,
+                    fontFeatures: figures,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          PackBadge(pack),
+          const Icon(Icons.chevron_right_rounded, color: soft, size: 20),
+        ],
+      ),
+    ),
   );
 }
 
