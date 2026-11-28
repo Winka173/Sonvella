@@ -112,6 +112,7 @@ const _listeningRecords = {
   'version',
   'mixes',
   'deletedMixes',
+  'favorite',
   'favoriteLayers',
   'favoriteDownloads',
 };
@@ -178,6 +179,16 @@ Map<String, Object?> _listening(
     if (l.containsKey(k) || r.containsKey(k)) {
       out[k] = _set(l[k], b?[k], r[k], joining: b == null);
     }
+  }
+  // The soundscape's own favourite is a record too: joining keeps it when
+  // either side has it, like the favourite sets.
+  if (l.containsKey('favorite') || r.containsKey('favorite')) {
+    final mine = l['favorite'] == true, theirs = r['favorite'] == true;
+    out['favorite'] = b == null
+        ? mine || theirs
+        : mine == theirs || mine == (b['favorite'] == true)
+        ? theirs
+        : mine;
   }
   return out;
 }

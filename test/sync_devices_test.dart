@@ -121,6 +121,28 @@ void main() {
     expect(phone.names, {'Phone A', 'Made before connecting'});
   });
 
+  test('a soundscape favourite made before connecting survives joining, '
+      'and a later unfavourite travels', () async {
+    final phone = Device(folder);
+    await phone.save('Phone A');
+    await phone.connect();
+
+    // Device test 29/11: the tablet's favourite was lost on connect because
+    // joining took Drive's `favorite: false` like a setting.
+    final tablet = Device(folder);
+    tablet.session.toggleFavorite();
+    await tablet.session.flush();
+    await tablet.connect();
+    expect(tablet.session.isFavorite(null), isTrue);
+    await phone.syncNow();
+    expect(phone.session.isFavorite(null), isTrue);
+
+    phone.session.toggleFavorite();
+    await phone.syncNow();
+    await tablet.syncNow();
+    expect(tablet.session.isFavorite(null), isFalse);
+  });
+
   test('reinstalling with an empty library brings the mixes back and the '
       'other device keeps them', () async {
     final phone = Device(folder);

@@ -287,6 +287,7 @@ class ListeningSession extends ChangeNotifier {
           ..clear()
           ..addAll(parsed.take(_maxStoredMixes));
         _readDeleted(data['deletedMixes']);
+        if (data['favorite'] is bool) favorite = data['favorite'] as bool;
         final layers = data['favoriteLayers'];
         if (layers is List) {
           _favoriteLayers
