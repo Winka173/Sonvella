@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -18,6 +16,8 @@ Future<T?> modal<T>(BuildContext context, Widget child) =>
       isScrollControlled: true,
       showDragHandle: true,
       useSafeArea: true,
+      // Sheets cover the bottom navigation on a phone, never sit above it.
+      useRootNavigator: true,
       constraints: const BoxConstraints(maxWidth: 620),
       backgroundColor: surface,
       sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
@@ -41,6 +41,24 @@ Future<T?> modal<T>(BuildContext context, Widget child) =>
         ),
       ),
     );
+
+/// A text field's length counter, shown only within a quarter of its limit:
+/// "0/64" at rest is noise for a short name.
+Widget? nearLimitCounter(
+  BuildContext context, {
+  required int currentLength,
+  required bool isFocused,
+  required int? maxLength,
+}) => maxLength == null || currentLength < maxLength * 3 ~/ 4
+    ? null
+    : Text(
+        '$currentLength/$maxLength',
+        style: const TextStyle(
+          fontSize: 12,
+          color: soft,
+          fontFeatures: figures,
+        ),
+      );
 
 class SleepSheet extends StatefulWidget {
   const SleepSheet(this.session, {super.key});
@@ -244,6 +262,7 @@ class _SaveSheetState extends State<SaveSheet> {
         controller: field,
         autofocus: true,
         maxLength: 64,
+        buildCounter: nearLimitCounter,
         decoration: InputDecoration(
           labelText: tr(context, 'mixName'),
           errorText: bad ? tr(context, 'mixInvalid') : null,
@@ -276,98 +295,65 @@ class _LegalPageState extends State<LegalPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(tr(context, widget.label))),
-    body: SafeArea(
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: FutureBuilder<String>(
-            future: _document,
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return Center(child: Text(tr(context, 'legalDocumentError')));
-              }
-              final source = snapshot.data;
-              if (source == null) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              final language = Localizations.localeOf(context).languageCode;
-              final parts = source.split(RegExp(r'<!-- (?:en|vi) -->'));
-              if (parts.length != 3) {
-                return Center(child: Text(tr(context, 'legalDocumentError')));
-              }
-              final paragraphs = parts[language == 'vi' ? 2 : 1].trim().split(
-                RegExp(r'\r?\n[ \t]*\r?\n'),
-              );
-              return SelectionArea(
-                child: ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(22, 18, 22, 36),
-                  itemCount: paragraphs.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 16),
-                  itemBuilder: (context, index) {
-                    final paragraph = paragraphs[index].trim();
-                    if (paragraph.startsWith('## ')) {
-                      return Semantics(
-                        header: true,
-                        child: Text(
-                          paragraph.substring(3),
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      );
-                    }
-                    return Text(
-                      paragraph.replaceAll('**', ''),
-                      style: Theme.of(context).textTheme.bodyLarge,
+    body: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PageHeader(tr(context, widget.label), maxWidth: 720),
+        Expanded(child: _body(context)),
+      ],
+    ),
+  );
+
+  Widget _body(BuildContext context) => SafeArea(
+    top: false,
+    child: Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: FutureBuilder<String>(
+          future: _document,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return Center(child: Text(tr(context, 'legalDocumentError')));
+            }
+            final source = snapshot.data;
+            if (source == null) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            final language = Localizations.localeOf(context).languageCode;
+            final parts = source.split(RegExp(r'<!-- (?:en|vi) -->'));
+            if (parts.length != 3) {
+              return Center(child: Text(tr(context, 'legalDocumentError')));
+            }
+            final paragraphs = parts[language == 'vi' ? 2 : 1].trim().split(
+              RegExp(r'\r?\n[ \t]*\r?\n'),
+            );
+            return SelectionArea(
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 36),
+                itemCount: paragraphs.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 16),
+                itemBuilder: (context, index) {
+                  final paragraph = paragraphs[index].trim();
+                  if (paragraph.startsWith('## ')) {
+                    return Semantics(
+                      header: true,
+                      child: Text(
+                        paragraph.substring(3),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
                     );
-                  },
-                ),
-              );
-            },
-          ),
+                  }
+                  return Text(
+                    paragraph.replaceAll('**', ''),
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  );
+                },
+              ),
+            );
+          },
         ),
       ),
     ),
-  );
-}
-
-class CreditsSheet extends StatelessWidget {
-  const CreditsSheet({super.key});
-  @override
-  Widget build(BuildContext context) => FutureBuilder<String>(
-    future: rootBundle.loadString('assets/registry/sound_credits.json'),
-    builder: (context, snap) {
-      if (snap.hasError) return Text(tr(context, 'creditsError'));
-      if (!snap.hasData) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      // Recordings whose licence requires a credit (CC BY) come first.
-      final entries = (jsonDecode(snap.data!) as List).cast<Map>().toList()
-        ..sort(
-          (a, b) =>
-              (a['attribution'] == null ? 1 : 0) -
-              (b['attribution'] == null ? 1 : 0),
-        );
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(tr(context, 'credits'), style: display(28)),
-          const SizedBox(height: 12),
-          for (final e in entries)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(e['title'] as String),
-              subtitle: Text(
-                [e['author'], e['license'], e['attribution']]
-                    .whereType<String>()
-                    .where((s) => s.isNotEmpty)
-                    .toSet()
-                    .join(' · '),
-              ),
-            ),
-        ],
-      );
-    },
   );
 }

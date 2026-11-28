@@ -6,6 +6,7 @@ import '../session.dart';
 import '../sync/drive_sync.dart';
 import '../sync/drive_sync_tile.dart';
 import 'common.dart';
+import 'credits.dart';
 
 /// The release shown in Settings; `test/ui_flow_test.dart` keeps it equal to
 /// pubspec's version name.
@@ -100,15 +101,12 @@ class SettingsView extends StatelessWidget {
             ])
               _Link(
                 label: tr(context, label),
-                onTap: () => Navigator.of(context).push<void>(
-                  MaterialPageRoute<void>(
-                    builder: (_) => LegalPage(label, asset),
-                  ),
-                ),
+                onTap: () =>
+                    openPage<void>(context, (_) => LegalPage(label, asset)),
               ),
             _Link(
               label: tr(context, 'credits'),
-              onTap: () => modal(context, const CreditsSheet()),
+              onTap: () => openPage<void>(context, (_) => const CreditsPage()),
             ),
             _Link(
               label: tr(context, 'licenses'),
@@ -153,19 +151,26 @@ class _Section extends StatelessWidget {
     final panel = Panel(padding: padding, child: child);
     return Padding(
       padding: EdgeInsets.only(bottom: last ? 0 : 32),
+      // Label beside panel from tablet width: 300 px on a desktop, 240 px on
+      // a tablet (688 px of column leaves the panel 448 px).
       child: wide
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 300,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 8, right: 32),
-                    child: label,
+          ? LayoutBuilder(
+              builder: (context, box) => Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: box.maxWidth >= 960 ? 300 : 240,
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        top: 8,
+                        right: box.maxWidth >= 960 ? 32 : 24,
+                      ),
+                      child: label,
+                    ),
                   ),
-                ),
-                Expanded(child: panel),
-              ],
+                  Expanded(child: panel),
+                ],
+              ),
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

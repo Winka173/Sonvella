@@ -4,363 +4,415 @@
     "title": "Be Vietnam Pro Medium",
     "author": "The Be Vietnam Pro Project Authors",
     "license": "OFL-1.1",
-    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
+    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bevietnampro/BeVietnamPro-Medium.ttf"
   },
   {
     "id": "font.bevietnampro.regular",
     "title": "Be Vietnam Pro Regular",
     "author": "The Be Vietnam Pro Project Authors",
     "license": "OFL-1.1",
-    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
+    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bevietnampro/BeVietnamPro-Regular.ttf"
   },
   {
     "id": "font.bevietnampro.semibold",
     "title": "Be Vietnam Pro SemiBold",
     "author": "The Be Vietnam Pro Project Authors",
     "license": "OFL-1.1",
-    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
+    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf"
   },
   {
     "id": "font.spectral.light",
     "title": "Spectral Light",
     "author": "The Spectral Project Authors",
     "license": "OFL-1.1",
-    "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)"
+    "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spectral/Spectral-Light.ttf"
   },
   {
     "id": "font.spectral.regular",
     "title": "Spectral Regular",
     "author": "The Spectral Project Authors",
     "license": "OFL-1.1",
-    "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)"
+    "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spectral/Spectral-Regular.ttf"
   },
   {
     "id": "goldberg_aria",
     "title": "Goldberg Variations · Aria",
     "author": "J. S. Bach · Kimiko Ishizaka",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://archive.org/details/OpenGoldbergVariations"
   },
   {
     "id": "mark.0849ffd91698",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.0f18d4f89cc4",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.12033a41c256",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.12c1aed80788",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.14922901c502",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.16a0da3e6f75",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.1779e559913d",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.1cd05a4d3050",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.29eee8aaa3eb",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.2fc1f7e09616",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.3a61ebf3dc3b",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.3f58de644e96",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.427fa7799840",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.42826bcb1a33",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.4425af5c0f65",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.48efb38364de",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.4e912dc49018",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.562ff901f6f1",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.6819f1f3ea20",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.744956bd9133",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.755753ce6ce2",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.75db0378c9ea",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.7853ae83929e",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.7aacc03822c5",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.8373b5d3af4d",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.982fc0670f42",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.a3accb1d8c98",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.a4a40cb71322",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.af235130fe09",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.d311ed3c6ebe",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.d570fae6c95d",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.df034f9b8800",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.e1cc1f677c1e",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.f83b99876fc4",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.f89d2e957e57",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.fac757965429",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mark.fc200a9996f5",
     "title": "Observatory mark",
     "author": "Sonvella",
     "license": "LicenseRef-Sonvella-Original",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": null
   },
   {
     "id": "mountain_air",
     "title": "Field wind",
     "author": "Thimras",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://opengameart.org/content/park-ambiences"
   },
   {
     "id": "rain_glass",
     "title": "Rainfall",
     "author": "Kresiek The Furry",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://opengameart.org/content/amb-rain-loop-2"
   },
   {
     "id": "rain_gutter_close",
     "title": "Rain Gutter Close",
     "author": "DaniloSFX",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/DaniloSFX/sounds/672718/"
   },
   {
     "id": "rain_roof",
     "title": "Stereo Interior Rain on Roof",
     "author": "AderuMoro",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/AderuMoro/sounds/845592/"
   },
   {
     "id": "rain_terrace",
     "title": "Summer Rain on Terrace",
     "author": "Joseph Sardin",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://bigsoundbank.com/summer-rain-on-terrace-s1019.html"
   },
   {
     "id": "rain_window",
     "title": "Rain on Window Loop",
     "author": "alxl",
     "license": "CC0-1.0",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://opengameart.org/content/rain-on-window-loop"
   },
   {
     "id": "roof_gutter",
     "title": "Rain on roof and gutter",
     "author": "Ogrebane",
     "license": "CC0-1.0",
-    "attribution": "Rain in the Gutter Loop by Ogrebane, OpenGameArt, CC0."
+    "attribution": "Rain in the Gutter Loop by Ogrebane, OpenGameArt, CC0.",
+    "sourceUrl": "https://lpc.opengameart.org/content/rain-gutter-loop"
   },
   {
     "id": "track.goldberg-aria.art",
     "title": "Goldberg Variations · Aria",
     "author": "Sonvella / OpenAI image generation",
     "license": "LicenseRef-OpenAI-Output",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://openai.com/policies/row-terms-of-use/"
   },
   {
     "id": "world.rain-observatory.art",
     "title": "Rain Observatory",
     "author": "Sonvella / OpenAI image generation",
     "license": "LicenseRef-OpenAI-Output",
-    "attribution": null
+    "attribution": null,
+    "sourceUrl": "https://openai.com/policies/row-terms-of-use/"
   }
 ]

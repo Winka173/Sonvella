@@ -187,6 +187,7 @@ class Shell extends StatefulWidget {
 
 class _ShellState extends State<Shell> with TickerProviderStateMixin {
   final _panel = GlobalKey<PlayerPanelState>();
+  final _pages = GlobalKey<NavigatorState>();
   late final _player = AnimationController(
     vsync: this,
     value: widget.delegate.place.stage ? 1 : 0,
@@ -246,6 +247,8 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
 
   void _go(Section section) {
     if (_router.place.stage) _panel.currentState?.close();
+    // A page opened beside the navigation gives way to the chosen section.
+    _pages.currentState?.popUntil((route) => route.isFirst);
     _router.section(section);
   }
 
@@ -256,16 +259,23 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     _openStage(from: from);
   }
 
-  /// Downloads is a page over the shell. What plays from it keeps playing
-  /// after it closes, like any bundled sound.
+  /// Downloads is a pushed page: over the shell on a phone, beside the rail
+  /// or sidebar (and above the player bar) on a tablet or desktop. What plays
+  /// from it keeps playing after it closes, like any bundled sound.
   Future<void> _openDownloads([String? focus]) async {
-    await Navigator.of(context).push(
+    final phone = MediaQuery.sizeOf(context).width < 600;
+    final navigator = phone
+        ? Navigator.of(context)
+        : _pages.currentState ?? Navigator.of(context);
+    await navigator.push(
       MaterialPageRoute<void>(
-        builder: (_) => ContentDownloadsPage(
-          widget.content!,
-          session,
-          focus: focus,
-          shelf: widget.shelf,
+        builder: (_) => ScaffoldMessenger(
+          child: ContentDownloadsPage(
+            widget.content!,
+            session,
+            focus: focus,
+            shelf: widget.shelf,
+          ),
         ),
       ),
     );
@@ -290,6 +300,9 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
           panel.toggleImmersive();
         } else if (panel.expanded) {
           panel.close();
+        } else {
+          // Esc leaves a page opened beside the navigation.
+          unawaited(_pages.currentState?.maybePop());
         }
       },
       const SingleActivator(LogicalKeyboardKey.keyF): () {
@@ -331,7 +344,24 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
             children: [
               Positioned.fill(
                 bottom: barH + gap + navH,
-                child: _sectionsView(phone: phone, width: contentWidth),
+                // Pages pushed beside the navigation (Downloads, credits,
+                // legal text) ride on this navigator; back closes them first
+                // unless the stage is open over them.
+                child: NavigatorPopHandler(
+                  enabled: !_router.place.stage,
+                  onPopWithResult: (_) =>
+                      unawaited(_pages.currentState?.maybePop()),
+                  child: Navigator(
+                    key: _pages,
+                    pages: [
+                      MaterialPage<void>(
+                        key: const ValueKey('sections'),
+                        child: _sectionsView(phone: phone, width: contentWidth),
+                      ),
+                    ],
+                    onDidRemovePage: (_) {},
+                  ),
+                ),
               ),
               Positioned.fill(
                 child: PlayerPanel(
@@ -391,13 +421,17 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
 
   Widget _page(Section section, {required bool phone, required double width}) {
     final wide = width >= 900;
+    // Library and Settings open a second column from tablet width (the rail
+    // leaves 752 px at 840), so a tablet is not a stretched phone.
+    final columns =
+        width >= 720 && MediaQuery.textScalerOf(context).scale(16) < 25;
     final body = switch (section) {
       Section.library => LibraryView(
         session,
         onOpen: _openEntry,
         onOpenStage: _openStage,
         openDownloads: widget.content == null ? null : _openDownloads,
-        wide: wide,
+        wide: columns,
         catalog: widget.content?.catalog,
         openPack: widget.content == null ? null : _openDownloads,
       ),
@@ -410,7 +444,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
         session,
         sync: widget.sync,
         openDownloads: widget.content == null ? null : _openDownloads,
-        wide: wide,
+        wide: columns,
       ),
     };
     final side = phone ? 16.0 : 32.0;
@@ -429,18 +463,15 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                // One header: the section's name beside the sleep timer (the
+                // brand bar above it on phones cost a second header).
                 Row(
                   children: [
-                    if (phone) ...[
-                      const Brand(size: 22),
-                      const Spacer(),
-                    ] else
-                      Expanded(child: title),
+                    Expanded(child: title),
                     TimerButton(session),
                   ],
                 ),
-                if (phone) ...[const SizedBox(height: 14), title],
-                SizedBox(height: phone ? 16 : 24),
+                SizedBox(height: phone ? 12 : 24),
                 body,
               ],
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'controls.dart';
 import 'design.dart';
 import 'ui/common.dart';
 import 'mix_code.dart';
@@ -61,6 +62,11 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
     }
   }
 
+  /// "SV1.eyJ3b3JsZCI6…bWl4In0": the start and end of the code.
+  static String _preview(String code) => code.length <= 32
+      ? code
+      : '${code.substring(0, 20)}…${code.substring(code.length - 8)}';
+
   @override
   void dispose() {
     _input.dispose();
@@ -79,48 +85,67 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
         style: const TextStyle(color: soft),
       ),
       const SizedBox(height: 16),
+      // The code is for copying, not reading: one line in the UI face with
+      // Copy as the main action. The whole code appears, selectable, only
+      // when the clipboard is unavailable.
       Panel(
         color: raised,
-        child: SelectableText(
-          _code,
-          maxLines: 3,
-          style: const TextStyle(
-            fontFamily: 'monospace',
-            fontSize: 13.5,
-            height: 1.45,
-          ),
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                label: tr(context, 'mixCodeLabel'),
+                child: Text(
+                  _preview(_code),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontFeatures: figures,
+                    color: soft,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            FilledButton.icon(
+              onPressed: _copy,
+              icon: const Icon(Icons.copy_rounded, size: 18),
+              label: Text(tr(context, 'mixCopy')),
+            ),
+          ],
         ),
       ),
-      const SizedBox(height: 8),
-      Row(
-        children: [
-          OutlinedButton.icon(
-            onPressed: _copy,
-            icon: const Icon(Icons.copy_rounded, size: 18),
-            label: Text(tr(context, 'mixCopy')),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: AnimatedSwitcher(
-              duration: timed(context, quick),
-              child: _copyStatus == null
-                  ? const SizedBox.shrink()
-                  : Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        tr(context, _copyStatus!),
-                        key: ValueKey(_copyStatus),
-                        style: const TextStyle(fontSize: 13, color: soft),
-                      ),
-                    ),
-            ),
-          ),
-        ],
+      AnimatedSwitcher(
+        duration: timed(context, quick),
+        child: _copyStatus == null
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                key: ValueKey(_copyStatus),
+                padding: const EdgeInsets.only(top: 8),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    tr(context, _copyStatus!),
+                    style: const TextStyle(fontSize: 13, color: soft),
+                  ),
+                ),
+              ),
       ),
+      if (_copyStatus == 'mixSelect')
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: SelectableText(
+            _code,
+            style: const TextStyle(fontSize: 14, fontFeatures: figures),
+          ),
+        ),
       const SizedBox(height: 24),
       TextField(
         controller: _input,
         maxLength: MixCode.maxLength,
+        buildCounter: nearLimitCounter,
         maxLines: 2,
         onChanged: (_) {
           if (_error != null) setState(() => _error = null);

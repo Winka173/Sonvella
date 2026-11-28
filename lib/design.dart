@@ -171,17 +171,25 @@ ThemeData makeTheme() {
         foregroundColor: paper,
       ),
     ),
+    // A chosen chip is filled and outlined in light, so the choice reads on
+    // the ground and inside a panel alike (Library filters, Focus activity).
     chipTheme: ChipThemeData(
-      backgroundColor: background,
+      backgroundColor: Colors.transparent,
       selectedColor: raised,
       disabledColor: background,
-      side: const BorderSide(color: line),
+      side: WidgetStateBorderSide.resolveWith(
+        (states) => BorderSide(
+          color: states.contains(WidgetState.selected) ? soft : line,
+        ),
+      ),
       shape: const StadiumBorder(),
+      // A chosen chip's label (the secondary style) is set in 600.
       labelStyle: const TextStyle(fontFamily: sans, fontSize: 14, color: paper),
       secondaryLabelStyle: const TextStyle(
         fontFamily: sans,
         fontSize: 14,
         color: paper,
+        fontWeight: FontWeight.w600,
       ),
       showCheckmark: false,
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
@@ -204,7 +212,9 @@ ThemeData makeTheme() {
       surfaceTintColor: Colors.transparent,
       dragHandleColor: line,
     ),
+    // Dialogs keep a readable measure on wide windows.
     dialogTheme: DialogThemeData(
+      constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
       backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

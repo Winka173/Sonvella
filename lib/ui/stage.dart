@@ -242,8 +242,9 @@ class _StageState extends State<Stage> {
                   ),
                 ),
                 const SizedBox(width: 32),
+                // The mixer column widens on a 1200 px window and up.
                 SizedBox(
-                  width: 400,
+                  width: MediaQuery.sizeOf(context).width >= 1200 ? 440 : 400,
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.only(bottom: 12, top: 8),
                     child: Column(

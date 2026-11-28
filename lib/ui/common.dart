@@ -570,3 +570,74 @@ class Segmented<T> extends StatelessWidget {
     );
   }
 }
+
+/// Opens a pushed page (Downloads, credits, legal text). On a tablet or a
+/// desktop it opens in the shell's page navigator, beside the rail or the
+/// sidebar and above the player bar; on a phone it covers the screen. Each
+/// page keeps its own snack bars.
+Future<T?> openPage<T>(BuildContext context, WidgetBuilder builder) {
+  final phone = MediaQuery.sizeOf(context).width < 600;
+  return Navigator.of(context, rootNavigator: phone).push<T>(
+    MaterialPageRoute<T>(
+      builder: (context) => ScaffoldMessenger(child: builder(context)),
+    ),
+  );
+}
+
+/// The header of a pushed page: back, the title in the display face and an
+/// optional menu, aligned with the page's centred column. Desktop and tablet
+/// pages are titled at the size of the shell's sections.
+class PageHeader extends StatelessWidget {
+  const PageHeader(
+    this.title, {
+    super.key,
+    this.actions = const [],
+    this.maxWidth = 760,
+  });
+  final String title;
+  final List<Widget> actions;
+  final double maxWidth;
+
+  static bool wideOf(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= 600;
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = wideOf(context);
+    return Material(
+      color: background,
+      child: SafeArea(
+        bottom: false,
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxWidth),
+            child: Padding(
+              // The back glyph sits on the column's left edge (16 px inset,
+              // less the icon button's own 12 px).
+              padding: EdgeInsets.fromLTRB(4, wide ? 20 : 4, 4, 4),
+              child: Row(
+                children: [
+                  const BackButton(),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: display(wide ? 34 : 24),
+                      ),
+                    ),
+                  ),
+                  ...actions,
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

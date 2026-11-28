@@ -371,13 +371,12 @@ class _Bar extends StatelessWidget {
       download: s.downloadedTrack?.id,
       art: sceneArt(playingVisual(s), s),
       issue: s.issue,
-      sleep: s.sleepEnd == null ? null : countdown(s.remaining),
     ),
     builder: (context, v) {
+      // The bar says what plays; the sleep countdown has one place, the
+      // timer button in the page header (and in this bar on a desktop).
       final subtitle = v.issue != null
           ? tr(context, v.issue!)
-          : v.sleep != null
-          ? '${tr(context, 'timer')} · ${v.sleep}'
           : playingDetail(context, session);
       return Material(
         type: MaterialType.transparency,

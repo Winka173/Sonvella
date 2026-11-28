@@ -52,8 +52,27 @@ String shortLicense(BuildContext context, String id) => switch (id) {
 };
 
 /// Title, recordist, full credit, licence and source of one recording.
-Future<void> showCredit(BuildContext context, DownloadAsset track) {
-  final (license, deed) = fullLicense(context, track.license);
+Future<void> showCredit(BuildContext context, DownloadAsset track) =>
+    showCreditDetails(
+      context,
+      title: track.title,
+      author: track.author,
+      credit: track.credit,
+      license: track.license,
+      source: track.source,
+    );
+
+/// The credit sheet: every field a licence asks for, selectable, nothing
+/// fetched. [credit] is the full attribution line when the licence needs one.
+Future<void> showCreditDetails(
+  BuildContext context, {
+  required String title,
+  required String author,
+  required String credit,
+  required String license,
+  required String source,
+}) {
+  final (name, deed) = fullLicense(context, license);
   Widget row(String label, String value) => Padding(
     padding: const EdgeInsets.only(top: 14),
     child: Column(
@@ -69,6 +88,7 @@ Future<void> showCredit(BuildContext context, DownloadAsset track) {
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
+    constraints: const BoxConstraints(maxWidth: 620),
     builder: (context) => SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
@@ -80,15 +100,15 @@ Future<void> showCredit(BuildContext context, DownloadAsset track) {
               child: Text(tr(context, 'contentCredit'), style: display(24)),
             ),
             const SizedBox(height: 4),
-            Text(track.title, style: const TextStyle(color: soft)),
-            row(tr(context, 'contentCreditAuthor'), track.author),
-            if (track.credit != track.author)
-              row(tr(context, 'contentCreditLine'), track.credit),
+            Text(title, style: const TextStyle(color: soft)),
+            row(tr(context, 'contentCreditAuthor'), author),
+            if (credit != author) row(tr(context, 'contentCreditLine'), credit),
             row(
               tr(context, 'contentCreditLicense'),
-              deed == null ? license : '$license\n$deed',
+              deed == null ? name : '$name\n$deed',
             ),
-            row(tr(context, 'contentCreditSource'), track.source),
+            if (source.isNotEmpty)
+              row(tr(context, 'contentCreditSource'), source),
           ],
         ),
       ),

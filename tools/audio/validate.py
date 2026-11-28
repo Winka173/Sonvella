@@ -231,7 +231,7 @@ def collect(root, release):
 
 
 def credits_payload(entries):
-    return [{key: item[key] for key in ("id", "title", "author", "license", "attribution")}
+    return [{key: item[key] for key in ("id", "title", "author", "license", "attribution", "sourceUrl")}
             for item in entries]
 
 

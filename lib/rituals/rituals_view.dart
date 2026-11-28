@@ -380,7 +380,9 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
             running: running,
             box: _box,
             elapsed: _elapsed,
-            cue: running ? t(cue) : null,
+            // At rest the orb already shows its first cue, so the circle
+            // says what it will do before Begin.
+            cue: running ? t(cue) : '${t('inhale')} · 4',
           ),
         ),
         Practice.journey => _StageBar(
@@ -977,12 +979,18 @@ class _BreathOrbState extends State<_BreathOrb>
     child: Stack(
       alignment: Alignment.center,
       children: [
-        Container(
+        AnimatedContainer(
+          duration: timed(context, settle),
           width: 200,
           height: 200,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: raised,
+            // A faint ring marks the full breath the orb will grow to.
+            border: Border.all(
+              color: mint.withValues(alpha: widget.running ? 0 : .35),
+              width: 1.5,
+            ),
           ),
         ),
         RepaintBoundary(
@@ -1001,7 +1009,13 @@ class _BreathOrbState extends State<_BreathOrb>
         if (widget.cue case final cue?)
           AnimatedSwitcher(
             duration: timed(context, settle),
-            child: Text(cue, key: ValueKey(cue), style: display(24)),
+            child: Text(
+              cue,
+              key: ValueKey(cue),
+              textAlign: TextAlign.center,
+              style: display(widget.running ? 24 : 20)
+                  .copyWith(color: widget.running ? paper : soft),
+            ),
           ),
       ],
     ),

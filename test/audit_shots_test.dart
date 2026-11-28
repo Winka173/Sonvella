@@ -67,10 +67,12 @@ void main() {
 
   for (final MapEntry(key: name, value: size) in sizes.entries) {
     testWidgets('audit $name', skip: skip, (tester) async {
+      final session = sampleSession();
       await boot(
         tester,
         size: size,
         route: '/listen',
+        session: session,
         content: fakeDelivery(const AuditStore()),
       );
       await shot(tester, '$name-01-stage');
@@ -81,7 +83,9 @@ void main() {
         );
       });
       await step(tester, '$name-03-timer-sheet', () async {
-        await tester.tap(find.byTooltip('Sleep timer').last);
+        // The first visible match: on a desktop the bar's timer is hidden
+        // under the open stage.
+        await tester.tap(find.byTooltip('Sleep timer').hitTestable().first);
       });
       await step(tester, '$name-04-timer-running', () async {
         await tester.tap(find.text('45 min'));
@@ -163,6 +167,18 @@ void main() {
           () => Future<void>.delayed(const Duration(milliseconds: 80)),
         );
       });
+      await step(tester, '$name-21-credits-search', () async {
+        await tester.enterText(find.byType(TextField).last, 'rain');
+      });
+      await step(tester, '$name-22-credit-detail', () async {
+        await tester.tap(
+          find.bySemanticsLabel(RegExp('^Credit and licence')).first,
+        );
+      });
+      // End the sleep timer and the pages' polls before the test returns.
+      session.setSleep(null);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 2));
     });
   }
 

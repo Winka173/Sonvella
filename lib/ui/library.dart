@@ -5,6 +5,7 @@ import '../content/delivery.dart';
 import '../content/downloads_page.dart';
 import '../content/shelf.dart';
 import '../design.dart';
+import '../scene/art.dart';
 import '../session.dart';
 import '../strings.dart';
 import 'common.dart';
@@ -191,13 +192,20 @@ class _LibraryViewState extends State<LibraryView> {
         children: [collection, const SizedBox(height: 36), kept],
       );
     }
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: collection),
-        const SizedBox(width: 40),
-        SizedBox(width: 384, child: kept),
-      ],
+    // Desktop: 384 px kept column after a 40 px gap. Tablet (688 px of
+    // column): 312 + 24 leaves 352 for the collection, a phone row's width.
+    return LayoutBuilder(
+      builder: (context, box) {
+        final roomy = box.maxWidth >= 960;
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: collection),
+            SizedBox(width: roomy ? 40 : 24),
+            SizedBox(width: roomy ? 384 : 312, child: kept),
+          ],
+        );
+      },
     );
   }
 
@@ -233,27 +241,25 @@ class _LibraryViewState extends State<LibraryView> {
             ),
           ),
           const SizedBox(height: 12),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final key in [
-                  'all',
-                  'sounds',
-                  'tracks',
-                  'layers',
-                  'favorites',
-                ])
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: 8),
-                    child: ChoiceChip(
-                      label: Text(tr(context, key)),
-                      selected: _type == key,
-                      onSelected: (_) => setState(() => _type = key),
-                    ),
-                  ),
-              ],
-            ),
+          // The filters wrap rather than scroll: a row cut at the edge read
+          // as clipped, with no sign that more follow.
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final key in [
+                'all',
+                'sounds',
+                'tracks',
+                'layers',
+                'favorites',
+              ])
+                ChoiceChip(
+                  label: Text(tr(context, key)),
+                  selected: _type == key,
+                  onSelected: (_) => setState(() => _type = key),
+                ),
+            ],
           ),
           const SizedBox(height: 20),
           SectionHead(
@@ -428,11 +434,16 @@ class _Kept extends StatelessWidget {
           children: [
             SectionHead(
               tr(context, 'savedMixes'),
+              // The cap of 40 is shown only once it is near.
               trailing: Text(
-                tr(
-                  context,
-                  'mixCount',
-                ).replaceAll('{n}', '${session.mixes.length}'),
+                session.mixes.length > 30
+                    ? tr(
+                        context,
+                        'mixCount',
+                      ).replaceAll('{n}', '${session.mixes.length}')
+                    : session.mixes.isEmpty
+                    ? ''
+                    : '${session.mixes.length}',
                 style: const TextStyle(
                   fontSize: 13,
                   color: soft,
@@ -597,15 +608,13 @@ class _MixRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
         child: Row(
           children: [
-            Container(
-              width: 56,
-              height: 56,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: surface,
-                borderRadius: BorderRadius.circular(8),
+            // The mix's own rain recording as its moon, so mixes are told
+            // apart by sight like every other row.
+            Cover(
+              ArtShelf.instance.resolve(
+                mix.rain == null ? ArtSlot.world : ArtSlot.forRain(mix.rain!),
               ),
-              child: MixGlyph(mix.levels),
+              size: 56,
             ),
             const SizedBox(width: 14),
             Expanded(

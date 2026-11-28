@@ -186,46 +186,59 @@ class _Toggle extends StatelessWidget {
     toggled: selected,
     label: semantic,
     excludeSemantics: true,
-    child: Padding(
-      padding: const EdgeInsets.only(left: 6),
-      child: Material(
-        color: selected ? paper : raised,
-        shape: const StadiumBorder(),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: AnimatedDefaultTextStyle(
-            duration: timed(context, quick),
-            style: TextStyle(
-              fontFamily: sans,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: selected ? background : soft,
-            ),
-            // Under 340 px the words give way to icons, so the layer's name
-            // and source keep their width; the tooltip keeps the word.
-            child: _StrandRow.compactOf(context)
-                ? Tooltip(
-                    message: semantic,
-                    child: SizedBox.square(
-                      dimension: 40,
-                      child: Icon(
-                        icon,
-                        size: 18,
-                        color: selected ? background : soft,
-                      ),
-                    ),
-                  )
-                : Container(
-                    constraints: const BoxConstraints(
-                      minWidth: 52,
-                      minHeight: 34,
-                    ),
-                    alignment: Alignment.center,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(label),
-                  ),
+    // The pill stays small; the tap area around it is 48 px tall and at least
+    // 48 px wide, so a sleepy thumb still hits it.
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.only(left: 6),
+        child: _pill(context),
+      ),
+    ),
+  );
+
+  Widget _pill(BuildContext context) => MouseRegion(
+    cursor: SystemMouseCursors.click,
+    child: Material(
+      color: selected ? paper : raised,
+      shape: const StadiumBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: AnimatedDefaultTextStyle(
+          duration: timed(context, quick),
+          style: TextStyle(
+            fontFamily: sans,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+            color: selected ? background : soft,
           ),
+          // Under 340 px the words give way to icons, so the layer's name
+          // and source keep their width; the tooltip keeps the word.
+          child: _StrandRow.compactOf(context)
+              ? Tooltip(
+                  message: semantic,
+                  child: SizedBox.square(
+                    dimension: 40,
+                    child: Icon(
+                      icon,
+                      size: 18,
+                      color: selected ? background : soft,
+                    ),
+                  ),
+                )
+              : Container(
+                  constraints: const BoxConstraints(
+                    minWidth: 52,
+                    minHeight: 34,
+                  ),
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Text(label),
+                ),
         ),
       ),
     ),
@@ -264,7 +277,13 @@ class _StrandRow extends StatelessWidget {
         _Compact(on: box.maxWidth < 340, child: _row(context)),
   );
 
-  Widget _row(BuildContext context) => Padding(
+  Widget _row(BuildContext context) {
+    // On a desktop the mixer is read beside a large sky: one type step up.
+    final large = MediaQuery.sizeOf(context).width >= 1024;
+    return _rowAt(context, large);
+  }
+
+  Widget _rowAt(BuildContext context, bool large) => Padding(
     padding: EdgeInsets.only(top: thin ? 14 : 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -281,7 +300,7 @@ class _StrandRow extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 15,
+                      fontSize: large ? 16 : 15,
                       fontWeight: FontWeight.w600,
                       color: silent ? soft : paper,
                     ),
@@ -290,7 +309,10 @@ class _StrandRow extends StatelessWidget {
                     Text(
                       detail!,
                       maxLines: 2,
-                      style: const TextStyle(fontSize: 12.5, color: faint),
+                      style: TextStyle(
+                        fontSize: large ? 13.5 : 12.5,
+                        color: faint,
+                      ),
                     ),
                 ],
               ),
@@ -301,7 +323,7 @@ class _StrandRow extends StatelessWidget {
                 '${(value * 100).round()}%',
                 textAlign: TextAlign.end,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: large ? 15 : 14,
                   color: silent ? faint : paper,
                   fontFeatures: figures,
                   decoration: silent ? TextDecoration.lineThrough : null,

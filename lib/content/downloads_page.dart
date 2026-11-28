@@ -498,149 +498,164 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       'layerPresent',
     }.contains(message);
     final pending = message == 'contentSubscriptionPending';
-    return Scaffold(
-      appBar: AppBar(title: Text(tr(context, 'contentDownloads'))),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: ListenableBuilder(
-              listenable: widget.session,
-              builder: (context, _) => ListView.builder(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
-                itemCount: entries.length + 1,
-                itemBuilder: (context, index) {
-                  if (index > 0) {
-                    final entry = entries[index - 1];
-                    if (entry is String) {
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 28, bottom: 2),
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            entry,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              letterSpacing: .4,
-                              color: soft,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
+    final refreshing = _busy || widget.session.downloadedTrack != null;
+    // Restore and refresh are rare: they live in the header's menu, by name,
+    // so the collections start right under one line of intro.
+    final menu = store == null || (!paid && !store.catalogUpdates)
+        ? null
+        : PopupMenuButton<String>(
+            key: const ValueKey('downloads-menu'),
+            tooltip: tr(context, 'contentMoreOptions'),
+            icon: const Icon(Icons.more_vert_rounded),
+            onSelected: (value) => value == 'restore'
+                ? _restore(store)
+                : _run(() async {
+                    final changed = await _delivery.updateCatalog();
+                    if (mounted) {
+                      setState(
+                        () => _message = changed
+                            ? 'contentCatalogUpdated'
+                            : 'contentCatalogCurrent',
                       );
                     }
-                    final pack = entry as ContentPack;
-                    return Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: _card(context, pack, _tracks[pack.id] ?? const []),
-                    );
-                  }
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        tr(context, 'contentIntro'),
-                        style: const TextStyle(color: soft, fontSize: 15),
-                      ),
-                      if (paid) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          tr(context, 'contentPremiumNeedsSubscription'),
-                          style: const TextStyle(color: soft, fontSize: 13),
-                        ),
-                      ],
-                      AnimatedSize(
-                        duration: timed(context, settle),
-                        curve: ease,
-                        child: message == null
-                            ? const SizedBox(width: double.infinity)
-                            : Padding(
-                                padding: const EdgeInsets.only(top: 16),
-                                child: Semantics(
-                                  liveRegion: true,
-                                  child: Panel(
-                                    color: raised,
-                                    child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Icon(
-                                          good
-                                              ? Icons.check_circle_outline
-                                              : pending
-                                              ? Icons.schedule_rounded
-                                              : Icons.info_outline_rounded,
-                                          size: 20,
-                                          color: good
-                                              ? mint
-                                              : pending
-                                              ? amber
-                                              : negative,
-                                        ),
-                                        const SizedBox(width: 12),
-                                        Expanded(
-                                          child: Text(tr(context, message)),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                      ),
-                      if (store != null) ...[
-                        const SizedBox(height: 16),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            if (paid)
-                              OutlinedButton.icon(
-                                onPressed: _busy ? null : () => _restore(store),
-                                icon: const Icon(
-                                  Icons.restore_rounded,
-                                  size: 19,
-                                ),
-                                label: Text(
-                                  tr(context, 'contentRestorePurchases'),
-                                ),
-                              ),
-                            if (store.catalogUpdates)
-                              OutlinedButton.icon(
-                                onPressed:
-                                    _busy ||
-                                        widget.session.downloadedTrack != null
-                                    ? null
-                                    : () => _run(() async {
-                                        final changed = await _delivery
-                                            .updateCatalog();
-                                        if (mounted) {
-                                          setState(
-                                            () => _message = changed
-                                                ? 'contentCatalogUpdated'
-                                                : 'contentCatalogCurrent',
-                                          );
-                                        }
-                                      }, 'contentCatalogError'),
-                                icon: const Icon(
-                                  Icons.refresh_rounded,
-                                  size: 19,
-                                ),
-                                label: Text(tr(context, 'contentRefresh')),
-                              ),
-                          ],
-                        ),
-                      ],
-                      const SizedBox(height: 8),
-                    ],
-                  );
-                },
-              ),
-            ),
+                  }, 'contentCatalogError'),
+            itemBuilder: (context) => [
+              if (paid)
+                PopupMenuItem(
+                  value: 'restore',
+                  enabled: !_busy,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.restore_rounded),
+                    title: Text(tr(context, 'contentRestorePurchases')),
+                  ),
+                ),
+              if (store.catalogUpdates)
+                PopupMenuItem(
+                  value: 'refresh',
+                  enabled: !refreshing,
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.refresh_rounded),
+                    title: Text(tr(context, 'contentRefresh')),
+                  ),
+                ),
+            ],
+          );
+    return Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PageHeader(
+            tr(context, 'contentDownloads'),
+            maxWidth: _column,
+            actions: [?menu],
           ),
-        ),
+          Expanded(
+            child: _list(context, entries, paid, message, good, pending),
+          ),
+        ],
       ),
     );
   }
+
+  /// One readable column at every width (cards stay about 600 px wide).
+  static const _column = 640.0;
+
+  Widget _list(
+    BuildContext context,
+    List<Object> entries,
+    bool paid,
+    String? message,
+    bool good,
+    bool pending,
+  ) => SafeArea(
+    top: false,
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _column),
+        child: ListenableBuilder(
+          listenable: widget.session,
+          builder: (context, _) => ListView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+            itemCount: entries.length + 1,
+            itemBuilder: (context, index) {
+              if (index > 0) {
+                final entry = entries[index - 1];
+                if (entry is String) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 28, bottom: 2),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        entry,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          letterSpacing: .4,
+                          color: soft,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  );
+                }
+                final pack = entry as ContentPack;
+                return Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: _card(context, pack, _tracks[pack.id] ?? const []),
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    tr(context, paid ? 'contentIntroPremium' : 'contentIntro'),
+                    style: const TextStyle(color: soft, fontSize: 15),
+                  ),
+                  AnimatedSize(
+                    duration: timed(context, settle),
+                    curve: ease,
+                    child: message == null
+                        ? const SizedBox(width: double.infinity)
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 16),
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Panel(
+                                color: raised,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Icon(
+                                      good
+                                          ? Icons.check_circle_outline
+                                          : pending
+                                          ? Icons.schedule_rounded
+                                          : Icons.info_outline_rounded,
+                                      size: 20,
+                                      color: good
+                                          ? mint
+                                          : pending
+                                          ? amber
+                                          : negative,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(child: Text(tr(context, message))),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                  ),
+                  const SizedBox(height: 4),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    ),
+  );
 
   Widget _card(
     BuildContext context,
@@ -691,6 +706,14 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     final status = ready && !removing && label != 'contentUpdate'
         ? null
         : label;
+    // A download that brings a required collection says so, so the pill's
+    // size (what the tap adds) and the meta size (this pack) agree.
+    final extras = required
+        .where(
+          (item) =>
+              item != pack && !_status(item).ready && !_status(item).active,
+        )
+        .toList();
     final problem = const {
       PackState.failed,
       PackState.unavailable,
@@ -741,7 +764,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
         return PackButton(
           key: ValueKey('premium-${pack.id}'),
           icon: Icons.lock_outline_rounded,
-          label: tr(context, 'contentPremium'),
+          // The badge already says Premium; the button says what it does.
+          label: tr(context, 'contentUnlock'),
           semantics: tr(
             context,
             'contentGetPremium',
@@ -838,6 +862,30 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                   ],
                 ),
               ),
+              if (status == null &&
+                  extras.isNotEmpty &&
+                  !locked &&
+                  active.isEmpty &&
+                  !ready)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(70, 10, 8, 0),
+                  child: Text(
+                    tr(context, 'contentIncludes').replaceAll(
+                      '{packs}',
+                      extras
+                          .map(
+                            (item) =>
+                                '${item.titleIn(languageOf(context))} (${_size(item.bytes)})',
+                          )
+                          .join(', '),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: soft,
+                      fontFeatures: figures,
+                    ),
+                  ),
+                ),
               if (status != null)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(70, 10, 8, 0),
