@@ -48,7 +48,7 @@ Release (the version is set to manual release; the owner releases after approval
 
 ## Already done on Windows (2026-11-29): player widgets
 
-Coded on Windows, **never compiled**: Xcode must build it before anything else (owner requirement: player widgets on the home screen and the lock screen; contract in `docs/UX_REDESIGN.md` §11).
+Coded on Windows, **never compiled**: Xcode must build it before anything else (owner requirement: player widgets on the home screen and the lock screen; contract in `docs/UX_REDESIGN.md` §12).
 
 - [x] Extension target **SonvellaWidgets** (`ios/SonvellaWidgets/`, bundle id `studio.sonvella.sonvella.SonvellaWidgets`, iOS 17.0, team `69TBX2U2XS`, automatic signing) added by `ruby tools/project/add_ios_widgets.rb` (idempotent; its pbxproj output is committed). Embedded by "Embed Foundation Extensions", placed before Flutter's "Thin Binary" to avoid the build cycle. Debug, Release and Profile take Flutter's `Generated.xcconfig`, so the extension carries the app's version and build number.
 - [x] Widgets (`SonvellaWidgets.swift`): `systemSmall`, `systemMedium`, `accessoryCircular`, `accessoryRectangular`, `accessoryInline`, plus the sleep-timer **Live Activity** (lock screen and Dynamic Island) in the same bundle. Countdown and ring are `Text(timerInterval:)` / `ProgressView(timerInterval:)`, so no per-second reloads. Spectral Light is bundled into the extension from `assets/fonts` (`UIAppFonts`).

@@ -3,7 +3,7 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-// The player widgets (docs/UX_REDESIGN.md §11). They draw only what the app
+// The player widgets (docs/UX_REDESIGN.md §12). They draw only what the app
 // wrote to the App Group; the countdown and the timer ring are the system's
 // own live views, so nothing refreshes per second.
 
@@ -59,24 +59,17 @@ struct PlayerProvider: TimelineProvider {
 // MARK: - Look
 
 enum Palette {
-  // Night sky in dark mode, paper in light mode, as on the stage.
-  static let ground = dynamic(dark: 0x07080E, light: 0xF4EFE6)
-  static let ink = dynamic(dark: 0xF4EFE6, light: 0x10121A)
-  static let soft = dynamic(dark: 0xBEBACB, light: 0x4A4658)
-  static let raised = dynamic(dark: 0x1C1F2B, light: 0xE6DFD2)
+  // Dark only, like the app (D27): the stage's night ground and moonlight.
+  static let ground = color(0x07080E)
+  static let ink = color(0xF4EFE6)
+  static let soft = color(0xBEBACB)
+  static let raised = color(0x1C1F2B)
 
-  private static func dynamic(dark: UInt32, light: UInt32) -> Color {
-    Color(UIColor { traits in
-      color(traits.userInterfaceStyle == .dark ? dark : light)
-    })
-  }
-
-  private static func color(_ hex: UInt32) -> UIColor {
-    UIColor(
-      red: CGFloat((hex >> 16) & 0xFF) / 255,
-      green: CGFloat((hex >> 8) & 0xFF) / 255,
-      blue: CGFloat(hex & 0xFF) / 255,
-      alpha: 1)
+  private static func color(_ hex: UInt32) -> Color {
+    Color(
+      red: Double((hex >> 16) & 0xFF) / 255,
+      green: Double((hex >> 8) & 0xFF) / 255,
+      blue: Double(hex & 0xFF) / 255)
   }
 }
 

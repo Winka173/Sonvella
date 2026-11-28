@@ -191,6 +191,6 @@ The owner asked for a player widget on the home screen and on the lock screen, o
 
 **Type.** iOS widgets bundle Spectral Light. Android titles use the system serif: a launcher inflating RemoteViews ignores the app's `@font` resources (checked on API 35, the title fell back to Roboto), and drawing text as bitmaps would lose scaling and TalkBack text.
 
-**Accessibility.** Every button has a spoken label from the app's strings ("Play Rain Observatory", "Pause", "Set sleep timer to 30 min", "Cancel sleep timer", "Start Night rain"); the cover is decorative; text uses sp and wraps to one line with ellipsis; contrast as the stage (paper on ground 18:1, secondary ≥ 7:1); light theme: paper ground, ink text.
+**Accessibility.** Every button has a spoken label from the app's strings ("Play Rain Observatory", "Pause", "Set sleep timer to 30 min", "Cancel sleep timer", "Start Night rain"); the cover is decorative; text uses sp and wraps to one line with ellipsis; contrast as the stage (paper on ground 18:1, secondary ≥ 7:1); dark only, like the app (D27), whatever the system theme.
 
 **Rejected.** Material You dynamic colour (the night sky and paper pill are the brand on a home screen full of tinted widgets), a seek bar (beds have no position), a level slider in the widget (sliders cannot be built in RemoteViews and WidgetKit), skip buttons (no queue), a per-second widget refresh (the countdown is the system's own live text), a mix list longer than three.

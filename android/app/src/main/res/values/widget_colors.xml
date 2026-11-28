@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Player widgets, light: moonlight paper ground, night ink. -->
+<!-- Player widgets: dark only, like the app (D27): the stage's night ground, moonlight text, paper pill. -->
 <resources>
-    <color name="widget_ground">#F4EFE6</color>
-    <color name="widget_ink">#10121A</color>
-    <color name="widget_soft">#4A4658</color>
-    <color name="widget_raised">#E6DFD2</color>
-    <color name="widget_pill">#10121A</color>
-    <color name="widget_pill_icon">#F4EFE6</color>
+    <color name="widget_ground">#07080E</color>
+    <color name="widget_ink">#F4EFE6</color>
+    <color name="widget_soft">#BEBACB</color>
+    <color name="widget_raised">#1C1F2B</color>
+    <color name="widget_pill">#F4EFE6</color>
+    <color name="widget_pill_icon">#07080E</color>
 </resources>
