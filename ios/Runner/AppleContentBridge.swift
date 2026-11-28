@@ -134,6 +134,22 @@ private final class AppleManagedContent {
           try manager.contents(at: FilePath(path), searchingInAssetPackWithID: id)
         }.value
         result(bytes.count == size ? FlutterStandardTypedData(bytes: bytes) : nil)
+      case "path":
+        // Long FLAC beds and music stream from the pack file instead of a
+        // copy in memory. Background Assets keeps downloaded packs as files
+        // in the app group container, readable by the app; Dart still checks
+        // size, header and SHA-256 before it plays anything.
+        let args = try arguments(call)
+        let id = try packId(args["pack"])
+        guard let path = args["path"] as? String,
+          path.range(of: #"^sonvella/audio/[a-f0-9]{64}[.](wav|flac)$"#, options: .regularExpression) != nil,
+          let size = (args["bytes"] as? NSNumber)?.int64Value, (44...512 * 1024 * 1024).contains(size),
+          manager.assetPackIsAvailableLocally(withID: id)
+        else { throw BridgeError.invalidInput }
+        let url = try manager.url(for: FilePath(path))
+        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+        result(url.isFileURL && values.isRegularFile == true && Int64(values.fileSize ?? -1) == size
+          ? url.path : nil)
       case "entitled":
         guard let id = call.arguments as? String else { throw BridgeError.invalidInput }
         result(await entitled(id))

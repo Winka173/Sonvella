@@ -19,13 +19,14 @@ secrets (`*.p8`, `monetization.local.json`, signing files).
 
 - Flutter **3.50.1** (Sonvella needs Dart 3.14; Handy's 3.44.9 cannot build it), Xcode 26+, CocoaPods.
 - Repo `Sonvella`, branch `main`, `git pull`. Follow `AGENTS.md` there.
-- **Media is not in git.** `assets/audio/` and artwork must be restored from the media owner's machine before building; the build fails without them. Run the repo's asset gate and credits checks first (`docs/RELEASE_CHECKLIST.md`); never bypass a gate to make a store build. The fonts (`assets/fonts/*.ttf`) are in git.
+- **Audio is not in git.** `assets/audio/` (and the pack sources under `content/distribution/`) must be restored from the media owner's machine before building; the build fails without them. Artwork, icons and fonts are in git. Run the repo's asset gate and credits checks first (`docs/RELEASE_CHECKLIST.md`); never bypass a gate to make a store build. The fonts (`assets/fonts/*.ttf`) are in git.
 - Background Assets: in the Apple Developer team, register the downloader identifier and the App Group (see `docs/STORE_CONTENT_SETUP.md`) and let Xcode manage signing for both targets.
 - Xcode > Settings > Accounts: the owner adds the developer Apple ID.
 - For command-line uploads an App Store Connect API key (App Manager) at `~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8`; ask the owner to create it, or use Transporter/Xcode Organizer signed in by the owner.
 
 ## 2. Pre-flight checks (all must pass)
 
+- [ ] Long FLAC from a downloaded pack plays (K11 in `docs/KNOWN_LIMITATIONS.md`): the `path` call in `ios/Runner/AppleContentBridge.swift` was written on Windows and never compiled. Build iOS and macOS, download one free pack (TestFlight or the Background Assets mock server) and play a long bed and a music track from it. If `AssetPackManager.url(for:)` does not compile, fix the call against the Xcode 26 SDK, keeping the size check, and commit the fix.
 - [ ] Info.plist has `ITSAppUsesNonExemptEncryption` = false (no export-compliance question per upload).
 - [ ] `ios/Runner/PrivacyInfo.xcprivacy` exists and is in the Runner target's Copy Bundle Resources (and in every extension that has one). Without it the upload gets ITMS-91053.
 - [ ] Every `NS*UsageDescription` the app needs is present and says why (camera, photo library, Face ID...). A missing one crashes at first use: rejection 2.1 / ITMS-90683.
