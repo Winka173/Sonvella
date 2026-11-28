@@ -1,5 +1,9 @@
 # Validation report
 
+## Full device test of the store library, 28 November 2026
+
+Play closed-test build 0.2.1 (5) installed by Google Play on an Android 15 tablet emulator and BlueStacks Android 9, plus a local release build of `main` through bundletool local testing. Real Play Asset Delivery downloaded, cancelled, resumed after a kill, removed and re-downloaded a free pack, and a FLAC recording streamed from the pack file. The paywall showed the Play price. Six bugs were fixed and re-checked, among them missing media controls on Android 13+ (shrunk icons) and a full disk reported as a network error. The test purchase and the Drive OAuth client fix need the owner. 19 pass, 6 fixed, 5 not run, 1 owner, 1 observation. [Full test](FULL_TEST_2026-11-28.md)
+
 ## Second targeted source intake, 27 November 2026
 
 Verified the local SHA-256 and provenance for all 999 archive entries. libsndfile decoded each full file and FFmpeg passed strict decoding on the 68 new selected files. Candidate counts, frequency measurements and same-creator waveform comparisons are recorded alongside the archive hash. The audit retained decoder notices in the source evidence. The development credits check passed for 42 assets. [Coverage ledger](evidence/source-gap-coverage.json) · [Archive QA](evidence/source-archive-qa.json)
