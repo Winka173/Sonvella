@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/content/catalog.dart';
 import 'package:sonvella/content/delivery.dart';
@@ -108,6 +108,8 @@ class FakeStore implements ContentDeliveryProvider {
   Future<String?> path(String pack, String path, int bytes) async => filePath;
   @override
   Future<bool> entitled(String productId) async => premium;
+  @override
+  Future<int?> availableBytes() async => null;
 }
 
 void main() {
@@ -278,6 +280,33 @@ void main() {
     file.writeAsBytesSync(data);
     expect(rain.readableFlacHeader(data), isFalse);
     expect(await ContentDelivery(parsed, store).local(rain), isNull);
+  });
+
+  test('a full disk reads as a storage problem, not a network one', () {
+    // The text the Android bridge sends for Play's INSUFFICIENT_STORAGE.
+    expect(
+      storageShortage(
+        PlatformException(
+          code: 'store_content',
+          message: 'b3',
+          details:
+              '-10: Asset Pack Download Error(-10): Asset pack download '
+              'failed due to insufficient storage.',
+        ),
+      ),
+      isTrue,
+    );
+    expect(storageShortage(const ContentStorageShort()), isTrue);
+    expect(
+      storageShortage(
+        PlatformException(
+          code: 'store_content',
+          details: '-6: Asset Pack Download Error(-6): network error.',
+        ),
+      ),
+      isFalse,
+    );
+    expect(storageShortage(StateError('other')), isFalse);
   });
 
   test('a FLAC row may exceed the in-memory WAV bound, a WAV row may not', () {

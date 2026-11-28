@@ -48,6 +48,14 @@ class FakeAudio implements AudioBackend {
 }
 
 class FakePacks implements ContentDeliveryProvider {
+  /// Free device storage the fake store reports; null when unknown.
+  static int? space;
+
+  /// Whether the fake store account holds the premium subscription.
+  static bool subscribed = false;
+
+  @override
+  Future<int?> availableBytes() async => space;
   @override
   bool get canCancel => true;
   @override
@@ -82,7 +90,7 @@ class FakePacks implements ContentDeliveryProvider {
   @override
   Future<String?> path(String pack, String path, int bytes) async => null;
   @override
-  Future<bool> entitled(String productId) async => false;
+  Future<bool> entitled(String productId) async => subscribed;
 }
 
 ContentDelivery fakeDelivery() {
@@ -133,6 +141,7 @@ ContentDelivery fakeDelivery() {
       {
         ...pack('harbour', 'Harbour at night', 24800088, []),
         'titles': {'en': 'Harbour at night', 'vi': 'Bến cảng về đêm'},
+        'art': 'pack.nature-rain',
         'family': 'cozy',
         'productId': 'sonvella_premium_monthly',
         'basePlanId': 'monthly',

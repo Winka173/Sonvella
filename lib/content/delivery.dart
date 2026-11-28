@@ -74,6 +74,28 @@ abstract interface class ContentDeliveryProvider {
   /// (Play Asset Delivery does), so long audio streams without a copy.
   Future<String?> path(String pack, String path, int bytes);
   Future<bool> entitled(String productId);
+
+  /// Free bytes where downloads land, or null when the store cannot say.
+  Future<int?> availableBytes();
+}
+
+/// Play Asset Delivery's INSUFFICIENT_STORAGE error code.
+const padInsufficientStorage = -10;
+
+/// Whether a store failure means the device is out of space, so the listener
+/// is told to free storage rather than to check the connection.
+bool storageShortage(Object error) =>
+    error is ContentStorageShort ||
+    // The Android bridge passes the Play exception's text as the details,
+    // for example "-10: Asset Pack Download Error(-10): ...".
+    (error is PlatformException &&
+        '${error.message} ${error.details}'.contains(
+          'Error($padInsufficientStorage)',
+        ));
+
+/// The device lacks room for the requested packs.
+class ContentStorageShort implements Exception {
+  const ContentStorageShort();
 }
 
 /// A verified downloaded recording: a file to stream, or bytes in memory.
@@ -201,6 +223,7 @@ class StoreContentProvider implements ContentDeliveryProvider {
   Future<bool> entitled(String productId) async =>
       await channel.invokeMethod<bool>('entitled', productId) ?? false;
 
+  @override
   Future<int?> availableBytes() => channel.invokeMethod<int>('disk');
 
   Future<void> syncPurchases() async {

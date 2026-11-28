@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -123,4 +124,24 @@ void main() {
       );
     },
   );
+
+  test('release builds keep the media control icons', () {
+    // audio_service finds these drawables by name, which resource shrinking
+    // cannot see; Android 13+ refuses a session action without its icon.
+    final keep = File('android/app/src/main/res/raw/keep.xml')
+        .readAsStringSync();
+    final kept = RegExp(r'tools:keep="([^"]*)"')
+        .firstMatch(keep)!
+        .group(1)!
+        .split(',')
+        .map((rule) => RegExp('^${rule.trim().replaceAll('*', '.*')}\$'));
+    for (final control in [
+      MediaControl.play,
+      MediaControl.pause,
+      MediaControl.stop,
+    ]) {
+      final icon = '@${control.androidIcon}';
+      expect(kept.any((rule) => rule.hasMatch(icon)), isTrue, reason: icon);
+    }
+  });
 }

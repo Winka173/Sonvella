@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- audio_service looks its notification and media-session icons up by name
+     (getIdentifier), so release resource shrinking removed them. On Android 13+
+     a media-session action without an icon throws, which left playback with no
+     notification, lock-screen controls or session state. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/audio_service_*" />

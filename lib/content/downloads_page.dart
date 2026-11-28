@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../audio_transport.dart';
 import '../controls.dart';
 import '../design.dart';
+import '../scene/art.dart';
 import '../ui/common.dart';
 import '../session.dart';
 import 'catalog.dart';
@@ -50,9 +51,11 @@ List<ContentPack> orderedPacks(ContentCatalog catalog, String language) {
 String languageOf(BuildContext context) =>
     Localizations.localeOf(context).languageCode;
 
+/// A size such as "126.8 MB"; the no-break space keeps the unit beside its
+/// number when a narrow card wraps the line.
 String formatBytes(int bytes) => bytes >= 1000000000
-    ? '${(bytes / 1000000000).toStringAsFixed(2)} GB'
-    : '${(bytes / 1000000).toStringAsFixed(1)} MB';
+    ? '${(bytes / 1000000000).toStringAsFixed(2)} GB'
+    : '${(bytes / 1000000).toStringAsFixed(1)} MB';
 
 String formatDuration(Duration value) {
   final minutes = value.inMinutes;
@@ -61,6 +64,11 @@ String formatDuration(Duration value) {
       ? '${minutes ~/ 60}:${(minutes % 60).toString().padLeft(2, '0')}:$seconds'
       : '$minutes:$seconds';
 }
+
+/// The pack's cover painting (`assets/art/pack_<slot>.webp`), or the
+/// shared fallback while a pack has none.
+ArtChoice packCover(ContentPack pack) =>
+    ArtShelf.instance.resolveCatalog(pack.art, ArtSlot.world);
 
 /// Free or Premium, said in words and colour so it never relies on hue alone.
 class PackBadge extends StatelessWidget {
@@ -182,7 +190,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       if (mounted) setState(() => _message = 'contentLocked');
     } catch (error) {
       debugPrint('Sonvella store content: $error');
-      if (mounted) setState(() => _message = failure);
+      final key = storageShortage(error) ? 'contentStorageLow' : failure;
+      if (mounted) setState(() => _message = key);
     } finally {
       await _refresh();
       if (mounted) setState(() => _busy = false);
@@ -191,12 +200,35 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
 
   String _size(int bytes) => formatBytes(bytes);
 
+  String? _announced;
+
+  /// The result line sits above the list, out of sight once the listener has
+  /// scrolled to a pack, so each new result is also shown in a snack bar.
+  void _announce(String? message) {
+    if (message == _announced) return;
+    _announced = message;
+    if (message == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _message != message) return;
+      ScaffoldMessenger.maybeOf(context)
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(tr(context, message))));
+    });
+  }
+
   Future<void> _download(ContentPack pack) => _run(() async {
     if (!await _delivery.allowed(pack)) throw const ContentLocked();
     final missing = _required(pack)
         .where((item) => !_status(item).ready && !_status(item).active)
         .toList();
     if (missing.isEmpty) return;
+    final installed = missing.fold(0, (sum, item) => sum + item.bytes);
+    // Say "free up storage" before asking the store: with a full disk Play
+    // refuses even the size query, which used to read as a network error.
+    final available = await _provider.availableBytes();
+    if (available != null && available < installed) {
+      throw const ContentStorageShort();
+    }
     final details = await _provider.status(
       missing.map((item) => item.nativeId).toList(),
       online: true,
@@ -206,12 +238,6 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       0,
       (sum, item) => sum + (details[item.nativeId]?.total ?? 0),
     );
-    final installed = missing.fold(0, (sum, item) => sum + item.bytes);
-    final provider = _provider;
-    final available = provider is StoreContentProvider
-        ? await provider.availableBytes()
-        : null;
-    if (!mounted) return;
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -423,6 +449,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     final store = provider is StoreContentProvider ? provider : null;
     final paid = store != null && packs.any((pack) => pack.productId != null);
     final message = _message;
+    _announce(message);
     final good = const {
       'contentSubscriptionActive',
       'contentCatalogUpdated',
@@ -604,6 +631,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       PackState.installing => 'contentInstalling',
       PackState.updateAvailable => 'contentUpdate',
       PackState.ready when ready => 'contentOfflineReady',
+      PackState.failed when _status(pack).error == padInsufficientStorage =>
+        'contentStorageLow',
       PackState.failed => 'contentDownloadError',
       PackState.cancelled => 'contentCancelled',
       PackState.unavailable => 'contentUnavailable',
@@ -625,6 +654,10 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Padding(
+                padding: const EdgeInsets.only(right: 14),
+                child: Cover(packCover(pack), size: 56),
+              ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

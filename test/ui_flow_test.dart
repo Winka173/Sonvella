@@ -190,6 +190,8 @@ void main() {
     expect(find.text('Premium'), findsOneWidget);
     expect(find.text('Free'), findsNWidgets(2));
     expect(find.textContaining('3 collections · 4 recordings'), findsOneWidget);
+    // A pack row shows the pack's own cover painting.
+    expect(harbourCover, findsOneWidget);
     await tester.tap(find.text('Collections to download'));
     await settle(tester);
     await tester.runAsync(
@@ -200,8 +202,62 @@ void main() {
     await settle(tester);
     await shot(tester, 'phone-10-downloads');
     expect(find.text('Available offline'), findsOneWidget);
+    // Each pack card shows its own cover.
+    expect(harbourCover, findsOneWidget);
     await tester.pageBack();
     await settle(tester);
     expect(find.text('Collection'), findsOneWidget);
   });
+
+  testWidgets('a full disk says so where the listener is looking', (
+    tester,
+  ) async {
+    FakePacks.space = 1000;
+    FakePacks.subscribed = true;
+    addTearDown(() {
+      FakePacks.space = null;
+      FakePacks.subscribed = false;
+    });
+    await boot(
+      tester,
+      size: sizes['phone']!,
+      route: '/library',
+      content: fakeDelivery(),
+    );
+    await tester.ensureVisible(find.text('Collections to download'));
+    await settle(tester);
+    await tester.tap(find.text('Collections to download'));
+    await settle(tester);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await settle(tester);
+    // The premium pack sits below the fold, away from the page's result line.
+    final download = find.text('Download').last;
+    await tester.ensureVisible(download);
+    await settle(tester);
+    await tester.tap(download);
+    await settle(tester);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.byType(SnackBar),
+        matching: find.textContaining('Not enough free storage'),
+      ),
+      findsOneWidget,
+    );
+    // No size dialog was opened: the store was never asked.
+    expect(find.byType(AlertDialog), findsNothing);
+  });
 }
+
+/// The fake premium pack's cover, decoded at thumbnail size.
+final harbourCover = find.byWidgetPredicate((widget) {
+  final image = widget is Image ? widget.image : null;
+  final source = image is ResizeImage ? image.imageProvider : image;
+  return source is AssetImage &&
+      source.assetName == 'assets/art/pack_nature_rain.webp';
+});

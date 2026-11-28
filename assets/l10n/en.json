@@ -134,6 +134,7 @@
   "contentRemove": "Remove collection",
   "contentCancelled": "Download cancelled.",
   "contentStorageError": "Could not access downloaded recordings. Check device storage and try again.",
+  "contentStorageLow": "Not enough free storage for this collection. Free up some space on the device, then try again.",
   "contentCatalogError": "Could not update the catalog. Check your connection and try again.",
   "contentDownloadError": "Could not save this recording. Check your connection and available storage, then try again.",
   "contentPlaybackError": "Could not play this recording. Try playing or downloading it again.",

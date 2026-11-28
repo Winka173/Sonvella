@@ -134,6 +134,7 @@
   "contentRemove": "Gỡ bộ sưu tập",
   "contentCancelled": "Đã huỷ tải xuống.",
   "contentStorageError": "Không mở được các bản tải. Kiểm tra dung lượng thiết bị rồi thử lại.",
+  "contentStorageLow": "Không đủ dung lượng trống cho bộ sưu tập này. Hãy giải phóng bớt dung lượng trên máy rồi thử lại.",
   "contentCatalogError": "Không cập nhật được danh sách bản thu. Kiểm tra kết nối rồi thử lại.",
   "contentDownloadError": "Không lưu được bản thu. Kiểm tra kết nối và dung lượng trống rồi thử lại.",
   "contentPlaybackError": "Không phát được bản thu. Thử phát lại hoặc tải lại tệp.",
