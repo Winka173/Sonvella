@@ -112,10 +112,12 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
                 }
                 "entitled" -> subscriptions.entitled(requireNotNull(call.arguments<String>()), result)
                 "offer", "purchase" -> {
+                    // Offer lists every base plan; purchase buys the named one
+                    // (monthly or yearly) with that plan's offer token.
                     val product = requireNotNull(call.argument<String>("product"))
                     val basePlan = requireNotNull(call.argument<String>("basePlan"))
                     require(product.length in 1..100 && basePlan.length in 1..63)
-                    if (call.method == "offer") subscriptions.offer(product, basePlan, result)
+                    if (call.method == "offer") subscriptions.offer(product, result)
                     else subscriptions.purchase(product, basePlan, result)
                 }
                 "disk" -> result.success(StatFs(activity.filesDir.absolutePath).availableBytes)

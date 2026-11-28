@@ -158,19 +158,38 @@ private final class AppleManagedContent {
         let values = try documents.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
         result(values.volumeAvailableCapacityForImportantUsage)
       case "offer", "purchase":
+        // One subscription group sells Premium monthly and yearly as two
+        // products; the app names the plan by Play's base plan id.
         let args = try arguments(call)
-        guard let id = args["product"] as? String,
-              let product = try await Product.products(for: [id]).first,
-              product.id == id, product.type == .autoRenewable else {
+        guard let id = args["product"] as? String, let plans = Self.plans[id] else {
           result(nil)
           return
         }
+        let products = try await Product.products(for: Array(plans.values))
+          .filter { $0.type == .autoRenewable && plans.values.contains($0.id) }
         if call.method == "offer" {
-          result(["title": product.displayName, "price": product.displayPrice])
+          let offered: [[String: Any]] = products.compactMap { product in
+            guard let plan = plans.first(where: { $0.value == product.id })?.key,
+                  let period = Self.period(product.subscription?.subscriptionPeriod) else { return nil }
+            return [
+              "id": plan,
+              "price": product.displayPrice,
+              "micros": NSDecimalNumber(decimal: product.price * 1_000_000).int64Value,
+              "currency": product.priceFormatStyle.currencyCode,
+              "period": period,
+            ]
+          }
+          let title = products.first(where: { $0.id == id })?.displayName ?? products.first?.displayName
+          result(offered.isEmpty || title == nil ? nil : ["title": title!, "plans": offered])
+          return
+        }
+        guard let plan = args["basePlan"] as? String, let productId = plans[plan],
+              let product = products.first(where: { $0.id == productId }) else {
+          result(nil)
           return
         }
         switch try await product.purchase() {
-        case .success(.verified(let transaction)) where transaction.productID == id:
+        case .success(.verified(let transaction)) where transaction.productID == productId:
           await transaction.finish()
           result(await entitled(id) ? "active" : "unavailable")
         case .pending:
@@ -243,10 +262,33 @@ private final class AppleManagedContent {
     }
   }
 
+  /// Premium's plans on the App Store, keyed by the catalog's product id:
+  /// base plan id to App Store product id (one subscription group).
+  static let plans: [String: [String: String]] = [
+    "sonvella_premium_monthly": [
+      "monthly": "sonvella_premium_monthly",
+      "yearly": "sonvella_premium_yearly",
+    ],
+  ]
+
+  /// "P1M", "P1Y": the period in ISO 8601, as Play reports it.
+  static func period(_ value: Product.SubscriptionPeriod?) -> String? {
+    guard let value else { return nil }
+    switch value.unit {
+    case .day: return "P\(value.value)D"
+    case .week: return "P\(value.value)W"
+    case .month: return "P\(value.value)M"
+    case .year: return "P\(value.value)Y"
+    @unknown default: return nil
+    }
+  }
+
+  /// Any active plan of the product's group unlocks its packs.
   private func entitled(_ id: String) async -> Bool {
+    let accepted = Set(Self.plans[id]?.values.map { $0 } ?? [id])
     for await entry in Transaction.currentEntitlements {
       if case .verified(let transaction) = entry,
-         transaction.productID == id, transaction.productType == .autoRenewable,
+         accepted.contains(transaction.productID), transaction.productType == .autoRenewable,
          transaction.revocationDate == nil, !transaction.isUpgraded,
          let expiration = transaction.expirationDate, expiration > Date() {
         return true

@@ -270,5 +270,11 @@
   "creditsNone": "No credit matches.",
   "creditsGroupAttribution": "Credit required · CC BY",
   "creditsChipAttribution": "Credit required",
-  "creditsGroupCc0": "CC0 · no rights reserved"
+  "creditsGroupCc0": "CC0 · no rights reserved",
+  "contentPlanYearly": "Yearly",
+  "contentPlanMonthly": "Monthly",
+  "contentPlanSave": "Save {percent}%",
+  "contentPlanPerYear": "{price} per year",
+  "contentPlanPerMonth": "{price} per month",
+  "contentSubscriptionPriceYearly": "{price} per year. Renews automatically each year until you cancel."
 }

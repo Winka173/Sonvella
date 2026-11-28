@@ -41,3 +41,9 @@ Recorded 27 November 2026 by the owner's setup session (Play Console, App Store 
 - Play Data safety: other user-generated content, collected, optional, App Functionality, encrypted in transit, deletion URL; sent for review.
 - App Store App Privacy: Other User Content, not linked, no tracking, App Functionality; published.
 - Google Cloud `sonvella-studio`: OAuth app in production, `drive.appdata` only (see `docs/DRIVE_SYNC.md`).
+
+## 29 November 2026
+
+- Owner: Play subscription `sonvella_premium_monthly` now has two active base plans, `monthly` (P1M, US$4.99, VN 99,000 ₫) and `yearly` (P1Y, US$29.99, VN 599,000 ₫), 174 regions. The app lists both from Play's product details (localized price, micros, currency, period), preselects yearly and computes "Save N%" from the two prices (rounded down, same currency only); the purchase uses the chosen base plan's offer token. Entitlement on Android is unchanged: any verified active purchase of `sonvella_premium_monthly`.
+- Apple: the bridge asks for `sonvella_premium_monthly` and `sonvella_premium_yearly` (one group) and counts either as Premium. `sonvella_premium_yearly` is **not created** in App Store Connect yet; steps in `ios/MAC_AGENT_SUBMIT.md`.
+

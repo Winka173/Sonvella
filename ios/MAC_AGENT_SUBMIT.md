@@ -11,6 +11,7 @@ Release (the version is set to manual release; the owner releases after approval
 | Version | **0.2.1** (App Store Connect version = pubspec `version:` before the `+`) |
 | Bundle ID | `studio.sonvella.sonvella`, team `69TBX2U2XS`, automatic signing |
 | Subscription | `sonvella_premium_monthly`, Auto-Renewable Subscription, 1 month, group "Sonvella Premium" (22629047), Apple ID `6839962860` |
+| Subscription (yearly, **to create**) | `sonvella_premium_yearly`, Auto-Renewable Subscription, 1 year, same group "Sonvella Premium"; US$29.99, Vietnam 599.000đ. The app (29 November 2026) offers it preselected and counts either product as Premium |
 | Repo | `Sonvella`, app folder `.` |
 
 ## Already done on Windows (2026-11-28)
@@ -46,6 +47,16 @@ Release (the version is set to manual release; the owner releases after approval
 - [x] Screenshots rendered today from the app's real screens (Flutter test harness, Flutter 3.50.1, real Apple pack catalog): **iPhone 6.3" 1206x2622: vi 6, en-US 6** (stage, mixer, sleep timer, library, rituals, settings); **iPad 13" 2064x2752: vi 5, en-US 5** (Sonvella runs on iPad).
 
 ## Still for the Mac / owner
+- **Yearly plan** (no App Store Connect API key is set up on the Windows machine, so it is not created yet). In App Store Connect > Apps > Sonvella > Monetization > Subscriptions > group "Sonvella Premium" > **+**:
+  1. Reference name "Sonvella Premium Yearly", product id **`sonvella_premium_yearly`** (exactly; `ios/Runner/AppleContentBridge.swift` asks for it), Create.
+  2. Subscription Duration **1 year**. Availability: all 175 countries, like the monthly one.
+  3. Subscription Prices: base country United States **US$29.99**; then Vietnam > edit > **599.000đ** (keep Apple's conversion for the other countries, or match the Play price list).
+  4. Localizations: vi "Sonvella Premium (năm)" / "Mọi gói âm thanh, nghe ngoại tuyến"; en-US "Sonvella Premium (yearly)" / "Every sound pack, offline listening".
+  5. Review Information: screenshot of the subscription sheet showing both plans (yearly chosen, "Save 49%"), notes "Same content as the monthly plan, billed yearly."
+  6. Keep the group's level order: yearly and monthly on the **same level** (equal access), so a switch is a crossgrade.
+  7. On the version page (step 6 below) add **both** `sonvella_premium_monthly` and `sonvella_premium_yearly`.
+  8. Description SUBSCRIPTION block (vi and en-US): "1 month or 1 year, auto-renews" in place of "1 month"; Notes for Review: "the Sonvella Premium monthly or yearly auto-renewable subscription".
+  9. Sandbox check: the sheet lists Yearly first with its saving computed from the two store prices; buying Yearly unlocks a premium pack; Restore Purchases finds it.
 - **K11**: the `path` call in `ios/Runner/AppleContentBridge.swift` has never been compiled; it is checked in step 5.
 - **Background Assets** needs the Mac: build the Apple pack archives (`xcrun ba-package`), run `configure_apple_store.rb`, upload the `.aar` packs, check them in App Store Connect (`docs/STORE_CONTENT_SETUP.md`, Apple-hosted steps 1-4). The App Group and both App IDs already exist.
 - Audio files are not in git; restore them from the media owner's machine before building.
@@ -85,7 +96,7 @@ Release (the version is set to manual release; the owner releases after approval
    - Lock the screen while a sound plays: audio continues; Now Playing controls work.
    - K11 (`docs/KNOWN_LIMITATIONS.md`): download one free pack and play a long bed and a music track from it. If the `path` call in `ios/Runner/AppleContentBridge.swift` (`AssetPackManager.url(for:)`) does not compile, fix it against the Xcode 26 SDK keeping the size check, commit, rebuild.
 6. **Version page** (0.2.1): Build > select build `<N>`; In-App Purchases and Subscriptions >
-   add `sonvella_premium_monthly`. If asked about encryption: "None of the algorithms mentioned above" (the
+   add `sonvella_premium_monthly` and `sonvella_premium_yearly`. If asked about encryption: "None of the algorithms mentioned above" (the
    plist already says no non-exempt encryption).
 7. **One-minute check** before submitting: Save is greyed (nothing unsaved); vi and en-US both
    have screenshots; the subscription shows "Ready to Submit"/"Prepare for Submission" with no

@@ -75,12 +75,25 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
         }
     }
 
-    fun offer(product: String, basePlan: String, result: MethodChannel.Result) {
+    /** Every base plan of [product] (monthly, yearly) with Play's localized price. */
+    fun offer(product: String, result: MethodChannel.Result) {
         require(key != null && online)
         Session(result, 12000, null).connect { session ->
-            session.findOffer(product, basePlan) { details, offer ->
-                val price = offer.pricingPhases.pricingPhaseList.lastOrNull()?.formattedPrice
-                session.finish(price?.let { mapOf("title" to details.name, "price" to it) })
+            session.findProduct(product) { details ->
+                val plans = details.subscriptionOfferDetails.orEmpty()
+                    .filter { it.offerId == null }
+                    .mapNotNull { plan ->
+                        plan.pricingPhases.pricingPhaseList.lastOrNull()?.let { phase ->
+                            mapOf(
+                                "id" to plan.basePlanId,
+                                "price" to phase.formattedPrice,
+                                "micros" to phase.priceAmountMicros,
+                                "currency" to phase.priceCurrencyCode,
+                                "period" to phase.billingPeriod,
+                            )
+                        }
+                    }
+                session.finish(if (plans.isEmpty()) null else mapOf("title" to details.name, "plans" to plans))
             }
         }
     }
@@ -139,23 +152,30 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
             })
         }
 
-        fun findOffer(
-            productId: String,
-            basePlanId: String,
-            action: (ProductDetails, ProductDetails.SubscriptionOfferDetails) -> Unit,
-        ) {
+        fun findProduct(productId: String, action: (ProductDetails) -> Unit) {
             val product = QueryProductDetailsParams.Product.newBuilder()
                 .setProductId(productId).setProductType(BillingClient.ProductType.SUBS).build()
             val query = QueryProductDetailsParams.newBuilder().setProductList(listOf(product)).build()
             client.queryProductDetailsAsync(query) { status, details ->
                 if (finished) return@queryProductDetailsAsync
                 val selected = details.productDetailsList.firstOrNull { it.productId == productId }
-                val offer = selected?.subscriptionOfferDetails?.firstOrNull {
+                if (status.responseCode == BillingClient.BillingResponseCode.OK && selected != null) {
+                    action(selected)
+                } else finish(unavailable)
+            }
+        }
+
+        /** The base plan's own offer (no developer offer), whose token the purchase uses. */
+        fun findOffer(
+            productId: String,
+            basePlanId: String,
+            action: (ProductDetails, ProductDetails.SubscriptionOfferDetails) -> Unit,
+        ) {
+            findProduct(productId) { selected ->
+                val offer = selected.subscriptionOfferDetails?.firstOrNull {
                     it.basePlanId == basePlanId && it.offerId == null
                 }
-                if (status.responseCode == BillingClient.BillingResponseCode.OK && selected != null && offer != null) {
-                    action(selected, offer)
-                } else finish(unavailable)
+                if (offer != null) action(selected, offer) else finish(unavailable)
             }
         }
 

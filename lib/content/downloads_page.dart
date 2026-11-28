@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../controls.dart';
 import '../downloaded_layers.dart';
 import '../design.dart';
 import '../scene/art.dart';
@@ -13,6 +12,7 @@ import 'catalog.dart';
 import 'credit.dart';
 import 'delivery.dart';
 import 'shelf.dart';
+import 'subscription_sheet.dart';
 
 const _families = [
   'natural',
@@ -367,67 +367,13 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
         final offer = await provider.offer(pack);
         if (offer == null) throw StateError('No store offer available');
         if (!mounted) return;
-        final accepted = await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Text(offer.title),
-            // App Store 3.1.2 and Play: price, period, auto-renewal, how to
-            // cancel and the legal links, all before the store sheet opens.
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  tr(
-                    context,
-                    'contentSubscriptionPrice',
-                  ).replaceAll('{price}', offer.price),
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  tr(
-                    context,
-                    // Each store names only itself (App Store 2.3.10).
-                    provider.platform == 'apple'
-                        ? 'contentSubscriptionTermsApple'
-                        : 'contentSubscriptionTerms',
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 4,
-                  children: [
-                    for (final (label, asset) in const [
-                      ('termsOfService', 'docs/TERMS_OF_SERVICE.md'),
-                      ('privacyPolicy', 'docs/PRIVACY_POLICY.md'),
-                    ])
-                      TextButton(
-                        onPressed: () => Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) => LegalPage(label, asset),
-                          ),
-                        ),
-                        child: Text(tr(context, label)),
-                      ),
-                  ],
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: Text(tr(context, 'cancel')),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(context, true),
-                child: Text(tr(context, 'contentSubscriptionContinue')),
-              ),
-            ],
-          ),
+        final plan = await showSubscriptionOffer(
+          context,
+          offer,
+          apple: provider.platform == 'apple',
         );
-        if (accepted != true || !mounted) return;
-        final status = await provider.purchase(pack);
+        if (plan == null || !mounted) return;
+        final status = await provider.purchase(pack, plan: plan);
         if (!mounted || status == 'cancelled') return;
         setState(
           () => _message = switch (status) {

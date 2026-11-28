@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'catalog.dart';
+import 'subscription.dart';
+
+export 'subscription.dart';
 
 enum PackState {
   missing,
@@ -235,19 +238,16 @@ class StoreContentProvider implements ContentDeliveryProvider {
     'basePlan': pack.basePlanId,
   };
 
-  Future<({String title, String price})?> offer(ContentPack pack) async {
-    final offer = await channel.invokeMapMethod<String, String>(
-      'offer',
-      _plan(pack),
-    );
-    if (offer == null) return null;
-    final title = offer['title'];
-    final price = offer['price'];
-    return title != null && price != null ? (title: title, price: price) : null;
-  }
+  /// Every plan of the pack's subscription with the store's prices.
+  Future<SubscriptionOffer?> offer(ContentPack pack) async =>
+      SubscriptionOffer.fromMap(
+        await channel.invokeMapMethod<String, Object?>('offer', _plan(pack)),
+      );
 
-  Future<String?> purchase(ContentPack pack) =>
-      channel.invokeMethod<String>('purchase', _plan(pack));
+  /// Buys [plan] (a base plan id) of the pack's subscription; the pack's
+  /// own base plan when none is named.
+  Future<String?> purchase(ContentPack pack, {String? plan}) => channel
+      .invokeMethod<String>('purchase', {..._plan(pack), 'basePlan': ?plan});
 
   Future<Uint8List?> updateCandidate() =>
       channel.invokeMethod<Uint8List>('updateCandidate');

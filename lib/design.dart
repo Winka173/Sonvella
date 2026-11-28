@@ -215,6 +215,7 @@ ThemeData makeTheme() {
     // Dialogs keep a readable measure on wide windows.
     dialogTheme: DialogThemeData(
       constraints: const BoxConstraints(minWidth: 280, maxWidth: 560),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       backgroundColor: surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),

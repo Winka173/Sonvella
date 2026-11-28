@@ -25,8 +25,26 @@ class AuditStore extends StoreContentProvider {
   @override
   Future<int?> availableBytes() async => null;
   @override
-  Future<({String title, String price})?> offer(ContentPack pack) async =>
-      (title: 'Sonvella Premium', price: r'US$4.99');
+  Future<SubscriptionOffer?> offer(ContentPack pack) async =>
+      const SubscriptionOffer(
+        title: 'Sonvella Premium',
+        plans: [
+          PlanOffer(
+            id: 'yearly',
+            price: r'US$29.99',
+            micros: 29990000,
+            currency: 'USD',
+            period: 'P1Y',
+          ),
+          PlanOffer(
+            id: 'monthly',
+            price: r'US$4.99',
+            micros: 4990000,
+            currency: 'USD',
+            period: 'P1M',
+          ),
+        ],
+      );
   @override
   Future<void> syncPurchases() async {}
 }

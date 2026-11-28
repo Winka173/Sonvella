@@ -270,5 +270,11 @@
   "creditsNone": "Không có nguồn nào khớp.",
   "creditsGroupAttribution": "Cần ghi công · CC BY",
   "creditsChipAttribution": "Cần ghi công",
-  "creditsGroupCc0": "CC0 · không giữ bản quyền"
+  "creditsGroupCc0": "CC0 · không giữ bản quyền",
+  "contentPlanYearly": "Theo năm",
+  "contentPlanMonthly": "Theo tháng",
+  "contentPlanSave": "Tiết kiệm {percent}%",
+  "contentPlanPerYear": "{price} mỗi năm",
+  "contentPlanPerMonth": "{price} mỗi tháng",
+  "contentSubscriptionPriceYearly": "{price} mỗi năm. Tự động gia hạn hằng năm cho đến khi bạn huỷ."
 }
