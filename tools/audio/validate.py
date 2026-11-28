@@ -108,6 +108,8 @@ def validate_entry(root, entry, release):
     for key in ("id", "title", "category", "subcategory", "sourceType", "author", "reviewer"):
         if not isinstance(entry[key], str) or not entry[key].strip():
             raise ValueError(f"Missing {key}")
+    if entry["title"].strip().isdigit():
+        raise ValueError("Title is only a number; name it from the source page")
     if entry["kind"] not in KINDS or entry["license"] not in ALLOWED:
         raise ValueError("Unknown asset kind or license outside reviewed policy")
     if not isinstance(entry["modifications"], list) or not entry["modifications"]:
