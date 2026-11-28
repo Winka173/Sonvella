@@ -46,6 +46,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
   String? _message;
   List<double> _initial = [];
   final _history = <Map<String, dynamic>>[];
+
+  /// When the history was last cleared (UTC ISO). Drive sync drops rows that
+  /// ended before it on every device; a row missing on one side never does.
+  String? _cleared;
   FocusPlan get _plan => FocusPlan(_work * 60, _rest * 60, _longRest * 60);
   ObservatoryJourney get _journey => ObservatoryJourney(_journeyMinutes * 60);
 
@@ -122,6 +126,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         _tag = tag as String;
         _distractions = count;
         _history.addAll(rows);
+        final cleared = saved['cleared'];
+        _cleared = cleared is String && DateTime.tryParse(cleared) != null
+            ? cleared
+            : null;
         _started = start;
         if (_started != null) _startClock();
       }
@@ -141,6 +149,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       'distractions': _distractions,
       'start': _mode == Practice.focus ? _started?.toIso8601String() : null,
       'history': _history,
+      'cleared': ?_cleared,
     });
     _writes = _writes.then((_) async {
       try {
@@ -237,6 +246,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           'seconds': worked,
           'count': _distractions,
           'tag': _tag,
+          'done': DateTime.now().toUtc().toIso8601String(),
         });
         if (_history.length > 40) _history.removeLast();
       }
@@ -572,6 +582,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
                         ),
                       );
                       if (clear == true && mounted) {
+                        _cleared = DateTime.now().toUtc().toIso8601String();
                         setState(_history.clear);
                         _save();
                       }

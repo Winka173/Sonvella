@@ -6,6 +6,9 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'drive_folder.dart';
+import 'sync_merge.dart';
+
+export 'sync_merge.dart' show mergeValue;
 
 enum DriveSyncPhase { unsupported, off, working, ready, failed }
 
@@ -33,15 +36,6 @@ class DevicePrefs implements SyncPrefs {
   @override
   Future<void> set(String key, String? value) =>
       value == null ? _p.remove(key) : _p.setString(key, value);
-}
-
-/// Three-way merge of one value: what this device has, what both sides had
-/// after the last sync, and what Drive has now. Returns the agreed value.
-/// When both sides changed it keeps this device's value.
-String? mergeValue(String? local, String? base, String? remote) {
-  if (local == remote) return local;
-  if (local == base) return remote;
-  return local;
 }
 
 /// Keeps [syncedKeys] in one JSON file in the listener's Drive app folder.
@@ -125,6 +119,9 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
       notifyListeners();
       return;
     }
+    // Turning sync on always joins: a base left from an earlier time would
+    // read the records it lists and this device lacks as deleted here.
+    await _prefs.set(_baseKey, null);
     await _prefs.set(_enabledKey, 'on');
     _observe();
     await syncNow();
@@ -155,13 +152,17 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
     phase = DriveSyncPhase.working;
     notifyListeners();
     try {
-      for (var attempt = 0; ; attempt++) {
-        try {
-          await _once();
-          break;
-        } on DriveConflict {
-          if (attempt >= 2) rethrow;
+      // A change made here while a round runs is kept and sent next round.
+      for (var round = 0; round < 3; round++) {
+        for (var attempt = 0; ; attempt++) {
+          try {
+            await _once();
+            break;
+          } on DriveConflict {
+            if (attempt >= 2) rethrow;
+          }
         }
+        if (!_again) break;
       }
       lastSync = _clock();
       await _prefs.set(_lastKey, lastSync!.toIso8601String());
@@ -180,27 +181,23 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  bool _again = false;
+
+  /// One round. Records merge one by one (see [mergeSynced]): what one side
+  /// lacks is taken from the other, never deleted, so a new or reconnected
+  /// device joins instead of emptying Drive.
   Future<void> _once() async {
+    _again = false;
     final remoteFile = await _folder.read(syncFileName);
     final remote = remoteFile == null
         ? const <String, String?>{}
         : _decode(remoteFile.bytes);
-    final baseRaw = await _prefs.get(_baseKey);
-    final base = _decodeMap(baseRaw);
+    // No base (first sync, or the first after sync was off): join.
+    final base = _decodeMap(await _prefs.get(_baseKey));
     final local = {for (final k in syncedKeys) k: await _prefs.get(k)};
-
-    // The first sync of a device that joins an existing Drive copy takes that
-    // copy: a new phone's defaults must not overwrite the listener's mixes.
-    final joining = baseRaw == null && remoteFile != null;
     final merged = {
       for (final k in syncedKeys)
-        k: joining
-            ? remote[k] ?? local[k]
-            : mergeValue(local[k], base[k], remote[k]),
-    };
-    final pull = {
-      for (final k in syncedKeys)
-        if (merged[k] != local[k]) k,
+        k: mergeSynced(k, local[k], base[k], remote[k]),
     };
     final push =
         remoteFile == null || syncedKeys.any((k) => merged[k] != remote[k]);
@@ -220,10 +217,24 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
         ifMatch: remoteFile?.version,
       );
     }
-    for (final k in pull) {
-      await _prefs.set(k, merged[k]);
+    // The listener may have changed something while Drive was busy. Such a
+    // key is not overwritten; it keeps its old base so the next round merges
+    // the new change with what Drive now has.
+    final nextBase = <String, String?>{};
+    final pull = <String>{};
+    for (final k in syncedKeys) {
+      if (await _prefs.get(k) != local[k]) {
+        nextBase[k] = base[k];
+        _again = true;
+        continue;
+      }
+      nextBase[k] = merged[k];
+      if (merged[k] != local[k]) {
+        await _prefs.set(k, merged[k]);
+        pull.add(k);
+      }
     }
-    await _prefs.set(_baseKey, jsonEncode(merged));
+    await _prefs.set(_baseKey, jsonEncode(nextBase));
     if (pull.isNotEmpty) onApplied?.call(pull);
   }
 

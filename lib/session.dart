@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'audio_transport.dart';
 import 'downloaded_layers.dart';
 import 'rain_edition.dart';
+import 'sync/sync_merge.dart';
 
 abstract interface class SettingsStore {
   Future<String?> read();
@@ -15,12 +16,12 @@ abstract interface class SettingsStore {
 
 class LocalSettings implements SettingsStore {
   final _store = SharedPreferencesAsync();
-  static const _key = 'sonvella.listening.v1';
+  static const key = 'sonvella.listening.v1';
 
   @override
-  Future<String?> read() => _store.getString(_key);
+  Future<String?> read() => _store.getString(key);
   @override
-  Future<void> write(String value) => _store.setString(_key, value);
+  Future<void> write(String value) => _store.setString(key, value);
 }
 
 const defaultGains = [0.77, 0.28, 0.0];
@@ -33,6 +34,7 @@ class SavedMix {
     List<double> levels, {
     this.rain,
     this.sheltered,
+    this.at,
     List<MixDownload> downloads = const [],
   }) : levels = List.unmodifiable(levels),
        downloads = List.unmodifiable(downloads);
@@ -40,6 +42,10 @@ class SavedMix {
   final List<double> levels;
   final RainEdition? rain;
   final bool? sheltered;
+
+  /// When it was saved (ms since the epoch), so Drive sync can tell a mix
+  /// saved again from one deleted earlier; null for mixes saved before 0.2.4.
+  final int? at;
 
   /// Downloaded recordings in the mix: catalog ids and levels only.
   final List<MixDownload> downloads;
@@ -49,6 +55,7 @@ class SavedMix {
     'levels': levels,
     'rain': ?rain?.asset,
     'sheltered': ?sheltered,
+    'at': ?at,
     if (downloads.isNotEmpty)
       'downloads': downloads.map((d) => d.toJson()).toList(),
   };
@@ -64,6 +71,7 @@ class SavedMix {
       _levels(value['levels']),
       rain: RainEdition.fromAsset(value['rain']),
       sheltered: sheltered is bool ? sheltered : null,
+      at: value['at'] is int ? value['at'] as int : null,
       downloads: MixDownload.parseList(value['downloads']),
     );
   }
@@ -73,6 +81,11 @@ class SavedMix {
 /// on each mix) and `favoriteDownloads`; versions 1 and 2 still restore.
 const listeningVersion = 3;
 const _maxFavoriteDownloads = 500;
+
+/// Mixes a device may read: the mixer saves up to 40, and Drive sync can join
+/// two devices' mixes, so a merged library still restores.
+const _maxStoredMixes = 120;
+const _maxDeletedMixes = 200;
 
 List<double> _levels(Object? raw) {
   if (raw is! List || raw.length != layerFiles.length) {
@@ -133,6 +146,14 @@ class ListeningSession extends ChangeNotifier {
   String? locale;
   String? issue;
   final mixes = <SavedMix>[];
+
+  /// Mixes removed on purpose: name to time (ms). Drive sync sends these so
+  /// the other devices remove them too; a missing mix alone never does.
+  final _deletedMixes = <String, int>{};
+
+  /// The value last read from or written to [preferences]: the base for
+  /// merging data Drive brought while a change here waits to be written.
+  String? _persisted;
   Timer? _writeTimer;
   Future<void> _writes = Future.value();
   Future<void> _transport = Future.value();
@@ -146,10 +167,12 @@ class ListeningSession extends ChangeNotifier {
     return time.isNegative ? Duration.zero : time;
   }
 
-  Future<void> restore() async {
+  /// Reads the saved state, or applies [value] (merged sync data) instead.
+  Future<void> restore([String? value]) async {
     try {
-      final value = await preferences.read();
+      value ??= await preferences.read();
       if (value == null) return;
+      _persisted = value;
       if (value.length > 64000) throw const FormatException();
       final data = jsonDecode(value);
       if (data is! Map || ![1, 2, 3].contains(data['version'])) {
@@ -164,7 +187,7 @@ class ListeningSession extends ChangeNotifier {
         throw const FormatException();
       }
       final rawMixes = data['mixes'];
-      if (rawMixes is! List || rawMixes.length > 40) {
+      if (rawMixes is! List || rawMixes.length > _maxStoredMixes) {
         throw const FormatException();
       }
       final parsed = rawMixes.map(SavedMix.parse).toList();
@@ -172,6 +195,7 @@ class ListeningSession extends ChangeNotifier {
       final favoriteDownloads = data['favoriteDownloads'];
       // A second restore (Drive brought newer settings) replaces, never adds.
       mixes.clear();
+      _readDeleted(data['deletedMixes']);
       muted.clear();
       _favoriteLayers.clear();
       _favoriteDownloads.clear();
@@ -228,6 +252,76 @@ class ListeningSession extends ChangeNotifier {
     }
   }
 
+  void _readDeleted(Object? raw) {
+    _deletedMixes.clear();
+    if (raw is! Map) return;
+    for (final e in raw.entries) {
+      if (_deletedMixes.length >= _maxDeletedMixes) break;
+      if (e.key is String && e.value is int) {
+        _deletedMixes[e.key as String] = e.value as int;
+      }
+    }
+  }
+
+  /// Drive brought mixes or settings from another device; they are already
+  /// in [preferences]. Merges them with what is here, so a mix saved a moment
+  /// ago (its write still pending) stays. While sound plays only the saved
+  /// things change; levels must not jump mid-listen.
+  Future<void> adoptSynced() async {
+    final stored = await preferences.read();
+    if (stored == null) return;
+    final mine = _encode();
+    String merged;
+    try {
+      merged =
+          mergeSynced(LocalSettings.key, mine, _persisted ?? stored, stored) ??
+          stored;
+    } catch (_) {
+      return;
+    }
+    if (playing) {
+      try {
+        final data = jsonDecode(merged) as Map<String, Object?>;
+        final parsed = (data['mixes'] as List).map(SavedMix.parse).toList();
+        mixes
+          ..clear()
+          ..addAll(parsed.take(_maxStoredMixes));
+        _readDeleted(data['deletedMixes']);
+        final layers = data['favoriteLayers'];
+        if (layers is List) {
+          _favoriteLayers
+            ..clear()
+            ..addAll(
+              layers.whereType<int>().where(
+                (i) => i >= 0 && i < layerFiles.length,
+              ),
+            );
+        }
+        final downloads = data['favoriteDownloads'];
+        if (downloads is List) {
+          _favoriteDownloads
+            ..clear()
+            ..addAll(
+              downloads
+                  .whereType<String>()
+                  .where(downloadIdPattern.hasMatch)
+                  .take(_maxFavoriteDownloads),
+            );
+        }
+      } catch (_) {
+        return;
+      }
+      _persisted = stored;
+      _changed();
+      return;
+    }
+    _writeTimer?.cancel();
+    await restore(merged);
+    _persisted = stored;
+    _notify();
+    if (merged != stored) await flush();
+  }
+
   void _notify() {
     if (!_disposed) notifyListeners();
   }
@@ -240,23 +334,8 @@ class ListeningSession extends ChangeNotifier {
 
   Future<void> flush() {
     _writeTimer?.cancel();
-    final value = jsonEncode({
-      'version': listeningVersion,
-      'world': 'rain-observatory',
-      'levels': _gains,
-      'master': master,
-      'favorite': favorite,
-      'favoriteLayers': _favoriteLayers.toList(),
-      'heard': heard,
-      'lastLayer': _selectedLayer,
-      'sheltered': _sheltered,
-      'rain': _rain.asset,
-      'locale': locale,
-      'muted': muted.toList(),
-      'mixes': mixes.map((m) => m.toJson()).toList(),
-      'downloads': _layers.map((l) => l.saved.toJson()).toList(),
-      'favoriteDownloads': _favoriteDownloads.toList(),
-    });
+    final value = _encode();
+    _persisted = value;
     _writes = _writes.then((_) => preferences.write(value)).catchError((
       Object _,
     ) {
@@ -265,6 +344,25 @@ class ListeningSession extends ChangeNotifier {
     });
     return _writes;
   }
+
+  String _encode() => jsonEncode({
+    'version': listeningVersion,
+    'world': 'rain-observatory',
+    'levels': _gains,
+    'master': master,
+    'favorite': favorite,
+    'favoriteLayers': _favoriteLayers.toList(),
+    'heard': heard,
+    'lastLayer': _selectedLayer,
+    'sheltered': _sheltered,
+    'rain': _rain.asset,
+    'locale': locale,
+    'muted': muted.toList(),
+    'mixes': mixes.map((m) => m.toJson()).toList(),
+    if (_deletedMixes.isNotEmpty) 'deletedMixes': _deletedMixes,
+    'downloads': _layers.map((l) => l.saved.toJson()).toList(),
+    'favoriteDownloads': _favoriteDownloads.toList(),
+  });
 
   void changeLocale(String? value) {
     locale = value;
@@ -765,11 +863,13 @@ class ListeningSession extends ChangeNotifier {
       'levels': audibleLevels,
       'rain': _rain.asset,
       'sheltered': _sheltered,
+      'at': _now().millisecondsSinceEpoch,
       'downloads': [
         for (final layer in _layers)
           MixDownload(layer.id, solo == null ? layer.level : 0).toJson(),
       ],
     });
+    _deletedMixes.remove(mix.name);
     final existing = mixes.indexWhere((m) => m.name == mix.name);
     if (existing >= 0) {
       mixes[existing] = mix;
@@ -784,7 +884,12 @@ class ListeningSession extends ChangeNotifier {
       _changeRain(mix.rain ?? _rain, mix: mix);
 
   void removeMix(SavedMix mix) {
-    mixes.remove(mix);
+    if (!mixes.remove(mix)) return;
+    // The other devices remove it too; only this time-stamped delete does.
+    _deletedMixes[mix.name] = _now().millisecondsSinceEpoch;
+    while (_deletedMixes.length > _maxDeletedMixes) {
+      _deletedMixes.remove(_deletedMixes.keys.first);
+    }
     _changed();
   }
 

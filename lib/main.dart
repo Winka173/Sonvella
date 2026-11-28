@@ -51,13 +51,11 @@ Future<void> main() async {
     debugPrint('Sonvella content configuration: $error');
   }
   final sync = DriveSyncController(
-    // Drive brought newer mixes or settings from another device. Reload them
-    // now unless sound is playing; mid-listen levels must not jump, and the
-    // next launch reads them anyway.
+    // Drive brought mixes or settings from another device. The session merges
+    // them with what is on screen (levels stay put while sound plays), so a
+    // stale screen can never write over them.
     onApplied: (keys) {
-      if (keys.contains(syncedKeys.first) && !session.playing) {
-        unawaited(session.restore());
-      }
+      if (keys.contains(syncedKeys.first)) unawaited(session.adoptSynced());
     },
   );
   unawaited(sync.start());
