@@ -115,3 +115,6 @@ local.properties
 
 # Widget Preview related
 .widget_preview/
+
+# UI audit pictures (regenerate with test/audit_shots_test.dart)
+docs/qa/ui-audit-*/
