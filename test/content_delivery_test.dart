@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/content/catalog.dart';
 import 'package:sonvella/content/delivery.dart';
+import 'package:sonvella/content/shelf.dart';
+import 'package:sonvella/downloaded_layers.dart';
 
 Uint8List encode(Map<String, dynamic> data) =>
     Uint8List.fromList(utf8.encode(jsonEncode(data)));
@@ -327,5 +329,53 @@ void main() {
       () => ContentCatalog.parse(encode(raw), 'android', true),
       throwsFormatException,
     );
+  });
+
+  test('the shelf hands the mixer only verified, allowed recordings', () async {
+    final raw = catalog();
+    raw['mode'] = 'store';
+    raw['packs'][0]['productId'] = 'sonvella.premium';
+    final store = FakeStore();
+    final shelf = DownloadShelf(
+      ContentDelivery(
+        ContentCatalog.parse(encode(raw), 'android', false),
+        store,
+      ),
+    );
+    expect(
+      (await shelf.lookup('retired')).availability,
+      DownloadAvailability.unknown,
+    );
+    expect(
+      (await shelf.lookup('rain_terrace')).availability,
+      DownloadAvailability.missing,
+    );
+    expect(
+      (await shelf.lookup('rain_window')).availability,
+      DownloadAvailability.locked,
+    );
+    store
+      ..premium = true
+      ..installed.addAll(['rain_window', 'rain_terrace'])
+      ..data = File('assets/audio/rain_window.wav').readAsBytesSync();
+    await shelf.refresh();
+    expect(shelf.downloaded.map((a) => a.id), contains('rain_window'));
+    final ready = await shelf.lookup('rain_window');
+    expect(ready.availability, DownloadAvailability.ready);
+    expect(ready.track!.bytes!.length, store.data!.length);
+    // The premium check runs again when the layer starts playing.
+    expect(await ready.track!.canPlay!(), isTrue);
+    store.premium = false;
+    expect(await ready.track!.canPlay!(), isFalse);
+    // A corrupted file is never handed over.
+    store
+      ..premium = true
+      ..data![100] ^= 1;
+    expect(
+      (await shelf.lookup('rain_window')).availability,
+      DownloadAvailability.missing,
+    );
+    final terrace = shelf.catalog.packs['terrace']!;
+    expect(shelf.assetsNeeding(terrace), {'rain_window', 'rain_terrace'});
   });
 }

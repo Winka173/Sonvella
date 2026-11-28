@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/main.dart';
+import 'package:sonvella/downloaded_layers.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/sync/drive_sync.dart';
 import 'package:sonvella/ui/settings.dart';
@@ -254,6 +255,71 @@ void main() {
     );
     // No size dialog was opened: the store was never asked.
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('downloaded recordings in the mixer and the Library', (
+    tester,
+  ) async {
+    final session = sampleSession();
+    // A mix synced from a device that had these collections downloaded.
+    final synced = SavedMix(
+      'Synced',
+      [.5, .3, .1],
+      downloads: const [
+        MixDownload('rain_terrace', .5),
+        MixDownload('harbour_bell', .4),
+      ],
+    );
+    session.mixes.add(synced);
+    await session.loadMix(synced);
+    session.toggleFavoriteDownload('harbour_bell');
+    await boot(
+      tester,
+      size: sizes['desktop']!,
+      route: '/listen',
+      session: session,
+      content: fakeDelivery(),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await settle(tester);
+    // Each layer keeps its level and says what it needs here.
+    expect(find.text('Summer rain on concrete'), findsOneWidget);
+    expect(find.text('Harbour bell and rigging'), findsOneWidget);
+    expect(
+      find.text(
+        'Not downloaded on this device. Download its collection again.',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Needs Premium. Subscribe in Downloads to hear it.'),
+      findsOneWidget,
+    );
+    expect(find.text('Add a downloaded recording'), findsOneWidget);
+    await shot(tester, 'desktop-11-downloaded-layers');
+    await tester.tap(
+      find.bySemanticsLabel(RegExp('Remove from the mix · Harbour')),
+    );
+    await settle(tester);
+    expect(find.text('Harbour bell and rigging'), findsNothing);
+    expect(session.downloadLayers.map((l) => l.id), ['rain_terrace']);
+    expect(session.mixes.last.downloads, hasLength(2));
+
+    // The picker lists recordings whose collections are installed.
+    await tester.tap(find.text('Add a downloaded recording'));
+    await settle(tester);
+    expect(find.text('Summer rain on concrete'), findsNWidgets(2));
+    await tester.tapAt(const Offset(10, 10));
+    await settle(tester);
+
+    // Favourites in the Library include downloaded recordings.
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+    await tester.tap(find.text('Favorites'));
+    await settle(tester);
+    expect(find.text('Harbour bell and rigging'), findsOneWidget);
   });
 
   test('Settings names the version pubspec builds', () {

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'design.dart';
 import 'ui/common.dart';
 import 'mix_code.dart';
+import 'downloaded_layers.dart';
 import 'session.dart';
 
 class MixCodeSheet extends StatefulWidget {
@@ -20,6 +21,10 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
     widget.session.audibleLevels,
     rain: widget.session.rain,
     sheltered: widget.session.sheltered,
+    downloads: [
+      for (final layer in widget.session.downloadLayers)
+        MixDownload(layer.id, widget.session.solo == null ? layer.level : 0),
+    ],
   );
   String? _error;
   String? _copyStatus;
@@ -33,6 +38,7 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
           mix.levels,
           rain: mix.rain,
           sheltered: mix.sheltered,
+          downloads: mix.downloads,
         ),
       );
       if (!mounted) return;

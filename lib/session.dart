@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_transport.dart';
+import 'downloaded_layers.dart';
 import 'rain_edition.dart';
 
 abstract interface class SettingsStore {
@@ -27,18 +28,29 @@ const defaultMaster = 0.68;
 const _auditionGains = [0.77, 0.65, 0.63];
 
 class SavedMix {
-  SavedMix(this.name, List<double> levels, {this.rain, this.sheltered})
-    : levels = List.unmodifiable(levels);
+  SavedMix(
+    this.name,
+    List<double> levels, {
+    this.rain,
+    this.sheltered,
+    List<MixDownload> downloads = const [],
+  }) : levels = List.unmodifiable(levels),
+       downloads = List.unmodifiable(downloads);
   final String name;
   final List<double> levels;
   final RainEdition? rain;
   final bool? sheltered;
+
+  /// Downloaded recordings in the mix: catalog ids and levels only.
+  final List<MixDownload> downloads;
 
   Map<String, Object> toJson() => {
     'name': name,
     'levels': levels,
     'rain': ?rain?.asset,
     'sheltered': ?sheltered,
+    if (downloads.isNotEmpty)
+      'downloads': downloads.map((d) => d.toJson()).toList(),
   };
   static SavedMix parse(Object? value) {
     if (value is! Map || value['name'] is! String) {
@@ -52,9 +64,15 @@ class SavedMix {
       _levels(value['levels']),
       rain: RainEdition.fromAsset(value['rain']),
       sheltered: sheltered is bool ? sheltered : null,
+      downloads: MixDownload.parseList(value['downloads']),
     );
   }
 }
+
+/// Version 3 added downloaded layers (`downloads` on the listening state and
+/// on each mix) and `favoriteDownloads`; versions 1 and 2 still restore.
+const listeningVersion = 3;
+const _maxFavoriteDownloads = 500;
 
 List<double> _levels(Object? raw) {
   if (raw is! List || raw.length != layerFiles.length) {
@@ -90,6 +108,22 @@ class ListeningSession extends ChangeNotifier {
   double master = defaultMaster;
   bool favorite = false;
   final _favoriteLayers = <int>{};
+  final _favoriteDownloads = <String>{};
+
+  /// Finds downloaded recordings; null where this device has no store packs.
+  DownloadResolver? get downloads => _downloads;
+  DownloadResolver? _downloads;
+  set downloads(DownloadResolver? value) {
+    _downloads = value;
+    if (value != null && _layers.isNotEmpty) unawaited(refreshDownloadLayers());
+  }
+
+  final _layers = <DownloadLayer>[];
+
+  /// Downloaded recordings in the current mix, in the order they joined.
+  List<DownloadLayer> get downloadLayers => List.unmodifiable(_layers);
+  bool get canAddDownloadLayer => _layers.length < maxDownloadLayers;
+  final _attached = <String>{};
   bool heard = false;
   bool playing = false;
   bool busy = false;
@@ -116,9 +150,9 @@ class ListeningSession extends ChangeNotifier {
     try {
       final value = await preferences.read();
       if (value == null) return;
-      if (value.length > 30000) throw const FormatException();
+      if (value.length > 64000) throw const FormatException();
       final data = jsonDecode(value);
-      if (data is! Map || (data['version'] != 1 && data['version'] != 2)) {
+      if (data is! Map || ![1, 2, 3].contains(data['version'])) {
         throw const FormatException();
       }
       final levels = _levels(data['levels']);
@@ -134,6 +168,22 @@ class ListeningSession extends ChangeNotifier {
         throw const FormatException();
       }
       final parsed = rawMixes.map(SavedMix.parse).toList();
+      final layers = MixDownload.parseList(data['downloads']);
+      final favoriteDownloads = data['favoriteDownloads'];
+      // A second restore (Drive brought newer settings) replaces, never adds.
+      mixes.clear();
+      muted.clear();
+      _favoriteLayers.clear();
+      _favoriteDownloads.clear();
+      if (favoriteDownloads is List) {
+        _favoriteDownloads.addAll(
+          favoriteDownloads
+              .whereType<String>()
+              .where(downloadIdPattern.hasMatch)
+              .take(_maxFavoriteDownloads),
+        );
+      }
+      _useLayers(layers);
       const previousDefaults = [0.77, 0.42, 0.62];
       _gains = data['version'] == 1 && listEquals(levels, previousDefaults)
           ? [...defaultGains]
@@ -162,6 +212,9 @@ class ListeningSession extends ChangeNotifier {
           ? data['locale'] as String
           : null;
       mixes.addAll(parsed);
+      if (_downloads != null && _layers.isNotEmpty) {
+        unawaited(refreshDownloadLayers());
+      }
       final mutedRaw = data['muted'];
       if (mutedRaw is List) {
         muted.addAll(
@@ -188,7 +241,7 @@ class ListeningSession extends ChangeNotifier {
   Future<void> flush() {
     _writeTimer?.cancel();
     final value = jsonEncode({
-      'version': 2,
+      'version': listeningVersion,
       'world': 'rain-observatory',
       'levels': _gains,
       'master': master,
@@ -201,6 +254,8 @@ class ListeningSession extends ChangeNotifier {
       'locale': locale,
       'muted': muted.toList(),
       'mixes': mixes.map((m) => m.toJson()).toList(),
+      'downloads': _layers.map((l) => l.saved.toJson()).toList(),
+      'favoriteDownloads': _favoriteDownloads.toList(),
     });
     _writes = _writes.then((_) => preferences.write(value)).catchError((
       Object _,
@@ -224,6 +279,20 @@ class ListeningSession extends ChangeNotifier {
       favorite = !favorite;
     } else if (!_favoriteLayers.remove(layer)) {
       _favoriteLayers.add(layer);
+    }
+    _changed();
+  }
+
+  bool isFavoriteDownload(String id) => _favoriteDownloads.contains(id);
+
+  /// Favourite downloaded recordings, oldest first.
+  List<String> get favoriteDownloads => List.unmodifiable(_favoriteDownloads);
+
+  void toggleFavoriteDownload(String id) {
+    if (!downloadIdPattern.hasMatch(id)) return;
+    if (!_favoriteDownloads.remove(id)) {
+      if (_favoriteDownloads.length >= _maxFavoriteDownloads) return;
+      _favoriteDownloads.add(id);
     }
     _changed();
   }
@@ -277,13 +346,19 @@ class ListeningSession extends ChangeNotifier {
     if (_downloaded == null || _disposed) return;
     await pause();
     if (!await _changeRain(_rain)) {
+      _attached.clear();
       await audio.close();
       _downloaded = null;
       _notify();
     }
   }
 
-  void selectMix() => _selectEntry(null);
+  /// Back to the whole mix: leaves a single entry or a downloaded recording
+  /// played alone.
+  void selectMix() {
+    if (_downloaded != null && !busy) unawaited(_changeRain(_rain));
+    _selectEntry(null);
+  }
 
   void _selectEntry(int? layer) {
     if (_selectedLayer != layer) {
@@ -337,6 +412,7 @@ class ListeningSession extends ChangeNotifier {
               _applyLayers();
               _applyMaster();
               issue = null;
+              await _syncLayers(report: true);
               if (download == null) {
                 heard = true;
                 _changed();
@@ -352,6 +428,7 @@ class ListeningSession extends ChangeNotifier {
         _wantAudio = false;
         playing = false;
         issue = 'playError';
+        _attached.clear();
         try {
           await audio.close();
         } catch (_) {}
@@ -410,9 +487,12 @@ class ListeningSession extends ChangeNotifier {
           _selectedLayer = null;
           _journeyGains = null;
           _gains = List.of(mix.levels);
+          _useLayers(mix.downloads);
         }
         _applyLayers();
         issue = null;
+        // A layer that cannot sound here is skipped and named, never lost.
+        if (mix != null) await _syncLayers(report: true);
         _changed();
         return true;
       } catch (error) {
@@ -433,6 +513,190 @@ class ListeningSession extends ChangeNotifier {
     for (var i = 0; i < layerFiles.length; i++) {
       _apply(i);
     }
+    _layers.forEach(_applyDownload);
+  }
+
+  /// What a downloaded layer plays at before the master: silent while it
+  /// cannot sound here, while one entry plays alone, or while a strand solos.
+  double downloadLevel(DownloadLayer layer) =>
+      !layer.ready || _auditionLayer != null || solo != null ? 0 : layer.level;
+
+  void _applyDownload(DownloadLayer layer) {
+    final backend = audio;
+    if (backend is DownloadedAudioBackend && _attached.contains(layer.id)) {
+      backend.setDownloadLayer(layer.id, downloadLevel(layer));
+    }
+  }
+
+  String downloadTitle(DownloadLayer layer) =>
+      layer.title ?? _downloads?.title(layer.id) ?? layer.id;
+
+  void _useLayers(List<MixDownload> list) {
+    final previous = {for (final layer in _layers) layer.id: layer};
+    _layers
+      ..clear()
+      ..addAll([
+        for (final d in list.take(maxDownloadLayers))
+          (previous[d.id]?..level = d.level) ??
+              DownloadLayer(d.id, d.level, title: _downloads?.title(d.id)),
+      ]);
+  }
+
+  /// Asks the store about every downloaded layer: the subscription, the pack
+  /// and the file checks. While playing, ready ones join the engine and the
+  /// rest leave it. Runs inside the transport chain.
+  Future<void> _syncLayers({bool report = false}) async {
+    final backend = audio;
+    final resolver = _downloads;
+    final engine = backend is DownloadedAudioBackend ? backend : null;
+    var lost = false;
+    for (final layer in [..._layers]) {
+      final before = layer.availability;
+      var found = const DownloadLookup(DownloadAvailability.unknown);
+      if (resolver != null) {
+        try {
+          found = await resolver.lookup(layer.id);
+        } catch (error) {
+          debugPrint('Sonvella downloaded layer lookup failed: $error');
+          found = const DownloadLookup(DownloadAvailability.missing);
+        }
+      }
+      if (!_layers.contains(layer)) continue;
+      layer.title = found.title ?? layer.title;
+      var state = found.availability;
+      final track = found.track;
+      if (state == DownloadAvailability.ready && track == null) {
+        state = DownloadAvailability.missing;
+      }
+      if (state == DownloadAvailability.ready && playing && engine != null) {
+        try {
+          await engine.attachDownloadLayer(track!);
+          _attached.add(layer.id);
+        } catch (error) {
+          debugPrint('Sonvella downloaded layer failed: $error');
+          state = DownloadAvailability.missing;
+        }
+      }
+      layer
+        ..availability = state
+        ..track = state == DownloadAvailability.ready ? track : null;
+      if (!layer.ready) {
+        if (_attached.remove(layer.id)) {
+          await engine?.detachDownloadLayer(layer.id);
+        }
+        if (before != state) lost = true;
+      }
+    }
+    for (final id in [..._attached]) {
+      if (_layers.any((layer) => layer.id == id)) continue;
+      _attached.remove(id);
+      await engine?.detachDownloadLayer(id);
+    }
+    if (report && lost) issue = 'downloadLayersSkipped';
+    if (playing) _applyLayers();
+    _notify();
+  }
+
+  /// Re-checks the downloaded layers (after a download, a removal or a
+  /// purchase) without reporting.
+  Future<void> refreshDownloadLayers() {
+    final done = _transport.then((_) async {
+      if (!_disposed) await _syncLayers();
+    });
+    _transport = done;
+    return done;
+  }
+
+  /// Adds a downloaded recording to the mix and returns to the whole mix so
+  /// it is heard.
+  Future<LayerResult> addDownloadLayer(String id) async {
+    bool present() => _layers.any((layer) => layer.id == id);
+    if (present()) return LayerResult.present;
+    if (!canAddDownloadLayer) return LayerResult.full;
+    final resolver = _downloads;
+    if (resolver == null || !downloadIdPattern.hasMatch(id)) {
+      return LayerResult.unknown;
+    }
+    final DownloadLookup found;
+    try {
+      found = await resolver.lookup(id);
+    } catch (error) {
+      debugPrint('Sonvella downloaded layer lookup failed: $error');
+      return LayerResult.failed;
+    }
+    switch (found.availability) {
+      case DownloadAvailability.missing:
+        return LayerResult.missing;
+      case DownloadAvailability.locked:
+        return LayerResult.locked;
+      case DownloadAvailability.unknown || DownloadAvailability.pending:
+        return LayerResult.unknown;
+      case DownloadAvailability.ready:
+        break;
+    }
+    if (_disposed) return LayerResult.failed;
+    if (present()) return LayerResult.present;
+    if (!canAddDownloadLayer) return LayerResult.full;
+    final layer = DownloadLayer(id, downloadLayerLevel, title: found.title);
+    _layers.add(layer);
+    if (_downloaded != null) await _changeRain(_rain);
+    _selectEntry(null);
+    await refreshDownloadLayers();
+    _changed();
+    return layer.ready ? LayerResult.added : LayerResult.failed;
+  }
+
+  void changeDownloadGain(String id, double value) {
+    if (!value.isFinite) return;
+    final i = _layers.indexWhere((layer) => layer.id == id);
+    if (i < 0) return;
+    selectMix();
+    _layers[i].level = value.clamp(0.0, 1.0);
+    _applyDownload(_layers[i]);
+    _changed();
+  }
+
+  Future<void> removeDownloadLayer(String id) async {
+    final before = _layers.length;
+    _layers.removeWhere((layer) => layer.id == id);
+    if (_layers.length == before) return;
+    _changed();
+    await _detach({id});
+  }
+
+  /// Before a pack is removed: stops a recording from it that plays alone
+  /// and drops its layers from the mix, releasing their files. Saved mixes
+  /// keep the ids and show them as needing a download.
+  Future<void> releaseDownloads(Set<String> ids) async {
+    final preview = _downloaded;
+    if (preview != null && ids.contains(preview.id)) {
+      await closeDownloadPreview();
+    }
+    final dropped = {
+      for (final layer in _layers)
+        if (ids.contains(layer.id)) layer.id,
+    };
+    if (dropped.isEmpty) return;
+    _layers.removeWhere((layer) => dropped.contains(layer.id));
+    _changed();
+    await _detach(dropped);
+  }
+
+  Future<void> _detach(Set<String> ids) {
+    final backend = audio;
+    final done = _transport.then((_) async {
+      for (final id in ids) {
+        _attached.remove(id);
+        if (backend is! DownloadedAudioBackend) continue;
+        try {
+          await backend.detachDownloadLayer(id);
+        } catch (error) {
+          debugPrint('Sonvella downloaded layer release failed: $error');
+        }
+      }
+    });
+    _transport = done;
+    return done;
   }
 
   void _applyMaster() {
@@ -497,6 +761,10 @@ class ListeningSession extends ChangeNotifier {
       'levels': audibleLevels,
       'rain': _rain.asset,
       'sheltered': _sheltered,
+      'downloads': [
+        for (final layer in _layers)
+          MixDownload(layer.id, solo == null ? layer.level : 0).toJson(),
+      ],
     });
     final existing = mixes.indexWhere((m) => m.name == mix.name);
     if (existing >= 0) {

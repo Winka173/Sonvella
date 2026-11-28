@@ -34,6 +34,15 @@ class DownloadedTrack {
 
 abstract interface class DownloadedAudioBackend implements AudioBackend {
   Future<void> useDownloadedTrack(DownloadedTrack track);
+
+  /// Loads [track] as an extra looping mixer layer keyed by its id, silent
+  /// until [setDownloadLayer]. Loading the same recording again does nothing.
+  /// Call after [resume]; [close] drops every extra layer.
+  Future<void> attachDownloadLayer(DownloadedTrack track);
+  void setDownloadLayer(String id, double gain);
+
+  /// Stops the layer and releases its source, so its pack file is closed.
+  Future<void> detachDownloadLayer(String id);
 }
 
 abstract interface class AudioBackend {

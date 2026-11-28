@@ -79,6 +79,26 @@ String entryDetail(
   _ => visual.subtitle,
 });
 
+/// What the player shows now: a downloaded recording played alone takes the
+/// rain's place (it plays on that strand), otherwise the selected entry.
+ListeningVisual playingVisual(ListeningSession session) =>
+    session.downloadedTrack != null
+    ? ListeningVisual.rain
+    : ListeningVisual.forLayer(session.selectedLayer);
+
+String playingTitle(BuildContext context, ListeningSession session) =>
+    session.downloadedTrack?.title ??
+    entryTitle(context, playingVisual(session), session);
+
+String playingDetail(BuildContext context, ListeningSession session) =>
+    session.downloadedTrack?.author ??
+    entryDetail(context, playingVisual(session), session);
+
+String playingKind(BuildContext context, ListeningSession session) =>
+    session.downloadedTrack != null
+    ? tr(context, 'downloadedRecording')
+    : entryKind(context, playingVisual(session));
+
 String entryKind(BuildContext context, ListeningVisual visual) =>
     tr(context, switch (visual) {
       ListeningVisual.world => 'kindSoundscape',
@@ -140,7 +160,10 @@ class PlayControl extends StatelessWidget {
   Widget build(BuildContext context) => SessionSelect(
     session: session,
     select: (s) {
-      final current = entry == null || s.selectedLayer == entry!.layer;
+      // A downloaded recording playing alone is no bundled entry's turn.
+      final current =
+          entry == null ||
+          (s.downloadedTrack == null && s.selectedLayer == entry!.layer);
       return (
         current: current,
         playing: current && s.playing,
@@ -233,17 +256,29 @@ class _PlayGlyph extends StatelessWidget {
 }
 
 class FavoriteToggle extends StatelessWidget {
-  const FavoriteToggle(this.session, {super.key, required this.entry});
+  const FavoriteToggle(
+    this.session, {
+    super.key,
+    required this.entry,
+    this.download,
+  });
   final ListeningSession session;
   final ListeningVisual entry;
+
+  /// A downloaded recording's catalog id; the heart is then its own.
+  final String? download;
   @override
   Widget build(BuildContext context) => SessionSelect(
     session: session,
-    select: (s) => s.isFavorite(entry.layer),
+    select: (s) => download == null
+        ? s.isFavorite(entry.layer)
+        : s.isFavoriteDownload(download!),
     builder: (context, saved) => IconButton(
       tooltip: tr(context, saved ? 'unfavorite' : 'favorite'),
       isSelected: saved,
-      onPressed: () => session.toggleFavorite(entry.layer),
+      onPressed: () => download == null
+          ? session.toggleFavorite(entry.layer)
+          : session.toggleFavoriteDownload(download!),
       icon: AnimatedSwitcher(
         duration: timed(context, quick),
         transitionBuilder: (child, a) =>
@@ -329,10 +364,16 @@ class _EntryRowState extends State<EntryRow> {
     return SessionSelect(
       session: session,
       select: (s) => (
-        current: s.selectedLayer == visual.layer && s.playing,
+        current:
+            s.downloadedTrack == null &&
+            s.selectedLayer == visual.layer &&
+            s.playing,
         busy: s.busy,
         rain: s.rain,
-        art: sceneArt(visual, s),
+        // A row keeps its own picture while a download plays alone.
+        art: s.downloadedTrack == null
+            ? sceneArt(visual, s)
+            : ArtShelf.instance.resolve(slotFor(visual, s.rain)),
       ),
       builder: (context, v) => Material(
         color: Colors.transparent,

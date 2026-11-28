@@ -2,14 +2,15 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
-import '../audio_transport.dart';
 import '../controls.dart';
+import '../downloaded_layers.dart';
 import '../design.dart';
 import '../scene/art.dart';
 import '../ui/common.dart';
 import '../session.dart';
 import 'catalog.dart';
 import 'delivery.dart';
+import 'shelf.dart';
 
 const _families = [
   'natural',
@@ -107,9 +108,13 @@ class ContentDownloadsPage extends StatefulWidget {
     this.session, {
     super.key,
     this.focus,
+    this.shelf,
   });
   final ContentDelivery delivery;
   final ListeningSession session;
+
+  /// The app's shelf, so the Library sees what changed here.
+  final DownloadShelf? shelf;
 
   /// A pack opened from the Library: shown first with its recordings open.
   final String? focus;
@@ -131,6 +136,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
   List<DownloadAsset>? _shownAssets;
 
   ContentDelivery get _delivery => widget.delivery;
+  late final _shelf = widget.shelf ?? DownloadShelf(widget.delivery);
   ContentDeliveryProvider get _provider => _delivery.provider;
   ContentCatalog get _catalog => _delivery.catalog;
   PackStatus _status(ContentPack pack) =>
@@ -269,26 +275,16 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       await session.pause();
       return;
     }
-    final data = await _delivery.local(asset);
-    final pack = _catalog.packs[asset.pack]!;
-    if (data == null ||
-        !await session.playDownload(
-          DownloadedTrack(
-            asset.id,
-            asset.hash,
-            asset.title,
-            asset.author,
-            data.bytes,
-            path: data.path,
-            extension: asset.extension,
-            art: asset.artIn(_catalog),
-            canPlay: pack.productId == null
-                ? null
-                : () => _delivery.allowed(pack),
-          ),
-        )) {
+    final track = (await _shelf.lookupAsset(asset)).track;
+    if (track == null || !await session.playDownload(track)) {
       throw StateError('Local recording unavailable');
     }
+  }, 'contentPlaybackError');
+
+  Future<void> _addToMix(DownloadAsset asset) => _run(() async {
+    final result = await widget.session.addDownloadLayer(asset.id);
+    if (result == LayerResult.locked) throw const ContentLocked();
+    if (mounted) setState(() => _message = layerResultKey(result));
   }, 'contentPlaybackError');
 
   bool _canRemove(ContentPack pack) => !_catalog.packs.values.any(
@@ -298,24 +294,13 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
         _required(other).contains(pack),
   );
 
-  bool _inPreview(ContentPack pack) {
-    final track = widget.session.downloadedTrack;
-    return track != null &&
-        _delivery.assets.any(
-          (asset) =>
-              asset.id == track.id &&
-              _required(_catalog.packs[asset.pack]!).contains(pack),
-        );
-  }
-
   Future<void> _remove(ContentPack pack) => _run(() async {
-    final session = widget.session;
-    if (_inPreview(pack)) {
-      if (session.playing) return;
-      await session.closeDownloadPreview();
-    }
     if (!_canRemove(pack)) return;
+    // Stop what plays from the pack and close its files before the store
+    // deletes them; saved mixes keep the ids and ask for a download.
+    await widget.session.releaseDownloads(_shelf.assetsNeeding(pack));
     await _provider.remove(pack.nativeId);
+    unawaited(_shelf.refresh());
   }, 'contentPackInUse');
 
   Future<void> _subscribe(StoreContentProvider provider, ContentPack pack) =>
@@ -454,6 +439,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       'contentSubscriptionActive',
       'contentCatalogUpdated',
       'contentCatalogCurrent',
+      'layerAdded',
+      'layerPresent',
     }.contains(message);
     final pending = message == 'contentSubscriptionPending';
     return Scaffold(
@@ -776,9 +763,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                         ),
                   child: Text(tr(context, 'cancel')),
                 ),
-              if (ready &&
-                  _canRemove(pack) &&
-                  !(session.playing && _inPreview(pack)))
+              if (ready && _canRemove(pack))
                 TextButton(
                   style: TextButton.styleFrom(foregroundColor: negative),
                   onPressed: busy ? null : () => _remove(pack),
@@ -828,6 +813,15 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                                 session.playing,
                             onPlay: ready && !busy ? () => _play(track) : null,
                             showPlay: ready,
+                            favorite: session.isFavoriteDownload(track.id),
+                            onFavorite: () =>
+                                session.toggleFavoriteDownload(track.id),
+                            inMix: session.downloadLayers.any(
+                              (layer) => layer.id == track.id,
+                            ),
+                            onAdd: ready && !busy
+                                ? () => _addToMix(track)
+                                : null,
                           ),
                         if (tracks.length > count)
                           Align(
@@ -855,10 +849,15 @@ class _TrackRow extends StatelessWidget {
     required this.playing,
     required this.onPlay,
     required this.showPlay,
+    required this.favorite,
+    required this.onFavorite,
+    required this.inMix,
+    required this.onAdd,
   });
   final DownloadAsset track;
-  final bool playing, showPlay;
-  final VoidCallback? onPlay;
+  final bool playing, showPlay, favorite, inMix;
+  final VoidCallback? onPlay, onAdd;
+  final VoidCallback onFavorite;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -884,6 +883,25 @@ class _TrackRow extends StatelessWidget {
             ],
           ),
         ),
+        IconButton(
+          tooltip: tr(context, favorite ? 'unfavorite' : 'favorite'),
+          isSelected: favorite,
+          onPressed: onFavorite,
+          icon: Icon(
+            favorite ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+            color: favorite ? mint : soft,
+            size: 21,
+          ),
+        ),
+        if (showPlay)
+          IconButton(
+            tooltip: tr(context, inMix ? 'layerInMix' : 'addToMix'),
+            onPressed: inMix ? null : onAdd,
+            icon: Icon(
+              inMix ? Icons.playlist_add_check_rounded : Icons.playlist_add,
+              size: 22,
+            ),
+          ),
         if (showPlay)
           IconButton(
             tooltip: tr(context, playing ? 'pause' : 'contentPlayOffline'),

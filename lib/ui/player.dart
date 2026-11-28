@@ -290,10 +290,7 @@ class PlayerPanelState extends State<PlayerPanel> {
     final to = _artRect();
     if (to.isEmpty) return const SizedBox.shrink();
     final rect = Rect.lerp(from, to, Curves.easeInOut.transform(t))!;
-    final art = sceneArt(
-      ListeningVisual.forLayer(widget.session.selectedLayer),
-      widget.session,
-    );
+    final art = sceneArt(playingVisual(widget.session), widget.session);
     return Positioned.fromRect(
       rect: rect,
       child: IgnorePointer(
@@ -369,9 +366,10 @@ class _Bar extends StatelessWidget {
   Widget build(BuildContext context) => SessionSelect(
     session: session,
     select: (s) => (
-      visual: ListeningVisual.forLayer(s.selectedLayer),
+      visual: playingVisual(s),
       rain: s.rain,
-      art: sceneArt(ListeningVisual.forLayer(s.selectedLayer), s),
+      download: s.downloadedTrack?.id,
+      art: sceneArt(playingVisual(s), s),
       issue: s.issue,
       sleep: s.sleepEnd == null ? null : countdown(s.remaining),
     ),
@@ -380,7 +378,7 @@ class _Bar extends StatelessWidget {
           ? tr(context, v.issue!)
           : v.sleep != null
           ? '${tr(context, 'timer')} · ${v.sleep}'
-          : entryDetail(context, v.visual, session);
+          : playingDetail(context, session);
       return Material(
         type: MaterialType.transparency,
         child: InkWell(
@@ -408,7 +406,7 @@ class _Bar extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            entryTitle(context, v.visual, session),
+                            playingTitle(context, session),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

@@ -19,6 +19,10 @@ class WorldAudio implements DownloadedAudioBackend {
   RainEdition _rain = RainEdition.rainfall;
   DownloadedTrack? _downloaded;
   double _rainGain = 0;
+  // Downloaded recordings added to the mix, keyed by catalog id.
+  final _layerSources = <String, AudioSource>{};
+  final _layerVoices = <String, SoundHandle>{};
+  final _layerHashes = <String, String>{};
   static const _ramp = Duration(milliseconds: 110);
   static const _perspectiveRamp = Duration(milliseconds: 180);
   static const _rainBlend = Duration(milliseconds: 420);
@@ -104,7 +108,7 @@ class WorldAudio implements DownloadedAudioBackend {
       }
       _engine.setGlobalVolume(0);
       if (_mobile) await _engine.startAudioDevice();
-      for (final handle in _voices) {
+      for (final handle in [..._voices, ..._layerVoices.values]) {
         _engine.setPause(handle, false);
       }
       _audible = true;
@@ -161,6 +165,42 @@ class WorldAudio implements DownloadedAudioBackend {
     }
     final source = await _loadDownload(track);
     await _replaceRain(source, download: track);
+  }
+
+  @override
+  Future<void> attachDownloadLayer(DownloadedTrack track) async {
+    if (_layerHashes[track.id] == track.hash) return;
+    if (_voices.isEmpty) throw StateError('Audio is not running');
+    await detachDownloadLayer(track.id);
+    final source = await _loadDownload(track);
+    try {
+      _layerVoices[track.id] = _engine.play(
+        source,
+        paused: !_audible,
+        looping: true,
+        volume: 0,
+      );
+    } catch (_) {
+      await _engine.disposeSource(source);
+      rethrow;
+    }
+    _layerSources[track.id] = source;
+    _layerHashes[track.id] = track.hash;
+  }
+
+  @override
+  void setDownloadLayer(String id, double gain) {
+    final handle = _layerVoices[id];
+    if (handle != null && _audible) _engine.fadeVolume(handle, gain, _ramp);
+  }
+
+  @override
+  Future<void> detachDownloadLayer(String id) async {
+    _layerHashes.remove(id);
+    final handle = _layerVoices.remove(id);
+    final source = _layerSources.remove(id);
+    if (handle != null) await _engine.stop(handle);
+    if (source != null) await _engine.disposeSource(source);
   }
 
   /// A pack file streams from disk; in-memory FLAC also streams (compressed),
@@ -255,7 +295,7 @@ class WorldAudio implements DownloadedAudioBackend {
       _audible = false;
       _engine.fadeGlobalVolume(0, _ramp);
       await Future<void>.delayed(_ramp);
-      for (final handle in _voices) {
+      for (final handle in [..._voices, ..._layerVoices.values]) {
         _engine.setPause(handle, true);
       }
       if (_mobile) await _engine.stopAudioDevice(force: true);
@@ -279,5 +319,8 @@ class WorldAudio implements DownloadedAudioBackend {
     if (_engine.isInitialized) _engine.deinit();
     _voices.clear();
     _sources.clear();
+    _layerVoices.clear();
+    _layerSources.clear();
+    _layerHashes.clear();
   }
 }

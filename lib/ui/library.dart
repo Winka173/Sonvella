@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../content/catalog.dart';
+import '../content/delivery.dart';
 import '../content/downloads_page.dart';
+import '../content/shelf.dart';
 import '../design.dart';
 import '../session.dart';
+import '../strings.dart';
 import 'common.dart';
 
 String fold(String text) {
@@ -94,11 +97,36 @@ class _LibraryViewState extends State<LibraryView> {
     ];
   }
 
-  /// Search reaches the downloadable library too: matching recordings link
-  /// to their collection in Downloads.
+  /// Favourite downloaded recordings, under Favourites, matching the search.
+  List<Widget> _favoriteDownloads(BuildContext context) {
+    final scope = DownloadsScope.maybeOf(context);
+    if (scope == null || _type != 'favorites') return const [];
+    final words = fold(_search.text).split(RegExp(r'\s+'));
+    final language = languageOf(context);
+    final catalog = scope.shelf.catalog;
+    return [
+      for (final id in widget.session.favoriteDownloads)
+        if (scope.shelf.asset(id) case final asset?)
+          if (words.every(
+            fold(
+              '${asset.title} ${asset.author} ${catalog.packs[asset.pack]?.titleIn(language) ?? ''}',
+            ).contains,
+          ))
+            DownloadRow(
+              widget.session,
+              asset: asset,
+              scope: scope,
+              onOpenStage: widget.onOpenStage,
+            ),
+    ];
+  }
+
+  /// Search reaches the downloadable library too: a downloaded recording
+  /// plays from here, the others link to their collection in Downloads.
   List<Widget> _downloadable(BuildContext context) {
     final catalog = widget.catalog;
     final open = widget.openPack;
+    final scope = DownloadsScope.maybeOf(context);
     final q = fold(_search.text);
     if (catalog == null || open == null || q.isEmpty || _type != 'all') {
       return const [];
@@ -129,13 +157,21 @@ class _LibraryViewState extends State<LibraryView> {
         ),
       ),
       for (final asset in found.take(40))
-        _PackRow(
-          title: asset.title,
-          detail:
-              '${tr(context, 'contentInCollection').replaceAll('{pack}', catalog.packs[asset.pack]!.titleIn(language))} · ${formatDuration(asset.duration)}',
-          pack: catalog.packs[asset.pack]!,
-          onTap: () => open(asset.pack),
-        ),
+        if (scope != null)
+          DownloadRow(
+            widget.session,
+            asset: asset,
+            scope: scope,
+            onOpenStage: widget.onOpenStage,
+          )
+        else
+          _PackRow(
+            title: asset.title,
+            detail:
+                '${tr(context, 'contentInCollection').replaceAll('{pack}', catalog.packs[asset.pack]!.titleIn(language))} · ${formatDuration(asset.duration)}',
+            pack: catalog.packs[asset.pack]!,
+            onTap: () => open(asset.pack),
+          ),
     ];
   }
 
@@ -172,9 +208,11 @@ class _LibraryViewState extends State<LibraryView> {
           .join(),
       heard: s.heard,
       last: s.selectedLayer,
+      downloads: s.favoriteDownloads.join(','),
     ),
     builder: (context, v) {
       final items = _matches(context);
+      final saved = _favoriteDownloads(context);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -239,7 +277,7 @@ class _LibraryViewState extends State<LibraryView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (items.isEmpty)
+                if (items.isEmpty && saved.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Row(
@@ -273,6 +311,7 @@ class _LibraryViewState extends State<LibraryView> {
                     key: ValueKey(visual),
                     onOpen: widget.onOpen,
                   ),
+                ...saved,
                 ..._downloadable(context),
               ],
             ),
@@ -540,6 +579,11 @@ class _MixRow extends StatelessWidget {
       if (mix.rain != null) tr(context, mix.rain!.title),
       if (mix.sheltered != null)
         tr(context, mix.sheltered! ? 'sheltered' : 'openAir'),
+      if (mix.downloads.isNotEmpty)
+        tr(
+          context,
+          mix.downloads.length == 1 ? 'mixOneDownload' : 'mixDownloads',
+        ).replaceAll('{n}', '${mix.downloads.length}'),
     ].join(' · ');
     return InkWell(
       borderRadius: BorderRadius.circular(12),
@@ -618,4 +662,173 @@ class _MixRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Plays a downloaded recording alone, or pauses it when it is playing.
+/// Says what is needed when it cannot play here.
+Future<void> listenToDownload(
+  BuildContext context,
+  ListeningSession session,
+  DownloadAsset asset,
+  DownloadsScope scope, {
+  VoidCallback? onStarted,
+}) async {
+  if (session.downloadedTrack?.id == asset.id && session.playing) {
+    await session.pause();
+    return;
+  }
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final strings = Strings.of(context);
+  String? problem;
+  try {
+    final found = await scope.shelf.lookupAsset(asset);
+    final track = found.track;
+    if (track == null) {
+      problem = 'layerNeedsDownload';
+    } else if (!await session.playDownload(track)) {
+      problem = 'contentPlaybackError';
+    }
+  } on ContentLocked {
+    problem = 'layerNeedsPremium';
+  } catch (error) {
+    debugPrint('Sonvella downloaded recording: $error');
+    problem = 'contentPlaybackError';
+  }
+  if (problem == null) {
+    onStarted?.call();
+    return;
+  }
+  messenger
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(strings[problem]),
+        action: problem == 'contentPlaybackError'
+            ? null
+            : SnackBarAction(
+                label: strings['layerOpenDownloads'],
+                onPressed: () => scope.openPack(asset.pack),
+              ),
+      ),
+    );
+}
+
+/// A downloadable recording: plays here once its collection is downloaded,
+/// otherwise opens the collection in Downloads.
+class DownloadRow extends StatelessWidget {
+  const DownloadRow(
+    this.session, {
+    super.key,
+    required this.asset,
+    required this.scope,
+    required this.onOpenStage,
+  });
+  final ListeningSession session;
+  final DownloadAsset asset;
+  final DownloadsScope scope;
+  final VoidCallback onOpenStage;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: scope.shelf,
+    builder: (context, _) {
+      final shelf = scope.shelf;
+      final pack = shelf.catalog.packs[asset.pack]!;
+      final ready = shelf.ready(asset);
+      final language = languageOf(context);
+      return SessionSelect(
+        session: session,
+        select: (s) => (
+          current: s.downloadedTrack?.id == asset.id,
+          playing: s.downloadedTrack?.id == asset.id && s.playing,
+          busy: s.busy,
+        ),
+        builder: (context, v) {
+          final detail = ready
+              ? (v.current
+                    ? tr(context, 'nowPlaying')
+                    : '${pack.titleIn(language)} · ${formatDuration(asset.duration)}')
+              : tr(
+                  context,
+                  'contentInCollection',
+                ).replaceAll('{pack}', pack.titleIn(language));
+          Future<void> play() => listenToDownload(
+            context,
+            session,
+            asset,
+            scope,
+            onStarted: onOpenStage,
+          );
+          return InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: v.busy
+                ? null
+                : ready
+                ? play
+                : () => scope.openPack(asset.pack),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+              child: Row(
+                children: [
+                  Cover(packCover(pack), size: 40),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          asset.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontSize: 15),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          detail,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: v.current ? mint : soft,
+                            fontFeatures: figures,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  FavoriteToggle(
+                    session,
+                    entry: ListeningVisual.rain,
+                    download: asset.id,
+                  ),
+                  if (ready)
+                    IconButton(
+                      tooltip: tr(
+                        context,
+                        v.playing ? 'pause' : 'contentPlayOffline',
+                      ),
+                      onPressed: v.busy ? null : play,
+                      icon: Icon(
+                        v.playing
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                      ),
+                    )
+                  else ...[
+                    PackBadge(pack),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: soft,
+                      size: 20,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        },
+      );
+    },
+  );
 }

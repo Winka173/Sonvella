@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'downloaded_layers.dart';
 import 'rain_edition.dart';
 
 // SV1 serializes stable mixer slots, including the historical name of the music slot.
 const _slots = ['rain_glass', 'mountain_air', 'sidereal_hours'];
 
 /// Mix codes store only settings. They contain no media, file paths or account data.
+/// Downloaded layers travel as catalog ids and levels; older readers ignore them.
 class MixCode {
   static const _prefix = 'SV1.';
   static const maxLength = 1024;
@@ -14,6 +16,7 @@ class MixCode {
     List<double> levels, {
     RainEdition? rain,
     bool? sheltered,
+    List<MixDownload> downloads = const [],
   }) {
     if (levels.length != _slots.length ||
         levels.any((level) => !level.isFinite || level < 0 || level > 1)) {
@@ -24,13 +27,20 @@ class MixCode {
       'gains': {for (var i = 0; i < levels.length; i++) _slots[i]: levels[i]},
       'rain': ?rain?.asset,
       'sheltered': ?sheltered,
+      if (downloads.isNotEmpty)
+        'downloads': downloads.map((d) => d.toJson()).toList(),
     });
     return _prefix + base64UrlEncode(utf8.encode(payload)).replaceAll('=', '');
   }
 
   static List<double> decode(String value) => decodeSettings(value).levels;
 
-  static ({List<double> levels, RainEdition? rain, bool? sheltered})
+  static ({
+    List<double> levels,
+    RainEdition? rain,
+    bool? sheltered,
+    List<MixDownload> downloads,
+  })
   decodeSettings(String value) {
     final code = value.trim();
     if (code.length > maxLength || !code.startsWith(_prefix)) {
@@ -65,6 +75,11 @@ class MixCode {
         (data.containsKey('sheltered') && sheltered is! bool)) {
       throw const FormatException('Unavailable rain settings');
     }
-    return (levels: levels, rain: rain, sheltered: sheltered as bool?);
+    return (
+      levels: levels,
+      rain: rain,
+      sheltered: sheltered as bool?,
+      downloads: MixDownload.parseList(data['downloads']),
+    );
   }
 }

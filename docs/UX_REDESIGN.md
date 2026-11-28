@@ -8,10 +8,10 @@ Decision record, 28 November 2026. This contract governs the rebuilt Flutter UI 
 
 | Object | Fields and units | Real size |
 |---|---|---|
-| Listening entry | world mix, Aria (track), Rainfall alone, Field wind alone; title, subtitle, artwork crop, accent | 4 bundled, plus downloaded previews |
-| Mix | three layer gains 0–100 %, mute, solo, master 0–100 %, perspective (under shelter / open air), rain recording (6) | 1 live mix |
-| Saved mix | name (1–64 chars), levels, rain recording, perspective | 0–40 |
-| Favourite | world or one layer entry | 0–4 |
+| Listening entry | world mix, Aria (track), Rainfall alone, Field wind alone; title, subtitle, artwork crop, accent | 4 bundled, plus downloaded recordings played alone |
+| Mix | three layer gains 0–100 %, mute, solo, master 0–100 %, perspective (under shelter / open air), rain recording (6), downloaded layers (catalog id and level 0–100 %; each one ready, needs a download, needs Premium or unavailable here) | 1 live mix; 0–4 downloaded layers |
+| Saved mix | name (1–64 chars), levels, rain recording, perspective, downloaded layers (ids and levels) | 0–40 |
+| Favourite | world or one layer entry; a downloaded recording by catalog id | 0–4 bundled; 0–500 downloaded |
 | Sleep timer | 1–720 min, countdown m:ss, 20 s fade | 0–1 |
 | Ritual | Focus (work 1–120, break 1–60, long break 1–60 min, activity tag, distractions), Breathe (gentle 4–6 or box 4–4–4–4, 1–30 min), Journey (1–60 min, 3 stages that drive the mix) | 1 running at a time; history ≤ 40 |
 | Pack | title, size MB, recordings (title, credit, licence), store state (missing, queued, waiting, paused, confirm, downloading %, installing, ready, update, failed, cancelled, unavailable), subscription product | store catalog |
@@ -26,7 +26,7 @@ Decision record, 28 November 2026. This contract governs the rebuilt Flutter UI 
 The player is the persistent object; everything else is a place to find or plan listening.
 
 - **The stage** (expanded player, `/#/listen`). The app opens here. Question: *What am I hearing, and how does it sound?* Biggest: the artwork with the entry's name and the play control. Below it (phone) or beside it (≥ 900 px): the mixer, the other entries, mix actions.
-- **Library** (`/#/library`). Question: *What can I play, and what have I kept?* Search with the type filters (all, music, soundscapes, layers, favourites), the collection, saved mixes (load, remove), last played, Downloads & storage.
+- **Library** (`/#/library`). Question: *What can I play, and what have I kept?* Search with the type filters (all, music, soundscapes, layers, favourites), the collection, saved mixes (load, remove), last played, Downloads & storage. Search and Favourites list downloaded recordings too: a downloaded one plays alone from its row (and opens the stage), the others open their collection in Downloads. On the stage, a recording playing alone offers "Add to mix"; the mixer lists downloaded layers as strands in a fourth hue with Remove (and Get when it needs a download or Premium), and "Add a downloaded recording" opens a searchable list of installed recordings, favourites first.
 - **Rituals** (`/#/rituals`). Question: *Which practice do I start, and how much is left?* Focus, Breathe and Journey share one screen: setup becomes the running view in place; the plan is drawn as a timeline the session moves along.
 - **Settings** (`/#/settings`). Question: *How is Sonvella set up on this device?* Language, Backup & sync (Drive), Downloads & subscription, About (privacy, terms, credits, licences).
 - **Downloads & storage** (pushed page). Question: *What is on this device, and what can I add?* Packs with state, progress, recordings and actions; subscription and restore purchases in the page, not only as icons.

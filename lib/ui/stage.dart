@@ -4,14 +4,19 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../content/downloads_page.dart';
+import '../content/shelf.dart';
 import '../controls.dart';
 import '../design.dart';
+import '../downloaded_layers.dart';
 import '../listening.dart';
 import '../mix_code_sheet.dart';
 import '../rain_edition.dart';
 import '../scene/sleep_moon.dart';
 import '../session.dart';
+import '../strings.dart';
 import 'common.dart';
+import 'library.dart';
 import 'sky.dart';
 import 'strands.dart';
 
@@ -132,8 +137,9 @@ class _StageState extends State<Stage> {
   @override
   Widget build(BuildContext context) => SessionSelect(
     session: session,
-    select: (s) => ListeningVisual.forLayer(s.selectedLayer),
-    builder: (context, visual) {
+    select: (s) => (visual: playingVisual(s), download: s.downloadedTrack?.id),
+    builder: (context, v) {
+      final visual = v.visual;
       final scaled = MediaQuery.textScalerOf(context).scale(16) > 22;
       final body = widget.wide && !scaled
           ? _wide(context, visual)
@@ -273,14 +279,15 @@ class _Details extends StatelessWidget {
     final centre = !large;
     final align = centre ? CrossAxisAlignment.center : CrossAxisAlignment.start;
     final textAlign = centre ? TextAlign.center : TextAlign.start;
+    final download = session.downloadedTrack;
     final names = SessionSelect(
       session: session,
-      select: (s) => s.rain,
+      select: (s) => (s.rain, s.downloadedTrack?.id),
       builder: (context, _) => Column(
         crossAxisAlignment: align,
         children: [
           Text(
-            entryKind(context, visual),
+            playingKind(context, session),
             textAlign: textAlign,
             style: TextStyle(fontSize: 13, color: visual.accent),
           ),
@@ -296,8 +303,10 @@ class _Details extends StatelessWidget {
                 children: [...previous, ?current],
               ),
               child: Text(
-                entryTitle(context, visual, session),
-                key: ValueKey('$visual${session.rain}'),
+                playingTitle(context, session),
+                key: ValueKey(
+                  '$visual${session.rain}${session.downloadedTrack?.id}',
+                ),
                 textAlign: textAlign,
                 style: display(large ? 40 : 32),
               ),
@@ -305,7 +314,7 @@ class _Details extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            entryDetail(context, visual, session),
+            playingDetail(context, session),
             textAlign: textAlign,
             style: const TextStyle(fontSize: 15, color: soft),
           ),
@@ -325,14 +334,19 @@ class _Details extends StatelessWidget {
         Row(
           children: [
             // Phone: the pill takes the width. Wide: the heart sits beside it.
+            // A downloaded recording alone: the control resumes it, not rain.
             if (large)
-              PlayControl(session, entry: visual)
+              PlayControl(session, entry: download == null ? visual : null)
             else
               Expanded(
-                child: PlayControl(session, entry: visual, expand: true),
+                child: PlayControl(
+                  session,
+                  entry: download == null ? visual : null,
+                  expand: true,
+                ),
               ),
             const SizedBox(width: 4),
-            FavoriteToggle(session, entry: visual),
+            FavoriteToggle(session, entry: visual, download: download?.id),
             if (visual.layer != null)
               SessionSelect(
                 session: session,
@@ -407,12 +421,14 @@ class _MixSection extends StatelessWidget {
       ),
       SessionSelect(
         session: session,
-        select: (s) => s.selectedLayer,
+        select: (s) => s.downloadedTrack == null ? s.selectedLayer : -1,
         builder: (context, layer) => AnimatedSize(
           duration: timed(context, settle),
           curve: ease,
           child: layer == null
               ? const SizedBox(width: double.infinity)
+              : layer < 0
+              ? _AloneDownload(session)
               : Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Panel(
@@ -443,7 +459,9 @@ class _MixSection extends StatelessWidget {
         ),
       ),
       StrandMixer(session),
-      const SizedBox(height: 24),
+      const SizedBox(height: 4),
+      _AddRecording(session),
+      const SizedBox(height: 20),
       _RainChoice(session),
       const SizedBox(height: 20),
       _Perspective(session),
@@ -473,6 +491,256 @@ class _MixSection extends StatelessWidget {
       ),
     ],
   );
+}
+
+/// A downloaded recording plays alone: say so, add it to the mix, or return.
+class _AloneDownload extends StatelessWidget {
+  const _AloneDownload(this.session);
+  final ListeningSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final track = session.downloadedTrack;
+    if (track == null) return const SizedBox(width: double.infinity);
+    final inMix = session.downloadLayers.any((layer) => layer.id == track.id);
+    final canAdd = DownloadsScope.maybeOf(context) != null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Panel(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 6, right: 8),
+              child: Text(
+                tr(context, 'playingAlone').replaceAll('{name}', track.title),
+                style: const TextStyle(fontSize: 14, color: soft),
+              ),
+            ),
+            Wrap(
+              alignment: WrapAlignment.end,
+              children: [
+                if (canAdd && !inMix)
+                  TextButton.icon(
+                    onPressed: () => addRecording(context, session, track.id),
+                    icon: const Icon(Icons.playlist_add, size: 19),
+                    label: Text(tr(context, 'addToMix')),
+                  ),
+                TextButton(
+                  onPressed: session.selectMix,
+                  child: Text(tr(context, 'returnToMix')),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Adds a downloaded recording to the mix and says what happened.
+Future<void> addRecording(
+  BuildContext context,
+  ListeningSession session,
+  String id,
+) async {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final scope = DownloadsScope.maybeOf(context);
+  final strings = Strings.of(context);
+  final asset = scope?.shelf.asset(id);
+  final result = await session.addDownloadLayer(id);
+  messenger
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(strings[layerResultKey(result)]),
+        action: result == LayerResult.missing && scope != null && asset != null
+            ? SnackBarAction(
+                label: strings['layerOpenDownloads'],
+                onPressed: () => scope.openPack(asset.pack),
+              )
+            : null,
+      ),
+    );
+}
+
+/// Opens the list of downloaded recordings that can join the mix.
+class _AddRecording extends StatelessWidget {
+  const _AddRecording(this.session);
+  final ListeningSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = DownloadsScope.maybeOf(context);
+    if (scope == null) return const SizedBox.shrink();
+    return SessionSelect(
+      session: session,
+      select: (s) => s.canAddDownloadLayer,
+      builder: (context, room) => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+          ),
+          onPressed: room
+              ? () => modal(context, RecordingPicker(session, scope: scope))
+              : null,
+          icon: const Icon(Icons.add_rounded, size: 20),
+          label: Text(tr(context, room ? 'addRecording' : 'layerFull')),
+        ),
+      ),
+    );
+  }
+}
+
+/// Downloaded recordings, favourites first, searchable. A tap adds one.
+class RecordingPicker extends StatefulWidget {
+  const RecordingPicker(this.session, {super.key, required this.scope});
+  final ListeningSession session;
+  final DownloadsScope scope;
+
+  @override
+  State<RecordingPicker> createState() => _RecordingPickerState();
+}
+
+class _RecordingPickerState extends State<RecordingPicker> {
+  final _search = TextEditingController();
+  int _limit = 30;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = widget.scope.shelf;
+    final session = widget.session;
+    return ListenableBuilder(
+      listenable: Listenable.merge([shelf, session]),
+      builder: (context, _) {
+        final words = fold(_search.text).split(RegExp(r'\s+'));
+        final language = languageOf(context);
+        final favorites = session.favoriteDownloads.toSet();
+        final inMix = {for (final l in session.downloadLayers) l.id};
+        final found =
+            [
+              for (final asset in shelf.downloaded)
+                if (words.every(
+                  fold(
+                    '${asset.title} ${asset.author} ${shelf.catalog.packs[asset.pack]?.titleIn(language) ?? ''}',
+                  ).contains,
+                ))
+                  asset,
+            ]..sort(
+              (a, b) =>
+                  (favorites.contains(a.id) ? 0 : 1) -
+                  (favorites.contains(b.id) ? 0 : 1),
+            );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(tr(context, 'addRecording'), style: display(28)),
+            const SizedBox(height: 6),
+            Text(
+              tr(
+                context,
+                'addRecordingInfo',
+              ).replaceAll('{n}', '$maxDownloadLayers'),
+              style: const TextStyle(color: soft),
+            ),
+            const SizedBox(height: 16),
+            if (shelf.downloaded.isEmpty) ...[
+              Text(
+                tr(context, 'noDownloadedRecordings'),
+                style: const TextStyle(color: soft),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    Navigator.pop(context);
+                    widget.scope.openPack(null);
+                  },
+                  icon: const Icon(Icons.download_rounded, size: 19),
+                  label: Text(tr(context, 'layerOpenDownloads')),
+                ),
+              ),
+            ] else ...[
+              TextField(
+                controller: _search,
+                onChanged: (_) => setState(() => _limit = 30),
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: tr(context, 'search'),
+                  prefixIcon: const Icon(Icons.search_rounded),
+                ),
+              ),
+              const SizedBox(height: 8),
+              if (found.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    tr(context, 'noResults'),
+                    style: const TextStyle(color: soft),
+                  ),
+                ),
+              for (final asset in found.take(_limit))
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Cover(
+                    packCover(shelf.catalog.packs[asset.pack]!),
+                    size: 40,
+                  ),
+                  title: Text(
+                    asset.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    '${shelf.catalog.packs[asset.pack]!.titleIn(language)} · ${formatDuration(asset.duration)}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: soft,
+                      fontSize: 12.5,
+                      fontFeatures: figures,
+                    ),
+                  ),
+                  trailing: Icon(
+                    inMix.contains(asset.id)
+                        ? Icons.playlist_add_check_rounded
+                        : favorites.contains(asset.id)
+                        ? Icons.favorite_rounded
+                        : Icons.playlist_add,
+                    color: inMix.contains(asset.id) ? mint : soft,
+                  ),
+                  enabled: !inMix.contains(asset.id) && !session.busy,
+                  onTap: () async {
+                    final navigator = Navigator.of(context);
+                    await addRecording(context, session, asset.id);
+                    if (navigator.mounted) navigator.pop();
+                  },
+                ),
+              if (found.length > _limit)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    onPressed: () => setState(() => _limit += 30),
+                    child: Text(tr(context, 'contentShowMore')),
+                  ),
+                ),
+            ],
+          ],
+        );
+      },
+    );
+  }
 }
 
 class _RainChoice extends StatelessWidget {
@@ -558,7 +826,7 @@ class _Others extends StatelessWidget {
     children: [
       SectionHead(tr(context, 'alsoHere')),
       for (final other in ListeningVisual.values)
-        if (other != visual)
+        if (other != visual || session.downloadedTrack != null)
           EntryRow(
             session,
             other,
@@ -617,7 +885,7 @@ class _Immersive extends StatelessWidget {
                             top: box.maxHeight * .42 + moon / 2 + 48,
                             child: ExcludeSemantics(
                               child: Text(
-                                entryTitle(context, visual, session),
+                                playingTitle(context, session),
                                 textAlign: TextAlign.center,
                                 style: display(30),
                               ),

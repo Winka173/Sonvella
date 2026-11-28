@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'audio_backend.dart';
 import 'content/delivery.dart';
 import 'content/downloads_page.dart';
+import 'content/shelf.dart';
 import 'controls.dart';
 import 'design.dart';
 import 'media_transport.dart';
@@ -84,11 +85,15 @@ class Sonvella extends StatefulWidget {
 
 class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   String? _locale;
+  late final _shelf = widget.content == null
+      ? null
+      : DownloadShelf(widget.content!);
   late final _delegate = PlaceDelegate(
     (delegate) => Shell(
       widget.session,
       delegate: delegate,
       content: widget.content,
+      shelf: _shelf,
       sync: widget.sync,
     ),
   );
@@ -105,6 +110,12 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     _locale = widget.session.locale;
+    final shelf = _shelf;
+    if (shelf != null) {
+      // Downloaded layers in the restored mix are checked against the store.
+      widget.session.downloads = shelf;
+      unawaited(shelf.refresh());
+    }
     WidgetsBinding.instance.addObserver(this);
     widget.session.addListener(_syncLocale);
   }
@@ -130,6 +141,7 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     _delegate.dispose();
     _provider.dispose();
+    _shelf?.dispose();
     super.dispose();
   }
 
@@ -164,11 +176,13 @@ class Shell extends StatefulWidget {
     required this.delegate,
     required this.sync,
     this.content,
+    this.shelf,
   });
   final ListeningSession session;
   final PlaceDelegate delegate;
   final DriveSyncController sync;
   final ContentDelivery? content;
+  final DownloadShelf? shelf;
   @override
   State<Shell> createState() => _ShellState();
 }
@@ -244,14 +258,21 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     _openStage(from: from);
   }
 
+  /// Downloads is a page over the shell. What plays from it keeps playing
+  /// after it closes, like any bundled sound.
   Future<void> _openDownloads([String? focus]) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            ContentDownloadsPage(widget.content!, session, focus: focus),
+        builder: (_) => ContentDownloadsPage(
+          widget.content!,
+          session,
+          focus: focus,
+          shelf: widget.shelf,
+        ),
       ),
     );
-    await session.closeDownloadPreview();
+    await widget.shelf?.refresh();
+    await session.refreshDownloadLayers();
   }
 
   Map<ShortcutActivator, VoidCallback> get _shortcuts {
@@ -285,7 +306,15 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => CallbackShortcuts(
+  Widget build(BuildContext context) {
+    final shelf = widget.shelf;
+    final shell = _shell(context);
+    return shelf == null
+        ? shell
+        : DownloadsScope(shelf: shelf, openPack: _openDownloads, child: shell);
+  }
+
+  Widget _shell(BuildContext context) => CallbackShortcuts(
     bindings: _shortcuts,
     child: Focus(
       autofocus: true,

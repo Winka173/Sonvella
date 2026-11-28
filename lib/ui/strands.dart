@@ -2,7 +2,9 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../content/shelf.dart';
 import '../design.dart';
+import '../downloaded_layers.dart';
 import '../session.dart';
 import 'common.dart';
 
@@ -58,6 +60,9 @@ class _StrandMixerState extends State<StrandMixer>
         m2: s.muted.contains(2),
         solo: s.solo,
         master: s.master,
+        downloads: Object.hashAll([
+          for (final l in s.downloadLayers) (l.id, l.level, l.availability),
+        ]),
       ),
       builder: (context, v) {
         _sync(v.playing);
@@ -95,6 +100,8 @@ class _StrandMixerState extends State<StrandMixer>
                   ),
                 ],
               ),
+            for (final (i, layer) in session.downloadLayers.indexed)
+              _download(context, layer, i, v.solo),
             _StrandRow(
               title: tr(context, 'master'),
               value: v.master,
@@ -107,6 +114,56 @@ class _StrandMixerState extends State<StrandMixer>
           ],
         );
       },
+    );
+  }
+
+  /// A downloaded recording's strand. One that cannot sound here keeps its
+  /// level and says why, with the way to fix it.
+  Widget _download(
+    BuildContext context,
+    DownloadLayer layer,
+    int index,
+    int? solo,
+  ) {
+    final session = widget.session;
+    final title = session.downloadTitle(layer);
+    final scope = DownloadsScope.maybeOf(context);
+    final pack = scope?.shelf.asset(layer.id)?.pack;
+    return _StrandRow(
+      title: title,
+      detail: tr(context, switch (layer.availability) {
+        DownloadAvailability.ready => 'downloadedRecording',
+        DownloadAvailability.pending => 'layerChecking',
+        DownloadAvailability.missing => 'layerNeedsDownload',
+        DownloadAvailability.locked => 'layerNeedsPremium',
+        DownloadAvailability.unknown => 'layerUnavailable',
+      }),
+      value: layer.level,
+      color: downloadColor,
+      drift: _drift,
+      offset: (index + 3) / 7,
+      silent: !layer.ready || solo != null,
+      onChanged: (value) => session.changeDownloadGain(layer.id, value),
+      toggles: [
+        if ((layer.availability == DownloadAvailability.missing ||
+                layer.availability == DownloadAvailability.locked) &&
+            scope != null &&
+            pack != null)
+          _Toggle(
+            label: tr(context, 'layerFix'),
+            semantic: '${tr(context, 'layerFix')} · $title',
+            selected: false,
+            onTap: () => scope.openPack(pack),
+            icon: Icons.download_rounded,
+          ),
+        _Toggle(
+          label: tr(context, 'remove'),
+          semantic: '${tr(context, 'layerRemove')} · $title',
+          selected: false,
+          onTap: () => session.removeDownloadLayer(layer.id),
+          icon: Icons.close_rounded,
+        ),
+      ],
     );
   }
 }

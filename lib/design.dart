@@ -33,6 +33,9 @@ const layerIcons = [
 /// Rain, wind and piano: the only hues on data (strands, knobs, stars).
 const layerColors = [Color(0xff9cc4ea), Color(0xffa6d8c0), Color(0xfff0c78e)];
 
+/// Downloaded recordings in the mix: a fourth hue, lighter than the night.
+const downloadColor = Color(0xffc8bfe8);
+
 /// The four listening entries. Their pictures come from `scene/art.dart`.
 enum ListeningVisual {
   world('world', 'instruments', mint),
