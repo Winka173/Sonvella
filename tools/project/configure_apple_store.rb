@@ -48,9 +48,12 @@ entitlements = { group_key => [app_group] }
 entitlements['com.apple.security.app-sandbox'] = true if platform == 'macos'
 Xcodeproj::Plist.write_to_path(entitlements, generated.join('Downloader.entitlements'))
 
-version = root.join('pubspec.yaml').read.match(/^version: (\d+\.\d+\.\d+)\+(\d+)$/)
-abort 'Expected an application version and build number in pubspec.yaml' unless version
+# The downloader must carry the app's version and build number, which `flutter build ipa
+# --build-number` sets through Flutter's generated xcconfig; a fixed copy would mismatch the app.
+flutter_xcconfig = project.files.find { |file| file.path.to_s.end_with?('Generated.xcconfig') }
+abort 'Flutter Generated.xcconfig is not referenced by the Xcode project' unless flutter_xcconfig
 extension.build_configurations.each do |configuration|
+  configuration.base_configuration_reference = flutter_xcconfig
   configuration.build_settings.merge!(
     'PRODUCT_BUNDLE_IDENTIFIER' => 'studio.sonvella.sonvella.StoreDownloader',
     'CODE_SIGN_STYLE' => 'Automatic',
@@ -59,8 +62,8 @@ extension.build_configurations.each do |configuration|
     'GENERATE_INFOPLIST_FILE' => 'YES',
     'APPLICATION_EXTENSION_API_ONLY' => 'YES',
     'SKIP_INSTALL' => 'YES',
-    'MARKETING_VERSION' => version[1],
-    'CURRENT_PROJECT_VERSION' => version[2],
+    'MARKETING_VERSION' => '$(FLUTTER_BUILD_NAME)',
+    'CURRENT_PROJECT_VERSION' => '$(FLUTTER_BUILD_NUMBER)',
     'SWIFT_VERSION' => '5.0',
   )
 end
