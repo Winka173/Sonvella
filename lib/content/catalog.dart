@@ -12,6 +12,16 @@ final _idPattern = RegExp(r'^[a-z0-9][a-z0-9._-]{0,79}$');
 
 bool isContentHash(String value) => _hashPattern.hasMatch(value);
 
+final _artPattern = RegExp(
+  r'^(?:[a-z][a-z.-]{0,39}|assets/art/[a-z0-9_]{1,60}\.(?:webp|png))$',
+);
+
+/// The optional `art` of a pack or track row: a picture slot id or a bundled
+/// `assets/art/` path. Older catalogs have none, and an unreadable value is
+/// ignored rather than failing the catalog: the picture is decoration.
+String? optionalArt(Object? value) =>
+    value is String && _artPattern.hasMatch(value) ? value : null;
+
 Map<String, dynamic> _object(Object? value) {
   if (value is! Map<String, dynamic>) throw const FormatException();
   return value;
@@ -49,13 +59,17 @@ class ContentPack {
     this.bytes,
     this.dependencies,
     this.productId,
-    this.basePlanId,
-  );
+    this.basePlanId, {
+    this.art,
+  });
 
   final String id, nativeId, title;
   final int bytes;
   final List<String> dependencies;
   final String? productId, basePlanId;
+
+  /// The pack's picture, shown for its tracks that name none.
+  final String? art;
 }
 
 class ContentCatalog {
@@ -138,6 +152,7 @@ class ContentCatalog {
         List.unmodifiable(dependencies.map((id) => _text(id, 80))),
         row['productId'] == null ? null : _text(row['productId'], 100),
         row['basePlanId'] == null ? null : _text(row['basePlanId'], 63),
+        art: optionalArt(row['art']),
       );
     }
     final catalog = ContentCatalog._(
@@ -216,10 +231,17 @@ class DownloadAsset {
     required this.source,
     required this.pack,
     required this.version,
+    this.art,
   });
 
   final String id, hash, category, title, author, credit, license, source, pack;
   final int bytes, sampleRate, frames, version;
+
+  /// The track's own picture; null means the pack's (see [artIn]).
+  final String? art;
+
+  /// The picture to show for this track: its own, else its pack's.
+  String? artIn(ContentCatalog catalog) => art ?? catalog.packs[pack]?.art;
   String get path => 'sonvella/audio/$hash.wav';
 
   static DownloadAsset parse(Map<String, dynamic> row) {
@@ -262,6 +284,7 @@ class DownloadAsset {
       source: source.toString(),
       pack: _text(row['pack'], 80),
       version: version,
+      art: optionalArt(row['art']),
     );
   }
 

@@ -8,6 +8,7 @@ Each audio entry adds its codec, channel layout, sample rate, length, loop range
 |---|---|
 | Active field recordings and full studio piano performance | [Machine-readable audio registry](../assets/registry/audio.json) |
 | Artwork and platform renditions | [Artwork registry](../assets/registry/art.json) |
+| Planned scene pictures (one per recording, ritual and journey stage; files absent, status `planned`) | [Scene artwork registry](../assets/registry/scene_art.json) |
 | Font binaries and OFL evidence | [Font registry](../assets/registry/fonts.json) |
 | Derived audio credit data for the app | [Sound credits](../assets/registry/sound_credits.json) |
 | Full derived media inventory | [Asset credits](../assets/registry/asset_credits.json) |

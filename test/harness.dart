@@ -15,6 +15,7 @@ import 'package:sonvella/content/delivery.dart';
 import 'package:sonvella/design.dart';
 import 'package:sonvella/main.dart';
 import 'package:sonvella/rain_edition.dart';
+import 'package:sonvella/scene/art.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/sync/drive_sync.dart';
 // ignore: depend_on_referenced_packages
@@ -226,6 +227,7 @@ Future<void> boot(
     await tester.pump();
   }
   await tester.runAsync(() async {
+    await ArtShelf.instance.load(rootBundle);
     final context = tester.element(find.byType(Shell));
     await precacheImage(const AssetImage(artPath), context);
     await precacheImage(const AssetImage(ariaArtPath), context);

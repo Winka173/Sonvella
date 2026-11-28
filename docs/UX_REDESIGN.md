@@ -98,3 +98,27 @@ Every variant keeps reset, mute, solo, master, rain recording, perspective, save
 ## 8. Patterns rejected
 
 A five-tab bottom bar copied from the old app; Home, Explore and Studio as separate tabs for four entries; a hero banner duplicating the player; accent-filled buttons, tabs or nav (the primary control is an inverted paper pill); tracked uppercase eyebrows; icons in tinted squares on layer rows; gradients other than the measured scrim over artwork; shadows on resting cards; borders on cards (elevation by lightness); rain or particles as fake audio meters; a full-screen spinner; toasts for errors that belong to a block; icon-only actions for restore purchases or subscription.
+
+## 9. Scene pictures and three effects (28 November 2026)
+
+The owner asked for a picture per recording, scene and ritual, and chose three effects. Process: `design-taste-frontend` app run (the stage keeps its `true-black-flat` face and the moon signature; inventory: six rain recordings, wind, piano, the world, three rituals, three journey stages, layer levels 0 to 1, a sleep timer of 5 to 90 minutes) and `frontend-ui-engineering` contract below.
+
+**Job.** The stage answers "what am I hearing, and how long until it sleeps?". The moon carries both: its picture is the place the recording was made, its live layer is that recording at its level, and its phase is the time left.
+
+**Primary action.** Unchanged: the paper pill (play or pause). The effects add no control and take no input (overlay, shade and dim ignore pointers).
+
+**Pictures.** `ArtSlot` (`lib/scene/art.dart`) gives fifteen slots: the world, six rain recordings, wind, piano, three rituals and three journey stages; thirteen have their own planned file (`docs/ART_BRIEF.md` §F, registry `assets/registry/scene_art.json`). `ArtShelf` reads the asset manifest once at start; a slot whose file is absent shows the Rain Observatory or Aria painting at the crop that suits it, and an unreadable file falls back in the image's error builder, so no moon is ever blank. Catalog packs and tracks may carry an optional `art` (a slot id or a bundled `assets/art/` path; absent in older catalogs, ignored when unreadable); a downloaded recording that replaces the rain shows it. The stage moon, the bar cover, the flight, the library rows and the rituals panel all draw from the same lookup.
+
+**Effects.**
+
+| Effect | What it does | Cost |
+|---|---|---|
+| Picture change | Recording, track, ritual or journey stage changes crossfade the picture over 750 ms; while sound plays the picture drifts in a 64 s Ken Burns loop (at most 5 % closer, 1.8 % across, inside the brief's safe area). | `AnimatedSwitcher` fade of two textured layers; the drift is a `MatrixTransition` layer transform over a `RepaintBoundary`, so the decoded picture never repaints. |
+| Live scene layer | A faint layer inside the moon per recording: window drops running down glass and beads, gutter drips that gather, fall and ring, fine roof streaks, rain sheets with slanted streaks (terrace heavier), sideways mist banks and wisps for wind, dust motes in lamp light for the piano. The mix shows each audible layer. Intensity is the level the layer is heard at (`ListeningSession.heardLevel`: slider, mute, solo, journey ramp, preview); at zero it is off. | One `CustomPainter` (at most about 80 lines, dots and two to four gradient shaders) behind its own `RepaintBoundary`, driven by one 60 s controller; levels arrive by `ValueNotifier`, so nothing rebuilds per frame. |
+| Moon wanes | While the sleep timer runs the moon goes from full to an 8 % crescent with the share of time left (`sleepEnd`, `remaining`, `sleepLength`), its halo dims with it, and the stage darkens a little across the timer and further during the session's real 20 s audio fade (at most 50 %). Setting or cancelling eases over 1.2 s; the per-second countdown applies directly. | A shadow path and one rectangle, repainted at most once a second by notifier; a ticker only during the 1.2 s ease. |
+
+**States.** Playing: drift and layer run. Paused: the drift holds where it is, the layer fades out. Level zero: no layer. Timer off: full moon, no dim. Reduced motion: picture changes are instant, no drift, no layer, full moon and no dim. App hidden, screen off, stage collapsed or travelling: tickers stop (`sceneMayMove`: resumed lifecycle, `TickerMode`, motion allowed).
+
+**Responsive and platform.** The moon keeps its sizes from §6 (phone 62 % of the width up to 300 px; wide stage up to 420 px; immersive up to 560 px); the layer scales with the disc. The rituals panel shows its picture as a 96 px moon beside the practice title (72 px under 360 px wide), the same on every platform. Android, iOS, macOS, Windows and Web behave the same; on Web and desktop a hidden tab or minimised window stops the tickers through the lifecycle.
+
+**Rejected.** A full-screen photo behind the stage (the moon is the window), particles over the whole sky that would read as an audio meter, a fake countdown animation, colour per recording on chrome, a crossfade on every level change.

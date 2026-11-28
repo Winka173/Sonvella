@@ -160,6 +160,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
             asset.title,
             asset.author,
             data,
+            art: asset.artIn(_catalog),
             canPlay: pack.productId == null
                 ? null
                 : () => _delivery.allowed(pack),

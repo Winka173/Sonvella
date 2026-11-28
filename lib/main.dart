@@ -11,6 +11,7 @@ import 'controls.dart';
 import 'design.dart';
 import 'media_transport.dart';
 import 'rituals/rituals_view.dart';
+import 'scene/art.dart';
 import 'session.dart';
 import 'strings.dart';
 import 'sync/drive_sync.dart';
@@ -35,7 +36,8 @@ Future<void> main() async {
     }
   });
   final session = ListeningSession(WorldAudio(), LocalSettings());
-  await session.restore();
+  // Which per-sound pictures are bundled; the rest show their fallback.
+  await Future.wait([session.restore(), ArtShelf.instance.load(rootBundle)]);
   try {
     await initializeMediaTransport(session);
   } catch (error) {

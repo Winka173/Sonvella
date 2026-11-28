@@ -12,9 +12,13 @@ class DownloadedTrack {
     this.author,
     this.bytes, {
     this.canPlay,
+    this.art,
   });
   final String id, hash, title, author;
   final Uint8List bytes;
+
+  /// The catalog picture (slot id or bundled path) shown while it plays.
+  final String? art;
   final Future<bool> Function()? canPlay;
 }
 

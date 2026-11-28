@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../design.dart';
+import '../scene/art.dart';
 import '../session.dart';
 
 /// Rebuilds only when [select] returns a different value, so a session that
@@ -85,29 +86,35 @@ String entryKind(BuildContext context, ListeningVisual visual) =>
       _ => 'fieldRecording',
     });
 
-/// The artwork crop for one listening entry as a small moon, decoded at its
-/// display size. Pass [radius] for a rounded square instead.
+/// One picture as a small moon, decoded at its display size. Pass [radius]
+/// for a rounded square instead.
 class Cover extends StatelessWidget {
-  const Cover(this.visual, {super.key, required this.size, this.radius});
-  final ListeningVisual visual;
+  const Cover(this.art, {super.key, required this.size, this.radius});
+  final ArtChoice art;
   final double size;
   final double? radius;
 
   @override
   Widget build(BuildContext context) {
     final ratio = MediaQuery.devicePixelRatioOf(context);
+    Widget image(String path) => Image.asset(
+      path,
+      width: size,
+      height: size,
+      // Decode a thumbnail rather than the full painting.
+      cacheHeight: (size * ratio * 1.2).round(),
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+      alignment: Alignment(art.crop, 0),
+      excludeFromSemantics: true,
+      errorBuilder: (context, error, stack) =>
+          path == artPath ? SizedBox.square(dimension: size) : image(artPath),
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius ?? size / 2),
-      child: Image.asset(
-        visual.art,
-        width: size,
-        height: size,
-        // Decode a thumbnail rather than the full painting.
-        cacheHeight: (size * ratio * 1.2).round(),
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-        alignment: Alignment(visual.crop, 0),
-        excludeFromSemantics: true,
+      child: AnimatedSwitcher(
+        duration: timed(context, settle),
+        child: KeyedSubtree(key: ValueKey(art), child: image(art.path)),
       ),
     );
   }
@@ -325,6 +332,7 @@ class _EntryRowState extends State<EntryRow> {
         current: s.selectedLayer == visual.layer && s.playing,
         busy: s.busy,
         rain: s.rain,
+        art: sceneArt(visual, s),
       ),
       builder: (context, v) => Material(
         color: Colors.transparent,
@@ -346,7 +354,7 @@ class _EntryRowState extends State<EntryRow> {
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
             child: Row(
               children: [
-                Cover(visual, key: coverKey, size: widget.coverSize),
+                Cover(v.art, key: coverKey, size: widget.coverSize),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

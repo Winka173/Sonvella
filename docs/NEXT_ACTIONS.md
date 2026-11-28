@@ -4,6 +4,7 @@ Current checkpoints are store-hosted delivery under [Master V3](../SONVELLA_MAST
 
 ## Working files and evidence
 
+- Scene pictures and effects (28 November 2026, merged from `scenes`): one picture slot per rain recording, wind, ritual and journey stage with a fallback to the two paintings (`lib/scene/art.dart`, planned rows in `assets/registry/scene_art.json`, brief `docs/ART_BRIEF.md` §F for Codex); crossfade and Ken Burns, a live layer per recording, and a moon that wanes with the sleep timer (`docs/UX_REDESIGN.md` §9). Shots: `SHOTS_DIR=build/scenes-shots flutter test test/scenes_test.dart`. Unit and widget tested only; device frame profiling is still open.
 - Branch `night-sky` (not merged): the night-sky stage and three mixer variants for the owner to compare in `build/night-sky-shots/index.html` (render with `SHOTS_DIR=build/night-sky-shots flutter test test/night_sky_test.dart`). Run a variant with `--dart-define=SONVELLA_MIXER=scene|dials|lines`. After the choice, keep one, remove `mixerVariant` and merge.
 
 - The migrated Web starter is available at [localhost:8794](http://127.0.0.1:8794/). Six rain recordings share the rain fader, with their own motion, credits and stored selection. See the [test report](CONTENT_TEST_REPORT.md) and [license evidence](AUDIO_LICENSE_REGISTRY.md).

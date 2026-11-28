@@ -144,15 +144,94 @@ The 1024x1024 opaque, alpha-free PNG from item 8 (`Icon-App-1024x1024@1x.png`), 
 ### 16. Lock-screen and notification cover
 `MediaItem` in `lib/media_transport.dart` has no `artUri`, so lock screens show no picture. Wanted: `assets/art/cover_world.webp`, 1024x1024, **opaque**: the Rain Observatory painted square (recomposed, not a crop), the lit window centred. One per layer is better still (`cover_rain.webp`, `cover_wind.webp`, `cover_score.webp`, same size), but one is enough to start. Safe area: the central 80 percent, since some lock screens round the corners.
 
+## F. Scene pictures, one per recording, ritual and stage
+
+Each rain recording, the wind, each ritual and each Sound Journey stage gets its own painting (`ArtSlot` in `lib/scene/art.dart`). Until a file is delivered the slot shows the Rain Observatory or the Aria painting at the crop listed in `ArtSlot` (the app checks the asset manifest at start, and an unreadable file also falls back), so nothing ever goes blank. The world and the piano keep items 1 and 2.
+
+Rules shared by all thirteen:
+
+- Size and format: 1600x900 WebP (quality about 88), RGB, **opaque**, plus the lossless PNG master at `art/codex/content/artwork_sources/<name>.png`.
+- Registry: the rows already exist in `assets/registry/scene_art.json` with `"status": "planned"` and null hashes. When a file lands, fill `sha256`, `originalSha256`, `acquired`, `model`, `modifications` and the full `prompt`, and set `status` to `delivered`. (They live apart from `art.json` because `tools/project/visuals.py` rewrites that file.)
+- Same world as item 1: the same observatory, copper dome, terrace, roof, gutter, field and ridges, in the shared style and palette. Each painting is one place in that world, chosen to match what the recording really is.
+- **Moon-disc crop.** The stage draws the painting as a moon: the centre 900x900 square, scaled 1.3 about the point 25 percent below its centre. The visible circle is centred at (800, 476) px with a radius of 346 px. Put the focal point (the lit window, the running drops, the lamp) inside a circle of radius 250 px around (800, 476). The bar cover, the library rows and the ritual moon show the full centre square (x 350 to 1250), so that circle reads there too.
+- **Safe area.** Nothing important within 6 percent of any edge. While sound plays the moon drifts very slowly (Ken Burns: up to 5 percent closer and about 15 px across), so leave quiet painting around the focal circle. A faint live layer is drawn over each picture (drops, drips, streaks, rain sheets, mist, motes), so do not paint those effects strongly into the picture; a hint of rain is enough.
+- No text, people, faces, logos or borders, as everywhere.
+
+### 17. Outdoor rain (hillside in steady rain)
+- Slot `rain.outdoor`; path `assets/art/rain_outdoor.webp`, master `content/artwork_sources/rain_outdoor.png`.
+- Ties to: rain_glass (Steady outdoor rain, Kresiek The Furry).
+- Shows: The open hillside below the observatory in steady rain: long cool skeins slanting across a dark meadow, wet stepping stones leading up, shallow puddles holding a little moonlight. The dome is small on the ridge with its one honey-lit window just above the centre of the frame.
+
+### 18. Terrace (concrete terrace in summer rain)
+- Slot `rain.terrace`; path `assets/art/rain_terrace.webp`, master `content/artwork_sources/rain_terrace.png`.
+- Ties to: rain_terrace (Summer rain on concrete, Joseph Sardin).
+- Shows: The observatory's concrete terrace at night in a warm summer shower: rain bouncing off the slab in fine splashes, a low parapet and two empty planters, a wedge of honey window light lying across the wet concrete in the middle of the frame.
+
+### 19. Window (rain running down the reading-room pane)
+- Slot `rain.window`; path `assets/art/rain_window.webp`, master `content/artwork_sources/rain_window.png`.
+- Ties to: rain_window (Rain against a windowpane, alxl).
+- Shows: From inside the dark reading room, a tall window pane close up: a few drops running down in trails, many small beads, the night beyond softly out of focus with the pale break of moonlight. A plain wooden sill along the bottom. The running drops sit in the centre of the pane.
+
+### 20. Roof (rain on the roof, heard from the attic)
+- Slot `rain.roof`; path `assets/art/rain_roof.webp`, master `content/artwork_sources/rain_roof.png`.
+- Ties to: rain_roof (Rain and a gutter heard from indoors, AderuMoro).
+- Shows: Inside the attic under the tiled roof: sloping timber rafters, one small skylight streaked with rain, the cool blue of the night through it, a low amber lamp on a beam. Quiet and sheltered; the skylight is the centre of the picture.
+
+### 21. Close gutter (drops gathering on a copper gutter)
+- Slot `rain.gutter`; path `assets/art/rain_gutter.webp`, master `content/artwork_sources/rain_gutter.png`.
+- Ties to: rain_gutter_close (Drops hitting a metal gutter up close, DaniloSFX).
+- Shows: A close view of the dome's patinated copper gutter: drops gathering on its lip and falling, a few bright splashes where they land in the gutter, the lit window far behind as soft out-of-focus light. The gutter lip runs across the upper middle of the frame.
+
+### 22. Roof and gutter (water sheeting off the tiles)
+- Slot `rain.roof-gutter`; path `assets/art/rain_roof_gutter.webp`, master `content/artwork_sources/rain_roof_gutter.png`.
+- Ties to: roof_gutter (Rain falling on a roof and into the gutter, Ogrebane).
+- Shows: Outside, from terrace height: the tiled roof of the reading room in rain, water sheeting off the tiles into a gutter and down a dark downpipe, the warm window below the eave in the middle of the frame.
+
+### 23. Field wind (mist crossing the open field)
+- Slot `wind`; path `assets/art/wind_field.webp`, master `content/artwork_sources/wind_field.png`.
+- Ties to: mountain_air (Field wind, open-field recording).
+- Shows: The open field below the ridge: long grass bent one way by the wind, low mist banks drifting sideways, receding spruce ridges and a pale break of moonlight. No rain. The observatory, if shown, is a small silhouette towards the left third.
+
+### 24. Focus (the reading-room desk)
+- Slot `ritual.focus`; path `assets/art/ritual_focus.webp`, master `content/artwork_sources/ritual_focus.png`.
+- Ties to: Rituals: Focus (work periods with breaks; piano and soft rain underneath).
+- Shows: The reading-room desk at night: one warm lamp in amber, an open notebook with blank pages (no writing), a cup, a closed pencil box, the window behind with soft rain. Calm, orderly, nothing on the pages. The lamp and notebook are centred.
+
+### 25. Breathe (the open dome slit)
+- Slot `ritual.breathe`; path `assets/art/ritual_breathe.webp`, master `content/artwork_sources/ritual_breathe.png`.
+- Ties to: Rituals: Breathe (gentle or box breathing).
+- Shows: Inside the dome, looking up: the observing slit open to a calm patch of clear sky with a few stars, the telescope a dark silhouette, one band of moonlight across the curved wall. Still and spacious. The slit and its sky are centred.
+
+### 26. Journey (the path up to the dome)
+- Slot `ritual.journey`; path `assets/art/ritual_journey.webp`, master `content/artwork_sources/ritual_journey.png`.
+- Ties to: Rituals: Sound Journey (three stages).
+- Shows: The stone path winding up the wet hillside to the observatory at nightfall, the dome at the top with its lit window, mist in the hollows. An invitation to set out. The window sits at the centre, the path leads into it from the lower middle.
+
+### 27. The approach (last steps in the rain)
+- Slot `journey.approach`; path `assets/art/journey_approach.webp`, master `content/artwork_sources/journey_approach.png`.
+- Ties to: Journey stage 1, The approach (rain 82 %, wind 22 %, piano 35 %).
+- Shows: The last stretch of stepping stones in steady rain, close to the observatory door: the door's small window glowing honey at the centre, rain skeins in the foreground, the dome rising above out of frame.
+
+### 28. Under the dome (piano under the copper dome)
+- Slot `journey.dome`; path `assets/art/journey_dome.webp`, master `content/artwork_sources/journey_dome.png`.
+- Ties to: Journey stage 2, Under the dome (piano 80 %, rain 52 %).
+- Shows: Under the dome: a warm room beneath the curved copper ceiling, a grand piano with its lid half open lit by one amber lamp, rain visible on the closed slit above. Sheltered and glowing. The piano and lamp are centred.
+
+### 29. The clearing (clouds parting over the ridge)
+- Slot `journey.clearing`; path `assets/art/journey_clearing.webp`, master `content/artwork_sources/journey_clearing.png`.
+- Ties to: Journey stage 3, The clearing (wind 40 %, rain 32 %).
+- Shows: The rain thinning: clouds parting over the spruce ridge, the moon showing, moonlit mist drifting across the wet field, grass shining. The dome is behind at the left third. The moon break is centred.
+
 ## Count
 
-16 deliverables: 2 paintings (items 1 and 2), the icon master and its 8 platform sets (items 3 to 11), the splash (12), 3 store graphics (13 to 15) and 1 recommended cover (16). They expand to the 38 icon renditions already in the registry (31 in `art.json` and 7 in `macos_art.json`) plus the splash, monochrome and notification files above.
+29 deliverables: 2 paintings (items 1 and 2), the icon master and its 8 platform sets (items 3 to 11), the splash (12), 3 store graphics (13 to 15), 1 recommended cover (16) and 13 scene pictures (items 17 to 29: six rain recordings, the wind, three rituals and three journey stages). They expand to the 38 icon renditions already in the registry (31 in `art.json` and 7 in `macos_art.json`) plus the splash, monochrome and notification files above.
 
 ## Stand-in files that are local only
 
 These exist only in the worktree so builds and tests run. They are git-ignored (`/assets/art/`, `*.webp`, `*.png`, `*.wav`) and are not shipped art:
 
 - `assets/art/rain_observatory.webp` and `assets/art/aria_studio.webp` (1600x900 each)
+- the thirteen scene pictures of section F (tinted crops of those two, so crossfades show in tests and screenshots)
 - `android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp` and `ic_launcher_foreground.webp`
 - `assets/audio/*.wav` (eight recordings; audio, not art)
 

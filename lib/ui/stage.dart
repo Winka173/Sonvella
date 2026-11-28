@@ -9,6 +9,7 @@ import '../design.dart';
 import '../listening.dart';
 import '../mix_code_sheet.dart';
 import '../rain_edition.dart';
+import '../scene/sleep_moon.dart';
 import '../session.dart';
 import 'common.dart';
 import 'sky.dart';
@@ -142,6 +143,8 @@ class _StageState extends State<Stage> {
         children: [
           body,
           _Immersive(session, visual: visual, host: widget.host),
+          // The screen darkens with the sleep timer as the sound fades.
+          SleepWatch(session, builder: (context, phase) => SleepDim(phase)),
         ],
       );
     },

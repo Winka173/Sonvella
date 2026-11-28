@@ -1,8 +1,4 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
-
-import 'rain_edition.dart';
 
 import 'strings.dart';
 
@@ -37,25 +33,18 @@ const layerIcons = [
 /// Rain, wind and piano: the only hues on data (strands, knobs, stars).
 const layerColors = [Color(0xff9cc4ea), Color(0xffa6d8c0), Color(0xfff0c78e)];
 
+/// The four listening entries. Their pictures come from `scene/art.dart`.
 enum ListeningVisual {
-  world('world', 'instruments', artPath, mint, .42),
-  rain('rain', 'rainSub', artPath, Color(0xff9cc4ea), .67),
-  wind('air', 'airSub', artPath, Color(0xffa6d8c0), -.66),
-  aria('score', 'scoreSub', ariaArtPath, amber, .66);
+  world('world', 'instruments', mint),
+  rain('rain', 'rainSub', Color(0xff9cc4ea)),
+  wind('air', 'airSub', Color(0xffa6d8c0)),
+  aria('score', 'scoreSub', amber);
 
-  const ListeningVisual(
-    this.title,
-    this.subtitle,
-    this.art,
-    this.accent,
-    this.crop,
-  );
+  const ListeningVisual(this.title, this.subtitle, this.accent);
 
   final String title;
   final String subtitle;
-  final String art;
   final Color accent;
-  final double crop;
 
   int? get layer => this == world ? null : index - 1;
   static ListeningVisual forLayer(int? layer) =>
@@ -290,210 +279,6 @@ class _Mark extends CustomPainter {
 
   @override
   bool shouldRepaint(_Mark oldDelegate) => false;
-}
-
-class Atmosphere extends StatefulWidget {
-  const Atmosphere({
-    super.key,
-    required this.animate,
-    this.visual = ListeningVisual.world,
-    this.alignment,
-    this.rain = RainEdition.rainfall,
-  });
-  final bool animate;
-  final ListeningVisual visual;
-  final Alignment? alignment;
-  final RainEdition rain;
-  @override
-  State<Atmosphere> createState() => _AtmosphereState();
-}
-
-class _AtmosphereState extends State<Atmosphere>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  late final AnimationController _cycle;
-  AppLifecycleState? _lifecycle;
-  @override
-  void initState() {
-    super.initState();
-    _lifecycle = WidgetsBinding.instance.lifecycleState;
-    _cycle = AnimationController(vsync: this, duration: _period);
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void didUpdateWidget(Atmosphere oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.visual != widget.visual || oldWidget.rain != widget.rain) {
-      _cycle.stop();
-      _cycle.duration = _period;
-    }
-    _sync();
-  }
-
-  Duration get _period => Duration(
-    seconds: switch (widget.visual) {
-      ListeningVisual.aria => 24,
-      ListeningVisual.wind => 18,
-      _ => switch (widget.rain) {
-        RainEdition.rainfall => 5,
-        RainEdition.terrace => 4,
-        RainEdition.window => 11,
-        RainEdition.roof => 8,
-        RainEdition.gutter => 6,
-        RainEdition.roofGutter => 9,
-      },
-    },
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _sync();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    _lifecycle = state;
-    _sync();
-  }
-
-  void _sync() {
-    final visible =
-        _lifecycle == null || _lifecycle == AppLifecycleState.resumed;
-    if (widget.animate &&
-        visible &&
-        TickerMode.valuesOf(context).enabled &&
-        !MediaQuery.disableAnimationsOf(context)) {
-      if (!_cycle.isAnimating) _cycle.repeat();
-    } else {
-      _cycle.stop();
-    }
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _cycle.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        Image.asset(
-          widget.visual.art,
-          fit: BoxFit.cover,
-          gaplessPlayback: true,
-          alignment: widget.alignment ?? Alignment(widget.visual.crop, 0),
-        ),
-        if (widget.animate && !MediaQuery.disableAnimationsOf(context))
-          RepaintBoundary(
-            child: CustomPaint(
-              painter: _Motion(_cycle, widget.visual, widget.rain),
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
-class _Motion extends CustomPainter {
-  _Motion(this.phase, this.visual, this.rain) : super(repaint: phase);
-  final Animation<double> phase;
-  final ListeningVisual visual;
-  final RainEdition rain;
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    if (visual == ListeningVisual.aria) {
-      final glow = Rect.fromCircle(
-        center: Offset(
-          s.width * (.81 + math.sin(phase.value * math.pi * 2) * .06),
-          s.height * .30,
-        ),
-        radius: s.shortestSide * .74,
-      );
-      canvas.drawRect(
-        Offset.zero & s,
-        Paint()
-          ..shader = RadialGradient(
-            colors: const [Color(0x2ceb9a53), Color(0x00eb9a53)],
-          ).createShader(glow),
-      );
-      final mote = Paint();
-      for (var i = 0; i < 19; i++) {
-        final drift = (phase.value + i * .173) % 1;
-        mote.color = amber.withValues(alpha: math.sin(drift * math.pi) * .27);
-        canvas.drawCircle(
-          Offset(
-            s.width * (.45 + (i * .618 % 1) * .52 + drift * .025),
-            s.height * ((i * .381 % 1) - .12 * drift),
-          ),
-          1 + (i % 4) * .37,
-          mote,
-        );
-      }
-      return;
-    }
-    if (visual == ListeningVisual.wind) {
-      for (var i = 0; i < 3; i++) {
-        final drift = (phase.value + i / 3) % 1;
-        final rect = Rect.fromCenter(
-          center: Offset(
-            s.width * (1.3 - drift * 1.6),
-            s.height * (.48 + i * .16),
-          ),
-          width: s.width * 1.2,
-          height: s.height * .16,
-        );
-        canvas.drawOval(
-          rect,
-          Paint()
-            ..shader = RadialGradient(
-              colors: [
-                mint.withValues(alpha: .13 * math.sin(drift * math.pi)),
-                mint.withValues(alpha: 0),
-              ],
-            ).createShader(rect),
-        );
-      }
-      return;
-    }
-    final (count, tilt, length, color) = switch (rain) {
-      RainEdition.rainfall => (
-        visual == ListeningVisual.rain ? 35 : 22,
-        2.5,
-        7.0,
-        0x42d8e6eb,
-      ),
-      RainEdition.terrace => (28, 5.0, 12.0, 0x48e0e8eb),
-      RainEdition.window => (17, .4, 4.0, 0x50aac4db),
-      RainEdition.roof => (16, 1.5, 10.0, 0x3bd8c6aa),
-      RainEdition.gutter => (12, .8, 15.0, 0x4bbad5d9),
-      RainEdition.roofGutter => (19, 1.0, 11.0, 0x4098c2cf),
-    };
-    final pen = Paint()
-      ..strokeWidth = .8
-      ..color = Color(color);
-    for (var i = 0; i < count; i++) {
-      final t = (i * .381966 + phase.value * (1 + i % 2)) % 1;
-      final x = ((i * .618034 + t * .025) % 1) * s.width;
-      final y = t * (s.height + 12) - 12;
-      canvas.drawLine(
-        Offset(x, y),
-        Offset(x + tilt, y + length + math.sin(i) * 2),
-        pen,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Motion oldDelegate) =>
-      phase != oldDelegate.phase ||
-      visual != oldDelegate.visual ||
-      rain != oldDelegate.rain;
 }
 
 class LevelSlider extends StatelessWidget {

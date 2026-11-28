@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design.dart';
 import '../session.dart';
+import '../scene/art.dart';
+import '../scene/scene_view.dart';
+import '../scene/sleep_moon.dart';
 import 'common.dart';
 
 /// What the sky needs from the session: the audible level of each layer
@@ -134,58 +137,63 @@ class _NightSkyState extends State<NightSky>
   @override
   Widget build(BuildContext context) {
     final motion = motionOf(context);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final size = box.biggest;
-        final moon = moonRectIn(size, widget.moonDiameter, widget.moonY);
-        Widget art = SessionSelect(
-          session: widget.session,
-          select: (s) => (playing: s.playing, rain: s.rain),
-          builder: (context, v) => ClipOval(
+    return SleepWatch(
+      widget.session,
+      builder: (context, sleep) => LayoutBuilder(
+        builder: (context, box) {
+          final size = box.biggest;
+          final moon = moonRectIn(size, widget.moonDiameter, widget.moonY);
+          Widget art = ClipOval(
             key: widget.artKey,
-            child: AnimatedSwitcher(
-              duration: timed(context, settle),
-              // Closer in, so the lit window holds the middle of the moon.
-              child: Transform.scale(
-                key: ValueKey(widget.visual),
-                scale: 1.3,
-                alignment: const Alignment(0, .25),
-                child: Atmosphere(
-                  visual: widget.visual,
-                  rain: v.rain,
-                  animate: v.playing,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                SessionSelect(
+                  session: widget.session,
+                  select: (s) =>
+                      (playing: s.playing, art: sceneArt(widget.visual, s)),
+                  // Closer in, so the lit window holds the middle of the moon.
+                  builder: (context, v) => ScenePicture(
+                    art: v.art,
+                    drift: v.playing,
+                    scale: 1.3,
+                    focus: const Alignment(0, .25),
+                  ),
                 ),
-              ),
+                SceneOverlay(widget.session, visual: widget.visual),
+                MoonShade(sleep),
+              ],
             ),
-          ),
-        );
-        if (widget.showMoon != null) {
-          art = ValueListenableBuilder<bool>(
-            valueListenable: widget.showMoon!,
-            builder: (context, show, child) =>
-                Opacity(opacity: show ? 1 : 0, child: child),
-            child: art,
           );
-        }
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: RepaintBoundary(
-                child: CustomPaint(
-                  painter: _SkyPainter(
-                    breath: _breath,
-                    levels: _levels,
-                    moon: moon,
-                    motion: motion,
+          if (widget.showMoon != null) {
+            art = ValueListenableBuilder<bool>(
+              valueListenable: widget.showMoon!,
+              builder: (context, show, child) =>
+                  Opacity(opacity: show ? 1 : 0, child: child),
+              child: art,
+            );
+          }
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: _SkyPainter(
+                      breath: _breath,
+                      levels: _levels,
+                      sleep: sleep,
+                      moon: moon,
+                      motion: motion,
+                    ),
                   ),
                 ),
               ),
-            ),
-            Positioned.fromRect(rect: moon, child: art),
-          ],
-        );
-      },
+              Positioned.fromRect(rect: moon, child: art),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -223,11 +231,13 @@ class _SkyPainter extends CustomPainter {
   _SkyPainter({
     required this.breath,
     required this.levels,
+    required this.sleep,
     required this.moon,
     required this.motion,
-  }) : super(repaint: Listenable.merge([breath, levels]));
+  }) : super(repaint: Listenable.merge([breath, levels, sleep]));
   final Animation<double> breath;
   final ValueListenable<SkyLevels> levels;
+  final ValueListenable<SleepPhase> sleep;
   final Rect moon;
   final bool motion;
 
@@ -325,7 +335,8 @@ class _SkyPainter extends CustomPainter {
     // stops keep the falloff soft, so it reads as light, not as a disc.
     final halo = radius * (1.5 + .7 * energy + .1 * breathe * (.4 + energy));
     final inner = radius / halo;
-    final glow = .2 + .28 * energy;
+    // A waning moon gives less light.
+    final glow = (.2 + .28 * energy) * (.3 + .7 * sleep.value.lit);
     canvas.drawCircle(
       c,
       halo,
@@ -377,5 +388,6 @@ class _SkyPainter extends CustomPainter {
       old.moon != moon ||
       old.motion != motion ||
       old.breath != breath ||
-      old.levels != levels;
+      old.levels != levels ||
+      old.sleep != sleep;
 }

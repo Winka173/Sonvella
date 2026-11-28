@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controls.dart';
 import '../design.dart';
+import '../scene/art.dart';
 import '../session.dart';
 import 'common.dart';
 import 'stage.dart';
@@ -289,7 +290,10 @@ class PlayerPanelState extends State<PlayerPanel> {
     final to = _artRect();
     if (to.isEmpty) return const SizedBox.shrink();
     final rect = Rect.lerp(from, to, Curves.easeInOut.transform(t))!;
-    final visual = ListeningVisual.forLayer(widget.session.selectedLayer);
+    final art = sceneArt(
+      ListeningVisual.forLayer(widget.session.selectedLayer),
+      widget.session,
+    );
     return Positioned.fromRect(
       rect: rect,
       child: IgnorePointer(
@@ -297,9 +301,9 @@ class PlayerPanelState extends State<PlayerPanel> {
           // The moon flies from the bar's cover to the sky, circle to circle.
           child: ClipOval(
             child: Image.asset(
-              visual.art,
+              art.path,
               fit: BoxFit.cover,
-              alignment: Alignment(visual.crop, 0),
+              alignment: Alignment(art.crop, 0),
               gaplessPlayback: true,
               filterQuality: FilterQuality.low,
             ),
@@ -367,6 +371,7 @@ class _Bar extends StatelessWidget {
     select: (s) => (
       visual: ListeningVisual.forLayer(s.selectedLayer),
       rain: s.rain,
+      art: sceneArt(ListeningVisual.forLayer(s.selectedLayer), s),
       issue: s.issue,
       sleep: s.sleepEnd == null ? null : countdown(s.remaining),
     ),
@@ -391,7 +396,7 @@ class _Bar extends StatelessWidget {
                     valueListenable: showCover,
                     builder: (context, show, child) =>
                         Opacity(opacity: show ? 1 : 0, child: child),
-                    child: Cover(v.visual, key: coverKey, size: cover),
+                    child: Cover(v.art, key: coverKey, size: cover),
                   ),
                   const SizedBox(width: 12),
                   Expanded(

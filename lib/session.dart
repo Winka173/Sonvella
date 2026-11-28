@@ -104,6 +104,9 @@ class ListeningSession extends ChangeNotifier {
   Future<void> _transport = Future.value();
   Timer? _clock;
   DateTime? sleepEnd;
+
+  /// The length the running sleep timer was set to; null when none runs.
+  Duration? sleepLength;
   Duration get remaining {
     final time = sleepEnd?.difference(_now()) ?? Duration.zero;
     return time.isNegative ? Duration.zero : time;
@@ -360,16 +363,17 @@ class ListeningSession extends ChangeNotifier {
     return _transport;
   }
 
-  void _apply(int i) {
+  /// What layer [i] plays at before the master: mute, solo, a journey's ramp
+  /// and a single-entry preview applied. The scene overlay reads it.
+  double heardLevel(int i) {
     final preview = _auditionLayer;
     final gain = (_journeyGains ?? _gains)[i];
-    audio.setLayer(
-      i,
-      preview == null
-          ? (muted.contains(i) || (solo != null && solo != i) ? 0 : gain)
-          : (preview == i ? (gain > 0 ? gain : _auditionGains[i]) : 0),
-    );
+    return preview == null
+        ? (muted.contains(i) || (solo != null && solo != i) ? 0 : gain)
+        : (preview == i ? (gain > 0 ? gain : _auditionGains[i]) : 0);
   }
+
+  void _apply(int i) => audio.setLayer(i, heardLevel(i));
 
   void applyJourneyGains(List<double>? levels) {
     _journeyGains = levels == null ? null : _levels(levels);
@@ -515,6 +519,7 @@ class ListeningSession extends ChangeNotifier {
   void setSleep(Duration? duration) {
     _clock?.cancel();
     sleepEnd = duration == null ? null : _now().add(duration);
+    sleepLength = duration;
     if (duration != null) {
       _clock = Timer.periodic(const Duration(seconds: 1), (_) => checkSleep());
     }
@@ -528,6 +533,7 @@ class ListeningSession extends ChangeNotifier {
     if (remaining == Duration.zero) {
       _clock?.cancel();
       sleepEnd = null;
+      sleepLength = null;
       unawaited(pause());
     }
     _notify();

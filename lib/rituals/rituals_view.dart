@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../design.dart';
+import '../scene/art.dart';
+import '../scene/scene_view.dart';
 import '../ui/common.dart';
 import '../session.dart';
 import 'timeline.dart';
@@ -471,15 +473,50 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
 
       // The answer first: what this practice is, how long is left, start or
       // stop. Adjusting comes after, and redraws the plan above it live.
+      // Each practice has its own picture; a running journey shows its stage.
+      final slot = switch (_mode) {
+        Practice.focus => ArtSlot.ritualFocus,
+        Practice.breathe => ArtSlot.ritualBreathe,
+        Practice.journey =>
+          running
+              ? ArtSlot.journeyStages[_journey.stage(_elapsed)]
+              : ArtSlot.ritualJourney,
+      };
+      final moon = MediaQuery.sizeOf(context).width < 360 ? 72.0 : 96.0;
       List<Widget> practiceBody({required bool withFigure}) => [
-        Text(
-          t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
-          style: display(26),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
-          style: const TextStyle(fontSize: 15, color: soft),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
+                    style: display(26),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
+                    style: const TextStyle(fontSize: 15, color: soft),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 16),
+            SizedBox.square(
+              dimension: moon,
+              child: ClipOval(
+                child: ScenePicture(
+                  art: ArtShelf.instance.resolve(slot),
+                  drift: running,
+                  cacheWidth:
+                      (moon * MediaQuery.devicePixelRatioOf(context) * 2)
+                          .round(),
+                ),
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 20),
         ...live,
