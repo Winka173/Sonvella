@@ -134,9 +134,9 @@ class _StrandMixerState extends State<StrandMixer>
       detail: tr(context, switch (layer.availability) {
         DownloadAvailability.ready => 'downloadedRecording',
         DownloadAvailability.pending => 'layerChecking',
-        DownloadAvailability.missing => 'layerNeedsDownload',
-        DownloadAvailability.locked => 'layerNeedsPremium',
-        DownloadAvailability.unknown => 'layerUnavailable',
+        DownloadAvailability.missing => 'layerMissingShort',
+        DownloadAvailability.locked => 'layerLockedShort',
+        DownloadAvailability.unknown => 'layerUnknownShort',
       }),
       value: layer.level,
       color: downloadColor,

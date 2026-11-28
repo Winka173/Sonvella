@@ -593,6 +593,10 @@ class ListeningSession extends ChangeNotifier {
       await engine?.detachDownloadLayer(id);
     }
     if (report && lost) issue = 'downloadLayersSkipped';
+    // Downloaded again (or subscribed): the notice has done its job.
+    if (issue == 'downloadLayersSkipped' && _layers.every((l) => l.ready)) {
+      issue = null;
+    }
     if (playing) _applyLayers();
     _notify();
   }

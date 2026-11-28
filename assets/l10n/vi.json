@@ -231,12 +231,14 @@
   "layerInMix": "Đã trong bản phối",
   "layerNeedsDownload": "Chưa được tải trên thiết bị này. Hãy tải lại bộ sưu tập của nó.",
   "layerNeedsPremium": "Cần Premium. Đăng ký trong mục Tải xuống để nghe.",
-  "layerUnavailable": "Không có trên thiết bị này.",
   "layerChecking": "Đang kiểm tra bản tải…",
   "layerFix": "Tải",
   "layerRemove": "Bỏ khỏi bản phối",
   "layerOpenDownloads": "Mở Tải xuống",
   "downloadLayersSkipped": "Đã bỏ qua vài bản ghi đã tải trong bản phối này. Bộ trộn cho biết mỗi bản cần gì.",
   "mixOneDownload": "1 bản ghi đã tải",
-  "mixDownloads": "{n} bản ghi đã tải"
+  "mixDownloads": "{n} bản ghi đã tải",
+  "layerMissingShort": "Chưa tải ở đây. Hãy tải lại.",
+  "layerLockedShort": "Cần Premium",
+  "layerUnknownShort": "Không có trên thiết bị này"
 }

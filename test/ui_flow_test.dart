@@ -288,15 +288,10 @@ void main() {
     expect(find.text('Summer rain on concrete'), findsOneWidget);
     expect(find.text('Harbour bell and rigging'), findsOneWidget);
     expect(
-      find.text(
-        'Not downloaded on this device. Download its collection again.',
-      ),
+      find.text('Not downloaded here. Download it again.'),
       findsOneWidget,
     );
-    expect(
-      find.text('Needs Premium. Subscribe in Downloads to hear it.'),
-      findsOneWidget,
-    );
+    expect(find.text('Needs Premium'), findsOneWidget);
     expect(find.text('Add a downloaded recording'), findsOneWidget);
     await shot(tester, 'desktop-11-downloaded-layers');
     await tester.tap(
@@ -320,6 +315,35 @@ void main() {
     await tester.tap(find.text('Favorites'));
     await settle(tester);
     expect(find.text('Harbour bell and rigging'), findsOneWidget);
+  });
+
+  testWidgets('downloaded strands fit a 320 px phone', (tester) async {
+    final session = sampleSession();
+    await session.loadMix(
+      SavedMix(
+        'Synced',
+        [.5, .3, .1],
+        downloads: const [
+          MixDownload('rain_terrace', .5),
+          MixDownload('harbour_bell', .4),
+        ],
+      ),
+    );
+    await boot(
+      tester,
+      size: const Size(320, 760),
+      route: '/listen',
+      session: session,
+      content: fakeDelivery(),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await settle(tester);
+    await tester.ensureVisible(find.text('Harbour bell and rigging'));
+    await settle(tester);
+    await shot(tester, 'phone-12-downloaded-layers');
+    expect(tester.takeException(), isNull);
   });
 
   test('Settings names the version pubspec builds', () {

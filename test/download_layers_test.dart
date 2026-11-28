@@ -270,6 +270,13 @@ void main() {
       expect(session.playing, isTrue);
       expect(audio.attached, isEmpty);
       expect(session.issue, 'downloadLayersSkipped');
+
+      // Downloaded again and subscribed: every layer joins, the notice goes.
+      resolver.states.updateAll((_, _) => DownloadAvailability.ready);
+      resolver.states['retired'] = DownloadAvailability.ready;
+      await session.refreshDownloadLayers();
+      expect(audio.attached, hasLength(4));
+      expect(session.issue, isNull);
     },
   );
 
