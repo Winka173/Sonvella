@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controls.dart';
 import '../design.dart';
+import '../player_widgets.dart';
 import '../session.dart';
 import '../sync/drive_sync.dart';
 import '../sync/drive_sync_tile.dart';
@@ -73,6 +74,7 @@ class SettingsView extends StatelessWidget {
           onTap: openDownloads,
         ),
       ),
+      _WidgetPin(wide: wide),
       _Section(
         title: tr(context, 'about'),
         note: tr(context, 'privacy'),
@@ -212,6 +214,37 @@ class _Choice extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+/// Android launchers that can pin a widget from the app get a row for it;
+/// elsewhere (iOS, desktop, web, older launchers) nothing shows.
+class _WidgetPin extends StatefulWidget {
+  const _WidgetPin({required this.wide});
+  final bool wide;
+  @override
+  State<_WidgetPin> createState() => _WidgetPinState();
+}
+
+class _WidgetPinState extends State<_WidgetPin> {
+  final _supported = canPinPlayerWidget();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<bool>(
+    future: _supported,
+    builder: (context, snapshot) => snapshot.data != true
+        ? const SizedBox.shrink()
+        : _Section(
+            title: tr(context, 'widgetSection'),
+            note: tr(context, 'widgetAddDetail'),
+            wide: widget.wide,
+            padding: EdgeInsets.zero,
+            child: _Link(
+              icon: Icons.widgets_outlined,
+              label: tr(context, 'widgetAdd'),
+              onTap: pinPlayerWidget,
+            ),
+          ),
   );
 }
 

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown before the app has sent its own labels (picker previews, first placement). -->
+<resources>
+    <string name="widget_small_label">Trình phát Sonvella</string>
+    <string name="widget_medium_label">Trình phát Sonvella và bản phối</string>
+    <string name="widget_small_description">Phát, tạm dừng và hẹn giờ ngủ</string>
+    <string name="widget_medium_description">Phát một bản phối và hẹn giờ ngủ</string>
+    <string name="widget_preview_title">Đài quan sát mưa</string>
+    <string name="widget_preview_detail">Mưa ngoài trời</string>
+    <string name="widget_preview_mix1">Mưa đêm</string>
+    <string name="widget_preview_mix2">Gió đồng</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Bản phối đã lưu</string>
+    <string name="widget_quick">Nghe nhanh</string>
+    <string name="widget_sleep">Hẹn giờ ngủ</string>
+    <string name="widget_sleep_off">Tắt</string>
+    <string name="widget_play">Phát</string>
+    <string name="widget_pause">Tạm dừng</string>
+    <string name="widget_open">Mở Sonvella</string>
+    <string name="widget_empty">Chưa phát gì</string>
+    <string name="widget_empty_hint">Chạm để mở</string>
+    <string name="widget_sleep_in">Ngủ sau</string>
+    <string name="widget_sleep_set">Hẹn giờ ngủ {n} phút</string>
+    <string name="widget_min">{n} phút</string>
+    <string name="widget_start">Phát {name}</string>
+    <string name="widget_loading">Đang chuẩn bị…</string>
+    <string name="widget_error">Không phát được · chạm để mở</string>
+</resources>

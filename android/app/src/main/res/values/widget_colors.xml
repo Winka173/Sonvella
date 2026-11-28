@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Player widgets, light: moonlight paper ground, night ink. -->
+<resources>
+    <color name="widget_ground">#F4EFE6</color>
+    <color name="widget_ink">#10121A</color>
+    <color name="widget_soft">#4A4658</color>
+    <color name="widget_raised">#E6DFD2</color>
+    <color name="widget_pill">#10121A</color>
+    <color name="widget_pill_icon">#F4EFE6</color>
+</resources>

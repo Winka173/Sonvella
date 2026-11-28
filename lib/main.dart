@@ -11,6 +11,7 @@ import 'content/shelf.dart';
 import 'controls.dart';
 import 'design.dart';
 import 'media_transport.dart';
+import 'player_widgets.dart';
 import 'rituals/rituals_view.dart';
 import 'scene/art.dart';
 import 'session.dart';
@@ -39,11 +40,22 @@ Future<void> main() async {
   final session = ListeningSession(WorldAudio(), LocalSettings());
   // Which per-sound pictures are bundled; the rest show their fallback.
   await Future.wait([session.restore(), ArtShelf.instance.load(rootBundle)]);
+  // Home-screen and lock-screen widgets (Android, iOS). Their taps may have
+  // started this engine without a window; the bridge runs them once ready.
+  PlayerWidgetBridge? widgets;
+  if (PlayerWidgetBridge.supported) {
+    final locales = await Future.wait([
+      Strings.delegate.load(const Locale('en')),
+      Strings.delegate.load(const Locale('vi')),
+    ]);
+    widgets = PlayerWidgetBridge(session, en: locales[0], vi: locales[1]);
+  }
   try {
-    await initializeMediaTransport(session);
+    await initializeMediaTransport(session, artwork: widgets?.cover);
   } catch (error) {
     debugPrint('Sonvella system media controls unavailable: $error');
   }
+  if (widgets != null) unawaited(widgets.start());
   ContentDelivery? content;
   try {
     content = await StoreContentProvider.open();

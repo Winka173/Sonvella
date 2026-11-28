@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The moon before anything has played: a quiet disc in the ink's colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="64dp" android:height="64dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="@color/widget_raised" android:pathData="M32,4a28,28 0,1 0,0.01 0z" />
+    <path android:fillColor="@color/widget_soft" android:fillAlpha="0.35" android:pathData="M40,10a24,24 0,0 1,0 44a24,24 0,1 0,0 -44z" />
+    <path android:fillColor="@color/widget_soft" android:fillAlpha="0.18" android:pathData="M22,22a5,5 0,1 0,0.01 0zM30,38a3.5,3.5 0,1 0,0.01 0z" />
+</vector>

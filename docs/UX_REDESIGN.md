@@ -164,3 +164,31 @@ The owner approved every small item of `docs/UI_AUDIT_2026-11-29.md` plus credit
 
 **Subscription sheet.** Premium is sold monthly or yearly. The sheet lists the store's plans as two choices, yearly first and chosen, with "Save N%" computed from the two store prices (rounded down, same currency only), then the chosen plan's price and renewal, the store's cancellation terms and the legal links, and Continue to store. Rejected: a hard-coded saving or price, a plan the store does not sell, a pre-ticked upsell hidden below the fold.
 
+## 12. Player widgets (29 November 2026)
+
+The owner asked for a player widget on the home screen and on the lock screen, on Android and iOS. Process: `design-taste-frontend` app run (the dealt `true-black-flat` face and the moon signature kept; a widget is a glance, not a screen to work in) and `frontend-ui-engineering` (this contract before code).
+
+**Inventory.** One current entry (world mix, a layer alone, a saved mix, or a downloaded recording alone): title, one detail line, its picture (`ArtSlot`, cropped square). Playing, paused, preparing or failed. A sleep timer of 1–720 min (end time, length, minutes left). Saved mixes 0–40 (names 1–64 chars), favourite entries 0–4. The listener glances at it in bed, on the lock screen or between tasks; the jobs, by frequency: pause or resume, set or cancel the sleep timer, start a mix they like, open the stage.
+
+**Question.** *What is playing, and how long until it sleeps?* The moon (the entry's picture in a circle) and its title are the biggest things; the time left is the second line. **Finding:** the time left, counting down live (Android `Chronometer`, iOS `Text(timerInterval:)`), never a stale number. **Signature element:** the moon wanes, as on the stage: while a timer runs a thin ring around the moon cover shows the share left (Android ring drawn by the widget from the sent fraction; iOS `ProgressView(timerInterval:)`, live). **Primary action:** the paper pill (play / pause), the stage's one primary control, inverted paper on night.
+
+| Widget | Size | Shows | Taps |
+|---|---|---|---|
+| Android small | 2×1 (min) to 2×2, resizable; also offered on the lock screen where Android supports keyguard widgets (tablets, Android 16) | Moon cover with the timer ring, title (serif), detail or "Sleeps in m:ss", the paper pill | Pill: play / pause; anywhere else: open the stage |
+| Android medium | 4×2, resizable to 5×3 | The small widget's row, then "Quick start": three mixes, then the timer row 15 · 30 · 60 min · Off | A mix starts it; a time sets the timer; Off cancels it |
+| iOS systemSmall | small | Moon, title, time left, the pill | Pill (App Intent), rest opens the app |
+| iOS systemMedium | medium | As Android medium (three mixes and 15 · 30 · 60 · Off) | App Intents |
+| iOS accessoryCircular | lock screen | Play/pause glyph inside the timer ring (full ring when no timer) | Play / pause |
+| iOS accessoryRectangular | lock screen | Title, "Sleeps in m:ss" or the detail, play/pause | Play / pause |
+| iOS accessoryInline | lock screen | "Title · 23 min" | Opens the app |
+| iOS Live Activity | lock screen, Dynamic Island | While a sleep timer runs and sound plays: moon, title, live countdown | Opens the app |
+
+**Quick start.** Saved mixes newest first, then the favourite entries, then the bundled entries (world, Rainfall, Field wind), always three, so a new listener's widget is never empty and a regular's shows their own mixes. A mix that needs a download or Premium loads like it does in the Library (missing layers are skipped and named in the app); a mix deleted since the widget drew it does nothing and the widget redraws.
+
+**States.** Empty (the app never played anything, or the widget was placed before the first launch): the moon outline, "Nothing playing", "Tap to open"; the whole widget opens the app. Paused: the last entry and Play. Preparing: the pill shows the pause glyph dimmed, "Preparing…". Failed (`playError`): "Couldn't start · tap to open". Timer off: no ring, the detail line instead of the countdown. Offline: nothing changes (the bundled collection always plays). A Premium recording whose access lapsed: the app refuses to play it as it does in-app, the widget falls back to Paused.
+
+**Platform behaviour.** Android: the widget draws only strings, the cover file and the fraction the app sends (`lib/player_widgets.dart` → `PlayerWidgets.kt`); taps go to a broadcast receiver that hands the action to the running engine, or starts the engine without a window (`AudioServicePlugin.getFlutterEngine`), so playback starts without opening the app; the body opens the stage. Lock screen on phones is the media notification (public visibility, artwork, title, time left). iOS: the app writes the same state to the App Group; buttons are `AudioPlaybackIntent`s, which the system runs in the app's process, so audio starts without opening the app; the app reloads the timelines on every change.
+
+**Accessibility.** Every button has a spoken label from the app's strings ("Play Rain Observatory", "Pause", "Set sleep timer to 30 min", "Cancel sleep timer", "Start Night rain"); the cover is decorative; text uses sp and wraps to one line with ellipsis; contrast as the stage (paper on ground 18:1, secondary ≥ 7:1); light theme: paper ground, ink text.
+
+**Rejected.** Material You dynamic colour (the night sky and paper pill are the brand on a home screen full of tinted widgets), a seek bar (beds have no position), a level slider in the widget (sliders cannot be built in RemoteViews and WidgetKit), skip buttons (no queue), a per-second widget refresh (the countdown is the system's own live text), a mix list longer than three.

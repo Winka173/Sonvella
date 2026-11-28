@@ -4,10 +4,16 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import 'now_playing.dart';
 import 'session.dart';
 import 'strings.dart';
 
-Future<void> initializeMediaTransport(ListeningSession session) async {
+/// [artwork] is the current picture's file (written by the widget bridge),
+/// shown on the notification, the lock screen and Now Playing.
+Future<void> initializeMediaTransport(
+  ListeningSession session, {
+  ValueListenable<String?>? artwork,
+}) async {
   if (kIsWeb ||
       (defaultTargetPlatform != TargetPlatform.android &&
           defaultTargetPlatform != TargetPlatform.iOS)) {
@@ -19,7 +25,12 @@ Future<void> initializeMediaTransport(ListeningSession session) async {
   ]);
   final handler = await AudioService.init(
     builder: () =>
-        SonvellaMediaTransport(session, en: locales[0], vi: locales[1]),
+        SonvellaMediaTransport(
+          session,
+          en: locales[0],
+          vi: locales[1],
+          artwork: artwork,
+        ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'studio.sonvella.sonvella.playback',
       androidNotificationChannelName: 'Sonvella playback',
@@ -31,21 +42,29 @@ Future<void> initializeMediaTransport(ListeningSession session) async {
 }
 
 class SonvellaMediaTransport extends BaseAudioHandler {
-  SonvellaMediaTransport(this.session, {required this.en, required this.vi});
+  SonvellaMediaTransport(
+    this.session, {
+    required this.en,
+    required this.vi,
+    this.artwork,
+  });
 
   final ListeningSession session;
   final Strings en;
   final Strings vi;
+  final ValueListenable<String?>? artwork;
   bool _engaged = false;
   Timer? _positionTimer;
 
   void attach() {
     session.addListener(_sync);
+    artwork?.addListener(_sync);
     _sync();
   }
 
   void detach() {
     session.removeListener(_sync);
+    artwork?.removeListener(_sync);
     _positionTimer?.cancel();
     _positionTimer = null;
   }
@@ -76,32 +95,24 @@ class SonvellaMediaTransport extends BaseAudioHandler {
   Future<void> onTaskRemoved() => stop();
 
   MediaItem _metadata() {
-    final download = session.downloadedTrack;
-    if (download != null) {
-      return MediaItem(
-        id: download.id,
-        title: download.title,
-        album: 'Sonvella',
-        artist: download.author,
-        duration: session.duration,
-      );
-    }
     final locale =
         session.locale ?? PlatformDispatcher.instance.locale.languageCode;
     final strings = locale == 'vi' ? vi : en;
-    final (id, title, description) = switch (session.selectedLayer) {
-      0 => (session.rain.asset, session.rain.title, session.rain.detail),
-      1 => ('mountain_air', 'air', 'airSub'),
-      2 => ('goldberg_aria', 'ariaTitle', 'ariaCredits'),
-      _ => ('rain-observatory', 'world', session.rain.title),
-    };
+    final now = nowPlaying(session, strings);
+    // Beds have no end, so the sleep timer is the time that matters: the
+    // lock screen and Now Playing show it beside the detail, once a minute.
+    final left = sleepMinutesLeft(session);
     final duration = session.duration;
+    final art = artwork?.value;
     return MediaItem(
-      id: id,
-      title: strings[title],
+      id: now.id,
+      title: now.title,
       album: 'Sonvella',
-      artist: strings[description],
+      artist: left == null
+          ? now.detail
+          : '${now.detail} · ${strings['widgetLeft'].replaceAll('{n}', '$left')}',
       duration: duration > Duration.zero ? duration : null,
+      artUri: art == null ? null : Uri.file(art),
     );
   }
 
@@ -121,7 +132,8 @@ class SonvellaMediaTransport extends BaseAudioHandler {
         oldItem?.id != item?.id ||
         oldItem?.title != item?.title ||
         oldItem?.artist != item?.artist ||
-        oldItem?.duration != item?.duration;
+        oldItem?.duration != item?.duration ||
+        oldItem?.artUri != item?.artUri;
     if (changedItem) mediaItem.add(item);
 
     final position = session.position;

@@ -82,6 +82,18 @@ android {
     }
 }
 
+// The player widgets set their titles in the app's display face. The font file
+// stays registered once, in assets/fonts; the build copies it into resources.
+val widgetFonts = layout.buildDirectory.dir("generated/widget-fonts/res")
+val copyWidgetFonts = tasks.register<Copy>("copyWidgetFonts") {
+    from(rootProject.file("../assets/fonts/Spectral-Light.ttf")) {
+        rename { "spectral_light.ttf" }
+    }
+    into(widgetFonts.map { it.dir("font") })
+}
+android.sourceSets.getByName("main").res.srcDir(widgetFonts)
+tasks.named("preBuild") { dependsOn(copyWidgetFonts) }
+
 dependencies {
     implementation("com.google.android.play:asset-delivery:2.3.0")
     implementation("com.android.billingclient:billing:9.1.0")
