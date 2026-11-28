@@ -75,6 +75,18 @@ app.*.map.json
 *.[Aa][Vv][Ii][Ff]
 *.[Ii][Cc][Oo]
 *.[Ss][Vv][Gg]
+# App images ship in git like the Handy apps (owner, 2026-11-28); evidence and captures stay local.
+!/assets/art/*.webp
+!/assets/art/*.png
+!/content/artwork_sources/*.png
+!/android/app/src/main/res/**/*.png
+!/android/app/src/main/res/**/*.webp
+!/ios/Runner/Assets.xcassets/**/*.png
+!/macos/Runner/Assets.xcassets/**/*.png
+!/web/*.png
+!/web/icons/*.png
+!/windows/runner/resources/*.ico
+!/store/*.png
 *.[Mm][Pp]4
 *.[Mm][Oo][Vv]
 *.[Ww][Ee][Bb][Mm]
