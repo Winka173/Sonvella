@@ -4,15 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/main.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/sync/drive_sync.dart';
-import 'package:sonvella/ui/mixer.dart';
 
 import 'harness.dart';
 
 void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
-  // The strand test below drives the line sliders.
-  setUp(() => mixerVariant.value = MixerVariant.lines);
 
   const sizes = {
     'phone': Size(390, 844),

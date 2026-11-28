@@ -203,14 +203,5 @@
   "strandRain": "Rain",
   "strandAir": "Wind",
   "strandScore": "Piano",
-  "contentSubscriptionPrice": "{price} per month. Renews automatically each month until you cancel.",
-  "skyLabel": "Night sky. Drag down for rain, sideways for wind, up from the moon for piano.",
-  "skyHintTitle": "Shape the night with a finger",
-  "skyHintRain": "Drag down: heavier rain",
-  "skyHintWind": "Drag sideways: stronger wind",
-  "skyHintPiano": "On the moon, drag up: piano",
-  "gotIt": "Got it",
-  "fineTune": "Fine-tune levels",
-  "hideFineTune": "Hide fine-tuning",
-  "skyCaption": "Drag on the sky: down for rain, sideways for wind, up from the moon for piano."
+  "contentSubscriptionPrice": "{price} per month. Renews automatically each month until you cancel."
 }

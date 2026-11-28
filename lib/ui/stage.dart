@@ -11,8 +11,8 @@ import '../mix_code_sheet.dart';
 import '../rain_edition.dart';
 import '../session.dart';
 import 'common.dart';
-import 'mixer.dart';
 import 'sky.dart';
+import 'strands.dart';
 
 /// Callbacks the stage needs from the panel that hosts it.
 class StageHost {
@@ -90,21 +90,10 @@ class _StageState extends State<Stage> {
       artKey: widget.artKey,
       showMoon: widget.showArt,
     );
-    return ValueListenableBuilder<MixerVariant>(
-      valueListenable: mixerVariant,
-      builder: (context, variant, _) => variant == MixerVariant.scene
-          ? SceneDrag(
-              session,
-              moonDiameter: moonDiameter,
-              moonY: moonY,
-              child: sky,
-            )
-          : GestureDetector(
-              onVerticalDragUpdate: (d) => widget.host.dragBy(d.delta.dy),
-              onVerticalDragEnd: (d) =>
-                  widget.host.dragEnd(d.primaryVelocity ?? 0),
-              child: sky,
-            ),
+    return GestureDetector(
+      onVerticalDragUpdate: (d) => widget.host.dragBy(d.delta.dy),
+      onVerticalDragEnd: (d) => widget.host.dragEnd(d.primaryVelocity ?? 0),
+      child: sky,
     );
   }
 
@@ -450,7 +439,7 @@ class _MixSection extends StatelessWidget {
                 ),
         ),
       ),
-      MixerControls(session),
+      StrandMixer(session),
       const SizedBox(height: 24),
       _RainChoice(session),
       const SizedBox(height: 20),

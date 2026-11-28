@@ -203,14 +203,5 @@
   "strandRain": "Mưa",
   "strandAir": "Gió",
   "strandScore": "Piano",
-  "contentSubscriptionPrice": "{price} mỗi tháng. Tự động gia hạn hằng tháng cho đến khi bạn huỷ.",
-  "skyLabel": "Bầu trời đêm. Kéo xuống để chỉnh mưa, kéo ngang để chỉnh gió, chạm trăng rồi kéo lên để chỉnh piano.",
-  "skyHintTitle": "Vẽ lại đêm bằng ngón tay",
-  "skyHintRain": "Kéo xuống: mưa nặng hạt hơn",
-  "skyHintWind": "Kéo ngang: gió mạnh hơn",
-  "skyHintPiano": "Trên trăng, kéo lên: piano",
-  "gotIt": "Đã hiểu",
-  "fineTune": "Chỉnh chi tiết",
-  "hideFineTune": "Ẩn phần chỉnh chi tiết",
-  "skyCaption": "Kéo trên bầu trời: xuống cho mưa, ngang cho gió, từ trăng kéo lên cho piano."
+  "contentSubscriptionPrice": "{price} mỗi tháng. Tự động gia hạn hằng tháng cho đến khi bạn huỷ."
 }
