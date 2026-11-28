@@ -93,7 +93,7 @@ class FakePacks implements ContentDeliveryProvider {
   Future<bool> entitled(String productId) async => subscribed;
 }
 
-ContentDelivery fakeDelivery() {
+ContentDelivery fakeDelivery([ContentDeliveryProvider? provider]) {
   Map<String, Object> pack(
     String id,
     String title,
@@ -160,7 +160,7 @@ ContentDelivery fakeDelivery() {
       'android',
       true,
     ),
-    FakePacks(),
+    provider ?? FakePacks(),
   );
 }
 

@@ -122,3 +122,31 @@ The owner asked for a picture per recording, scene and ritual, and chose three e
 **Responsive and platform.** The moon keeps its sizes from §6 (phone 62 % of the width up to 300 px; wide stage up to 420 px; immersive up to 560 px); the layer scales with the disc. The rituals panel shows its picture as a 96 px moon beside the practice title (72 px under 360 px wide), the same on every platform. Android, iOS, macOS, Windows and Web behave the same; on Web and desktop a hidden tab or minimised window stops the tickers through the lifecycle.
 
 **Rejected.** A full-screen photo behind the stage (the moon is the window), particles over the whole sky that would read as an audio meter, a fake countdown animation, colour per recording on chrome, a crossfade on every level change.
+
+## 10. Downloads & storage, pack cards (option A, 29 November 2026)
+
+The owner reviewed the tablet screenshot of Downloads and chose option A. Problems named: a heavy paper-filled Download pill (it read as a light-theme button on the night ground) beside an outlined "View subscription" and a red text "Remove collection", three button styles and no hierarchy; on the tablet everything hugged the left of each card with "Available offline" floating top right; recording rows had a bare play triangle with no visible hit area and a long credit line ("U.S. National Park Service (source credit) · Public-Domain-Verified"). Process: `design-taste-frontend` app run (the page keeps the `true-black-flat` face and moon covers of §6 to §9; no new style was dealt, this is one component inside an existing screen) and `frontend-ui-engineering` (this contract before code).
+
+**Question.** *What is on this device, and what can I add?* Each card answers it for one collection in one glance: picture, name, access, size, and one state on the right.
+
+**Inventory.** 50 packs (100 free recordings, the rest behind `sonvella_premium_monthly`), 1 to 60 recordings and 2 MB to 470 MB each; 983 recordings; licences CC0 (887 sources), Public-Domain-Verified (63), CC BY 4.0 (38), CC BY 3.0 (11); credits from one word to a 200-character sentence. A listener opens Downloads a few times a month, mostly on a phone; the commonest jobs are download one collection, play or add one recording, and check what is already offline.
+
+**Card.** Left: the pack's moon cover (56 px, `packCover`), name (two lines at most), the Free or Premium badge, "N recordings · size". Right: exactly one compact action, the only coloured control on the card:
+
+| State | Right side | Status line under the meta |
+|---|---|---|
+| Missing, failed, cancelled, unavailable | "Download · 131 MB" (size of what the tap adds, dependencies included) as a tonal mint pill, mint text on mint at 16 %; under 400 px card width it shortens to the download glyph and the size, with the full label as its semantics | failed: the store's error in `negative` (full disk says so); cancelled and unavailable: their sentence in `soft` |
+| Premium without an active subscription | lock glyph + "Premium", same tonal pill in `amber`, opens the subscription dialog | none |
+| Queued, waiting for Wi-Fi, paused, confirming, downloading, installing | a 40 px progress ring (determinate when the store gives bytes, else indeterminate) with an × inside when the store can cancel (48 px hit area, "Cancel download of …") | the state's sentence, with "· 43%" when known; paused in `negative`. Confirming on Android shows "Continue download" as the tonal pill instead of the ring |
+| Ready (or an update waiting) | ✓ "Offline" in mint, not a button | update: its sentence in `soft` |
+| Removing | the ring, indeterminate, no × | "Removing…" |
+
+The quieter actions, "View subscription" (premium packs on a store build) and "Remove collection" (ready and not needed by another pack), live in a "⋯" menu at the right end of the disclosure row; removing asks first ("Remove … from this device?", saved mixes keep the recordings and ask for them again). The disclosure row "Show recordings ▾" stays on the left of that row. The page's result line, the bottom snack bar, restore purchases and check for new collections are unchanged.
+
+**Recording row.** A round play/pause control (40 px disc in `raised`, mint while playing, 48 px hit area, label "Play …" / "Pause"; disabled and faint until the collection is offline), title (one line), "duration · short credit", favourite, add to mix. The short credit is the source in a few words and the licence's short name: known sources by mapping ("U.S. National Park Service (source credit)" → "NPS"), otherwise the credit without parentheses cut at the first comma or full stop and at 28 characters; licences "CC0", "Public domain", "CC BY 4.0", "CC BY 3.0". CC BY credits are never replaced by a mapping, only trimmed, so the author's name stays in the row. Tapping the title and credit (or long press, or the screen-reader action) opens "Credit and licence": title, recorded by, full credit, licence with its full name and address, source address. Nothing is fetched.
+
+**Responsive.** The column stays at most 760 px and centred; at 320 the card keeps cover, text and the short action on one row, the ⋯ and disclosure on the row below; text scales to 200 % by wrapping the name and meta, never the action. Platform behaviour is the same on Android, iOS, macOS, Windows and Web; the menu and the sheet use the platform's back and Esc.
+
+**Accessibility.** Each action is a button with a full label ("Download Harbour at night, 24.8 MB", "Get Premium for Harbour at night", "Cancel download of …"); progress is announced through a live region; status never relies on colour alone (glyph and words). Contrast: mint and amber text on their 16 % tint over `surface` stay above 4.5:1.
+
+**Rejected.** A paper-filled Download pill, three button styles in one card, a red text button at rest, a full-width progress bar plus a button, icon-only actions without labels, licence ids shown raw, dropping a credit that a licence requires.

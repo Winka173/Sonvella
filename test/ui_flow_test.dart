@@ -205,7 +205,7 @@ void main() {
     await tester.tap(find.text('Show recordings').last);
     await settle(tester);
     await shot(tester, 'phone-10-downloads');
-    expect(find.text('Available offline'), findsOneWidget);
+    expect(find.text('Offline'), findsOneWidget);
     // Each pack card shows its own cover.
     expect(harbourCover, findsOneWidget);
     await tester.pageBack();
@@ -237,7 +237,7 @@ void main() {
     );
     await settle(tester);
     // The premium pack sits below the fold, away from the page's result line.
-    final download = find.text('Download').last;
+    final download = find.byKey(const ValueKey('download-harbour'));
     await tester.ensureVisible(download);
     await settle(tester);
     await tester.tap(download);
