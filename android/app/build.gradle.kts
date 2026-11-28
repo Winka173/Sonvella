@@ -56,6 +56,12 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("release")
+            // R8 drops Room's generated WorkDatabase_Impl that Play Asset
+            // Delivery's WorkManager builds by reflection: release crashed at launch.
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 
