@@ -7,6 +7,10 @@ import '../sync/drive_sync.dart';
 import '../sync/drive_sync_tile.dart';
 import 'common.dart';
 
+/// The release shown in Settings; `test/ui_flow_test.dart` keeps it equal to
+/// pubspec's version name.
+const appVersion = '0.2.1';
+
 /// How is Sonvella set up on this device?
 class SettingsView extends StatelessWidget {
   const SettingsView(
@@ -84,7 +88,7 @@ class SettingsView extends StatelessWidget {
                   const Brand(size: 24),
                   const Spacer(),
                   Text(
-                    tr(context, 'version'),
+                    tr(context, 'version').replaceAll('{version}', appVersion),
                     style: const TextStyle(fontSize: 13, color: soft),
                   ),
                 ],

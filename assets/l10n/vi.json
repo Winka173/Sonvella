@@ -86,7 +86,7 @@
   "keepMix": "Giữ bản phối hiện tại",
   "clearSolo": "Tắt chế độ nghe riêng",
   "creditsError": "Không mở được thông tin nguồn âm thanh.",
-  "version": "Bản phát triển 0.1",
+  "version": "Phiên bản {version}",
   "offline": "Bộ sưu tập có sẵn",
   "languageNames": "English / Tiếng Việt",
   "deleteQuestion": "Xoá “{name}” khỏi danh sách bản phối đã lưu?",

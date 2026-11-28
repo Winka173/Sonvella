@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/main.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/sync/drive_sync.dart';
+import 'package:sonvella/ui/settings.dart';
 
 import 'harness.dart';
 
@@ -251,6 +254,15 @@ void main() {
     );
     // No size dialog was opened: the store was never asked.
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  test('Settings names the version pubspec builds', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final name = RegExp(
+      r'^version: ([^+\s]+)',
+      multiLine: true,
+    ).firstMatch(pubspec)!.group(1);
+    expect(appVersion, name);
   });
 }
 

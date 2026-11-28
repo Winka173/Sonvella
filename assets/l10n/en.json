@@ -86,7 +86,7 @@
   "keepMix": "Keep current mix",
   "clearSolo": "End solo",
   "creditsError": "Couldn’t open the sound credits.",
-  "version": "Development edition 0.1",
+  "version": "Version {version}",
   "offline": "Bundled collection",
   "languageNames": "English / Tiếng Việt",
   "deleteQuestion": "Remove “{name}” from your saved mixes?",
