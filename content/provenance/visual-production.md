@@ -35,3 +35,10 @@ The new splash art was generated using the old mark (`44747f11106505eff71110a732
 After approval, copy the renditions into the paths in the manifest and apply the matching registry rows. The adaptive WebP supersedes the previous PNG registry path under its existing ID. The Apple marketing icon shares the iOS 1024 px file. Keep the source PNGs and generated evidence out of the distribution bundle.
 
 At integration, set the Android launcher and Web manifest ground to `#07080E`. Reference the monochrome layer in the Android adaptive icon XML, enable the centered launch bitmap on an ink background, and wire the media notification and `MediaItem.artUri` to their respective artwork. The main world media cover satisfies item 16. Per-layer media covers are optional.
+
+## Pack covers for the 50-pack library
+
+Codex used built-in OpenAI image generation to paint one owner-commissioned original for each slot in the release plan. Rain Observatory and Aria Studio guided the first pass, using the exact references recorded above. Selected pack paintings served as style references in refinements. The tool did not expose a specific model identifier or seed. The [pack manifest](pack-covers.md) records each selected prompt and WebP hash, and the rows in `assets/registry/art.json` record both file hashes.
+
+- **Tested** for the Windows staging package using Python 3.11.5, Pillow 10.0.1 and libwebp 1.3.2. The preparation script center-fits the generated paintings to lossless 1600×900 RGB PNG masters and encodes the matching opaque WebPs at quality 88. Verification checks every file and matches all 50 slots against both the brief and the release plan.
+- Codex inspected the covers in wide and center-square grids, including the repeated themes. The review grid followed the brief order. Publisher art and rights review are pending, the covers ship in 0.2.1 (`assets/art/pack_*.webp`, prompts in [pack-covers.md](pack-covers.md)).

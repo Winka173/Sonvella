@@ -1441,7 +1441,7 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L1973 | 5 / T21 | Create original artwork for: | Minimal abstract environments | Planned | G21 |
 | L1974 | 5 / T21 | Create original artwork for: | Music album collections | Planned | G21 |
 | L1976 | 5 / T21 | 21.1 Visual collections | Use AI-generated artwork extensively where appropriate. | Planned | G21 |
-| L1978 | 5 / T21 | 21.1 Visual collections | Generate original compositions rather than copying identifiable copyrighted artwork. | Planned | G21 |
+| L1978 | 5 / T21 | 21.1 Visual collections | Generate original compositions rather than copying identifiable copyrighted artwork. | In progress | 50 original pack cover candidates bundled in 0.2.1 with prompts and hashes in content/provenance/pack-covers.md. Publisher review pending. |
 | L1980 | 5 / T21 | 21.1 Visual collections | Maintain consistency within each collection. | Planned | G21 |
 | L1984 | 5 / T21 | 21.2 Art direction requirements | Artwork should feature: | Planned | G21 |
 | L1986 | 5 / T21 | Artwork should feature: | Strong composition | Planned | G21 |
@@ -1451,7 +1451,7 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L1990 | 5 / T21 | Artwork should feature: | Visual storytelling | Planned | G21 |
 | L1991 | 5 / T21 | Artwork should feature: | Appropriate negative space | Planned | G21 |
 | L1992 | 5 / T21 | Artwork should feature: | Consistent visual quality | Planned | G21 |
-| L1993 | 5 / T21 | Artwork should feature: | Suitable cropping for different devices | Planned | G21 |
+| L1993 | 5 / T21 | Artwork should feature: | Suitable cropping for different devices | In progress | All 50 staged pack covers inspected in full-width and center-square grids on Windows. App and device crops pending. |
 | L1994 | 5 / T21 | Artwork should feature: | Clear text-safe areas | Planned | G21 |
 | L1995 | 5 / T21 | Artwork should feature: | High-quality thumbnails | Planned | G21 |
 | L1996 | 5 / T21 | Artwork should feature: | High-quality fullscreen versions | Planned | G21 |
@@ -1464,7 +1464,7 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L2005 | 5 / T21 | Avoid: | Inconsistent perspective | Planned | G21 |
 | L2006 | 5 / T21 | Avoid: | Poorly generated objects | Planned | G21 |
 | L2007 | 5 / T21 | Avoid: | Excessive visual clutter | Planned | G21 |
-| L2008 | 5 / T21 | Avoid: | Repetitive compositions | Planned | G21 |
+| L2008 | 5 / T21 | Avoid: | Repetitive compositions | In progress | Repeated pack themes checked side by side in the staging grid. See content/provenance/visual-production.md. |
 | L2010 | 5 / T21 | 21.2 Art direction requirements | Create an artwork review process. | Planned | G21 |
 | L2014 | 5 / T21 | 21.3 Layered artwork | Where appropriate, generate or separate: | Planned | G21 |
 | L2016 | 5 / T21 | Where appropriate, generate or separate: | Background | Planned | G21 |
