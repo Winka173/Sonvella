@@ -2083,18 +2083,18 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L2916 | 12 / T32 | 32. LOCAL DATA, BACKUP & RESTORE | Distinguish backup from real-time synchronization. | Planned | G32 |
 | L2918 | 12 / T32 | 32. LOCAL DATA, BACKUP & RESTORE | Preserve local functionality when cloud access is unavailable. | Planned | G32 |
 | L2924 | 12 / T33 | 33. NATIVE PLATFORM INTEGRATIONS | Implement or evaluate: | Planned | G33 |
-| L2926 | 12 / T33 | Implement or evaluate: | Lock-screen media controls | Planned | G33 |
+| L2926 | 12 / T33 | Implement or evaluate: | Lock-screen media controls | Tested | Android 15 emulator: lock-screen media notification shows the entry picture as artwork and "· n min left" while a sleep timer runs; pause/resume from it work. iOS Now Playing and lock-screen accessory widgets coded, Mac build pending |
 | L2927 | 12 / T33 | Implement or evaluate: | Android media notifications | Planned | G33 |
 | L2928 | 12 / T33 | Implement or evaluate: | Android foreground playback service | Planned | G33 |
 | L2929 | 12 / T33 | Implement or evaluate: | iOS background audio | Implemented | iOS audio background mode and media transport registered in source; Mac and iPhone verification pending |
 | L2930 | 12 / T33 | Implement or evaluate: | Bluetooth controls | Planned | G33 |
 | L2931 | 12 / T33 | Implement or evaluate: | Headphone controls | Planned | G33 |
 | L2932 | 12 / T33 | Implement or evaluate: | System media metadata | Planned | G33 |
-| L2933 | 12 / T33 | Implement or evaluate: | Home Screen Widgets | Planned | G33 |
+| L2933 | 12 / T33 | Implement or evaluate: | Home Screen Widgets | Tested | Android 15 emulator: small and medium home-screen widgets pinned and placed, play/pause, quick-start mixes and a cold tap after the app was killed all work (docs/TEST_REPORT.md). iOS WidgetKit systemSmall/systemMedium written, not compiled |
 | L2934 | 12 / T33 | Implement or evaluate: | Android Quick Settings | Planned | G33 |
 | L2935 | 12 / T33 | Implement or evaluate: | Siri Shortcuts | Planned | G33 |
-| L2936 | 12 / T33 | Implement or evaluate: | App Intents where appropriate | Planned | G33 |
-| L2937 | 12 / T33 | Implement or evaluate: | Sleep timer widgets | Planned | G33 |
+| L2936 | 12 / T33 | Implement or evaluate: | App Intents where appropriate | Implemented | iOS AudioPlaybackIntents for play/pause, quick-start mixes and the sleep timer (ios/SonvellaWidgets/PlayerIntents.swift); written on Windows, Mac compile and iPhone test pending |
+| L2937 | 12 / T33 | Implement or evaluate: | Sleep timer widgets | Tested | Android 15 emulator: medium widget set a 15 min timer (live countdown and moon ring) and Off cancelled it. iOS timer chips and sleep-timer Live Activity written, not compiled |
 | L2938 | 12 / T33 | Implement or evaluate: | Quick-play shortcuts | Planned | G33 |
 | L2939 | 12 / T33 | Implement or evaluate: | AirPlay where supported | Planned | G33 |
 | L2940 | 12 / T33 | Implement or evaluate: | Chromecast where technically suitable | Planned | G33 |

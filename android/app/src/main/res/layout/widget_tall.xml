@@ -25,7 +25,8 @@
             android:layout_height="64dp"
             android:importantForAccessibility="no"
             android:src="@drawable/widget_moon" />
-            <Space
+            <!-- Space is not allowed in RemoteViews. -->
+            <FrameLayout
                 android:layout_width="0dp"
                 android:layout_height="1dp"
                 android:layout_weight="1" />
@@ -43,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:fontFamily="@font/spectral_light"
+                android:fontFamily="serif"
                 android:maxLines="2"
                 android:text="@string/widget_preview_title"
                 android:textColor="@color/widget_ink"

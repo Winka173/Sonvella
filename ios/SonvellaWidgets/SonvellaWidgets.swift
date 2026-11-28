@@ -3,7 +3,7 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-// The player widgets (docs/UX_REDESIGN.md §10). They draw only what the app
+// The player widgets (docs/UX_REDESIGN.md §11). They draw only what the app
 // wrote to the App Group; the countdown and the timer ring are the system's
 // own live views, so nothing refreshes per second.
 

@@ -146,5 +146,21 @@
   "L3252": [
     "Implemented",
     "Windows, web, Android and iOS mark exports. Apple/Android launcher verification pending"
+  ],
+  "L2926": [
+    "Tested",
+    "Android 15 emulator: lock-screen media notification shows the entry picture as artwork and \"· n min left\" while a sleep timer runs; pause/resume from it work. iOS Now Playing and lock-screen accessory widgets coded, Mac build pending"
+  ],
+  "L2933": [
+    "Tested",
+    "Android 15 emulator: small and medium home-screen widgets pinned and placed, play/pause, quick-start mixes and a cold tap after the app was killed all work (docs/TEST_REPORT.md). iOS WidgetKit systemSmall/systemMedium written, not compiled"
+  ],
+  "L2936": [
+    "Implemented",
+    "iOS AudioPlaybackIntents for play/pause, quick-start mixes and the sleep timer (ios/SonvellaWidgets/PlayerIntents.swift); written on Windows, Mac compile and iPhone test pending"
+  ],
+  "L2937": [
+    "Tested",
+    "Android 15 emulator: medium widget set a 15 min timer (live countdown and moon ring) and Off cancelled it. iOS timer chips and sleep-timer Live Activity written, not compiled"
   ]
 }
