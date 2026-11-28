@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/content/catalog.dart';
@@ -142,21 +143,36 @@ void main() {
       );
     });
 
-    test('the planned slots are registered, files absent', () {
-      final rows =
-          (jsonDecode(File('assets/registry/scene_art.json').readAsStringSync())
-                  as Map<String, dynamic>)['assets']
-              as List;
-      final planned = {
-        for (final slot in ArtSlot.values.where((s) => s.planned))
-          slot.id: slot.path,
-      };
-      expect({for (final r in rows) r['slot']: r['file']}, planned);
-      for (final r in rows) {
-        expect(r['status'], 'planned');
-        expect(r['sha256'], isNull);
-      }
-    });
+    test(
+      'every scene slot is registered, and a registered file matches its hash',
+      () {
+        final rows =
+            (jsonDecode(
+                  File('assets/registry/scene_art.json').readAsStringSync(),
+                ) as Map<String, dynamic>)['assets']
+                as List;
+        final planned = {
+          for (final slot in ArtSlot.values.where((s) => s.planned))
+            slot.id: slot.path,
+        };
+        expect({for (final r in rows) r['slot']: r['file']}, planned);
+        for (final r in rows) {
+          final file = File(r['file'] as String);
+          if (r['status'] == 'planned') {
+            // Not drawn yet: the lookup falls back to the shared pictures.
+            expect(r['sha256'], isNull);
+          } else {
+            expect(r['status'], 'candidate');
+            expect(file.existsSync(), isTrue, reason: '${r['file']}');
+            expect(
+              sha256.convert(file.readAsBytesSync()).toString(),
+              r['sha256'],
+              reason: '${r['file']}',
+            );
+          }
+        }
+      },
+    );
   });
 
   group('catalog art field', () {
