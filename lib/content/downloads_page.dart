@@ -319,7 +319,15 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 8),
-                Text(tr(context, 'contentSubscriptionTerms')),
+                Text(
+                  tr(
+                    context,
+                    // Each store names only itself (App Store 2.3.10).
+                    provider.platform == 'apple'
+                        ? 'contentSubscriptionTermsApple'
+                        : 'contentSubscriptionTerms',
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 4,
