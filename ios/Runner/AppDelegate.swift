@@ -13,5 +13,6 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     AppleContentBridge.install(on: engineBridge.applicationRegistrar.messenger())
+    PlayerWidgetBridge.install(on: engineBridge.applicationRegistrar.messenger())
   }
 }

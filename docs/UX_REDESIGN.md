@@ -180,7 +180,7 @@ The owner asked for a player widget on the home screen and on the lock screen, o
 | iOS systemMedium | medium | As Android medium (three mixes and 15 · 30 · 60 · Off) | App Intents |
 | iOS accessoryCircular | lock screen | Play/pause glyph inside the timer ring (full ring when no timer) | Play / pause |
 | iOS accessoryRectangular | lock screen | Title, "Sleeps in m:ss" or the detail, play/pause | Play / pause |
-| iOS accessoryInline | lock screen | "Title · 23 min" | Opens the app |
+| iOS accessoryInline | lock screen | "Title · 22:41", the countdown live while a timer runs, else the title | Opens the app |
 | iOS Live Activity | lock screen, Dynamic Island | While a sleep timer runs and sound plays: moon, title, live countdown | Opens the app |
 
 **Quick start.** Saved mixes newest first, then the favourite entries, then the bundled entries (world, Rainfall, Field wind), always three, so a new listener's widget is never empty and a regular's shows their own mixes. A mix that needs a download or Premium loads like it does in the Library (missing layers are skipped and named in the app); a mix deleted since the widget drew it does nothing and the widget redraws.

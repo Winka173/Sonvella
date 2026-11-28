@@ -63,6 +63,7 @@ void main() {
         'ariaCredits': 'Piano',
         'world': 'Rain Observatory',
         'rainField': 'Outdoor rain',
+        'widgetLeft': '{n} min left',
       });
       final audio = _Audio();
       final settings = _MemorySettings();
@@ -109,6 +110,8 @@ void main() {
       await handler.play();
       expect(handler.playbackState.value.playing, true);
       session.setSleep(const Duration(minutes: 5));
+      // The lock screen shows the timer beside the detail line.
+      expect(handler.mediaItem.value?.artist, 'Piano · 5 min left');
       await handler.onTaskRemoved();
       expect(
         handler.playbackState.value.processingState,

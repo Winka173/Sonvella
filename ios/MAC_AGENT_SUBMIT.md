@@ -46,6 +46,29 @@ Release (the version is set to manual release; the owner releases after approval
 - [x] App Review Information: sign-in off; contact Quoc Nguyen, phone fixed to +84916215700, apps.winka.studio@gmail.com; **Notes for Review added** (were empty).
 - [x] Screenshots rendered today from the app's real screens (Flutter test harness, Flutter 3.50.1, real Apple pack catalog): **iPhone 6.3" 1206x2622: vi 6, en-US 6** (stage, mixer, sleep timer, library, rituals, settings); **iPad 13" 2064x2752: vi 5, en-US 5** (Sonvella runs on iPad).
 
+## Already done on Windows (2026-11-29): player widgets
+
+Coded on Windows, **never compiled**: Xcode must build it before anything else (owner requirement: player widgets on the home screen and the lock screen; contract in `docs/UX_REDESIGN.md` §10).
+
+- [x] Extension target **SonvellaWidgets** (`ios/SonvellaWidgets/`, bundle id `studio.sonvella.sonvella.SonvellaWidgets`, iOS 17.0, team `69TBX2U2XS`, automatic signing) added by `ruby tools/project/add_ios_widgets.rb` (idempotent; its pbxproj output is committed). Embedded by "Embed Foundation Extensions", placed before Flutter's "Thin Binary" to avoid the build cycle. Debug, Release and Profile take Flutter's `Generated.xcconfig`, so the extension carries the app's version and build number.
+- [x] Widgets (`SonvellaWidgets.swift`): `systemSmall`, `systemMedium`, `accessoryCircular`, `accessoryRectangular`, `accessoryInline`, plus the sleep-timer **Live Activity** (lock screen and Dynamic Island) in the same bundle. Countdown and ring are `Text(timerInterval:)` / `ProgressView(timerInterval:)`, so no per-second reloads. Spectral Light is bundled into the extension from `assets/fonts` (`UIAppFonts`).
+- [x] **App Intents** (`PlayerIntents.swift`, compiled into Runner and the extension): `TogglePlaybackIntent`, `StartMixIntent(pick:)`, `SleepTimerIntent(minutes:)`, all `AudioPlaybackIntent`, so they run in the app's process. Each queues its action in the App Group and posts the Darwin notification `studio.sonvella.widget.action`.
+- [x] **App Group shared state** (`PlayerWidgetShared.swift`): the app writes `widget.state` (JSON from `lib/player_widgets.dart`) and the cover PNG (`widget/cover-*.png`) into `group.studio.sonvella.sonvella.content` (the group already registered for Background Assets); taps go to `widget.actions` (max 8).
+- [x] Runner: `PlayerWidgetBridge.swift` (channel `studio.sonvella/player-widgets`: update / cover / take; reloads the timelines; starts, updates and ends the Live Activity; Darwin notification → `wake`), installed in `AppDelegate.didInitializeImplicitFlutterEngine`. `Runner/Runner.entitlements` (App Group) on all three configurations; `configure_apple_store.rb` keeps it when it writes `StoreHosted/Runner-*.entitlements`. `NSSupportsLiveActivities` = true in `Runner/Info.plist`.
+- [x] Lock-screen Now Playing: the media item carries the cover file as artwork and "· n min left" in the artist line while a sleep timer runs (shared Dart code, verified on Android).
+
+### Player widgets: your steps on the Mac
+
+1. **Apple Developer** (owner signed in, or Xcode automatic signing does it): register App ID `studio.sonvella.sonvella.SonvellaWidgets` and enable App Groups on it with `group.studio.sonvella.sonvella.content`; make sure the Runner App ID also has that group. No new capability is needed for Live Activities.
+2. **Build**: `open ios/Runner.xcworkspace`, select the SonvellaWidgets target > Signing & Capabilities, team `69TBX2U2XS`, automatic. Build Runner for a device. Fix any Swift error against the Xcode 26 SDK without changing behaviour (the code was written without a compiler), then commit. Then the normal `flutter build ipa` of step 3 below.
+3. **Device tests on a real iPhone** (record results in `docs/TEST_REPORT.md`):
+   - Home screen: add Sonvella small and medium. Before any playback both show "Nothing playing / Tap to open"; after playing, the cover, title and detail. The pill plays and pauses **without opening the app**; the three quick-start tiles start that mix; 15 / 30 / 60 set the timer (ring around the moon and "Sleeps in mm:ss" count down live); Off cancels it.
+   - Lock screen: add circular, rectangular and inline. Play/pause from the circular and rectangular ones; the ring and the countdown move; inline shows "Title · mm:ss".
+   - **Force-quit** the app (swipe it away), then tap play on a widget: sound must start without opening the app. If nothing plays until the app is opened (iOS launched the app without a scene, so Flutter did not start), note it in `docs/KNOWN_LIMITATIONS.md`; the queued tap then runs on the next launch.
+   - Live Activity: set a 15 min timer while playing: the countdown appears on the lock screen and in the Dynamic Island; pausing or the timer ending removes it.
+   - Now Playing on the lock screen: artwork, title, "· n min left" while a timer runs; play/pause works.
+   - Dark and light mode, largest Dynamic Type, VoiceOver labels ("Play Rain Observatory", "Set sleep timer to 30 min").
+
 ## Still for the Mac / owner
 - **Yearly plan** (no App Store Connect API key is set up on the Windows machine, so it is not created yet). In App Store Connect > Apps > Sonvella > Monetization > Subscriptions > group "Sonvella Premium" > **+**:
   1. Reference name "Sonvella Premium Yearly", product id **`sonvella_premium_yearly`** (exactly; `ios/Runner/AppleContentBridge.swift` asks for it), Create.

@@ -24,13 +24,12 @@ Future<void> initializeMediaTransport(
     Strings.delegate.load(const Locale('vi')),
   ]);
   final handler = await AudioService.init(
-    builder: () =>
-        SonvellaMediaTransport(
-          session,
-          en: locales[0],
-          vi: locales[1],
-          artwork: artwork,
-        ),
+    builder: () => SonvellaMediaTransport(
+      session,
+      en: locales[0],
+      vi: locales[1],
+      artwork: artwork,
+    ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'studio.sonvella.sonvella.playback',
       androidNotificationChannelName: 'Sonvella playback',

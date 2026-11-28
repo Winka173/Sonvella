@@ -84,15 +84,28 @@ android {
 
 // The player widgets set their titles in the app's display face. The font file
 // stays registered once, in assets/fonts; the build copies it into resources.
-val widgetFonts = layout.buildDirectory.dir("generated/widget-fonts/res")
-val copyWidgetFonts = tasks.register<Copy>("copyWidgetFonts") {
-    from(rootProject.file("../assets/fonts/Spectral-Light.ttf")) {
-        rename { "spectral_light.ttf" }
+abstract class CopyWidgetFont : DefaultTask() {
+    @get:InputFile
+    abstract val font: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val folder = output.get().asFile.resolve("font").apply { mkdirs() }
+        font.get().asFile.copyTo(folder.resolve("spectral_light.ttf"), overwrite = true)
     }
-    into(widgetFonts.map { it.dir("font") })
 }
-android.sourceSets.getByName("main").res.srcDir(widgetFonts)
-tasks.named("preBuild") { dependsOn(copyWidgetFonts) }
+
+val copyWidgetFonts = tasks.register<CopyWidgetFont>("copyWidgetFonts") {
+    font.set(rootProject.file("../assets/fonts/Spectral-Light.ttf"))
+}
+androidComponents {
+    onVariants { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(copyWidgetFonts, CopyWidgetFont::output)
+    }
+}
 
 dependencies {
     implementation("com.google.android.play:asset-delivery:2.3.0")
