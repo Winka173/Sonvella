@@ -6,20 +6,24 @@ import 'rain_edition.dart';
 
 import 'strings.dart';
 
-const background = Color(0xff101014);
-const surface = Color(0xff1b1a20);
-const paper = Color(0xfffaf3ec);
-const soft = Color(0xffc4bbc6);
-const mint = Color(0xffbfd7ce);
-const amber = Color(0xfff7c89e);
-const line = Color(0xff3d3541);
-const raised = Color(0xff27252d);
-const faint = Color(0xffa39aa6);
-const negative = Color(0xffef8f8a);
+// Night sky, deep: a cool near-black ground (not navy), moonlight ink.
+const background = Color(0xff07080e);
+const surface = Color(0xff10121a);
+const paper = Color(0xfff4efe6);
+const soft = Color(0xffbebacb);
+const mint = Color(0xffb9d8cb);
+const amber = Color(0xfff2d3a0);
+const line = Color(0xff2e3242);
+const raised = Color(0xff1c1f2b);
+const faint = Color(0xffa09cb0);
+const negative = Color(0xfff0918b);
 
 /// Styles that replace the inherited one (chips, animated labels) name the
 /// face, or the platform default would show instead.
-const sans = 'DM Sans';
+const sans = 'Be Vietnam Pro';
+
+/// Display face: Spectral, light for titles, regular under 24 px.
+const serif = 'Spectral';
 const artPath = 'assets/art/rain_observatory.webp';
 const ariaArtPath = 'assets/art/aria_studio.webp';
 const layerKeys = ['rain', 'air', 'score'];
@@ -29,12 +33,14 @@ const layerIcons = [
   Icons.air_rounded,
   Icons.piano_outlined,
 ];
-const layerColors = [Color(0xffb4cdda), Color(0xffbbd8be), Color(0xffe1c19b)];
+
+/// Rain, wind and piano: the only hues on data (strands, knobs, stars).
+const layerColors = [Color(0xff9cc4ea), Color(0xffa6d8c0), Color(0xfff0c78e)];
 
 enum ListeningVisual {
   world('world', 'instruments', artPath, mint, .42),
-  rain('rain', 'rainSub', artPath, Color(0xffb4cdda), .67),
-  wind('air', 'airSub', artPath, Color(0xffcad9b5), -.66),
+  rain('rain', 'rainSub', artPath, Color(0xff9cc4ea), .67),
+  wind('air', 'airSub', artPath, Color(0xffa6d8c0), -.66),
   aria('score', 'scoreSub', ariaArtPath, amber, .66);
 
   const ListeningVisual(
@@ -57,10 +63,12 @@ enum ListeningVisual {
 }
 
 TextStyle display(double size) => TextStyle(
-  fontFamily: 'Baskervville',
+  fontFamily: serif,
   fontSize: size,
-  height: 1.08,
-  letterSpacing: size >= 28 ? -0.6 : -0.2,
+  fontWeight: size >= 24 ? FontWeight.w300 : FontWeight.w400,
+  // Room above the cap height for stacked Vietnamese marks (ẳ, ỡ, ự).
+  height: size >= 28 ? 1.16 : 1.22,
+  letterSpacing: size >= 28 ? -0.5 : -0.1,
   color: paper,
 );
 
@@ -106,7 +114,7 @@ ThemeData makeTheme() {
   return ThemeData(
     brightness: Brightness.dark,
     colorScheme: scheme,
-    fontFamily: 'DM Sans',
+    fontFamily: sans,
     scaffoldBackgroundColor: background,
     canvasColor: background,
     dividerColor: line,
@@ -135,8 +143,8 @@ ThemeData makeTheme() {
         disabledForegroundColor: faint,
         minimumSize: const Size(48, 48),
         textStyle: const TextStyle(
-          fontFamily: 'DM Sans',
-          fontWeight: FontWeight.w700,
+          fontFamily: sans,
+          fontWeight: FontWeight.w600,
           fontSize: 15,
         ),
       ).copyWith(shape: pill),
@@ -148,7 +156,7 @@ ThemeData makeTheme() {
         minimumSize: const Size(48, 44),
         padding: const EdgeInsets.symmetric(horizontal: 18),
         textStyle: const TextStyle(
-          fontFamily: 'DM Sans',
+          fontFamily: sans,
           fontWeight: FontWeight.w600,
           fontSize: 14,
         ),
@@ -159,7 +167,7 @@ ThemeData makeTheme() {
         foregroundColor: paper,
         minimumSize: const Size(48, 44),
         textStyle: const TextStyle(
-          fontFamily: 'DM Sans',
+          fontFamily: sans,
           fontWeight: FontWeight.w600,
           fontSize: 14,
         ),

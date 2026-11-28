@@ -4,6 +4,8 @@ Current checkpoints are store-hosted delivery under [Master V3](../SONVELLA_MAST
 
 ## Working files and evidence
 
+- Branch `night-sky` (not merged): the night-sky stage and three mixer variants for the owner to compare in `build/night-sky-shots/index.html` (render with `SHOTS_DIR=build/night-sky-shots flutter test test/night_sky_test.dart`). Run a variant with `--dart-define=SONVELLA_MIXER=scene|dials|lines`. After the choice, keep one, remove `mixerVariant` and merge.
+
 - The migrated Web starter is available at [localhost:8794](http://127.0.0.1:8794/). Six rain recordings share the rain fader, with their own motion, credits and stored selection. See the [test report](CONTENT_TEST_REPORT.md) and [license evidence](AUDIO_LICENSE_REGISTRY.md).
 - The Android development APK is in `build/app/outputs/flutter-apk/app-debug.apk`. The Android 36 emulator exercised offline playback, screen-off audio, system media commands and a locked-screen sleep timer. The iOS Simulator build entry requires a Mac and Xcode. [Platform evidence](TEST_REPORT.md)
 

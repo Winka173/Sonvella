@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,7 @@ import '../mix_code_sheet.dart';
 import '../rain_edition.dart';
 import '../session.dart';
 import 'common.dart';
+import 'sky.dart';
 import 'strands.dart';
 
 /// Callbacks the stage needs from the panel that hosts it.
@@ -73,29 +75,27 @@ class _StageState extends State<Stage> {
     return false;
   }
 
-  Widget _art(ListeningVisual visual, {required double radius}) =>
-      SessionSelect(
-        session: session,
-        select: (s) => (playing: s.playing, rain: s.rain),
-        builder: (context, v) => ValueListenableBuilder<bool>(
-          valueListenable: widget.showArt,
-          builder: (context, show, child) =>
-              Opacity(opacity: show ? 1 : 0, child: child),
-          child: ClipRRect(
-            key: widget.artKey,
-            borderRadius: BorderRadius.circular(radius),
-            child: AnimatedSwitcher(
-              duration: timed(context, settle),
-              child: Atmosphere(
-                key: ValueKey(visual),
-                visual: visual,
-                rain: v.rain,
-                animate: v.playing,
-              ),
-            ),
-          ),
-        ),
-      );
+  /// The sky with the moon. In the scene variant it is also the mixer: the
+  /// drag lands on the sky instead of moving the panel.
+  Widget _sky(
+    ListeningVisual visual, {
+    required double moonDiameter,
+    required double moonY,
+  }) {
+    final sky = NightSky(
+      session,
+      visual: visual,
+      moonDiameter: moonDiameter,
+      moonY: moonY,
+      artKey: widget.artKey,
+      showMoon: widget.showArt,
+    );
+    return GestureDetector(
+      onVerticalDragUpdate: (d) => widget.host.dragBy(d.delta.dy),
+      onVerticalDragEnd: (d) => widget.host.dragEnd(d.primaryVelocity ?? 0),
+      child: sky,
+    );
+  }
 
   Widget _header(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.opaque,
@@ -150,9 +150,18 @@ class _StageState extends State<Stage> {
   Widget _narrow(BuildContext context, ListeningVisual visual) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final artHeight = (width >= 600 ? width * .55 : (width - 32) * 1.1).clamp(
-      200.0,
-      height * .46,
+    final skyHeight = (width * .92)
+        .clamp(240.0, math.max(240.0, height * .46))
+        .toDouble();
+    final moon = math.min(math.min(width * .62, skyHeight * .7), 300.0);
+    Widget inset(Widget child) => Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 640),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: child,
+        ),
+      ),
     );
     return SafeArea(
       bottom: false,
@@ -164,31 +173,23 @@ class _StageState extends State<Stage> {
               onNotification: _onScroll,
               child: SingleChildScrollView(
                 physics: const ClampingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  16,
-                  4,
-                  16,
-                  28 + MediaQuery.paddingOf(context).bottom,
+                padding: EdgeInsets.only(
+                  bottom: 28 + MediaQuery.paddingOf(context).bottom,
                 ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 640),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(
-                          height: artHeight,
-                          child: _art(visual, radius: 20),
-                        ),
-                        const SizedBox(height: 20),
-                        _Details(session, visual: visual),
-                        const SizedBox(height: 32),
-                        _MixSection(session),
-                        const SizedBox(height: 32),
-                        _Others(session, visual: visual),
-                      ],
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SizedBox(
+                      height: skyHeight,
+                      child: _sky(visual, moonDiameter: moon, moonY: .5),
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    inset(_Details(session, visual: visual)),
+                    const SizedBox(height: 32),
+                    inset(_MixSection(session)),
+                    const SizedBox(height: 32),
+                    inset(_Others(session, visual: visual)),
+                  ],
                 ),
               ),
             ),
@@ -209,50 +210,33 @@ class _StageState extends State<Stage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
-                  child: GestureDetector(
-                    onVerticalDragUpdate: (d) => widget.host.dragBy(d.delta.dy),
-                    onVerticalDragEnd: (d) =>
-                        widget.host.dragEnd(d.primaryVelocity ?? 0),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        _art(visual, radius: 20),
-                        // The one measured scrim: type sits on a solid field.
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          child: ClipRRect(
-                            borderRadius: const BorderRadius.vertical(
-                              bottom: Radius.circular(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, box) => _sky(
+                            visual,
+                            moonDiameter: math.min(
+                              math.min(box.maxWidth * .5, box.maxHeight * .64),
+                              420.0,
                             ),
-                            child: ColoredBox(
-                              color: background.withValues(alpha: .86),
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(
-                                  28,
-                                  24,
-                                  28,
-                                  24,
-                                ),
-                                child: _Details(
-                                  session,
-                                  visual: visual,
-                                  large: true,
-                                ),
-                              ),
-                            ),
+                            moonY: .48,
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+                        child: _Details(session, visual: visual, large: true),
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(width: 24),
+                const SizedBox(width: 32),
                 SizedBox(
                   width: 400,
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.only(bottom: 12, top: 8),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
@@ -280,80 +264,88 @@ class _Details extends StatelessWidget {
   final bool large;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) {
+    // On the phone the title block sits centred under the moon; on the wide
+    // stage it reads from the left edge of the sky column.
+    final centre = !large;
+    final align = centre ? CrossAxisAlignment.center : CrossAxisAlignment.start;
+    final textAlign = centre ? TextAlign.center : TextAlign.start;
+    final names = SessionSelect(
+      session: session,
+      select: (s) => s.rain,
+      builder: (context, _) => Column(
+        crossAxisAlignment: align,
         children: [
-          Expanded(
-            child: SessionSelect(
-              session: session,
-              select: (s) => s.rain,
-              builder: (context, _) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    entryKind(context, visual),
-                    style: TextStyle(fontSize: 13, color: visual.accent),
-                  ),
-                  const SizedBox(height: 4),
-                  Semantics(
-                    header: true,
-                    child: AnimatedSwitcher(
-                      duration: timed(context, settle),
-                      layoutBuilder: (current, previous) => Stack(
-                        alignment: AlignmentDirectional.topStart,
-                        children: [...previous, ?current],
-                      ),
-                      child: Text(
-                        entryTitle(context, visual, session),
-                        key: ValueKey('$visual${session.rain}'),
-                        style: display(large ? 44 : 34),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    entryDetail(context, visual, session),
-                    style: const TextStyle(fontSize: 15, color: soft),
-                  ),
-                ],
+          Text(
+            entryKind(context, visual),
+            textAlign: textAlign,
+            style: TextStyle(fontSize: 13, color: visual.accent),
+          ),
+          const SizedBox(height: 4),
+          Semantics(
+            header: true,
+            child: AnimatedSwitcher(
+              duration: timed(context, settle),
+              layoutBuilder: (current, previous) => Stack(
+                alignment: centre
+                    ? Alignment.topCenter
+                    : AlignmentDirectional.topStart,
+                children: [...previous, ?current],
+              ),
+              child: Text(
+                entryTitle(context, visual, session),
+                key: ValueKey('$visual${session.rain}'),
+                textAlign: textAlign,
+                style: display(large ? 40 : 32),
               ),
             ),
           ),
-          FavoriteToggle(session, entry: visual),
+          const SizedBox(height: 6),
+          Text(
+            entryDetail(context, visual, session),
+            textAlign: textAlign,
+            style: const TextStyle(fontSize: 15, color: soft),
+          ),
         ],
       ),
-      if (visual.layer != null) ...[
-        const SizedBox(height: 10),
-        TrackProgress(session, key: ValueKey(visual), accent: visual.accent),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        names,
+        if (visual.layer != null) ...[
+          const SizedBox(height: 10),
+          TrackProgress(session, key: ValueKey(visual), accent: visual.accent),
+        ],
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            // Phone: the pill takes the width. Wide: the heart sits beside it.
+            if (large)
+              PlayControl(session, entry: visual)
+            else
+              Expanded(
+                child: PlayControl(session, entry: visual, expand: true),
+              ),
+            const SizedBox(width: 4),
+            FavoriteToggle(session, entry: visual),
+            if (visual.layer != null)
+              SessionSelect(
+                session: session,
+                select: (s) => s.busy || s.duration == Duration.zero,
+                builder: (context, off) => IconButton(
+                  tooltip: tr(context, 'restartTrack'),
+                  onPressed: off ? null : () => session.seek(Duration.zero),
+                  icon: const Icon(Icons.replay_rounded),
+                ),
+              ),
+          ],
+        ),
+        _Issue(session),
       ],
-      const SizedBox(height: 14),
-      Row(
-        children: [
-          Expanded(
-            child: Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: PlayControl(session, entry: visual, expand: !large),
-            ),
-          ),
-          if (visual.layer != null)
-            SessionSelect(
-              session: session,
-              select: (s) => s.busy || s.duration == Duration.zero,
-              builder: (context, off) => IconButton(
-                tooltip: tr(context, 'restartTrack'),
-                onPressed: off ? null : () => session.seek(Duration.zero),
-                icon: const Icon(Icons.replay_rounded),
-              ),
-            ),
-        ],
-      ),
-      _Issue(session),
-    ],
-  );
+    );
+  }
 }
 
 /// A transport or storage problem, in place, with its one recovery.
@@ -597,25 +589,40 @@ class _Immersive extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                SessionSelect(
-                  session: session,
-                  select: (s) => (playing: s.playing, rain: s.rain),
-                  builder: (context, v) => Atmosphere(
-                    visual: visual,
-                    rain: v.rain,
-                    animate: v.playing && on,
-                  ),
-                ),
-                Positioned(
-                  left: 24,
-                  right: 24,
-                  bottom: 24 + MediaQuery.paddingOf(context).bottom,
-                  child: ExcludeSemantics(
-                    child: Text(
-                      entryTitle(context, visual, session),
-                      style: display(28)
-                          .copyWith(color: paper.withValues(alpha: .86)),
-                    ),
+                const ColoredBox(color: background),
+                // The strongest moment: the sky alone, the moon large.
+                TickerMode(
+                  enabled: on,
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      final moon = math.min(
+                        math.min(box.maxWidth * .74, box.maxHeight * .5),
+                        560.0,
+                      );
+                      return Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          NightSky(
+                            session,
+                            visual: visual,
+                            moonDiameter: moon,
+                            moonY: .42,
+                          ),
+                          Positioned(
+                            left: 24,
+                            right: 24,
+                            top: box.maxHeight * .42 + moon / 2 + 48,
+                            child: ExcludeSemantics(
+                              child: Text(
+                                entryTitle(context, visual, session),
+                                textAlign: TextAlign.center,
+                                style: display(30),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
               ],

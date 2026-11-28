@@ -25,8 +25,8 @@ Future<void> main() async {
   if (frameLogEnabled) startFrameLog();
   LicenseRegistry.addLicense(() async* {
     for (final entry in {
-      'DM Sans': 'assets/fonts/DM_Sans_OFL.txt',
-      'Baskervville': 'assets/fonts/Baskervville_OFL.txt',
+      'Be Vietnam Pro': 'assets/fonts/BeVietnamPro_OFL.txt',
+      'Spectral': 'assets/fonts/Spectral_OFL.txt',
       'flutter_soloud native components': 'assets/registry/native_notices.txt',
     }.entries) {
       yield LicenseEntryWithLineBreaks([

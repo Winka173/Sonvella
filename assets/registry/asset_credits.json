@@ -1,73 +1,38 @@
 [
   {
-    "id": "font.baskervville",
-    "title": "Baskervville",
-    "author": "The Baskervville Project Authors",
+    "id": "font.bevietnampro.medium",
+    "title": "Be Vietnam Pro Medium",
+    "author": "The Be Vietnam Pro Project Authors",
     "license": "OFL-1.1",
-    "attribution": {
-      "value": "Copyright 2018 The Baskervville Project Authors (https://github.com/anrt-type/ANRT-Baskervville)",
-      "PSPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\Baskervville_OFL.txt",
-      "PSParentPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
-      "PSChildName": "Baskervville_OFL.txt",
-      "PSDrive": {
-        "CurrentLocation": "Users\\LEGION\\Documents\\Sonvella",
-        "Name": "C",
-        "Provider": "Microsoft.PowerShell.Core\\FileSystem",
-        "Root": "C:\\",
-        "Description": "",
-        "MaximumSize": null,
-        "Credential": "System.Management.Automation.PSCredential",
-        "DisplayRoot": null
-      },
-      "PSProvider": {
-        "ImplementingType": "Microsoft.PowerShell.Commands.FileSystemProvider",
-        "HelpFile": "System.Management.Automation.dll-Help.xml",
-        "Name": "FileSystem",
-        "PSSnapIn": "Microsoft.PowerShell.Core",
-        "ModuleName": "Microsoft.PowerShell.Core",
-        "Module": null,
-        "Description": "",
-        "Capabilities": 52,
-        "Home": "C:\\Users\\LEGION",
-        "Drives": "C D"
-      },
-      "ReadCount": 1
-    }
+    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
   },
   {
-    "id": "font.dmsans",
-    "title": "DM Sans",
-    "author": "The DM Sans Project Authors",
+    "id": "font.bevietnampro.regular",
+    "title": "Be Vietnam Pro Regular",
+    "author": "The Be Vietnam Pro Project Authors",
     "license": "OFL-1.1",
-    "attribution": {
-      "value": "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
-      "PSPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\DM_Sans_OFL.txt",
-      "PSParentPath": "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
-      "PSChildName": "DM_Sans_OFL.txt",
-      "PSDrive": {
-        "CurrentLocation": "Users\\LEGION\\Documents\\Sonvella",
-        "Name": "C",
-        "Provider": "Microsoft.PowerShell.Core\\FileSystem",
-        "Root": "C:\\",
-        "Description": "",
-        "MaximumSize": null,
-        "Credential": "System.Management.Automation.PSCredential",
-        "DisplayRoot": null
-      },
-      "PSProvider": {
-        "ImplementingType": "Microsoft.PowerShell.Commands.FileSystemProvider",
-        "HelpFile": "System.Management.Automation.dll-Help.xml",
-        "Name": "FileSystem",
-        "PSSnapIn": "Microsoft.PowerShell.Core",
-        "ModuleName": "Microsoft.PowerShell.Core",
-        "Module": null,
-        "Description": "",
-        "Capabilities": 52,
-        "Home": "C:\\Users\\LEGION",
-        "Drives": "C D"
-      },
-      "ReadCount": 1
-    }
+    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
+  },
+  {
+    "id": "font.bevietnampro.semibold",
+    "title": "Be Vietnam Pro SemiBold",
+    "author": "The Be Vietnam Pro Project Authors",
+    "license": "OFL-1.1",
+    "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)"
+  },
+  {
+    "id": "font.spectral.light",
+    "title": "Spectral Light",
+    "author": "The Spectral Project Authors",
+    "license": "OFL-1.1",
+    "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)"
+  },
+  {
+    "id": "font.spectral.regular",
+    "title": "Spectral Regular",
+    "author": "The Spectral Project Authors",
+    "license": "OFL-1.1",
+    "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)"
   },
   {
     "id": "goldberg_aria",

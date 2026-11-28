@@ -1,133 +1,210 @@
 {
-    "schemaVersion":  1,
-    "assets":  [
-                   {
-                       "id":  "font.dmsans",
-                       "title":  "DM Sans",
-                       "kind":  "font",
-                       "category":  "Typography",
-                       "subcategory":  "Variable font",
-                       "sourceType":  "third-party",
-                       "sourceUrl":  "https://raw.githubusercontent.com/google/fonts/6ebe737e44fd64ee736bbc6feed6136a6dbfd222/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf",
-                       "author":  "The DM Sans Project Authors",
-                       "license":  "OFL-1.1",
-                       "licenseEvidence":  "assets/fonts/DM_Sans_OFL.txt",
-                       "commercialUse":  "verified",
-                       "redistribution":  "verified",
-                       "attributionRequired":  true,
-                       "attribution":  {
-                                           "value":  "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
-                                           "PSPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\DM_Sans_OFL.txt",
-                                           "PSParentPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
-                                           "PSChildName":  "DM_Sans_OFL.txt",
-                                           "PSDrive":  {
-                                                           "CurrentLocation":  "Users\\LEGION\\Documents\\Sonvella",
-                                                           "Name":  "C",
-                                                           "Provider":  "Microsoft.PowerShell.Core\\FileSystem",
-                                                           "Root":  "C:\\",
-                                                           "Description":  "",
-                                                           "MaximumSize":  null,
-                                                           "Credential":  "System.Management.Automation.PSCredential",
-                                                           "DisplayRoot":  null
-                                                       },
-                                           "PSProvider":  {
-                                                              "ImplementingType":  "Microsoft.PowerShell.Commands.FileSystemProvider",
-                                                              "HelpFile":  "System.Management.Automation.dll-Help.xml",
-                                                              "Name":  "FileSystem",
-                                                              "PSSnapIn":  "Microsoft.PowerShell.Core",
-                                                              "ModuleName":  "Microsoft.PowerShell.Core",
-                                                              "Module":  null,
-                                                              "Description":  "",
-                                                              "Capabilities":  52,
-                                                              "Home":  "C:\\Users\\LEGION",
-                                                              "Drives":  "C D"
-                                                          },
-                                           "ReadCount":  1
-                                       },
-                       "acquired":  "2026-11-26",
-                       "verified":  "2026-11-26",
-                       "originalFile":  "assets/fonts/DMSans.ttf",
-                       "originalSha256":  "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
-                       "file":  "assets/fonts/DMSans.ttf",
-                       "sha256":  "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d",
-                       "modifications":  [
-                                             "Unmodified upstream TTF; filename normalized."
-                                         ],
-                       "model":  null,
-                       "version":  null,
-                       "prompt":  null,
-                       "seed":  null,
-                       "qualityReview":  "pending",
-                       "licenseReview":  "approved",
-                       "reviewer":  "Checked pinned upstream OFL-1.1 text and archived notices.",
-                       "restrictions":  [
-                                            "Include license and copyright notice; do not sell the font alone."
-                                        ],
-                       "placeholder":  false
-                   },
-                   {
-                       "id":  "font.baskervville",
-                       "title":  "Baskervville",
-                       "kind":  "font",
-                       "category":  "Typography",
-                       "subcategory":  "Variable font",
-                       "sourceType":  "third-party",
-                       "sourceUrl":  "https://raw.githubusercontent.com/google/fonts/6ebe737e44fd64ee736bbc6feed6136a6dbfd222/ofl/baskervville/Baskervville%5Bwght%5D.ttf",
-                       "author":  "The Baskervville Project Authors",
-                       "license":  "OFL-1.1",
-                       "licenseEvidence":  "assets/fonts/Baskervville_OFL.txt",
-                       "commercialUse":  "verified",
-                       "redistribution":  "verified",
-                       "attributionRequired":  true,
-                       "attribution":  {
-                                           "value":  "Copyright 2018 The Baskervville Project Authors (https://github.com/anrt-type/ANRT-Baskervville)",
-                                           "PSPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts\\Baskervville_OFL.txt",
-                                           "PSParentPath":  "C:\\Users\\LEGION\\Documents\\Sonvella\\assets\\fonts",
-                                           "PSChildName":  "Baskervville_OFL.txt",
-                                           "PSDrive":  {
-                                                           "CurrentLocation":  "Users\\LEGION\\Documents\\Sonvella",
-                                                           "Name":  "C",
-                                                           "Provider":  "Microsoft.PowerShell.Core\\FileSystem",
-                                                           "Root":  "C:\\",
-                                                           "Description":  "",
-                                                           "MaximumSize":  null,
-                                                           "Credential":  "System.Management.Automation.PSCredential",
-                                                           "DisplayRoot":  null
-                                                       },
-                                           "PSProvider":  {
-                                                              "ImplementingType":  "Microsoft.PowerShell.Commands.FileSystemProvider",
-                                                              "HelpFile":  "System.Management.Automation.dll-Help.xml",
-                                                              "Name":  "FileSystem",
-                                                              "PSSnapIn":  "Microsoft.PowerShell.Core",
-                                                              "ModuleName":  "Microsoft.PowerShell.Core",
-                                                              "Module":  null,
-                                                              "Description":  "",
-                                                              "Capabilities":  52,
-                                                              "Home":  "C:\\Users\\LEGION",
-                                                              "Drives":  "C D"
-                                                          },
-                                           "ReadCount":  1
-                                       },
-                       "acquired":  "2026-11-26",
-                       "verified":  "2026-11-26",
-                       "originalFile":  "assets/fonts/Baskervville.ttf",
-                       "originalSha256":  "a08bcf988383b344aacfd34365a8cd408a4a9665caaf19dc0d716a93833a0fa7",
-                       "file":  "assets/fonts/Baskervville.ttf",
-                       "sha256":  "a08bcf988383b344aacfd34365a8cd408a4a9665caaf19dc0d716a93833a0fa7",
-                       "modifications":  [
-                                             "Unmodified upstream TTF; filename normalized."
-                                         ],
-                       "model":  null,
-                       "version":  null,
-                       "prompt":  null,
-                       "seed":  null,
-                       "qualityReview":  "pending",
-                       "licenseReview":  "approved",
-                       "reviewer":  "Checked pinned upstream OFL-1.1 text and archived notices.",
-                       "restrictions":  [
-                                            "Include license and copyright notice; do not sell the font alone."
-                                        ],
-                       "placeholder":  false
-                   }
-               ]
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "font.bevietnampro.regular",
+      "title": "Be Vietnam Pro Regular",
+      "kind": "font",
+      "category": "Typography",
+      "subcategory": "Static font",
+      "sourceType": "third-party",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bevietnampro/BeVietnamPro-Regular.ttf",
+      "author": "The Be Vietnam Pro Project Authors",
+      "license": "OFL-1.1",
+      "licenseEvidence": "assets/fonts/BeVietnamPro_OFL.txt",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "attributionRequired": true,
+      "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+      "acquired": "2026-11-28",
+      "verified": "2026-11-28",
+      "originalFile": "assets/fonts/BeVietnamPro-Regular.ttf",
+      "originalSha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+      "file": "assets/fonts/BeVietnamPro-Regular.ttf",
+      "sha256": "cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3",
+      "modifications": [
+        "Unmodified upstream static TTF from google/fonts."
+      ],
+      "model": null,
+      "version": null,
+      "prompt": null,
+      "seed": null,
+      "qualityReview": "approved",
+      "licenseReview": "approved",
+      "reviewer": "OFL-1.1 text fetched from the same google/fonts commit; full Vietnamese coverage (146 letters and every UI string) checked by test/font_coverage_test.dart.",
+      "restrictions": [
+        "Include license and copyright notice; do not sell the font alone."
+      ],
+      "placeholder": false,
+      "scripts": [
+        "latin",
+        "latin-ext",
+        "vietnamese"
+      ]
+    },
+    {
+      "id": "font.bevietnampro.medium",
+      "title": "Be Vietnam Pro Medium",
+      "kind": "font",
+      "category": "Typography",
+      "subcategory": "Static font",
+      "sourceType": "third-party",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bevietnampro/BeVietnamPro-Medium.ttf",
+      "author": "The Be Vietnam Pro Project Authors",
+      "license": "OFL-1.1",
+      "licenseEvidence": "assets/fonts/BeVietnamPro_OFL.txt",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "attributionRequired": true,
+      "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+      "acquired": "2026-11-28",
+      "verified": "2026-11-28",
+      "originalFile": "assets/fonts/BeVietnamPro-Medium.ttf",
+      "originalSha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268",
+      "file": "assets/fonts/BeVietnamPro-Medium.ttf",
+      "sha256": "b60832bfa0fcd015158112c64d7e3fdad3b0c6287d1823f85a3103636e845268",
+      "modifications": [
+        "Unmodified upstream static TTF from google/fonts."
+      ],
+      "model": null,
+      "version": null,
+      "prompt": null,
+      "seed": null,
+      "qualityReview": "approved",
+      "licenseReview": "approved",
+      "reviewer": "OFL-1.1 text fetched from the same google/fonts commit; full Vietnamese coverage (146 letters and every UI string) checked by test/font_coverage_test.dart.",
+      "restrictions": [
+        "Include license and copyright notice; do not sell the font alone."
+      ],
+      "placeholder": false,
+      "scripts": [
+        "latin",
+        "latin-ext",
+        "vietnamese"
+      ]
+    },
+    {
+      "id": "font.bevietnampro.semibold",
+      "title": "Be Vietnam Pro SemiBold",
+      "kind": "font",
+      "category": "Typography",
+      "subcategory": "Static font",
+      "sourceType": "third-party",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/bevietnampro/BeVietnamPro-SemiBold.ttf",
+      "author": "The Be Vietnam Pro Project Authors",
+      "license": "OFL-1.1",
+      "licenseEvidence": "assets/fonts/BeVietnamPro_OFL.txt",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "attributionRequired": true,
+      "attribution": "Copyright 2021 The Be Vietnam Pro Project Authors (https://github.com/bettergui/BeVietnamPro)",
+      "acquired": "2026-11-28",
+      "verified": "2026-11-28",
+      "originalFile": "assets/fonts/BeVietnamPro-SemiBold.ttf",
+      "originalSha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+      "file": "assets/fonts/BeVietnamPro-SemiBold.ttf",
+      "sha256": "bd8e27eb02720b9d91e59e4f10a90878643219f25ce6a8d9a4f06a8a88d3bb71",
+      "modifications": [
+        "Unmodified upstream static TTF from google/fonts."
+      ],
+      "model": null,
+      "version": null,
+      "prompt": null,
+      "seed": null,
+      "qualityReview": "approved",
+      "licenseReview": "approved",
+      "reviewer": "OFL-1.1 text fetched from the same google/fonts commit; full Vietnamese coverage (146 letters and every UI string) checked by test/font_coverage_test.dart.",
+      "restrictions": [
+        "Include license and copyright notice; do not sell the font alone."
+      ],
+      "placeholder": false,
+      "scripts": [
+        "latin",
+        "latin-ext",
+        "vietnamese"
+      ]
+    },
+    {
+      "id": "font.spectral.light",
+      "title": "Spectral Light",
+      "kind": "font",
+      "category": "Typography",
+      "subcategory": "Static font",
+      "sourceType": "third-party",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spectral/Spectral-Light.ttf",
+      "author": "The Spectral Project Authors",
+      "license": "OFL-1.1",
+      "licenseEvidence": "assets/fonts/Spectral_OFL.txt",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "attributionRequired": true,
+      "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
+      "acquired": "2026-11-28",
+      "verified": "2026-11-28",
+      "originalFile": "assets/fonts/Spectral-Light.ttf",
+      "originalSha256": "a2a530303d326473b69ab7863b879e9203ec747e51d5fa7c7b19e0e975e00740",
+      "file": "assets/fonts/Spectral-Light.ttf",
+      "sha256": "a2a530303d326473b69ab7863b879e9203ec747e51d5fa7c7b19e0e975e00740",
+      "modifications": [
+        "Unmodified upstream static TTF from google/fonts."
+      ],
+      "model": null,
+      "version": null,
+      "prompt": null,
+      "seed": null,
+      "qualityReview": "approved",
+      "licenseReview": "approved",
+      "reviewer": "OFL-1.1 text fetched from the same google/fonts commit; full Vietnamese coverage (146 letters and every UI string) checked by test/font_coverage_test.dart.",
+      "restrictions": [
+        "Include license and copyright notice; do not sell the font alone."
+      ],
+      "placeholder": false,
+      "scripts": [
+        "latin",
+        "latin-ext",
+        "vietnamese"
+      ]
+    },
+    {
+      "id": "font.spectral.regular",
+      "title": "Spectral Regular",
+      "kind": "font",
+      "category": "Typography",
+      "subcategory": "Static font",
+      "sourceType": "third-party",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spectral/Spectral-Regular.ttf",
+      "author": "The Spectral Project Authors",
+      "license": "OFL-1.1",
+      "licenseEvidence": "assets/fonts/Spectral_OFL.txt",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "attributionRequired": true,
+      "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
+      "acquired": "2026-11-28",
+      "verified": "2026-11-28",
+      "originalFile": "assets/fonts/Spectral-Regular.ttf",
+      "originalSha256": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d",
+      "file": "assets/fonts/Spectral-Regular.ttf",
+      "sha256": "c89021dc20720c8d0dcf40b0b2f6e00c13665fa8041717f581396f51b8c78f5d",
+      "modifications": [
+        "Unmodified upstream static TTF from google/fonts."
+      ],
+      "model": null,
+      "version": null,
+      "prompt": null,
+      "seed": null,
+      "qualityReview": "approved",
+      "licenseReview": "approved",
+      "reviewer": "OFL-1.1 text fetched from the same google/fonts commit; full Vietnamese coverage (146 letters and every UI string) checked by test/font_coverage_test.dart.",
+      "restrictions": [
+        "Include license and copyright notice; do not sell the font alone."
+      ],
+      "placeholder": false,
+      "scripts": [
+        "latin",
+        "latin-ext",
+        "vietnamese"
+      ]
+    }
+  ]
 }

@@ -19,7 +19,7 @@ Decision record, 28 November 2026. This contract governs the rebuilt Flutter UI 
 
 **People and jobs.** One listener, mostly on a phone at night (sleep) or at a desk (focus, long sessions). Jobs by frequency: resume listening (several times a day), set or cancel the sleep timer, change how the world sounds (layer levels, rain recording, perspective), start a focus/breathe/journey ritual, recall or save a mix, find something to play, manage downloads and the subscription, share a mix code, change language, connect Drive. The most frequent job, play/pause, is one tap from every screen.
 
-**The product's own things.** The Rain Observatory artwork (copper dome, lit window), the Aria artwork, the three-strand mark, Baskervville titles over DM Sans, rain/air/score layer colours, the six rain recordings by name.
+**The product's own things.** The Rain Observatory artwork (copper dome, lit window), the Aria artwork, the three-strand mark, Spectral titles over Be Vietnam Pro, rain/air/score layer colours, the six rain recordings by name.
 
 ## 2. Flow
 
@@ -61,16 +61,36 @@ Collapsing the stage (drag down, chevron, back, Esc) reveals the last section; t
 | macOS, Windows | Sidebar layout; shortcuts: Space play/pause, Esc collapse or leave immersive view, Ctrl/Cmd+1–3 sections, Ctrl/Cmd+L open the stage, F immersive view; hover states on rows and controls. |
 | Web | Hash URLs `#/listen`, `#/library`, `#/rituals`, `#/settings`; browser back and forward move between them through the Router; same shortcuts as desktop. |
 
-## 6. Signature
+## 6. Night sky (28 November 2026)
 
-**Element: the three strands.** The brand mark's three lines become the mixer. Each layer (rain, air, score) is a strand in its own colour whose wave height is its level; the strand is the slider. While audio plays the strands drift slowly; when a Journey ramps the mix they ease to the new levels.
+The owner chose the mood **"Night sky, deep"** for listening before sleep and asked for a more creative stage, Vietnamese that renders without missing glyphs, and three mixer variants to compare. Process: `design-taste-frontend` app run again (`true-black-flat` dealt, seed 937262893; face: a cool near-black night ground in place of `#000`, the layer hues as the only data colour) and `frontend-ui-engineering` (this contract before code).
 
-**Motion: the window opens.** The artwork in the player bar grows into the stage in one continuous move: its corners relax from 8 to 20 px while it travels and scales, the panel follows the finger during a drag, and a critically damped spring settles it (no overshoot). Controls fade in after the artwork has covered half the distance. Reverse on collapse. Reduced motion: the stage switches without travel and the strands stop drifting.
+**Type.** Be Vietnam Pro (UI: 400, 500, 600) and Spectral (display: 300 for titles, 400 under 24 px). Both are static TTFs from google/fonts with the `vietnamese` subset; every precomposed Vietnamese letter is checked by `test/font_coverage_test.dart` against the files' `cmap`, together with every character in `assets/l10n/*.json`. Be Vietnam Pro was drawn for Vietnamese, so its stacked marks (ẳ ẵ ặ ỡ ợ ữ ự) sit inside the line height; Spectral is a screen-first literary serif whose light weight reads like a title on a night page without shouting. DM Sans and Baskervville are retired: both lacked Vietnamese letters (boxes in "mưa", "Bản phối").
+
+**Ground and light.** Ground `#07080E` (a cool near-black, not navy), surface `#10121A`, raised `#1C1F2B`, moonlight text `#F4EFE6`; secondary `#BEBACB`, meta `#A09CB0` (≥ 4.5:1 on raised). Colour stays on data: rain `#9CC4EA`, wind `#A6D8C0`, piano `#F0C78E`. The one exception to "no glow" is the owner's: the halo around the moon.
+
+**Signature: the moon breathes.** The artwork is a round moon set in the stage's sky. Its halo breathes at sleep pace (one breath in 8 s) while sound plays; its size and light follow the audible mix (levels × master, mute and solo respected) and its colour is the mix of the three layer hues by level. Thin rings leave the moon's edge like sound waves. The stars around it belong to the layers: a third of them each for rain, wind and piano, brighter as that layer rises. Rain streaks cross the sky in proportion to the rain level and wind lines drift low in proportion to wind. The same moon is the cover in the bar and in every row, and it flies between them ("the window opens" keeps its spring, now from circle to circle). Immersive view is the sky alone at full screen: the strongest moment of the app.
+
+**Mixer variants** (one internal switch, `mixerVariant` in `lib/ui/mixer.dart`, set with `--dart-define=SONVELLA_MIXER=scene|dials|lines`; not a user option yet):
+
+| Variant | Gesture | What stays visible | Fallback |
+|---|---|---|---|
+| A. Drag on the scene | On the sky: drag down for heavier rain, sideways for more wind; start on the moon and drag up for more piano. A floating readout names the layer and level while dragging; the sky answers at once. | Three level readouts under the title (tap one to fine-tune). | First-time hint over the sky (arrows and words, dismissed by "Got it" or the first drag, remembered on the device). Each readout is a screen-reader slider (increase / decrease by 5 %) and takes arrow keys; "Fine-tune levels" opens the plain sliders with mute, solo and master. |
+| B. Dials | One round knob per sound like a desk: drag up or down to turn; the lit arc is the level in the layer's hue. Mute and solo are icon toggles under each knob; master is a thin line beneath. | All knobs. | Each knob is a screen-reader slider and takes arrow keys, Home and End. |
+| C. Line sliders | The three moving strands, now with a star thumb on a dotted star-dust track. | All strands. | Real `Slider`s underneath. |
+
+Every variant keeps reset, mute, solo, master, rain recording, perspective, save mix and the mix code.
+
+**States added.** Hint shown / dismissed; dragging (readout visible); paused (halo rests dim and still, stars still); reduced motion (no breathing, rings or drift; levels still change the light at once).
+
+**Responsive.** Phone: the sky is 44–46 % of the height with the moon at 62 % of the width (max 300 px), the title block centred under it and the favourite beside the play pill; in variant A the sky claims drags at once (the header still collapses the stage). ≥ 900 px content: the sky fills the left column with the moon at 38 % height and the details on the ground below it; the 400 px right column holds the variant's controls. 320 px: knobs shrink to fit three across (min 88 px), readouts wrap.
+
+**Rejected for this pass.** A planet or galaxy illustration, constellation lines between stars, neon or gradients on controls, glow on anything but the moon, particles that pretend to meter audio (the stars follow levels, not samples), a mixer variant exposed to users before the owner chooses.
 
 ## 7. Smoothness rules
 
 - Session-driven rebuilds are scoped by `SessionSelect`, which rebuilds a widget only when its selected value changes; the per-second sleep countdown rebuilds one label.
-- Strands, atmosphere and the breathing orb paint from animation controllers inside `RepaintBoundary`; no widget rebuilds per frame; level changes during a drag write to the engine once per event, exactly as before.
+- The sky, strands, knobs, atmosphere and the breathing orb paint from animation controllers inside `RepaintBoundary`; levels reach the sky through a `ValueNotifier`, not a rebuild; no widget rebuilds per frame; level changes during a drag write to the engine once per event, exactly as before.
 - The stage art is precached; covers decode at their display size (`cacheWidth`).
 - Tickers stop when the stage is collapsed, during the open/close travel, when the app is backgrounded, when audio is paused and when reduced motion is on.
 - Transitions use transform and opacity; the panel is laid out once at full size and translated.

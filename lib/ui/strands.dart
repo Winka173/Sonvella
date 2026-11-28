@@ -83,6 +83,7 @@ class _StrandMixerState extends State<StrandMixer>
                         '${tr(context, 'mute')} · ${tr(context, StrandMixer.names[i])}',
                     selected: muted[i],
                     onTap: () => session.toggleMute(i),
+                    icon: Icons.volume_off_rounded,
                   ),
                   _Toggle(
                     label: tr(context, 'solo'),
@@ -90,6 +91,7 @@ class _StrandMixerState extends State<StrandMixer>
                         '${tr(context, 'solo')} · ${tr(context, StrandMixer.names[i])}',
                     selected: v.solo == i,
                     onTap: () => session.toggleSolo(i),
+                    icon: Icons.headphones_rounded,
                   ),
                 ],
               ),
@@ -115,10 +117,12 @@ class _Toggle extends StatelessWidget {
     required this.semantic,
     required this.selected,
     required this.onTap,
+    required this.icon,
   });
   final String label, semantic;
   final bool selected;
   final VoidCallback onTap;
+  final IconData icon;
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
@@ -141,12 +145,29 @@ class _Toggle extends StatelessWidget {
               fontWeight: FontWeight.w600,
               color: selected ? background : soft,
             ),
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 52, minHeight: 34),
-              alignment: Alignment.center,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(label),
-            ),
+            // Under 340 px the words give way to icons, so the layer's name
+            // and source keep their width; the tooltip keeps the word.
+            child: _StrandRow.compactOf(context)
+                ? Tooltip(
+                    message: semantic,
+                    child: SizedBox.square(
+                      dimension: 40,
+                      child: Icon(
+                        icon,
+                        size: 18,
+                        color: selected ? background : soft,
+                      ),
+                    ),
+                  )
+                : Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 52,
+                      minHeight: 34,
+                    ),
+                    alignment: Alignment.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Text(label),
+                  ),
           ),
         ),
       ),
@@ -177,8 +198,16 @@ class _StrandRow extends StatelessWidget {
   final ValueChanged<double> onChanged;
   final List<Widget> toggles;
 
+  static bool compactOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Compact>()?.on ?? false;
+
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) =>
+        _Compact(on: box.maxWidth < 340, child: _row(context)),
+  );
+
+  Widget _row(BuildContext context) => Padding(
     padding: EdgeInsets.only(top: thin ? 14 : 10),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -203,8 +232,7 @@ class _StrandRow extends StatelessWidget {
                   if (detail != null)
                     Text(
                       detail!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
                       style: const TextStyle(fontSize: 12.5, color: faint),
                     ),
                 ],
@@ -240,6 +268,13 @@ class _StrandRow extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _Compact extends InheritedWidget {
+  const _Compact({required this.on, required super.child});
+  final bool on;
+  @override
+  bool updateShouldNotify(_Compact old) => old.on != on;
 }
 
 /// One strand: a real [Slider] for touch, keyboard and screen readers, with
@@ -365,11 +400,11 @@ class _StrandPainter extends CustomPainter {
     // Match the slider's own geometry: the thumb travels inside the padding.
     final start = _thumb, width = size.width - 2 * _thumb;
     final end = start + width * value;
-    final track = Paint()
-      ..color = line
-      ..strokeWidth = 1.5
-      ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(end, mid), Offset(start + width, mid), track);
+    // The unheard part of the strand is star dust: dots, not a rule.
+    final dust = Paint()..color = soft.withValues(alpha: .34);
+    for (var x = start + width; x > end + 5; x -= 7) {
+      canvas.drawCircle(Offset(x, mid), .95, dust);
+    }
     final amp = silent || thin ? 0.0 : 2 + 9 * value;
     final phase = (drift.value + offset) * math.pi * 2;
     final path = Path()..moveTo(start, mid);
@@ -393,11 +428,17 @@ class _StrandPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..color = silent ? color.withValues(alpha: .35) : color;
     canvas.drawPath(path, pen);
+    // The thumb is a small star: a disc with a ring in the strand's hue.
+    final star = Offset(end, mid);
     canvas.drawCircle(
-      Offset(end, mid),
-      _thumb,
-      Paint()..color = silent ? soft : paper,
+      star,
+      _thumb + 3.5,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = (silent ? soft : color).withValues(alpha: .45),
     );
+    canvas.drawCircle(star, _thumb - 1, Paint()..color = silent ? soft : paper);
   }
 
   @override
