@@ -117,6 +117,19 @@ class FakeStore implements ContentDeliveryProvider {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('a failed collection download names the collection', () {
+    // Seen on the Play build: a pack download that failed when Wi-Fi dropped
+    // said "Could not save this recording".
+    for (final (file, word) in [
+      ('assets/l10n/en.json', 'collection'),
+      ('assets/l10n/vi.json', 'bộ sưu tập'),
+    ]) {
+      final strings =
+          jsonDecode(File(file).readAsStringSync()) as Map<String, dynamic>;
+      expect(strings['contentDownloadError'], contains(word));
+    }
+  });
+
   test('independent catalog only extends the last valid mapping', () {
     final initial = ContentCatalog.parse(encode(catalog()), 'apple', true);
     final changed = catalog()..['version'] = 2;
