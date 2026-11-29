@@ -13,6 +13,7 @@ Release (the version is set to manual release; the owner releases after approval
 | Subscription | `sonvella_premium_monthly`, Auto-Renewable Subscription, 1 month, group "Sonvella Premium" (22629047), Apple ID `6839962860` |
 | Subscription (yearly, **to create**) | `sonvella_premium_yearly`, Auto-Renewable Subscription, 1 year, same group "Sonvella Premium"; US$29.99, Vietnam 599.000đ. The app (29 November 2026) offers it preselected and counts either product as Premium |
 | Repo | `Sonvella`, app folder `.` |
+| Devices | iPhone, iPad (device family 1,2 since 29/11/2026) and Mac App Store (Designed for iPad, Apple Silicon) |
 
 ## Already done on Windows (2026-11-28)
 
@@ -118,9 +119,11 @@ Coded on Windows, **never compiled**: Xcode must build it before anything else (
    - Largest Dynamic Type and dark mode: nothing cut off.
    - Lock the screen while a sound plays: audio continues; Now Playing controls work.
    - K11 (`docs/KNOWN_LIMITATIONS.md`): download one free pack and play a long bed and a music track from it. If the `path` call in `ios/Runner/AppleContentBridge.swift` (`AssetPackManager.url(for:)`) does not compile, fix it against the Xcode 26 SDK keeping the size check, commit, rebuild.
+   - Full device test: run `IOS_TEST_GUIDE.md` on iPhone, iPad and Mac before Add for Review.
 6. **Version page** (0.2.4): Build > select build `<N>`; In-App Purchases and Subscriptions >
    add `sonvella_premium_monthly` and `sonvella_premium_yearly`. If asked about encryption: "None of the algorithms mentioned above" (the
    plist already says no non-exempt encryption).
+6a. **Mac App Store**: App Store Connect > the app > Pricing and Availability > iPhone and iPad Apps on Apple Silicon Macs > make it available. After the build is processed, check in Xcode (Target > General > Supported Destinations) and in App Store Connect that "Mac (Designed for iPad)" is listed. There is no native macOS build; the Mac gets this iOS build. The `macos/` folder and the empty macOS platform record (1.0) in this app are not used for the store now; leave that record unsubmitted.
 7. **One-minute check** before submitting: Save is greyed (nothing unsaved); vi and en-US both
    have screenshots; the subscription shows "Ready to Submit"/"Prepare for Submission" with no
    missing-metadata warning; App Review contact and notes are filled; no red error on the page.
