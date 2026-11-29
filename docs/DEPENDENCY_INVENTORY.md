@@ -21,13 +21,13 @@ Generated with `py tools/research/dependency_audit.py` after `flutter pub get`. 
 | ffi | 2.2.0 | runtime tree | BSD-3-Clause family | `0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744` |
 | file | 7.0.1 | runtime tree | BSD-3-Clause family | `f6df86b1412172537273e8e80ee2fb8a66aa7307ce0b39ea5ddab47ca41b8c49` |
 | fixnum | 1.1.1 | runtime tree | BSD-3-Clause family | `ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390` |
-| flutter | 0.0.0 | runtime tree | BSD-3-Clause family | `a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9` |
+| flutter | 0.0.0 | runtime tree | BSD-3-Clause family | `a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20` |
 | flutter_cache_manager | 3.5.0 | runtime tree | MIT family | `c18c2b23af83fdb3dc1c857b1df7561f7807fc3667a01d9475878733258d840e` |
 | flutter_lints | 6.0.0 | development | BSD-3-Clause family | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` |
-| flutter_localizations | 0.0.0 | runtime tree | BSD-3-Clause family | `a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9` |
+| flutter_localizations | 0.0.0 | runtime tree | BSD-3-Clause family | `a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20` |
 | flutter_soloud | 5.3.2 | runtime tree | MIT family | `b9dc28c049f389da9771414b0c30f5369c110b81765b12affed857a68efa04e4` |
-| flutter_test | 0.0.0 | development | BSD-3-Clause family | `a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9` |
-| flutter_web_plugins | 0.0.0 | runtime tree | BSD-3-Clause family | `a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9` |
+| flutter_test | 0.0.0 | development | BSD-3-Clause family | `a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20` |
+| flutter_web_plugins | 0.0.0 | runtime tree | BSD-3-Clause family | `a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20` |
 | glob | 2.2.0 | runtime tree | BSD-3-Clause family | `3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16` |
 | google_identity_services_web | 0.3.3+1 | runtime tree | BSD-3-Clause family | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` |
 | google_sign_in | 7.2.0 | runtime tree | BSD-3-Clause family | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` |
@@ -90,7 +90,7 @@ Generated with `py tools/research/dependency_audit.py` after `flutter pub get`. 
 | term_glyph | 1.2.2 | runtime tree | BSD-3-Clause family | `ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5` |
 | test_api | 0.7.14 | development | BSD-3-Clause family | `ff1b9f0df9036c04be424b1e3ce12789bea880ad5ffc3a48e069ae2d40a087a4` |
 | typed_data | 1.4.0 | runtime tree | BSD-3-Clause family | `ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73` |
-| uuid | 4.6.0 | runtime tree | MIT family | `ad3e5523e51004e94ba9ce728805b1b4242dbccdb65e62b523800e35a8a7cfdc` |
+| uuid | 4.6.0 | runtime tree | MIT family | `2656b23d5495d846ed19a6073c1d45b4dab26e9af306d28a81bb3a208f827e5b` |
 | vector_math | 2.4.4 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
 | vm_service | 15.4.0 | development | BSD-3-Clause family | `ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888` |
 | web | 1.1.2 | runtime tree | BSD-3-Clause family | `aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c` |

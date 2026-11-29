@@ -81,7 +81,8 @@ def inventory(paths, by_name, runtime, roots):
         source = paths[name] / "LICENSE"
         if not source.exists() and paths[name].parent == paths["flutter"].parent:
             source = paths["flutter"].parent.parent / "LICENSE"
-        data = source.read_bytes()
+        # LF only, so a Windows checkout (CRLF) and the Mac give one digest.
+        data = source.read_bytes().replace(b"\r\n", b"\n")
         version = by_name[name]["version"]
         family = license_family(name, data)
         scope = "runtime tree" if name in runtime else "development"
