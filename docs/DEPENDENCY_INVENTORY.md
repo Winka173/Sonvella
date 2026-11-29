@@ -29,6 +29,12 @@ Generated with `py tools/research/dependency_audit.py` after `flutter pub get`. 
 | flutter_test | 0.0.0 | development | BSD-3-Clause family | `a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9` |
 | flutter_web_plugins | 0.0.0 | runtime tree | BSD-3-Clause family | `a3a9fd82f800a47377f7d3f60c60a5c91cae0495be8f329031e1448ce0f5dab9` |
 | glob | 2.2.0 | runtime tree | BSD-3-Clause family | `3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16` |
+| google_identity_services_web | 0.3.3+1 | runtime tree | BSD-3-Clause family | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` |
+| google_sign_in | 7.2.0 | runtime tree | BSD-3-Clause family | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` |
+| google_sign_in_android | 7.2.19 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
+| google_sign_in_ios | 6.4.0 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
+| google_sign_in_platform_interface | 3.1.0 | runtime tree | BSD-3-Clause family | `89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9` |
+| google_sign_in_web | 1.1.3 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
 | hooks | 2.2.0 | runtime tree | BSD-3-Clause family | `21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b` |
 | http | 1.6.0 | runtime tree | BSD-3-Clause family | `3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16` |
 | http_parser | 4.1.2 | runtime tree | BSD-3-Clause family | `3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16` |
