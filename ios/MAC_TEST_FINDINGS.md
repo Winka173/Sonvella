@@ -176,3 +176,17 @@ Simulator text size, appearance and language were reset at the end (large / ligh
 
 Rebuild Sonvella (build 9 or later) for the retest.
 
+
+## Mac retest 2026-11-30 (build 0.2.4 (10))
+
+Build 10 was uploaded and attached to version 0.2.4. The Mac has the TestFlight build. The simulators used a fresh debug build from b723220 at the largest accessibility text size. Screenshots are in the Mac folder `~/Documents/IOS_TEST_RESULTS/sonvella10/`.
+
+| Case | Result | Note |
+|---|---|---|
+| P11 (iPad simulator, largest AX text) | FAIL (iPad sim), minor | Library, Rituals, the top of Settings and the mini player have nothing cut off. In Your mix the level value splits over two lines: "77" then "%" (also "28" / "%"). The version row was not reached. |
+| T11 (iPhone simulator, largest AX text) | FAIL (iPhone sim), minor | Stage screen: the same "77 / %" split. "Rain Observatory" fits on one line. Library, timer, Settings and mini player NOT RUN: the Mac ran out of disk space during the run. |
+| M3 keyboard focus ring (Mac) | NOT RUN | The automated Tab presses did not reach the app window reliably, so there is no result yet. To be retested. |
+| M14 window close | PASS | Platform behaviour, as agreed; not tested. |
+| T45 widget play/timer | NOT RUN | Needs TestFlight on a real iPhone (owner). |
+
+Suggested fix for the split: keep the level and "%" together, for example with a non-breaking space or one `Text` with `softWrap: false` and a FittedBox, in the Your mix rows.
