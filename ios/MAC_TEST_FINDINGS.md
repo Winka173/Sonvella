@@ -153,3 +153,26 @@ Simulator text size, appearance and language were reset at the end (large / ligh
 - Pack downloads: the error text blames "connection and available storage" while the real cause is "asset pack not found" (packs not uploaded); fine for users once packs exist.
 - Mac first launch showed "Pause" (already playing) right after `open -a Sonvella`; later relaunches opened paused. Could not tell whether a previous session was still running; not reported.
 - Widgets added on the Mac (desktop + Notification Center) and the medium widget on the iPhone sim Home Screen were left in place.
+
+## Windows session 2026-11-30: answers to the full test pass
+
+1. **T11 / P11, largest Dynamic Type: fixed.**
+   - Text follows Dynamic Type up to 2x (`MaterialApp.builder` in `lib/main.dart`).
+   - Navigation labels in the bar and the rail stop at 1.3x.
+   - The mini player's two lines stop at 1.3x; the bar has a fixed height.
+   - The stage display title stops at 1.4x, so "Rain Observatory" no longer breaks mid-word.
+   - The version line in Settings shares its row with the logo instead of running out.
+   - Tests: `test/large_text_test.dart` (phone and iPad landscape at 3.1x: stage, Library, Settings, no overflow) and two cases in `test/downloads_card_test.dart` (Downloads at 390 and 1024 wide at 2x).
+   - Please retest T11 and P11 at accessibility XXXL on the simulators.
+2. **T45, iPhone widget: no code change.**
+   - The simulator ran a debug build. A Flutter debug build on iOS 14 and later cannot start its engine when iOS launches the app in the background (it needs the Flutter tool attached). That matches what you saw: the first tap launched the process with no sound, the play pill did not follow, and the widget showed a stale timer.
+   - The same widget in the TestFlight build on the Mac started sound on the first tap with the app quit, and its timer counted live.
+   - Please confirm T45 on a real iPhone with a TestFlight build (owner device), not the debug simulator.
+3. **M3, focus ring on the Mac: fixed.** Tab now draws a ring around the focused control (`lib/ui/focus_ring.dart`, the same ring as the Handy apps and Sticky Wall, paper on the dark ground; nothing shows for touch or a click). Test: `test/focus_ring_test.dart`.
+4. **M14, closing the window quits: accepted as platform behaviour.**
+   - An iPhone or iPad app running on a Mac ends when its last window closes. Sound playing does not keep it alive.
+   - Playback can be restarted from the desktop widget or Control Center, as you saw.
+   - No change; the test guide should mark M14 as expected behaviour.
+
+Rebuild Sonvella (build 9 or later) for the retest.
+

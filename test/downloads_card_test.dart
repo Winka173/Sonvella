@@ -283,4 +283,17 @@ void main() {
     expect(error, isNull);
     await close(tester);
   });
+
+  // Mac session T11: at the largest text the app allows (Dynamic Type is
+  // clamped at 2x in main.dart) pack names and rows must not overflow.
+  for (final width in [390.0, 1024.0]) {
+    testWidgets('Downloads lays out at the largest text, $width wide', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpPage(tester, StatePacks(terraceReady), size: Size(width, 900));
+      await close(tester);
+    });
+  }
 }

@@ -89,10 +89,16 @@ class SettingsView extends StatelessWidget {
               child: Row(
                 children: [
                   const Brand(size: 24),
-                  const Spacer(),
-                  Text(
-                    tr(context, 'version').replaceAll('{version}', appVersion),
-                    style: const TextStyle(fontSize: 13, color: soft),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      tr(
+                        context,
+                        'version',
+                      ).replaceAll('{version}', appVersion),
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(fontSize: 13, color: soft),
+                    ),
                   ),
                 ],
               ),

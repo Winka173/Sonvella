@@ -22,6 +22,7 @@ import 'ui/library.dart';
 import 'ui/player.dart';
 import 'ui/router.dart';
 import 'ui/settings.dart';
+import 'ui/focus_ring.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -158,6 +159,14 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => MaterialApp.router(
     debugShowCheckedModeBanner: false,
+    // Text follows Dynamic Type up to twice the size; past that, titles
+    // broke mid-word and fixed bars overflowed (Mac session T11/P11).
+    // and the keyboard's place is a visible ring (Mac session M3: Tab
+    // moved the focus with nothing to see).
+    builder: (context, child) => MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 2,
+      child: FocusRing(child: child ?? const SizedBox.shrink()),
+    ),
     title: 'Sonvella',
     theme: makeTheme(),
     supportedLocales: const [Locale('en'), Locale('vi')],
@@ -617,7 +626,13 @@ class _NavItem extends StatelessWidget {
         fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
         color: color,
       ),
-      child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      // Navigation labels stay readable but bounded: at the largest Dynamic
+      // Type they overran the rail and the bar (Mac session T11/P11); the
+      // label is also the button's spoken name.
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.3,
+        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      ),
     );
     return Semantics(
       selected: selected,
