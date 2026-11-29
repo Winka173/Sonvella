@@ -37,3 +37,119 @@ AGENTS.md forbids bypassing the gate for a store artifact, so the iOS build is s
     1. `git pull`, then `python tools/audio/content_release.py --plan content/release-plan.json --apple-archives` (the plan hash changes, so the folder name will differ);
     2. run `configure_apple_store.rb` again so the app build carries the new ids, then rebuild and upload the app;
     3. if App Store Connect still shows no Asset Packs section, check the app record (App Information / Capabilities) for Managed Background Assets or Apple-Hosted Background Assets and turn it on before uploading the packs; upload the audio packs first, `sonvella-catalog` last.
+
+## Full test pass 2026-11-29 night (Mac TestFlight 0.2.4 (8) + iPhone/iPad simulators, debug build)
+Payments and Drive sync were left out on purpose (owner: later). Pack downloads fail with 'Not Found' because the asset packs are not uploaded yet (the ID change 0a029b2 is being applied on the Mac now).
+
+# Sonvella full functional pass (agent, 2026-11-29)
+
+Builds: Mac = TestFlight 0.2.4 (8) "Sonvella" in /Applications (Designed for iPad, macOS 27.2). Simulators = debug build 0.2.4 (8) `studio.sonvella.sonvella` from `build/ios/iphonesimulator/Runner.app`, fresh install on iPhone 18 Pro Max sim (iOS 27.2) and iPad Pro 13-inch (M5) sim (iPadOS 27.2).
+Scope (owner): payments/subscription (T2-T6, T33-T35 purchase parts, M5) and Drive sync (T7, T8, T36, T37, M6) = NOT RUN (later).
+Audio: not heard; "playing" = app UI state + `pmset -g assertions` audio-out assertion owned by the app's pid (+ MediaRemote PlaybackRate in the sim log).
+Apple-hosted asset packs not uploaded: every pack download fails at lookup (sim log: `AssetPackManager ... "sonvella.free.nature.1" couldn't be looked up: HTTP "Not Found"`), so cases that need a downloaded pack are NOT RUN (blocked).
+Screenshots of failures: `~/Documents/IOS_TEST_RESULTS/sonvella_shots/`.
+Simulator text size, appearance and language were reset at the end (large / light / device language).
+
+## Counts
+
+| Device | PASS | FAIL | NOT RUN |
+| --- | --- | --- | --- |
+| iPhone sim (T1-T46) | 17 | 2 | 27 |
+| iPad sim (T1-T46 + P1-P13) | 12 | 2 | 45 |
+| Mac (T1-T46 without T45, + M1-M14; widgets under M8) | 27 | 2 | 30 |
+
+## Results
+
+| id | device(s) | result | note |
+| --- | --- | --- | --- |
+| T1 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | Opens on Listen stage, Rain Observatory, no onboarding, no permission prompt. Mac was not a fresh install. |
+| T2-T6 | all | NOT RUN | owner: payments later. (Seen in passing on iPhone sim: plan sheet lists only Monthly $4.99, no yearly; yearly product not created yet per MAC_AGENT_SUBMIT.) |
+| T7, T8 | all | NOT RUN | owner: Drive later |
+| T9 | all | NOT RUN | Airplane/Wi-Fi off would cut the network of other sessions running on this Mac |
+| T10 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | Killed and relaunched: reopens on Listen stage with the mix (Resume). Search text typed before kill is not kept (transient, reopens on Home: acceptable). iOS eviction not tried. |
+| T11 | iPhone sim / iPad sim / Mac | FAIL / FAIL / NOT RUN | Max accessibility size: words broken mid-word, overflow stripes, bottom bar and mini player overflow. See FAIL list. Mac: no Dynamic Type for iPad apps. |
+| T12 | iPhone sim / iPad sim / Mac | PASS / NOT RUN / PASS | Light <-> dark while open: stays dark (by design) |
+| T13 | all | NOT RUN | device (VoiceOver) |
+| T14 | iPhone sim / iPad sim / Mac | PASS / NOT RUN / PASS | iPhone: device language vi -> stage, Rituals, tabs fully Vietnamese with diacritics. Mac: in-app Tiếng Việt -> Settings, Library, Downloads complete. |
+| T15 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | English |
+| T16 | iPhone sim / iPad / Mac | PASS / NOT RUN / NOT RUN | Arabic: clean fallback to English (LTR), nothing clipped |
+| T17 | iPhone sim / iPad / Mac | PASS / NOT RUN / NOT RUN | Japanese: clean fallback to English |
+| T18 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | Play/Pause toggles; audio-out assertion owned by the app. Silent switch: N/A on sim/Mac. |
+| T19 | iPhone sim / iPad / Mac | PASS / NOT RUN / PASS | iPhone: app sent to background (Settings opened) 20 s, still playing. Lock screen not possible on sim. Mac: keeps playing with another app in front (but see M14 for closing the window). |
+| T20 | iPhone / iPad / Mac | NOT RUN / NOT RUN / PASS | Mac Control Center Now Playing: cover, "Rain Observatory", "Outdoor rain - Sonvella", "Outdoor rain · 1 min left" while the timer ran; pause and play from there work and the app follows. Sim: no lock screen / headset. |
+| T21, T22 | all | NOT RUN | device (calls, Siri, headphones) |
+| T23 | iPhone sim / iPad / Mac | PASS / NOT RUN / PASS | Sheet 15/30/45/60/90 + custom; custom 1 min: top bar 0:57 countdown, paused at ~60 s (fade not audible). Live Activity: NOT RUN (device). |
+| T24 | iPhone / iPad / Mac | NOT RUN / NOT RUN / PASS | Mac: Solo Wind greys Rain/Piano (values struck through); Rain fader drag 77% -> 37%; Reset levels restores 77%. |
+| T25 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | Covers shown on collection rows and pack rows that were on screen (not all 50 counted one by one). |
+| T26 | iPhone sim / iPad / Mac | PASS / NOT RUN / PASS | Error path (packs not uploaded): banner + snackbar "Could not download this collection. Check your connection and available storage, then try again." No crash/hang. The size/free-space dialog is never reached because the lookup fails first (`downloads_page.dart` shows it after the lookup). |
+| T27-T30 | all | NOT RUN | blocked: no pack can be downloaded (asset packs not uploaded) |
+| T31 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | Force-quit and reopen: mix and settings kept (no downloads exist) |
+| T32 | iPhone / iPad / Mac | NOT RUN / NOT RUN / PASS | Mac: Focus clock counts 25:00 -> 24:50, End session; Journey "The approach" 8:56 counting, End journey returns to Rain Observatory still playing (before the journey a single recording, Outdoor rain, was playing on its own; it returns to the mix, not to that single recording). |
+| T33 | iPhone sim / iPad / Mac | PASS / NOT RUN / NOT RUN | Free: premium packs show "Unlock" (lock icon) instead of Download; tapping opens the Sonvella Premium sheet (price, renewal text, Terms, Privacy, Cancel / Continue to store). Not continued. |
+| T34 | iPhone sim | NOT RUN | Restore purchases opens "Sign in to Apple Account" (password needed). Cancelled -> snackbar "The store could not verify this subscription. Try again later." (clear, no crash). |
+| T35 | all | NOT RUN | owner: payments + packs not uploaded |
+| T36, T37 | all | NOT RUN | owner: Drive later |
+| T38 | iPhone / iPad sim / Mac | NOT RUN / PASS / PASS | Language, Backup & sync, Downloads & Storage, About "Version 0.2.4" = TestFlight 0.2.4 (8) |
+| T39 | iPhone / iPad sim / Mac | NOT RUN / PASS / PASS | No Delete-all-data row in Settings (by design); app removal = delete app (sim uninstall + reinstall gave a clean first run) |
+| T40 | iPhone sim / iPad / Mac | PASS / NOT RUN / PASS | Vietnamese Settings, Library, Downloads incl. pack names ("Thiên nhiên cơ bản I", "Miễn phí", "Mở khoá") complete; ar/ja fall back to English cleanly |
+| T41 | iPhone sim / iPad / Mac | PASS / NOT RUN / PASS | Stays dark in Light mode |
+| T42 | iPhone sim / iPad sim / Mac | PASS / PASS / PASS | iPhone: bottom bar Library / Rituals / Settings + stacked stage; iPad: rail, stage + mixer side by side in landscape; Mac: rail, compact icon rail at minimum window |
+| T43, T44 | all | NOT RUN | device (Low Power, thermals, overnight) |
+| T45 | iPhone sim | FAIL (sim, needs device confirm) | Medium widget added to the Home Screen (small + medium offered). Works with the app in background: play/pause, 15 min sets the timer, tiles. Problems: see FAIL list. Lock Screen widgets / Live Activity: NOT RUN (sim). |
+| T46 | all | NOT RUN | blocked: packs not uploaded |
+| P1 | iPad sim | PASS | Portrait <-> landscape via DeviceHub rotate while playing: rail left in landscape, rail + stacked stage in portrait; playback continued. Upside-down not tried. |
+| P2 | iPad sim | PASS | Landscape: rail, stage, mixer beside it; Library fills the width (shelf + Downloads column) |
+| P3, P4, P5 | iPad sim | NOT RUN | tooling (Split View / Slide Over / Stage Manager gestures not drivable) |
+| P6 | iPad sim | PASS | Hardware keyboard: Space play/pause, Cmd+1 opens Library. Tab focus not checked on iPad (see M3). |
+| P7 | iPad sim | NOT RUN | tooling (hover / secondary click) |
+| P8 | iPad sim | NOT RUN | not checked (no reorder seen in the UI) |
+| P9 | iPad sim | NOT RUN | sim uses the Mac hardware keyboard (no on-screen keyboard) |
+| P10 | iPad sim | NOT RUN | time (widgets checked on iPhone sim and Mac) |
+| P11 | iPad sim | FAIL | Same as T11: rail labels overflow (red overflow stripes), mini player "BOTTOM OVERFLOWED BY 63 PIXELS", titles broken |
+| P12 | iPad sim | NOT RUN | 10-minute return not done; quick switches via relaunch OK (T10) |
+| P13 | iPad | NOT RUN | device (Bluetooth route) |
+| M1 | Mac | PASS | Opens in a window with the iPad layout; build 8 = sim build 8; project has no SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD=NO (default on); Xcode UI not opened |
+| M2 | Mac | PASS | Min window 515x351 = compact icon rail, usable; 1100x760 and full screen (AXFullScreen) re-flow with mixer + "Also in the collection"; state kept |
+| M3 | Mac | FAIL (minor) | Click/drag faders OK; typing, Cmd A / C / V / Z in Library search OK; **no visible focus indicator after 9 Tab presses**. Right-click / two-finger scroll: tooling, not tested. |
+| M4 | Mac | PASS | Space = play/pause; Cmd+1/2/3 = Library/Rituals/Settings; Cmd+L = Listen stage. Media keys F7-F9: tooling, not tested. |
+| M5, M6 | Mac | NOT RUN | owner: payments / Drive later |
+| M7 | Mac | PASS | No camera/photo/mic features; Info.plist has no camera/photo/mic usage strings; nothing requested |
+| M8 | Mac | PASS | Widget gallery (Notification Center > Edit Widgets, search "Sonvella"): small + medium "Play, pause and the sleep timer". Added both to Notification Center and to the desktop. Content: cover, title, detail; medium adds 3 quick-start tiles (Rain Observatory, Outdoor rain, Field wind) + 15/30/60/Off. Taps: play/pause (app follows), 15 min -> "Sleeps in 14:56" + ring, live; Off cancels; tile "Outdoor rain" starts that recording. With the app quit, tapping play on the desktop widget started playback in the background without opening a window. |
+| M9 | Mac | PASS | No notification permission asked (no notification code in app); Now Playing shown in Control Center and controllable (see T20). Live Activity: not applicable on Mac. |
+| M10 | Mac | PASS | Cmd Q while on Listen -> reopen: single window, mix kept (Resume). Closing the window = app quits (see M14). |
+| M11 | Mac | PASS | macOS Light <-> Dark: app stays dark (by design). Language via in-app switch works; System Settings per-app language not tried. |
+| M12 | Mac | NOT RUN | VoiceOver would take over the shared Mac |
+| M13 | Mac | NOT RUN | Wi-Fi off would cut other sessions |
+| M14 | Mac | FAIL | Plays on the built-in speakers (audio-out assertion) and continues while another app is in front, but **closing the window (red button) terminates the app and stops the audio**. Output-device switch and media keys not tested. |
+
+## FAIL details
+
+1. **T11 / P11 – Largest Dynamic Type breaks layouts (iPhone sim, iPad sim).**
+   Steps: `xcrun simctl ui <sim> content_size accessibility-extra-extra-extra-large`; open Listen stage, Settings, Library > Collections to download.
+   Expected: no cut words, no overlap, controls reachable (scrolling fine).
+   Actual: iPhone – stage title "Rain Obs / ervatory" broken mid-word; Downloads page title "Downlo…", pack names "For / e…", "re / cord / ings", yellow-black overflow stripes on the "Show recordings" row; Settings: language rows packed together, mini player "BOTTOM OVERFLOWED BY 63 PIXELS", bottom bar labels overflow. iPad landscape – rail labels overflow (red RIGHT OVERFLOWED markers), mini player bottom overflow 63 px, stage title wraps over the mixer area.
+   Shots: `sonvella_shots/iphone_T11_stage.png`, `iphone_T11_settings.png`, `iphone_T11_downloads.png`, `ipad_P11_stage_landscape.png`, `ipad_P11_settings_landscape.png`.
+   Guess (guess): no text-scale clamp; `lib/main.dart` (shell, rail and bottom bar, mini player), `lib/content/downloads_page.dart` (pack rows), `lib/now_playing.dart` / `lib/listening.dart` (stage title), `lib/design.dart` (type scale).
+
+2. **T45 – iPhone Home Screen widget state (iPhone sim; needs real-device confirmation).**
+   Steps: add Sonvella medium widget; force-quit the app (`simctl terminate`); tap the widget play pill; later, with the app in background, tap 15 min.
+   Expected: sound starts without opening the app; pill shows pause while playing; "Sleeps in mm:ss" counts down live.
+   Actual: first tap launched the app process but no playback (PlaybackRate 0 in the log); playback only started after two more taps; the pill kept showing ▶ while audio played until the app was brought to the foreground. After 15 min the widget showed a static "Sleeps in 15:59" while the app showed 14:44. (The same widget on the Mac desktop updated correctly and counted live, and started playback on the first tap with the app quit, so this may be simulator/debug-build specific.)
+   Guess (guess): `ios/SonvellaWidgets/PlayerIntents.swift` (queued intent when no Flutter engine), `ios/Runner/PlayerWidgetBridge.swift` / `lib/player_widgets.dart` (widget reload after state change), `ios/SonvellaWidgets/SonvellaWidgets.swift` (timer end date written for `Text(timerInterval:)`).
+
+3. **M3 – No visible keyboard focus indicator on Mac (minor).**
+   Steps: Mac app, Listen stage, press Tab 9 times.
+   Expected: a focus ring moves through controls.
+   Actual: nothing visibly changes (Space and Cmd shortcuts do work, so keys reach the app).
+   Guess (guess): `lib/design.dart` (`focusColor: paper.withValues(alpha: .14)` very faint on dark), `lib/main.dart` (root `Focus(autofocus: true)` + `CallbackShortcuts`).
+
+4. **M14 – Closing the Mac window quits the app and stops playback.**
+   Steps: Mac, play Rain Observatory, click the red close button.
+   Expected (guide): audio continues in the background with the window closed.
+   Actual: the process exits within seconds and the audio-out assertion disappears. (Playback with the app quit can be restarted from the desktop widget, which relaunches it windowless.)
+   Guess (guess): iOS-native: `ios/Runner/Info.plist` (`UIApplicationSupportsMultipleScenes` = false; a Designed-for-iPad app without scene support terminates when its last window closes), `ios/Runner/SceneDelegate.swift`. May be accepted as platform behaviour.
+
+## Other observations (not failures)
+- Pack downloads: the error text blames "connection and available storage" while the real cause is "asset pack not found" (packs not uploaded); fine for users once packs exist.
+- Mac first launch showed "Pause" (already playing) right after `open -a Sonvella`; later relaunches opened paused. Could not tell whether a previous session was still running; not reported.
+- Widgets added on the Mac (desktop + Notification Center) and the medium widget on the iPhone sim Home Screen were left in place.
