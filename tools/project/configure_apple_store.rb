@@ -65,7 +65,12 @@ extension.build_configurations.each do |configuration|
     'MARKETING_VERSION' => '$(FLUTTER_BUILD_NAME)',
     'CURRENT_PROJECT_VERSION' => '$(FLUTTER_BUILD_NUMBER)',
     'SWIFT_VERSION' => '5.0',
+    # Xcode 27 leaves PRODUCT_NAME empty for a new ExtensionKit target (the product becomes
+    # ".appex"); sign with the Runner's team so automatic signing works without Xcode's UI.
+    'PRODUCT_NAME' => '$(TARGET_NAME)',
   )
+  team = runner.build_configurations.find { |c| c.name == configuration.name }&.build_settings&.dig('DEVELOPMENT_TEAM')
+  configuration.build_settings['DEVELOPMENT_TEAM'] = team if team
 end
 
 runner.build_configurations.each do |configuration|
@@ -96,5 +101,13 @@ phase.shell_script = <<~SH
   mkdir -p "$(dirname "$SCRIPT_OUTPUT_FILE_0")"
   cp "$SCRIPT_INPUT_FILE_0" "$SCRIPT_OUTPUT_FILE_0"
 SH
+# Both phases must run before Flutter's 'Thin Binary' script, or Xcode reports a build cycle.
+thin = runner.build_phases.find { |item| item.respond_to?(:name) && item.name == 'Thin Binary' }
+if thin
+  [embed, phase].each do |item|
+    runner.build_phases.delete(item)
+    runner.build_phases.insert(runner.build_phases.index(thin), item)
+  end
+end
 project.save
 puts "Configured #{platform} Runner and StoreDownloader. Select the same signing team for both targets in Xcode."

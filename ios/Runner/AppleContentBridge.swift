@@ -16,7 +16,7 @@ final class AppleContentBridge {
   static func install(on messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: "studio.sonvella/store-content", binaryMessenger: messenger)
     #if canImport(BackgroundAssets) && compiler(>=6.2)
-    if #available(iOS 26.0, macOS 26.0, *),
+    if #available(iOS 26.4, macOS 26.4, *),
        Bundle.main.object(forInfoDictionaryKey: "BAHasManagedAssetPacks") as? Bool == true,
        Bundle.main.object(forInfoDictionaryKey: "BAUsesAppleHosting") as? Bool == true,
        let appGroup = Bundle.main.object(forInfoDictionaryKey: "BAAppGroupID") as? String,
@@ -36,7 +36,7 @@ final class AppleContentBridge {
 }
 
 #if canImport(BackgroundAssets) && compiler(>=6.2)
-@available(iOS 26.0, macOS 26.0, *)
+@available(iOS 26.4, macOS 26.4, *)
 @MainActor
 private final class AppleManagedContent {
   private let manager = AssetPackManager.shared
