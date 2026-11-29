@@ -174,6 +174,10 @@ def acquired(source):
 
 
 def registry_row(item, source):
+    if str(source["title"]).strip().isdigit():
+        # A source file named 1.ogg is not a title (Mac session 2026-11-29).
+        raise ValueError(f"{source['id']}: title is only a number; name it from the source page "
+                         "in content/source-manifest.json")
     license = source["license"]
     attribution = None
     if license in LICENSE_NAME:
