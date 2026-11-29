@@ -185,7 +185,7 @@ Build 10 was uploaded and attached to version 0.2.4. The Mac has the TestFlight 
 |---|---|---|
 | P11 (iPad simulator, largest AX text) | FAIL (iPad sim), minor | Library, Rituals, the top of Settings and the mini player have nothing cut off. In Your mix the level value splits over two lines: "77" then "%" (also "28" / "%"). The version row was not reached. |
 | T11 (iPhone simulator, largest AX text) | FAIL (iPhone sim), minor | Stage screen: the same "77 / %" split. "Rain Observatory" fits on one line. Library, timer, Settings and mini player NOT RUN: the Mac ran out of disk space during the run. |
-| M3 keyboard focus ring (Mac) | NOT RUN | The automated Tab presses did not reach the app window reliably, so there is no result yet. To be retested. |
+| M3 keyboard focus ring (Mac) | FAIL (Mac), partial | After one click in the Listen screen, Tab 1 draws a ring around the sleep-timer (moon) button, so the ring works. Problems: Tab 2 and 3 change nothing on screen, either because focus does not move or because those stops draw no ring. Tab 4 draws an empty rounded ring at the top left of the stage, above the artwork, where no control is visible. Tab 5 and 6 show no ring anywhere. Mixer sliders, Mute/Solo and the chips never showed a ring. Screenshots: `sonvella10/m3_tab1_timer_ring.png`, `sonvella10/m3_tab4_empty_ring.png`. Guess: invisible or offscreen focusable widgets in the stage (a hidden button or a collapsed panel), and the mixer controls are not in the focus order or have no focus decoration. |
 | M14 window close | PASS | Platform behaviour, as agreed; not tested. |
 | T45 widget play/timer | NOT RUN | Needs TestFlight on a real iPhone (owner). |
 
