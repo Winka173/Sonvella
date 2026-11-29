@@ -24,3 +24,12 @@ AGENTS.md forbids bypassing the gate for a store artifact, so the iOS build is s
 - `validate.py` (development) passes: 1100 assets.
 - Still blocking `build.py ios --store-plan` (`validate.py --release`): about 110 artwork rows (launcher/macOS icons, 50 pack covers, scene pictures, track art) are `commercialUse/redistribution/licenseReview/qualityReview: pending`. Approving them is the owner's decision, like D20 for the audio. Do not edit these fields on the Mac. Once the owner approves on Windows and it is pushed: `git pull`, then rerun step 1 of `MAC_AGENT_SUBMIT.md` from `build.py`.
 - Artwork approval: the owner approved all 104 artwork rows for release (D30, 2026-11-29). `validate.py --release` now passes (1100 assets). On the Mac: `git pull`, then `build.py ios --store-plan build/store-content/1a8c5bbeb3770b54`, `flutter build ipa ... --build-number=8`, upload, and rename the ASC version 0.2.1 to 0.2.4.
+
+## Mac 2026-11-29 evening: build and upload
+- `build.py ios --store-plan build/store-content/1a8c5bbeb3770b54` PASSES after: inventory rows for google_sign_in (70aba3e), BackgroundAssets availability 26.4 + configure_apple_store.rb phase order / StoreDownloader team+name (ba4fbcb).
+- Note: `dependency_audit.py --check` also fails on macOS because the Flutter SDK license hash differs (Mac a598db94…, Windows a3a9fd82…; Windows checkout line endings?). The Mac regenerates that row locally and does not commit it. Please make the audit hash line-ending independent.
+- Sonvella 0.2.4 (8) uploaded, processed (VALID), attached to the 0.2.4 version (renamed from 0.2.1). Mac TestFlight smoke: plays audio, no crash.
+- **OPEN: Apple-hosted asset packs do not upload.** Transporter (signed in, app Sonvella 6839960742 chosen) fails for `sonvella.asmr.textures.aar` with:
+  - `Failed to get the list of asset packs for Apple ID '6839960742'. (-19243)`
+  - `There is an error with a URL parameter (400) Found invalid values: sonvella.asmr.textures`
+  App Store Connect shows no Asset Packs section for Sonvella. Please check the Apple asset pack ID format produced by content_release.py (the manifest id `sonvella.<pack>`; maybe dots or the prefix are not accepted) and whether the app record needs Managed Background Assets enabled first. The 50 `.aar` files are on the Mac in build/store-content/1a8c5bbeb3770b54/apple/archives.
