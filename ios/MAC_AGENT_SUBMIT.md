@@ -8,7 +8,7 @@ Release (the version is set to manual release; the owner releases after approval
 | | |
 |---|---|
 | App Store Connect app | Sonvella, Apple ID `6839960742` |
-| Version | **0.2.1** (App Store Connect version = pubspec `version:` before the `+`) |
+| Version | **0.2.4** (the App Store Connect record still says 0.2.1: rename it to 0.2.4 on the version page before selecting the build) (App Store Connect version = pubspec `version:` before the `+`) |
 | Bundle ID | `studio.sonvella.sonvella`, team `69TBX2U2XS`, automatic signing |
 | Subscription | `sonvella_premium_monthly`, Auto-Renewable Subscription, 1 month, group "Sonvella Premium" (22629047), Apple ID `6839962860` |
 | Subscription (yearly, **to create**) | `sonvella_premium_yearly`, Auto-Renewable Subscription, 1 year, same group "Sonvella Premium"; US$29.99, Vietnam 599.000đ. The app (29 November 2026) offers it preselected and counts either product as Premium |
@@ -82,7 +82,7 @@ Coded on Windows, **never compiled**: Xcode must build it before anything else (
   9. Sandbox check: the sheet lists Yearly first with its saving computed from the two store prices; buying Yearly unlocks a premium pack; Restore Purchases finds it.
 - **K11**: the `path` call in `ios/Runner/AppleContentBridge.swift` has never been compiled; it is checked in step 5.
 - **Background Assets** needs the Mac: build the Apple pack archives (`xcrun ba-package`), run `configure_apple_store.rb`, upload the `.aar` packs, check them in App Store Connect (`docs/STORE_CONTENT_SETUP.md`, Apple-hosted steps 1-4). The App Group and both App IDs already exist.
-- Audio files are not in git; restore them from the media owner's machine before building.
+- Audio files are not in git. Copy them from the Windows PC by USB disk (not OneDrive: the OneDrive copy has only 37 MB): `D:\Sonvella-content\content\distribution\` (5.0 GB, the 50 pack sources) and `D:\Sonvella-content\assets\audio\` (134 MB, 8 files), into the same paths in the Mac repo.
 - The macOS platform record (1.0) in the same app is empty; it is separate and does not block the iOS submission.
 - Optional: a Sonvella page on winka.top (support/marketing/privacy URLs could then move there).
 
@@ -90,11 +90,11 @@ Coded on Windows, **never compiled**: Xcode must build it before anything else (
 
 1. **Pull and prepare.**
    - Flutter **3.50.1** (Sonvella needs Dart 3.14), Xcode 26+, CocoaPods, the `xcodeproj` gem. Repo `Sonvella`, branch `main`, `git pull`. Follow `AGENTS.md`.
-   - Audio is not in git: restore `assets/audio/` and the pack sources under `content/distribution/` from the media owner's machine. Fonts and artwork are in git.
+   - Audio is not in git: copy `content/distribution/` and `assets/audio/` from the Windows PC (`D:\Sonvella-content\…`, see "Still for the Mac / owner") into the Mac repo. Fonts and artwork are in git.
 2. **Xcode account.** The owner adds the developer Apple ID in Xcode > Settings > Accounts (team
    Quoc Nguyen, `69TBX2U2XS`). Automatic signing then creates certificates and profiles by itself.
 3. **Build** with a build number higher than any build already in App Store Connect > TestFlight
-   for this app (first upload: use the pubspec build number, `0.2.1+5` gives `5`):
+   for this app (first upload: use the pubspec build number, `0.2.4+8` gives `8`):
 
    ```sh
    cd <Sonvella repo>
@@ -118,7 +118,7 @@ Coded on Windows, **never compiled**: Xcode must build it before anything else (
    - Largest Dynamic Type and dark mode: nothing cut off.
    - Lock the screen while a sound plays: audio continues; Now Playing controls work.
    - K11 (`docs/KNOWN_LIMITATIONS.md`): download one free pack and play a long bed and a music track from it. If the `path` call in `ios/Runner/AppleContentBridge.swift` (`AssetPackManager.url(for:)`) does not compile, fix it against the Xcode 26 SDK keeping the size check, commit, rebuild.
-6. **Version page** (0.2.1): Build > select build `<N>`; In-App Purchases and Subscriptions >
+6. **Version page** (0.2.4): Build > select build `<N>`; In-App Purchases and Subscriptions >
    add `sonvella_premium_monthly` and `sonvella_premium_yearly`. If asked about encryption: "None of the algorithms mentioned above" (the
    plist already says no non-exempt encryption).
 7. **One-minute check** before submitting: Save is greyed (nothing unsaved); vi and en-US both
