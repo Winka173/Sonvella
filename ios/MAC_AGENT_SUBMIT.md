@@ -83,7 +83,7 @@ Coded on Windows, **never compiled**: Xcode must build it before anything else (
   9. Sandbox check: the sheet lists Yearly first with its saving computed from the two store prices; buying Yearly unlocks a premium pack; Restore Purchases finds it.
 - **K11**: the `path` call in `ios/Runner/AppleContentBridge.swift` has never been compiled; it is checked in step 5.
 - **Background Assets** needs the Mac: build the Apple pack archives (`xcrun ba-package`), run `configure_apple_store.rb`, upload the `.aar` packs, check them in App Store Connect (`docs/STORE_CONTENT_SETUP.md`, Apple-hosted steps 1-4). The App Group and both App IDs already exist.
-- Audio files are not in git. They are on the owner's USB disk (macOS mounts it read-only at `/Volumes/Windows 11/IOS_deploy/`): `distribution/` (983 files, 5.34 GB, the 50 pack sources, from `D:\Sonvella-content\content\distribution\`) and `audio/` (8 files, 134 MB, from `D:\Sonvella-contentssetsudio\`). `Sonvella Audio Raw/` and `monetization.example.json` on the disk are not needed.
+- Audio files are not in git. They are on the owner's USB disk (macOS mounts it read-only at `/Volumes/Windows 11/IOS_deploy/`): `distribution/` (983 files, 5.34 GB, the 50 pack sources, from `D:\Sonvella-content\content\distribution\`) and `audio/` (8 files, 134 MB, from `D:\Sonvella-content\assets\audio\`). `Sonvella Audio Raw/` and `monetization.example.json` on the disk are not needed.
 - The macOS platform record (1.0) in the same app is empty; it is separate and does not block the iOS submission.
 - Optional: a Sonvella page on winka.top (support/marketing/privacy URLs could then move there).
 
