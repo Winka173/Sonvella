@@ -70,7 +70,7 @@ class StorePackTests(unittest.TestCase):
         catalog, sources = catalog_for({**DEVELOPMENT, "appleCatalogUpdates": True}, True)
         with tempfile.TemporaryDirectory() as temporary:
             output = materialize(Path(temporary), catalog, sources, None)
-            pack = output / "apple/packs/sonvella.catalog"
+            pack = output / "apple/packs/sonvella-catalog"
             self.assertEqual((pack / "sonvella/catalog.json").read_bytes(), canonical(catalog))
             self.assertEqual(report_for(catalog)["appleRemainingPackSlots"], 197)
 

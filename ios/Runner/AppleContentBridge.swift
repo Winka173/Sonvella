@@ -44,7 +44,7 @@ private final class AppleManagedContent {
   private var statuses: [String: [String: Any]] = [:]
   private var progressByPack: [String: Progress] = [:]
   private var cancelling: Set<String> = []
-  private let catalogId = "sonvella.catalog"
+  private let catalogId = "sonvella-catalog"
   private let catalogFile = FilePath("sonvella/catalog.json")
   private let updates = Bundle.main.object(forInfoDictionaryKey: "SonvellaCatalogUpdates") as? Bool == true
   private var cachedCatalog: URL? {

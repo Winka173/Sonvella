@@ -33,6 +33,12 @@ DEVELOPMENT = {
 }
 
 
+def apple_pack_id(name):
+    """App Store Connect takes letters, digits and hyphens in an asset pack ID; a dotted
+    `sonvella.asmr.textures` came back as HTTP 400 / -19243 from Transporter (Mac, 29/11)."""
+    return "sonvella-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
 def canonical(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
 
@@ -151,7 +157,7 @@ def catalog_for(plan, development):
         if not 1 <= pack_size <= MAX_PLAY_PACK:
             raise ValueError(f"Pack exceeds the conservative local size bound: {name}")
         packs[name] = {
-            "id": name, "apple": f"sonvella.{name.replace('_', '.')}", "android": name, "title": title,
+            "id": name, "apple": apple_pack_id(name), "android": name, "title": title,
             "mode": mode, "bytes": pack_size, "dependencies": dependencies, "productId": product,
             **({"basePlanId": base_plan} if base_plan else {}),
             **({"titles": titles} if titles else {}), **({"art": art} if art else {}),
@@ -314,11 +320,11 @@ def materialize(output, catalog, sources, apple_tool, key=None):
                     "fileSelectors": files, "platforms": ["iOS", "macOS"]}
         write(apple / "Manifest.json", canonical(manifest))
     if catalog.get("appleCatalogUpdates"):
-        directory = output / "apple/packs/sonvella.catalog"
+        directory = output / "apple/packs/sonvella-catalog"
         path = "sonvella/catalog.json"
         write(directory / path, catalog_bytes)
         write(directory / "Manifest.json", canonical({
-            "assetPackID": "sonvella.catalog", "downloadPolicy": {"onDemand": {}},
+            "assetPackID": "sonvella-catalog", "downloadPolicy": {"onDemand": {}},
             "fileSelectors": [{"file": path}], "platforms": ["iOS", "macOS"],
         }))
     if apple_tool:
@@ -352,7 +358,7 @@ def verify_plan(folder, development):
     if (folder / "android/packs.txt").read_text().splitlines() != [pack["android"] for pack in catalog["packs"]]:
         raise ValueError("The module list does not match the approved catalog")
     if catalog.get("appleCatalogUpdates"):
-        catalog_pack = folder / "apple/packs/sonvella.catalog/sonvella/catalog.json"
+        catalog_pack = folder / "apple/packs/sonvella-catalog/sonvella/catalog.json"
         if catalog_pack.read_bytes() != base.read_bytes():
             raise ValueError("Independent Apple catalog input differs from the base catalog")
     for pack in catalog["packs"]:
