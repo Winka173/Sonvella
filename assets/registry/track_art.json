@@ -16,13 +16,13 @@
       "author": "Sonvella / OpenAI image generation",
       "license": "LicenseRef-OpenAI-Output",
       "licenseEvidence": "content/provenance/aria-art.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Encoded generated PNG to WebP at quality 88."
       ],
@@ -30,12 +30,12 @@
       "version": null,
       "prompt": "Use case: photorealistic-natural. Album artwork for Sonvella's Goldberg Variations Aria, original photographic editorial art, exact horizontal 16:9 landscape. A single elegant black grand piano viewed from slightly above and behind in an empty late-evening recital studio, its raised lid and a few ivory keys catching a thin warm amber shaft of light, piano placed from center to right with substantial real dark negative space on left for remote app overlaid text. Soft matte warm charcoal burgundy-black shadows, tobacco brown wood floor, illuminated amber haze and sheer curtains on far right. Precise instrument geometry, no extra instruments, restrained cinematic realism, tactile subtle film grain, quiet natural warm light. Frame the piano so it also reads in a center-right square crop. No text, characters, words, brand marks, people, framing panels, or typography.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Developer checked composition and crop; publisher review pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     }
   ]
 }

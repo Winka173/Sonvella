@@ -16,13 +16,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 16 pixels."
       ],
@@ -30,12 +30,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.4e912dc49018",
@@ -52,13 +52,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 32 pixels."
       ],
@@ -66,12 +66,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.0849ffd91698",
@@ -88,13 +88,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 64 pixels."
       ],
@@ -102,12 +102,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.7853ae83929e",
@@ -124,13 +124,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 128 pixels."
       ],
@@ -138,12 +138,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.a3accb1d8c98",
@@ -160,13 +160,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 256 pixels."
       ],
@@ -174,12 +174,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.48efb38364de",
@@ -196,13 +196,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 512 pixels."
       ],
@@ -210,12 +210,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.6819f1f3ea20",
@@ -232,13 +232,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "macOS app icon, 1024 pixels."
       ],
@@ -246,12 +246,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     }
   ]
 }

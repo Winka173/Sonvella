@@ -16,13 +16,13 @@
       "author": "Sonvella / OpenAI image generation",
       "license": "LicenseRef-OpenAI-Output",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Encoded original to WebP quality 88 without crop."
       ],
@@ -30,12 +30,12 @@
       "version": null,
       "prompt": "Use case: stylized-concept. Original landscape key art for Sonvella’s Rain Observatory immersive audio player. Wide cinematic 16:9 view from a rain-soaked hillside, a small century-old alpine astronomical observatory with a patinated copper dome and a honey-lit reading room slightly right of centre, wet stepping stones, tall nearly-black fir silhouettes, receding spruce ridges, long skeins of cool rain and evening mist, a small break of pale light in the storm beyond the dome. Rich painterly editorial landscape, carefully composed large shapes and finely observed details, muted midnight indigo, deep juniper, blue-grey and warm amber; tactile brush and soft film grain. Lower left stays naturally dark, subject recognizable in a centred mobile crop, no text, letters, logos, people, borders or graphic panels. Peaceful and sheltering.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Developer checked composition and crop; publisher review pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.12c1aed80788",
@@ -52,13 +52,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for android/app/src/main/res/mipmap-hdpi/ic_launcher.png, 72 pixels."
       ],
@@ -66,12 +66,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.16a0da3e6f75",
@@ -88,13 +88,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for android/app/src/main/res/mipmap-mdpi/ic_launcher.png, 48 pixels."
       ],
@@ -102,12 +102,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.f89d2e957e57",
@@ -124,13 +124,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for android/app/src/main/res/mipmap-xhdpi/ic_launcher.png, 96 pixels."
       ],
@@ -138,12 +138,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.755753ce6ce2",
@@ -160,13 +160,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png, 144 pixels."
       ],
@@ -174,12 +174,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.75db0378c9ea",
@@ -196,13 +196,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png, 192 pixels."
       ],
@@ -210,12 +210,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.d311ed3c6ebe",
@@ -232,13 +232,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Centered the painted mark within the 285 px safe circle; encoded lossless transparent WebP."
       ],
@@ -246,12 +246,12 @@
       "version": null,
       "prompt": "Create an original square 1024x1024 or larger raster illustration with a genuinely transparent alpha background. Draw only a compact pictogram of three simple parts for an atmospheric night-sky audio studio: a broad pale-moonlight observatory dome arc like a half circle with open base, one mint-blue ridge-shaped audio pulse crossing the base, and a single small copper four-point star fully inside the upper center-right of the dome. Visible contours should be clean, generously weighted (roughly 38 to 50 pixels solid at a 1024 canvas), use rounded ends, and must be recognizable at 16 px. The ridge and dome meet at both sides, creating one connected silhouette plus the little nested star. Subtle tactile paint only within shapes, moonlight #F4EFE6, mint #B9D8CB, copper-amber #F0C78E. No visual elements beyond these three, no exterior glow or shadow, no extra stars, no outline circle, no canvas color, no backdrop, no checkerboard rendered into the image, no letters, text, brand, logo, watermark, people or numbers. Center this wide half-dome composition horizontally and vertically with generous clear air around it. High-resolution single-color-ready icon source on real alpha.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.4425af5c0f65",
@@ -268,13 +268,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png, 1024 pixels."
       ],
@@ -282,12 +282,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.1cd05a4d3050",
@@ -304,13 +304,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png, 20 pixels."
       ],
@@ -318,12 +318,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.12033a41c256",
@@ -340,13 +340,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png, 40 pixels."
       ],
@@ -354,12 +354,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.3a61ebf3dc3b",
@@ -376,13 +376,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png, 60 pixels."
       ],
@@ -390,12 +390,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.d570fae6c95d",
@@ -412,13 +412,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png, 29 pixels."
       ],
@@ -426,12 +426,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.af235130fe09",
@@ -448,13 +448,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png, 58 pixels."
       ],
@@ -462,12 +462,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.fac757965429",
@@ -484,13 +484,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png, 87 pixels."
       ],
@@ -498,12 +498,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.8373b5d3af4d",
@@ -520,13 +520,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png, 40 pixels."
       ],
@@ -534,12 +534,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.a4a40cb71322",
@@ -556,13 +556,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png, 80 pixels."
       ],
@@ -570,12 +570,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.744956bd9133",
@@ -592,13 +592,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png, 120 pixels."
       ],
@@ -606,12 +606,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.e1cc1f677c1e",
@@ -628,13 +628,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png, 120 pixels."
       ],
@@ -642,12 +642,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.562ff901f6f1",
@@ -664,13 +664,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png, 180 pixels."
       ],
@@ -678,12 +678,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.2fc1f7e09616",
@@ -700,13 +700,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png, 76 pixels."
       ],
@@ -714,12 +714,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.3f58de644e96",
@@ -736,13 +736,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png, 152 pixels."
       ],
@@ -750,12 +750,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.427fa7799840",
@@ -772,13 +772,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png, 167 pixels."
       ],
@@ -786,12 +786,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.29eee8aaa3eb",
@@ -808,13 +808,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png, 112 pixels."
       ],
@@ -822,12 +822,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.982fc0670f42",
@@ -844,13 +844,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png, 224 pixels."
       ],
@@ -858,12 +858,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.fc200a9996f5",
@@ -880,13 +880,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png, 336 pixels."
       ],
@@ -894,12 +894,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.42826bcb1a33",
@@ -916,13 +916,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for web/favicon.png, 16 pixels."
       ],
@@ -930,12 +930,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.df034f9b8800",
@@ -952,13 +952,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for web/icons/Icon-192.png, 192 pixels."
       ],
@@ -966,12 +966,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.7aacc03822c5",
@@ -988,13 +988,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for web/icons/Icon-512.png, 512 pixels."
       ],
@@ -1002,12 +1002,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.0f18d4f89cc4",
@@ -1024,13 +1024,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for web/icons/Icon-maskable-192.png, 192 pixels."
       ],
@@ -1038,12 +1038,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.1779e559913d",
@@ -1060,13 +1060,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for web/icons/Icon-maskable-512.png, 512 pixels."
       ],
@@ -1074,12 +1074,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.f83b99876fc4",
@@ -1096,13 +1096,13 @@
       "author": "Sonvella",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-26",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Rendered antialiased brand mark for windows/runner/resources/app_icon.ico, 256 pixels."
       ],
@@ -1110,12 +1110,12 @@
       "version": null,
       "prompt": null,
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "Pending brand review",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-nature-1.art",
@@ -1132,13 +1132,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1147,12 +1147,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nView from knee height in an open rain-soaked meadow at late blue hour. The focal point is a wide oval moonlit puddle slightly left of center, with grass blades bowing around it and a tiny patinated copper observatory on the far ridge to the upper right, its one warm window almost a pinprick. A low slate storm front holds a soft internal glow, and the far valley opens just enough to suggest a small stream unspooling to a dark bay. Make the puddle a single moonlit ellipse at thumbnail scale, with the observatory unmistakably distant, not a foreground building.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-nature-2.art",
@@ -1169,13 +1169,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1184,12 +1184,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nDraw the entire shoreline from an almost overhead view above the open beach on a clear cold night. Make the stream a smooth silver S cutting a wide expanse of nearly black sand to meet the ocean. Three thin shallow surfing wave fronts run down-right on a slant. Keep the actual stream mouth central and let dark negative space surround it. No trees, no cliffs and no warm light. The night sky can only appear in the still reflections.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-nature-3.art",
@@ -1206,13 +1206,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1221,12 +1221,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nGround-level view through a coastal forest gap, looking seaward from a narrow path under dark, interlaced evergreen canopies. The sea and dark beach appear through the central gateway of tree trunks; backwash and a slender creek glint together in the clearing. A slender low moon against indigo dusk. The tall trees and enclosed arch silhouette dominate over the shore. No orange light.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-nature-4.art",
@@ -1243,13 +1243,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1258,12 +1258,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied Sonvella paintings are secondary style references for tactile matte brushwork, scumbled paint, restrained fine grain, palette and low-light atmosphere. Invent the subject from the instructions below. Keep the complete main focal silhouette within the middle 56 percent of the width, and keep every important detail at least 6 percent from all edges. Opaque RGB, calm and painterly, monochromatic shadows in ink and slate. No framing graphics, panels, borders, writing, letters, numbers, logos, people or faces.\n\nPaint a tall grove of silver birches seen from well inside the woods. Three groups of slim white trunks stand within the middle of the painting and dominate three quarters of the image height, receding beneath delicate layered silver-green foliage. A narrow dry path bends centrally among the trunks, with flecks of soft moonlight. Show the open reed marsh only as a small pale glimpse in the background between trees, and make any distant heron tiny. Calm late twilight, cool lilac slate forest, quiet corners. The main subject is a forest path and tall trees, no broad water surface or shoreline scene.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-cozy-1.art",
@@ -1280,13 +1280,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1295,12 +1295,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA wide, oblique look across a cozy stone tearoom after closing, from beside a deep rain-dark bay window to the small glowing stone hearth in the middle. Three upright shelves recede behind the hearth; two cups on the moonlit sill sit in shadow. A little arch, the long diagonal stone floor, and one pool of firelight define the scene. Only the embers give warm light. No readable book spines.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-cozy-2.art",
@@ -1317,13 +1317,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1332,12 +1332,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA distant view across a dark two-storey house library, with a high arched moonlit window and a single brass reading lamp on an upper gallery inside the arched recess. The gallery rail and curving stair make a sweeping asymmetric silhouette among tall shelves. A tiny moon-cool train is visible far below beyond the window, with a dark kettle and an unnumbered clock in the room. See the vertical cross-section from across the room, with most of the room held in cool shade.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-noise.art",
@@ -1354,13 +1354,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1369,12 +1369,12 @@
       "version": null,
       "prompt": "Paint one original full-bleed 16:9 night landscape for the Sonvella audio library. The references are for tactile scumbled brushwork, fine grain and low-key night lighting only, with their original subjects excluded. Paint rounded low walnut and brown-violet hills from a steep elevation, like looking from the uphill shoulder down into the folds of a large quiet upland. Use strong oblique overlapping forms running up from lower left to the center, with a small wedge-shaped distant tarn slightly left of center, lightly reflecting a pink-lavender sky. A little triangular patch of dusk sky with very even soft stars is visible at top right, while the brown hills take up most of the image. Make the muted mauve-blue still tarn one clear angular accent against warm curved folds of terrain. Emphasize the unusual oblique composition and avoid stacked horizontal ridges. No moon disk, buildings, lamps, streets, neon, vivid bands of pink, illustrations or photographic gloss. Keep the tarn and main hill crest in the center 56 percent of the width and all important details at least 6 percent from all edges. Opaque RGB, with no lettering, numbers, logos, panels, borders, people or faces.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-sampler.art",
@@ -1391,13 +1391,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1406,12 +1406,12 @@
       "version": null,
       "prompt": "Paint one original full-bleed 16:9 landscape cover for Sonvella. The two supplied paintings are reference material for the quiet ink and slate night palette, softly worked brush grain, atmospheric depth and lighting. Draw the specific new scene below. Keep the focal point inside the central 900x900 equivalent square and every important detail at least 6 percent from each edge. Opaque RGB, quietly matte paint, broad readable shapes. No borders, framing graphics, logos, letters, numbers, writing, people or faces.\n\nView from a completely unlit, simple shelter across an opening toward a distant line of small floating islands in a wide midnight sky. Rain beads on the dark rough wooden sill low in the frame. Several little islands have thin pale streams spilling down; a miniature moon-blue stone village and keep on the central one has only a single far tiny amber slit in its tower. Make the little islands and sky the main scene and let the sill be a minor foreground accent. Absolutely keep the interior in cool shadow with no lamp, no candle, no fireplace, no lighting in the shelter. Use moonlight through layered storm clouds.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.free-music.art",
@@ -1428,13 +1428,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1443,12 +1443,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nPaint a plain wooden upright piano, upright fallboard opened to show the clean implied keys, viewed from directly in front in a long narrow rooftop music room. The piano forms a strong horizontal block centered beneath one long low casement filled by layered, moonlit storm clouds. No sheet music. A tiny amber lamp on a narrow side desk is the only warmth and most of the floor is cool slate. Keep the visual emphasis on the unmistakable upright piano.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-rain.art",
@@ -1465,13 +1465,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1480,12 +1480,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nLook uphill from the base of a steep meadow well after midnight in cold vertical rain. A small stone observatory and its weathered copper dome stand above the eye on a central shoulder, the unlit silhouette clear against a moon-silver break in the sky. Follow a steep central stagger of individual puddles and stepping stones up through dark grass. Indigo midnight and tall thin rain strokes, no bay and no stream.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-thunder-storm.art",
@@ -1502,13 +1502,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1517,12 +1517,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA telephoto view across bare rolling ridges almost lost to late-night gloom. An enormous cloud shelf occupies the upper two thirds, with one sheet of bluish-white lightning softened and contained inside a cloud fold near center-left; a set of water-gray rain curtains descends behind a central black ridge. No visible fork, no structures, no windblown foreground foliage. Let the cloud shelf and its thin bright underside define the silhouette.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-ocean-water.art",
@@ -1539,13 +1539,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1554,12 +1554,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nSee the stream meet the sea in profile from a mid-height basalt bluff at the side of the outlet before dawn. Make a broad curling breaker the focal point in the middle, its ivory crest arcing around a single dark offshore sea stack; below, dark wet sand catches the clean horizontal shine of the creek. An ink-blue wall of open ocean far behind, low moon diffused by marine mist. The curving breaker and stack must dominate, different from an overhead beach or a forest-framed beach.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-forest-jungle-1.art",
@@ -1576,13 +1576,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1591,12 +1591,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA worm's-eye view along a thin dark trail through a stand of very tall cold-climate spruce. Needle boughs start high up and arch overhead like a vault, pale blue moonlight appearing as a vertical wedge behind the central trunks. Keep the converging almost-black straight trunks and blue shaft the big shapes, with root webs faint in the lower middle. Clear winter night, spare undergrowth, no marsh or buildings.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-forest-jungle-2.art",
@@ -1613,13 +1613,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1628,12 +1628,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA view from a low mossy boulder looking down over a narrow path which zigzags down a dense subtropical ravine at midnight. Side-lit broad ferns and drooping vines layer like overlapping fans in muted green, with cool fog tracing one horizontal band and very little visible sky. Emphasize a big bent branch crossing the middle and emphasize the path at its foot. Damp summer foliage and wide lateral forms, no spruce columns.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-birds-animals.art",
@@ -1650,13 +1650,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1665,12 +1665,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nWetland seen from water level on a nearly windless twilight. One distant slim heron is a delicate profile in a central copper-lavender reflection without artificial lights; symmetrical dark cattails give way to a broad flattened oval of water. Beyond the bird, two low banks dissolve in cool dusk. Relatively bare sky and open marsh, no forest path, let the bird remain a tiny natural silhouette.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-wind-weather.art",
@@ -1687,13 +1687,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1702,12 +1702,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nStand sideways to the wind in an exposed wide upland. A crest of tall pale grasses sweeps from left-center diagonally up and to the right in one flowing arc, all bent by the same gust. Behind, a ribbon of cold mist skims across the field below a pale moon half-hidden by cloud. No person, trees, structure, puddle or storm; a moody blue-green monochrome dominated by the leaning grass.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.nature-earth-seasons.art",
@@ -1724,13 +1724,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1739,12 +1739,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nFour small trees spaced on the same domed hillside under one continuous moonlit sky, seen at medium distance. Inside the central square, a bare tree in a west-facing snowy hollow gives way to snowy white blossom, a thick summer canopy and an autumn tree with restrained copper leaves. Use the slope and local microclimates to make the transitions feel like one painted landscape. No panels, equal partitions, cutaways or collage.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-fireplace.art",
@@ -1761,13 +1761,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1776,12 +1776,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA close, low view directly into the wide mouth of a rough-hewn stone fireplace, as if kneeling on a cold slate floor. The dominant central shape is a dark trapezoidal arch filled in the lower half by a few glowing logs and coals, its gentle amber spill catching rugged cut-stone relief. A folded dark wool blanket lies off-center in shadow. The hearth fills much of the center. No café, window or books.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-cafe.art",
@@ -1798,13 +1798,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1813,12 +1813,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nRainy street outside a small café, viewed almost straight up the wet pavement from knee height across the narrow road. A single broad warm rectangular window centered above the dark cobbles, with empty ivory cups clear in silhouette on the sill. Blue rain flows beneath a modest canopy; one long amber reflection points toward the viewer. Bare storefront and blank glass, no lettering, menu, businesses or signs.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-library.art",
@@ -1835,13 +1835,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1850,12 +1850,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nAn intimate shoulder-height view through a narrow aisle of lofty library shelves opening onto one moonlit arched window. A small shaded green-and-amber reading lamp is the one warm light on an orderly oak table right of center; its closed book has blank spines. Tight perspective and the closely flanking parallel shelf walls make a long tunnel unlike a staircase hall. Quiet teal and graphite. Read at thumbnail size as a cathedral-like central aisle.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-home.art",
@@ -1872,13 +1872,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1887,12 +1887,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA close oblique view from the outside of a modest house after fresh winter snow, looking up to one small square lit kitchen window with a worn shelf. A kettle and a round clock with an entirely blank dial silhouette together inside, visibly domestic. The deep eaves and gently snow-loaded roof slope down from the upper right, cold lilac snow in the lower half. All other windows dark; no people, quite isolated.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-transportation.art",
@@ -1909,13 +1909,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1924,12 +1924,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA remote side view from across a blue-black gorge under stars. A night train, very small, crosses left to right on a stone viaduct with three long moonlit arches, which are the main silhouette. The carriage glazing reads as one faint muted amber strip above the arches. Leave air above and quiet ravine shadows below. No station, signs, human figures or locomotive branding.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-city-night.art",
@@ -1946,13 +1946,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1961,12 +1961,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nLook down a broad, quiet wet city street at blue hour from just above the roof parapets, with the street forming a wide central vanishing wedge toward a river. Foreground sloping slate rooftops stagger downward; several cool windows and one muted amber apartment glow. Clouded sky, subdued reflected streetlight from that window alone, no signs or vehicles. Large broad stacked roof masses and room to breathe.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.cozy-machines-fans.art",
@@ -1983,13 +1983,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -1998,12 +1998,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA small antique caged desk fan seen in three-quarter profile from desk level, centered and lit sideways by five broad cool moonlight stripes from out-of-shot blinds. The circular cage is the one sharply defined silhouette, with slightly blurred blades suggesting its quiet slow turn. Indigo-grey paint, dark empty room, no warm light. Leave soft gaps and clean outer margins.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-medieval-1.art",
@@ -2020,13 +2020,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2035,12 +2035,12 @@
       "version": null,
       "prompt": "Paint one original full-bleed 16:9 landscape cover for Sonvella. The two supplied paintings are reference material for the quiet ink and slate night palette, softly worked brush grain, atmospheric depth and lighting. Draw the specific new scene below. Keep the focal point inside the central 900x900 equivalent square and every important detail at least 6 percent from each edge. Opaque RGB, quietly matte paint, broad readable shapes. No borders, framing graphics, logos, letters, numbers, writing, people or faces.\n\nStand in a broad empty medieval market square, looking slightly uphill at a stone keep between two shadowed stone buildings. The broad cobblestones and squat stone buildings lead the eye toward the unlit keep. One honey street lantern a little left of center is the entire scene’s only source of warm light, creating a muted pool on center cobbles. Every window and gate is dark, without fire, lighting, or reflections inside. Bare barrels and empty stalls in moon shadow. Cool midnight blue, square-level viewpoint and rectilinear shapes. Nothing important beyond the middle square.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-medieval-2.art",
@@ -2057,13 +2057,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2072,12 +2072,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nView a small stone village and massive keep from a distant high ridge across its frozen moat in late winter. The village follows an arc along the far bank, keep centered on a raised peninsula in cool moonlit mist. The only lantern in the square is pin-sized and softly reflected in a break in the ice. A horizontal, open, blue-lavender silhouette with slightly snow-covered roofs. No near foreground buildings or market view.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-high-fantasy.art",
@@ -2094,13 +2094,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2109,12 +2109,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA wide-open sky seen from the lee of a floating rock ledge. A monumental freestanding island fills the central middle distance, its dark tapered underside descending diagonally, with two vertical strands of luminous silver water falling into a deep cloud floor. A far tower glows at the tip of a smaller island. Use muted deep-blue and mineral mint. Open air fills the entire frame, no window, sill or enclosed room.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-dark-fantasy.art",
@@ -2131,13 +2131,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2146,12 +2146,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA low view across black peat water toward a single gnarled bare tree leaning right. Behind it, one small rose-brown moon is partly obscured by drifting mist, its below-horizon echo barely visible. In the foreground a small dim ferry lantern left of center marks one point of amber, well under the bare branches. The tree silhouette carries the whole picture. Atmospheric and still, no threatening forms.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-mythology.art",
@@ -2168,13 +2168,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2183,12 +2183,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nLook laterally past five slender, chipped ancient temple columns standing high on a cliff, from their former roof level as if across a chasm. Arrange the surviving pale columns in a stepping diagonal across the center against an expansive indigo starfield. The dark sheer cliff falls steeply into fog below and off-center to the right. Silver rim light picks out fluting; no moon disk or artificial light.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-science-fiction.art",
@@ -2205,13 +2205,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2220,12 +2220,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied Sonvella paintings are secondary style references for tactile matte brushwork, scumbled paint, restrained fine grain, palette and low-light atmosphere. Invent the subject from the instructions below. Keep the complete main focal silhouette within the middle 56 percent of the width, and keep every important detail at least 6 percent from all edges. Opaque RGB, calm and painterly, monochromatic shadows in ink and slate. No framing graphics, panels, borders, writing, letters, numbers, logos, people or faces.\n\nPaint a quiet science-fiction observation wall inside a spacecraft after its lights are turned off, viewed from eye height close to the wall. A single wide capsule-shaped viewport is centered, roughly 65 percent of canvas width. The window has a carefully contoured graphite metal reveal and through it a large pale ringed planet hangs in a sparse dark starfield, with silver rings slanting left down to right up. The bare metal chamber is only peripheral architecture. Starlight and the planet provide all ambient lighting. Show no lamps, furniture, floors decorated like a room on Earth, windows with weather, consoles, buttons, or lettering. Center the planet and its rings, which fill the viewport without touching the canvas margins.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.worlds-cyberpunk.art",
@@ -2242,13 +2242,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2257,12 +2257,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nAn extremely steep view from a high fire escape down onto a tight, nearly vertical rain-wet alley at night. Strong dark walls form paralleling planes that almost meet around a cool mint reflection in the center. Two recessed panels glow diffused low-saturation teal and violet, one tiny amber threshold at street level. Every emissive panel is an unmarked solid rectangle with no signs or icons. Gentle brush grain and mist, no people.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-white.art",
@@ -2279,13 +2279,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2294,12 +2294,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied Sonvella paintings are secondary style references for tactile matte brushwork, scumbled paint, restrained fine grain, palette and low-light atmosphere. Invent the subject from the instructions below. Keep the complete main focal silhouette within the middle 56 percent of the width, and keep every important detail at least 6 percent from all edges. Opaque RGB, calm and painterly, monochromatic shadows in ink and slate. No framing graphics, panels, borders, writing, letters, numbers, logos, people or faces.\n\nPaint an open moonless night sky full of clearly visible tiny, uniformly dispersed soft star points. Exceptionally even and diffuse silvery light like a faint fog behind the fine stars near the lower center, with more dark indigo sky in the corners. Use subtle layered paint texture and restrained contrast. Keep the stars visible against the faint glow throughout the center. The broad light is formless and diffused. There is no horizon, cloud bank, moon, sun, strong beams, landscape, buildings or other objects. No major stars or dramatic nebula silhouette.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-pink.art",
@@ -2316,13 +2316,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2331,12 +2331,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA straight-on, symmetrical open-water view after sunset with an uninterrupted muted dusty rose stripe of sky feathering into plum at zenith. The long ruler-flat water horizon runs through the center and the glassy water faintly mirrors the pink. No prominent landforms, foreground shore, sun disk, moon or stars. The major shape is the nearly horizontal blush itself, matte and exceptionally quiet.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-brown.art",
@@ -2353,13 +2353,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2368,12 +2368,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA sheltered view down into gently rolling hills under a low deep brown-violet ceiling. One black-brown ridge curves into a neat semicircle around the central hollow, with two broad soft walnut-colored slopes rising behind it and no water, snow or visible star points. Late night, dark ink-brown ground, very soft warm-toned earth painted in matte broad bands, with no distinct source of warm light.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-green-style.art",
@@ -2390,13 +2390,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2405,12 +2405,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied Sonvella paintings are secondary style references for tactile matte brushwork, scumbled paint, restrained fine grain, palette and low-light atmosphere. Invent the subject from the instructions below. Keep the complete main focal silhouette within the middle 56 percent of the width, and keep every important detail at least 6 percent from all edges. Opaque RGB, calm and painterly, monochromatic shadows in ink and slate. No framing graphics, panels, borders, writing, letters, numbers, logos, people or faces.\n\nPaint a pristine alpine lake and, above it, one gently curling pale celadon aurora curtain rising from center-left and folding over the central sky. The dark lake reflects the curtain in simple ripple-soft stripes. A pair of low barren peaks forms the quiet horizon and no structures occur anywhere. Focus on the large flowing celadon curtain crossing the middle and its reflection, with sparse stars and muted midnight-indigo water. Absolutely no buildings, windows, domes, lamps, people, shoreline lights, or moon disk. All radiance comes from the green aurora.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-blue-violet-1.art",
@@ -2427,13 +2427,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2442,12 +2442,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nPaint a single diagonal plume of blue-violet nebula in an otherwise clear indigo night sky. It resembles a diffuse narrow ribbon of ultramarine dust curving from bottom left toward upper center; blue is dominant, silver and lilac tremble at its very soft illuminated edge. Sparse small stars around it, no visible terrain, planets or symmetric circular center. Dry brush cloud texture, quiet and deep.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-blue-violet-2.art",
@@ -2464,13 +2464,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2479,12 +2479,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nAn almost face-on hollow ring of violet nebula dust centered in an open clear night sky, with an almost black oval opening and uneven mauve arcs dissolving into indigo. A few small paper-white stars sit across the quiet center. Make the shell low-contrast and asymmetrical and keep it fully contained within the middle square; violet dominates over blue. No beams, crescent moons, horizon or terrain.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-binaural-isochronic.art",
@@ -2501,13 +2501,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2516,12 +2516,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nTwo small equally pale moons hover side by side just above the center of an unobstructed, dark sea, each with its own matching vertical reflection below. An almost imperceptible low cool beam of a far lighthouse loosely connects the pair from the horizon, with the lighthouse itself a barely discernible point. Wide dark space, pale powder-blue night air, a clean bilateral balance, and no artificial warmth.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.noise-ambient-frequency.art",
@@ -2538,13 +2538,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2553,12 +2553,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nA steep overhead view into a black woodland pond; the inky sheet almost fills the frame. From one central point gentle nested pale-blue rings radiate outward, physically plausible moonlit ripples, with a few pinprick reflected stars and the faintest overhanging pond fronds in the corner. Rings carry the image in the central square. No visible heaven, moon, horizon, manufactured geometry or beams.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.asmr-textures.art",
@@ -2575,13 +2575,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2590,12 +2590,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nMacro-scale quiet still life of a wet, worn timber sill seen very close in raking moonlight. The main line is a sill seam angled from lower left toward center right, with a few delicately raised drops pooling near the middle under the window. A soft brush beside a pencil and an unmarked sheet on the sheltered side lie mostly in shadow. Prioritize water beads and raw wood grain against a soft ink-blue background.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-ambient-zen.art",
@@ -2612,13 +2612,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2627,12 +2627,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nStand on a small elevated terrace in a high, remote stone garden, looking over a low parapet at an expansive horizon of stacked, softly moonlit cloud banks. In the lower quarter a single dark smooth garden stone forms a quiet near silhouette among faint raked lines. Muted soft grey-blue, extensive broad layers of sky, low bright band just below mid-frame, no artificial warmth.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-lo-fi-1.art",
@@ -2649,13 +2649,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2664,12 +2664,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nLow three-quarter interior view of a compact, tidy wooden dormer desk just beneath sharply sloping attic rafters. A small classic brass gooseneck lamp stands in the central triangular silhouette beside a narrow raindrop-streaked dormer pane looking out over blue slate roofs. A plain, closed notebook only. Amber pool is tiny, triangle overhead dominates, no city lights or competing brightness.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-lo-fi-2.art",
@@ -2686,13 +2686,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2701,12 +2701,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nAn almost overhead close look onto a low writing desk alongside a large rain-running rectangular casement. The desktop is a diagonal graphite plane with a plain ceramic cup and blank folded paper. A small amber desk lamp with a circular hood paints one distinct round warm pool at center, blue glass along the top. Emphasize an intimate geometric closeup of circle against diagonal. No roofs, floor, readable writing or people.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-lo-fi-3.art",
@@ -2723,13 +2723,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2738,12 +2738,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nWide side-on view across an empty winter cabin with a narrow writing desk in silhouette against a single tall rectangular rain-streaked picture window. Mist and dark cedar trunks outside, a small amber shaded lamp well inside the center shows where the desk meets the base of the window. Floor and furniture read as long dark horizontals against the tall cool glass. The open side-on profile and forest make this distinct from close desk studies.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-cinematic-ambient-soft-piano.art",
@@ -2760,13 +2760,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2775,12 +2775,12 @@
       "version": null,
       "prompt": "Paint one original full-bleed 16:9 landscape cover for Sonvella. The two supplied paintings are reference material for the quiet ink and slate night palette, softly worked brush grain, atmospheric depth and lighting. Draw the specific new scene below. Keep the focal point inside the central 900x900 equivalent square and every important detail at least 6 percent from each edge. Opaque RGB, quietly matte paint, broad readable shapes. No borders, framing graphics, logos, letters, numbers, writing, people or faces.\n\nA vast mountain valley at night seen from a simple ridge-side room open to the dark air. The narrow moonlit river is the broad view's principal focal element, a bright central S curving deep into the massive valley between mountain walls. A discreet small straight-backed dark walnut UPRIGHT piano with its slim top lid open, rectangular silhouette, flat top and vertical back rises in three-quarter profile just right of center and is wholly inside the middle 56 percent; no chairs or any lamps. Plain side edges recede in cool shadow. No grand piano and no other instrument. Make the immense landscape dominate, with the upright instrument an understated detail.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-medieval-celtic.art",
@@ -2797,13 +2797,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2812,12 +2812,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nSeveral massive weathered standing stones on a short, green, rounded hill beneath a bright icy moon. View from low down inside the slope, a stout wide trilithon at center-left and two narrow stones in depth to its right. The clear irregular megalith silhouettes cut against soft moon mist, with no temple geometry, writing, symbols, lights or ornament. Quiet sage greens and dark blue.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-fantasy-rpg.art",
@@ -2834,13 +2834,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2849,12 +2849,12 @@
       "version": null,
       "prompt": "Paint one original full-bleed 16:9 landscape cover for Sonvella. The two supplied paintings are reference material for the quiet ink and slate night palette, softly worked brush grain, atmospheric depth and lighting. Draw the specific new scene below. Keep the focal point inside the central 900x900 equivalent square and every important detail at least 6 percent from each edge. Opaque RGB, quietly matte paint, broad readable shapes. No borders, framing graphics, logos, letters, numbers, writing, people or faces.\n\nFrom near the apex of a rain-wet hairpin in a mountain road, see an empty road winding immediately past a small shaded stone tavern on the left and then snaking very widely into a distant layered mountain wilderness. At center-left a single copper-amber lantern lights a blank oval wooden hanging sign under the eave, a clear natural silhouette on a long support bracket. Keep the building itself quietly dark with all windows closed and unlit, no other light sources. The central silhouette is the sign and long receding road, with small stone building dark and secondary. Low cool cloud and ridgelines; no lettering or decorative motifs on the sign.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-space-dreamscape.art",
@@ -2871,13 +2871,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2886,12 +2886,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nWide and distant night from a viewpoint above the cloud deck. A quietly tilted spiral galaxy, muted pearl and faint blue with a softly glowing core, is suspended over a dark planet's strongly curved limb in the lower third. Sparse moonlit sea-like cloud ridges skim the limb below. Anchor the composition with the smooth crescent horizon and place the small spiral near the center; no windows, rings, ships or neon.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-synthwave.art",
@@ -2908,13 +2908,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2923,12 +2923,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied Sonvella paintings are secondary style references for tactile matte brushwork, scumbled paint, restrained fine grain, palette and low-light atmosphere. Invent the subject from the instructions below. Keep the complete main focal silhouette within the middle 56 percent of the width, and keep every important detail at least 6 percent from all edges. Opaque RGB, calm and painterly, monochromatic shadows in ink and slate. No framing graphics, panels, borders, writing, letters, numbers, logos, people or faces.\n\nPaint a minimalist synthwave twilight as an atmospheric night landscape with an entirely empty ground plane. A subtle painted perspective grid of thin, subdued lavender crossings recedes from the lower center toward a distant central point beneath an unbroken horizon. A small, pale blush-pink sunset disk half disappears behind that dark horizon. Star points emerge in the indigo upper sky. The grid is physically flat, painterly and half lost in mist, with no objects anywhere. Use matte, low-saturation dusty mauve over slate and ink. No piano, instruments, furniture, lamps, mountains, vehicles, buildings, lettering, or graphic frame.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "pack.music-acoustic-jazz.art",
@@ -2945,13 +2945,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fit 1672x941 to 1600x900 with Pillow Lanczos and saved as lossless RGB PNG.",
         "Encoded the RGB PNG master as opaque WebP at quality 88, method 6."
@@ -2960,12 +2960,12 @@
       "version": null,
       "prompt": "Create one original, full-bleed 16:9 landscape cover painting for the Sonvella audio library. The two supplied local reference images, Rain Observatory and Aria Studio, are style references only. Match their tactile layered paint, softly scumbled surfaces, fine restrained grain, believable diffuse moonlight, deep ink and slate-blue shadows, subtle cool mist and sharply rationed muted amber. Use broad, clearly readable masses, a calm nocturnal atmosphere and gentle atmospheric depth. Keep the main silhouette comfortably within the middle 56% of the width, with at least 6% clearance from every edge for every important detail. Allow peripheral atmosphere to bleed to all edges. A single coherent scene, opaque RGB, no lettering, typography, numbers, logos, graphics, panels, borders, human figures, people or faces. No photographic or glossy 3D styling. Wide landscape 16:9.\n\nAn unoccupied corner of a small rehearsal room. A single natural wood acoustic guitar leans diagonally against a dark upholstered chair in the center, beside a small fabric-shaded lamp that paints a close pool of amber behind the guitar. Moonlight just reveals the texture of a bare midnight-blue wall and plank floor. No sheet music, no brands or other instruments. Clear unmistakable guitar body and neck at thumbnail scale.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "mark.59e0aca1dbee",
@@ -2982,13 +2982,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Isolated the connected dome and ridge and recolored it flat white on transparent PNG within the 285 px safe circle."
       ],
@@ -2996,12 +2996,12 @@
       "version": null,
       "prompt": "Create an original square 1024x1024 or larger raster illustration with a genuinely transparent alpha background. Draw only a compact pictogram of three simple parts for an atmospheric night-sky audio studio: a broad pale-moonlight observatory dome arc like a half circle with open base, one mint-blue ridge-shaped audio pulse crossing the base, and a single small copper four-point star fully inside the upper center-right of the dome. Visible contours should be clean, generously weighted (roughly 38 to 50 pixels solid at a 1024 canvas), use rounded ends, and must be recognizable at 16 px. The ridge and dome meet at both sides, creating one connected silhouette plus the little nested star. Subtle tactile paint only within shapes, moonlight #F4EFE6, mint #B9D8CB, copper-amber #F0C78E. No visual elements beyond these three, no exterior glow or shadow, no extra stars, no outline circle, no canvas color, no backdrop, no checkerboard rendered into the image, no letters, text, brand, logo, watermark, people or numbers. Center this wide half-dome composition horizontally and vertically with generous clear air around it. High-resolution single-color-ready icon source on real alpha.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "world.rain-observatory.media-art",
@@ -3018,13 +3018,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Reframed the separately generated square painting around its lit window and encoded 1024×1024 RGB WebP at quality 88."
       ],
@@ -3032,12 +3032,12 @@
       "version": null,
       "prompt": "Paint original artwork for an immersive audio studio. Quiet night over a sheltered place, large simple shapes, hand-painted gouache and soft oil-grain texture, soft moonlight, long cool skeins of rain, very light film grain, quiet and undramatic. Palette only and painterly interpolations: ink #07080E, navy #10121A #1C1F2B #2E3242, moonlight #F4EFE6 #BEBACB #A09CB0, mist and rain #9CC4EA #B9D8CB #A6D8C0, amber #F2D3A0 #F0C78E. A single warm light source is the only warmth in narrative paintings. No text, numbers, lettering, signatures, logos, branding, borders, graphic panels, people, stock-photo realism or existing artwork. Full-bleed unless transparent is specified. Paint at highest available native resolution.\nCompose a square 1:1 lock-screen painting at full quality. Recompose the alpine Rain Observatory from a closer viewpoint in the middle of the square: an immediately readable patinated copper dome and terraced slate-roofed reading room sheltering one honey-lit window precisely at the square center x=50%, y=50%. Include a wet terrace, a simple tiled roof edge, misty spruce ridges and near-black firs, steady cool rain, a small pale patch of sky. Use stepping stones in the dark foreground to lead attention to the centered window. Place all indispensable parts inside the central 80%, with dark edge shapes suitable for rounded corners. Uncluttered composition, large quiet forms, especially suitable to small cover thumbnails.\n\nRefinement with the initial square painting as reference\nPaint original artwork for an immersive audio studio. Quiet night over a sheltered place, large simple shapes, hand-painted gouache and soft oil-grain texture, soft moonlight, long cool skeins of rain, very light film grain, quiet and undramatic. Palette only and painterly interpolations: ink #07080E, navy #10121A #1C1F2B #2E3242, moonlight #F4EFE6 #BEBACB #A09CB0, mist and rain #9CC4EA #B9D8CB #A6D8C0, amber #F2D3A0 #F0C78E. A single warm light source is the only warmth in narrative paintings. No text, numbers, lettering, signatures, logos, branding, borders, graphic panels, people, stock-photo realism or existing artwork. Full-bleed unless transparent is specified. Paint at highest available native resolution.\nCompose a square 1:1 lock-screen painting at full quality. Recompose the alpine Rain Observatory from a closer viewpoint in the middle of the square: an immediately readable patinated copper dome and terraced slate-roofed reading room sheltering one honey-lit window precisely at the square center x=50%, y=50%. Include a wet terrace, a simple tiled roof edge, misty spruce ridges and near-black firs, steady cool rain, a small pale patch of sky. Use stepping stones in the dark foreground to lead attention to the centered window. Place all indispensable parts inside the central 80%, with dark edge shapes suitable for rounded corners. Uncluttered composition, large quiet forms, especially suitable to small cover thumbnails.\nImage 1 is the visual reference for the same original scene and painted night palette. Recompose with a slightly wider viewpoint and a little more breathing room, keeping the sense of intimacy. The highest tip of the copper dome must start below the 15% line, and the complete roof and reading-room window should fit within the middle 80% of both axes. Put the geometric center of the amber glazing (the full group of window panes, not a reflection) at exactly x=50%, y=50%. Put the window visibly higher on the canvas than in the reference. Keep enough dark sky above the entire unbroken dome and enough dark foreground beneath the wet steps. The warm reading room is the sole point of warmth. Cool moonlit mist in the background may suggest a small opening in the clouds without a separate bright moon. Return a single full-bleed square painting.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     }
   ]
 }

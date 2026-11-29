@@ -19,13 +19,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -33,12 +33,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nOutdoor rain, a wide view from the open hillside below the observatory. A rain-dark meadow with a few slanted cool skeins, wet stepping stones leading upward, and shallow puddles gently catching moonlight. In the middle distance a small, clear copper dome sits on the ridge, with its one honey-lit reading-room window just above the center. Set the hillside and wet ground across the frame, not a close architectural portrait.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.rain.terrace.art",
@@ -57,13 +57,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -71,12 +71,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nConcrete terrace in a warm summer shower, a viewpoint facing across the observatory terrace toward its low stone parapet and two empty planters. A wedge of honey light from the reading-room window falls onto wet concrete in the exact middle of the composition and is the main focal feature. Suggest very fine splashes and wet, lightly pooling concrete. Give the slab space and a sense of close shelter, with slate-blue spruce beyond the parapet.\n\nRefinement with the initial scene as reference\nMake a targeted edit to this existing original 16:9 painted terrace scene, reference image 1. Keep its night landscape, stone construction, single warm window at right, palette, paint texture, camera and framing. Completely remove all stems, leaves, blooms, soil and vines from both terrace planters. Keep both pots as weathered empty vessels and show their visible open dark mouths and cool wet rims. Keep the reflective concrete terrace and soft splashes; lift the upper tip of its broad wedge of honey light slightly toward the picture's horizontal and vertical center, still following the slab perspective. Let the same window be the only source of warm color. Soften the bright moon into a cooler, lower-contrast cloud break, and leave the blue forest in place. Output one high-resolution full-bleed 16:9 original painting, opaque. No text, lettering, numbers, logos, people, borders, or watermark.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.rain.window.art",
@@ -95,13 +95,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -109,12 +109,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nWindowpane from inside the dark reading room. A tall pane fills much of the scene. Paint a few clearly readable, slender falling drop trails and scattered smaller beads on the center of that pane. A soft pale break of moonlight through the unfocused spruce ridges behind brings the drops into relief. A plain wooden sill along the bottom and dim ink-blue jambs at each side. Spare and quiet, primarily cool colors, a close painterly study of one pane.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.rain.roof.art",
@@ -133,13 +133,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -147,12 +147,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nSheltered interior of the attic under the observatory's tiled roof. Dark sloping timber rafters frame a single compact skylight in the center. Its glass has a few barely visible rain streaks, with cool blue night showing through. A small low amber lamp rests on a beam nearby and gently lights aged wood, without competing with the skylight. An intimate upward view in deep shadows.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.rain.gutter.art",
@@ -171,13 +171,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -185,12 +185,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nClose-up along the rounded patinated copper gutter on the observatory roof. The gutter's lip runs diagonally but mostly across the upper middle of the canvas, with an obvious cool drop gathering on it at the focal center and another falling, plus a few luminous little splashes landing in the channel. Intimate painterly macro distance so the blue-green verdigris and wet metal read clearly. The distant window contributes one tiny, soft honey blur well behind the focused lip. The roof and background recede into painterly ink.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.rain.roof-gutter.art",
@@ -209,13 +209,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -223,12 +223,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nAn exterior view from terrace height, close enough to look squarely across the slate-tiled roof edge of the observatory's reading room. The eave runs just above the image center. A delicate continuous sheen of rainwater sheets off several tiles into the patinated copper gutter, clearly leading to a dark downpipe. A warm honey window sits below the eave near the center of the composition. Compose as a wider architectural view than the separate macro gutter picture, with roof and wall both clearly visible.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.wind.art",
@@ -247,13 +247,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -261,12 +261,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nA low viewpoint across the open field below the observatory ridge in field wind, with NO rain. Long wet meadow grass bends together in one direction across the scene. Subtle horizontal low banks of mist drift across the middle, with receding spruce ridges and a pale moonlit cloud break. Keep the central area focused on the wind-bent grass and mist. If the observatory is visible, a little unlit silhouette toward the left third. A subdued, soft cool palette.\n\nRefinement with the initial scene as reference\nMake a precise edit to this original 16:9 landscape, reference image 1. Preserve the painted wind-bent grass, the strong sideways sweep of the low mist, cool navy and subdued mint palette, hushed spruce ridges, and the very small unlit observatory on the left. Replace the conspicuous round moon and bright ring high in the clouds with a dim, pale, elongated gap between cloud banks, suggesting indistinct cool moonlight coming through from behind. There is no visible lunar disk, warm lighting, rain, or droplets in the air. Keep the central viewer attention on the broad sweep of wind through the grass and mist. Match the original restrained painterly gouache/oil texture and composition. Full-bleed high-resolution 16:9 painting, opaque, no text, numbers, logos, people, borders, or watermark.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.ritual.focus.art",
@@ -285,13 +285,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -299,12 +299,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nA calm reading-room desk at night, viewed at seated height. Center a single shaded amber desk lamp and the open blank notebook it illuminates, with a simple cup and a closed wooden pencil box nearby. Absolutely blank pages with no text or markings. Behind, the soft cool rainy reading-room window continues into shadows. Orderly and quiet, with the desk's softly brushed timber leading gently into the centered warm focal area.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.ritual.breathe.art",
@@ -323,13 +323,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -337,12 +337,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nInside the observatory dome, looking upward at its curved, dark, patinated copper wall. Center the open observing slit, showing a calm patch of clear deep blue sky with a few tiny stars. One thin band of pale moonlight grazes the curve of the structure. A small unmistakable telescope silhouette sits slightly below and to one side of the clear opening, with ample visual breathing room. Still, spacious and cool. No amber lamp here.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.ritual.journey.art",
@@ -361,13 +361,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -375,12 +375,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nA stone path winds up the wet hillside to the observatory at late nightfall. Place the shelter at the top of the rising path, with the honey-lit window centered in the image. Make the gentle S-curve of the stones lead invitingly from the lower middle up to the little tile-roofed room and dark patinated dome. Low mist remains in the hollows, with sparse brush and distant dark spruce. A clear, inviting path across hill terrain.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.journey.approach.art",
@@ -399,13 +399,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -413,12 +413,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nThe final stepping stones just before the observatory entrance, with the door much closer than in the sweeping hillside scene. Wet slabs lead from the lower middle directly to a plain timber door in a rough stone wall. The small inset honey-glowing window in the door is dead center. The lower curve of the dark patinated dome rises above the doorway and away out of frame. A few understated cool rain skeins and slick stone edges show arrival during steady night rain.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.journey.dome.art",
@@ -437,13 +437,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -451,12 +451,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nPiano under the same observatory dome. Center a grand piano with its lid half open and one soft shaded amber lamp together beneath the broad dark patinated copper ceiling. Use the Aria reference for the instrument design and warm lacquer highlights. The closed glazed observing slit high above is visibly wet with cool rain, and ribs curve out to the sides. The small, round room feels warm and sheltered with the piano and lamp making one central readable silhouette.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     },
     {
       "id": "scene.journey.clearing.art",
@@ -475,13 +475,13 @@
       "author": "Sonvella / Codex",
       "license": "LicenseRef-Sonvella-Original",
       "licenseEvidence": "content/provenance/visual-production.md",
-      "commercialUse": "pending",
-      "redistribution": "pending",
-      "licenseReview": "pending",
+      "commercialUse": "verified",
+      "redistribution": "verified",
+      "licenseReview": "approved",
       "attributionRequired": false,
       "attribution": null,
       "acquired": "2026-11-28",
-      "verified": null,
+      "verified": "2026-11-29",
       "modifications": [
         "Center-fitted the native painting to 1600×900 and encoded opaque RGB WebP at quality 88."
       ],
@@ -489,12 +489,12 @@
       "version": null,
       "prompt": "Paint one original high-quality full-bleed landscape, 16:9 wide (ideally 2048×1152 or larger), an opaque environmental painting for Sonvella's scene collection. Reference image 1 is the established Rain Observatory, model for its actual copper dome, slate tiles, stone walls, wet terrace, spruce ridges, muted midnight navy and honey window. Reference image 2 is Aria Studio, model for warm quiet interiors and the same tactile medium. Use both only as family reference and paint the new viewpoint requested here. Match their softly textured gouache/oil brushwork with broad value masses, atmospheric perspective, very light grain, and carefully placed highlights. Deep ink #07080E and navy #10121A #1C1F2B #2E3242, subdued moonlight #F4EFE6 #BEBACB #A09CB0, blue rain #9CC4EA and desaturated mint #B9D8CB #A6D8C0. A single honey/amber source #F2D3A0 #F0C78E where called for. Calm and intimate, legible in a cropped circular thumbnail. The composition is viewed through a central moon disc at x 50%, y 53%, whose radius is 38% of image height. Place the primary focal point and the detail named below near x 50%, y 51% and comfortably within the inner 28% of image height as a radius around that center. Keep important features at least 6% from any edge and paint quiet continuation beyond the disc to allow slow visual drift. Subtle rain only where specified; a live rain layer is added during playback. No text, letters, numerals, logos, brands, people, signatures, watermark, framing, panel, graphic overlays or stock-photo rendering. Give one scene only.\n\nThe rain is thinning as clouds part above the spruce ridge. Put a small, painterly moon within a pale opening near the center, above a low band of subtly luminous mist slipping over the wet field. A few grass tips shine in the clearing. The copper observatory is behind us at the left third, a small subdued silhouette. Make the cool open sky and fresh silver-blue light different from the earlier rain scenes and the wind study. Extremely subtle rain remnants only.",
       "seed": null,
-      "qualityReview": "pending",
-      "reviewer": "pending",
-      "restrictions": [
-        "Publisher review pending before commercial distribution."
-      ],
-      "placeholder": false
+      "qualityReview": "approved",
+      "reviewer": "Owner (bulk release, D30)",
+      "restrictions": [],
+      "placeholder": false,
+      "approvedBy": "owner",
+      "artReview": "not individually reviewed; owner approved bulk release 2026-11-29 (D30)"
     }
   ]
 }
