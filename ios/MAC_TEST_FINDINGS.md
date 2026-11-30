@@ -251,3 +251,12 @@ Your reading was right (I had not found it from the Windows side). The owner dec
 - Fix: allow `-` in the Apple id pattern (`lib/content/catalog.dart`) and use a hyphenated id in `test/content_delivery_test.dart`. That test passes.
 - `test/scenes_test.dart` ("every scene slot is registered, and a registered file matches its hash") fails with or without this change, so it is a separate issue for Windows.
 - Rebuilding as 0.2.4 (13).
+
+## Mac 2026-11-30 21:15: subscription purchase (Xcode StoreKit Testing, My Mac Designed for iPad)
+- **Library:** Downloads & Storage now shows: 50 collections, 983 recordings. The catalog fix 222ba7c works.
+- **Subscription sheet:** shows Yearly $29.99 (Save 49%) and Monthly $4.99, with the renewal text, Terms and Privacy.
+- **Buy Yearly:** StoreKit says "You're all set", but the app said "The store could not verify this subscription" and Premium stayed locked. There were two bugs, fixed in 9b516f3:
+  1. **Pack ids:** `packId()` in AppleContentBridge.swift still rejected hyphenated pack ids (`^[a-z][a-z0-9.]{0,79}$`). Every status call threw BridgeError (console: `Sonvella pack states: PlatformException(store_content, BridgeError…)`).
+  2. **Entitlement check:** `Transaction.currentEntitlements` was empty while `Transaction.all` held `sonvella_premium_yearly` (env=Xcode, expires 2027-11-30). `entitled()` now also checks `Transaction.latest(for:)` for each plan.
+- **After the fix:** the Premium pack "Birds and Wildlife" shows Download instead of Unlock and downloads to "Offline". **PASS**
+- **Build 14:** includes 9b516f3 and is uploaded.
