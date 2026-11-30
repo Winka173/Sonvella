@@ -157,7 +157,10 @@ class ContentCatalog {
     final nativeIds = <String>{};
     final nativePattern = platform == 'android'
         ? RegExp(r'^[a-z][a-z0-9_]{0,49}$')
-        : RegExp(r'^[a-z][a-z0-9.]{0,79}$');
+        // Apple asset pack IDs from tools/audio/content_release.py use
+        // hyphens (sonvella-nature-rain); rejecting them hid every download
+        // and the subscription on iPhone, iPad and Mac (build 12).
+        : RegExp(r'^[a-z][a-z0-9.-]{0,79}$');
     for (final value in packRows) {
       final row = _object(value);
       final id = _text(row['id'], 80);

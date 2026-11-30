@@ -23,7 +23,7 @@ Map<String, dynamic> catalog() => {
       'title': 'Window rain',
       'bytes': 1920044,
       'android': 'rain_window',
-      'apple': 'sonvella.rain.window',
+      'apple': 'sonvella-rain-window',
       'dependencies': ['terrace'],
     },
     {
@@ -163,7 +163,7 @@ void main() {
       ]);
       expect(apple.requiredPacks('window').map((pack) => pack.nativeId), [
         'sonvella.rain.terrace',
-        'sonvella.rain.window',
+        'sonvella-rain-window',
       ]);
       expect(apple.assets.first.id, android.assets.first.id);
     },
