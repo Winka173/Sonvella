@@ -212,3 +212,9 @@ Result: the rain shows as on in the mix, but nothing is heard. Pressing Mute and
 - If preview is intended: show clearly that the other layers are paused, for example by dimming the rain row or showing a "Back to mix" chip. Do not show the rain as on while it is silent.
 
 Retest on a real iPhone after the fix.
+
+**Owner decision (2026-11-30): keep the mix.**
+- Opening another entry from the stage must not silence the other layers. The rain keeps playing at its mix level.
+- Do not restore single-entry preview at the next launch.
+- Mute and Solo keep working as they do now.
+- Please fix this in Dart and bump the build to 11 or later. The Mac will then build, upload, and have the owner retest on a real iPhone.
