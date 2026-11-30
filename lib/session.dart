@@ -225,13 +225,6 @@ class ListeningSession extends ChangeNotifier {
         );
       }
       heard = data['heard'] == true;
-      final lastLayer = data['lastLayer'];
-      if (heard &&
-          lastLayer is int &&
-          lastLayer >= 0 &&
-          lastLayer < layerFiles.length) {
-        _selectedLayer = lastLayer;
-      }
       locale = ['en', 'vi'].contains(data['locale'])
           ? data['locale'] as String
           : null;
@@ -472,6 +465,11 @@ class ListeningSession extends ChangeNotifier {
   }
 
   int? get _auditionLayer => _downloaded == null ? _selectedLayer : 0;
+
+  /// The layer heard alone. Only a downloaded recording plays alone; opening
+  /// another entry keeps the mix and only changes what the stage shows
+  /// (owner, 30/11: the rain stayed silent after opening another entry).
+  int? get _soloLayer => _downloaded == null ? null : 0;
   Duration get position =>
       _auditionLayer == null ? Duration.zero : audio.position(_auditionLayer!);
   Duration get duration =>
@@ -542,7 +540,7 @@ class ListeningSession extends ChangeNotifier {
   /// What layer [i] plays at before the master: mute, solo, a journey's ramp
   /// and a single-entry preview applied. The scene overlay reads it.
   double heardLevel(int i) {
-    final preview = _auditionLayer;
+    final preview = _soloLayer;
     final gain = (_journeyGains ?? _gains)[i];
     return preview == null
         ? (muted.contains(i) || (solo != null && solo != i) ? 0 : gain)
@@ -608,7 +606,7 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void _applyLayers() {
-    audio.setSheltered(_sheltered && _auditionLayer == null && solo == null);
+    audio.setSheltered(_sheltered && _soloLayer == null && solo == null);
     for (var i = 0; i < layerFiles.length; i++) {
       _apply(i);
     }
@@ -618,7 +616,7 @@ class ListeningSession extends ChangeNotifier {
   /// What a downloaded layer plays at before the master: silent while it
   /// cannot sound here, while one entry plays alone, or while a strand solos.
   double downloadLevel(DownloadLayer layer) =>
-      !layer.ready || _auditionLayer != null || solo != null ? 0 : layer.level;
+      !layer.ready || _soloLayer != null || solo != null ? 0 : layer.level;
 
   void _applyDownload(DownloadLayer layer) {
     final backend = audio;

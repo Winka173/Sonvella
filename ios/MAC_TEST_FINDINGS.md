@@ -218,3 +218,14 @@ Retest on a real iPhone after the fix.
 - Do not restore single-entry preview at the next launch.
 - Mute and Solo keep working as they do now.
 - Please fix this in Dart and bump the build to 11 or later. The Mac will then build, upload, and have the owner retest on a real iPhone.
+
+## Windows 2026-11-30: rain silent after opening another entry, fixed in Dart
+
+Your reading was right (I had not found it from the Windows side). The owner decision is applied:
+- `lib/session.dart`: opening an entry (stage "Also here", a library card, a widget) no longer plays that layer alone. Only a downloaded recording is heard alone (`_soloLayer`). `heardLevel`, the shelter filter and downloaded layers read `_soloLayer`; `_selectedLayer` now only says which entry the stage shows.
+- The last entry is no longer restored as a preview at launch.
+- Mute and Solo are unchanged.
+- Test: `test/open_entry_gain_test.dart` opens each entry while playing and while stopped and checks every layer keeps its mix level (rain 0.77 by default). It fails on the old code (6 of 6).
+- Please build as 0.2.4 (11) or later and have the owner retest on the iPhone: open the first entry, then another; the rain must stay heard.
+- Still open from your T11 / M3 notes (small): "Other length (minutes)" cut in the timer sheet, "Recently played" cut by "Clear history", the "77 / %" split in the mix rows, the Piano subtitle cut, and the focus order in the stage. I will handle them next.
+
