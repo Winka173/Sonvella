@@ -286,13 +286,21 @@ private final class AppleManagedContent {
   /// Any active plan of the product's group unlocks its packs.
   private func entitled(_ id: String) async -> Bool {
     let accepted = Set(Self.plans[id]?.values.map { $0 } ?? [id])
-    for await entry in Transaction.currentEntitlements {
-      if case .verified(let transaction) = entry,
-         accepted.contains(transaction.productID), transaction.productType == .autoRenewable,
-         transaction.revocationDate == nil, !transaction.isUpgraded,
-         let expiration = transaction.expirationDate, expiration > Date() {
-        return true
-      }
+    func active(_ entry: VerificationResult<Transaction>?) -> Bool {
+      guard case .verified(let transaction) = entry,
+            accepted.contains(transaction.productID), transaction.productType == .autoRenewable,
+            transaction.revocationDate == nil, !transaction.isUpgraded,
+            let expiration = transaction.expirationDate, expiration > Date() else { return false }
+      return true
+    }
+    for await entry in Transaction.currentEntitlements where active(entry) {
+      return true
+    }
+    // On a Mac (iPad app) currentEntitlements came back empty right after a
+    // successful yearly purchase in the Xcode StoreKit environment, while
+    // Transaction.all held it; ask for each plan's latest transaction too.
+    for product in accepted where active(await Transaction.latest(for: product)) {
+      return true
     }
     return false
   }
@@ -304,7 +312,7 @@ private final class AppleManagedContent {
 
   private func packId(_ value: Any?) throws -> String {
     guard let id = value as? String,
-          id.range(of: #"^[a-z][a-z0-9.]{0,79}$"#, options: .regularExpression) != nil
+          id.range(of: #"^[a-z][a-z0-9.-]{0,79}$"#, options: .regularExpression) != nil
     else { throw BridgeError.invalidInput }
     return id
   }
