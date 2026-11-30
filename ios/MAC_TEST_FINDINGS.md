@@ -244,3 +244,10 @@ Your reading was right (I had not found it from the Windows side). The owner dec
   - On the stage Tab now goes: sidebar (wide window), the stage's top buttons, Listen now, play, Reset levels, then Mute, Solo and the slider of each layer, scrolling them into view.
 - Please make the next build (after the one with the rain fix) and retest T11, P11 and M3 (one click on the Listen screen, then Tab through: every press must move a visible ring).
 
+
+## Mac 2026-11-30 15:20: build 12, the catalog was rejected (fixed by the Mac in the next commit)
+- Library → Downloads showed "Downloads aren't available on this device". The log said `Sonvella content configuration: FormatException: Invalid pack mapping`.
+- Cause: `ContentCatalog.parse` allowed only `[a-z0-9.]` in Apple pack ids. The generator writes hyphenated ids (`sonvella-nature-rain`), and App Store Connect needs them that way. All 50 packs failed, so downloads **and the Premium subscription sheet** were unreachable on Apple devices.
+- Fix: allow `-` in the Apple id pattern (`lib/content/catalog.dart`) and use a hyphenated id in `test/content_delivery_test.dart`. That test passes.
+- `test/scenes_test.dart` ("every scene slot is registered, and a registered file matches its hash") fails with or without this change, so it is a separate issue for Windows.
+- Rebuilding as 0.2.4 (13).
