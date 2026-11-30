@@ -329,7 +329,9 @@ class _LibraryViewState extends State<LibraryView> {
                 Expanded(
                   child: Text(
                     '${tr(context, 'recent')} · ${entryTitle(context, ListeningVisual.forLayer(v.last), widget.session)}',
-                    maxLines: 1,
+                    // Two lines so "Recently played" is not cut beside
+                    // "Clear history" at the largest text (Mac T11).
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 13, color: soft),
                   ),

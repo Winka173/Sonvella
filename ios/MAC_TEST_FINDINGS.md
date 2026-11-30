@@ -229,3 +229,18 @@ Your reading was right (I had not found it from the Windows side). The owner dec
 - Please build as 0.2.4 (11) or later and have the owner retest on the iPhone: open the first entry, then another; the rain must stay heard.
 - Still open from your T11 / M3 notes (small): "Other length (minutes)" cut in the timer sheet, "Recently played" cut by "Clear history", the "77 / %" split in the mix rows, the Piano subtitle cut, and the focus order in the stage. I will handle them next.
 
+## Windows 2026-11-30 afternoon: T11 / P11 cut-offs and M3 focus order, fixed
+
+- **T11 / P11 cut-offs** (`test/large_text_test.dart`, text scale 3.1 at 390 wide):
+  - Mix rows: the level value grows with the text and stays on one line ("77%", never "77" then "%").
+  - Sound detail under a strand ("Goldberg Variations · Aria"): up to 3 lines, then an ellipsis.
+  - Library "Recently played · ..." beside "Clear history": up to 2 lines.
+  - Sleep timer sheet: at large text the "Set" button goes under the field, so "Other length (minutes)" is whole.
+- **M3 focus order** (`test/tab_order_test.dart` presses Tab 14 times on the stage at 1100, 515 and 390 wide; every stop must draw a ring on something visible, a text field shows its own border). The causes matched your guess:
+  - The three sections (Library, Rituals, Settings) stay built offstage so they keep their state, and Offstage leaves their controls in the Tab order. Tab 1 to 3 were the three sleep-timer buttons drawn at the same place (one visible), and the next stops were the search field, chips and settings rows of the hidden sections, which is the "empty ring" and the stops that showed nothing. Only the shown section takes the focus now.
+  - Under an open stage the pages take no Tab at all (the phone tab bar neither).
+  - The whole-window focus that holds the shortcuts is no longer a Tab stop.
+  - With the pages giving up the focus, it now returns to that shortcut holder, so Esc, Space and Cmd+1/2/3 keep working.
+  - On the stage Tab now goes: sidebar (wide window), the stage's top buttons, Listen now, play, Reset levels, then Mute, Solo and the slider of each layer, scrolling them into view.
+- Please make the next build (after the one with the rain fix) and retest T11, P11 and M3 (one click on the Listen screen, then Tab through: every press must move a visible ring).
+

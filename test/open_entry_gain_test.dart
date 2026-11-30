@@ -1,6 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sonvella/audio_transport.dart';
-import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/session.dart';
 
 import 'harness.dart';

@@ -308,7 +308,10 @@ class _StrandRow extends StatelessWidget {
                   if (detail != null)
                     Text(
                       detail!,
-                      maxLines: 2,
+                      // Wraps instead of cutting: "Goldberg Variations ·"
+                      // lost "Aria" at the largest text (Mac session T11).
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: large ? 13.5 : 12.5,
                         color: faint,
@@ -318,9 +321,12 @@ class _StrandRow extends StatelessWidget {
               ),
             ),
             SizedBox(
-              width: 46,
+              // The number grows with the text; "77" and "%" stay on one
+              // line (Mac session T11/P11).
+              width: MediaQuery.textScalerOf(context).scale(46),
               child: Text(
                 '${(value * 100).round()}%',
+                softWrap: false,
                 textAlign: TextAlign.end,
                 style: TextStyle(
                   fontSize: large ? 15 : 14,

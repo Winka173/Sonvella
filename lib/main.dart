@@ -222,6 +222,23 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   Section? _previous;
   bool _precached = false;
 
+  /// Holds the shortcuts. When the focus falls back above the shell (the
+  /// pages under an open stage give it up), it returns here, so Esc, Space
+  /// and the number keys keep working.
+  final _keys = FocusNode(debugLabel: 'shell keys', skipTraversal: true);
+
+  void _keepKeys() {
+    final focus = FocusManager.instance.primaryFocus;
+    if (!mounted || focus == null || focus == _keys) return;
+    if (_keys.ancestors.contains(focus)) _keys.requestFocus();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addListener(_keepKeys);
+  }
+
   PlaceDelegate get _router => widget.delegate;
   ListeningSession get session => widget.session;
 
@@ -250,6 +267,8 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    FocusManager.instance.removeListener(_keepKeys);
+    _keys.dispose();
     _player.dispose();
     _fade.dispose();
     super.dispose();
@@ -348,7 +367,10 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
 
   Widget _shell(BuildContext context) => CallbackShortcuts(
     bindings: _shortcuts,
+    // Holds the keyboard shortcuts; it is not a Tab stop of its own (Mac
+    // M3: one Tab drew nothing, the whole window had the focus).
     child: Focus(
+      focusNode: _keys,
       autofocus: true,
       child: LayoutBuilder(
         builder: (context, box) {
@@ -368,19 +390,27 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 // Pages pushed beside the navigation (Downloads, credits,
                 // legal text) ride on this navigator; back closes them first
                 // unless the stage is open over them.
-                child: NavigatorPopHandler(
-                  enabled: !_router.place.stage,
-                  onPopWithResult: (_) =>
-                      unawaited(_pages.currentState?.maybePop()),
-                  child: Navigator(
-                    key: _pages,
-                    pages: [
-                      MaterialPage<void>(
-                        key: const ValueKey('sections'),
-                        child: _sectionsView(phone: phone, width: contentWidth),
-                      ),
-                    ],
-                    onDidRemovePage: (_) {},
+                // Under an open stage the pages take no Tab (Mac M3: Tab
+                // went through the sections hidden behind the stage).
+                child: ExcludeFocus(
+                  excluding: _router.place.stage,
+                  child: NavigatorPopHandler(
+                    enabled: !_router.place.stage,
+                    onPopWithResult: (_) =>
+                        unawaited(_pages.currentState?.maybePop()),
+                    child: Navigator(
+                      key: _pages,
+                      pages: [
+                        MaterialPage<void>(
+                          key: const ValueKey('sections'),
+                          child: _sectionsView(
+                            phone: phone,
+                            width: contentWidth,
+                          ),
+                        ),
+                      ],
+                      onDidRemovePage: (_) {},
+                    ),
                   ),
                 ),
               ),
@@ -409,10 +439,13 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                       offset: Offset(0, _player.value * navH),
                       child: child,
                     ),
-                    child: _BottomNav(
-                      current: _section,
-                      onSelect: _go,
-                      bottom: pad.bottom,
+                    child: ExcludeFocus(
+                      excluding: _router.place.stage,
+                      child: _BottomNav(
+                        current: _section,
+                        onSelect: _go,
+                        bottom: pad.bottom,
+                      ),
                     ),
                   ),
                 ),
@@ -532,18 +565,24 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                       section != _section && !(fading && section == _previous),
                   child: TickerMode(
                     enabled: section == _section,
-                    child: IgnorePointer(
-                      ignoring: section != _section,
-                      child: FadeTransition(
-                        opacity: section == _section
-                            ? enter
-                            : ReverseAnimation(leave),
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: Offset(0, section == _section ? .012 : 0),
-                            end: Offset.zero,
-                          ).animate(enter),
-                          child: pages[section]!,
+                    // Offstage keeps a section's controls in the Tab order;
+                    // only the shown section takes the focus (Mac M3: Tab
+                    // stayed on three timer buttons drawn at one place).
+                    child: ExcludeFocus(
+                      excluding: section != _section,
+                      child: IgnorePointer(
+                        ignoring: section != _section,
+                        child: FadeTransition(
+                          opacity: section == _section
+                              ? enter
+                              : ReverseAnimation(leave),
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: Offset(0, section == _section ? .012 : 0),
+                              end: Offset.zero,
+                            ).animate(enter),
+                            child: pages[section]!,
+                          ),
                         ),
                       ),
                     ),

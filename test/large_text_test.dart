@@ -24,4 +24,32 @@ void main() {
       await settle(tester);
     });
   }
+
+  // Mac session T11 (iPhone simulator, largest text): "77" and "%" split over
+  // two lines, and the timer sheet's field label was cut to "Other lengt...".
+  testWidgets('mix levels stay on one line and the timer field is whole', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 3.1;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await boot(tester, size: const Size(390, 844), route: '/listen');
+    await tester.drag(
+      find.byType(SingleChildScrollView).last,
+      const Offset(0, -620),
+    );
+    await settle(tester);
+    final level = find.text('77%');
+    expect(level, findsWidgets);
+    final box = tester.renderObject<RenderBox>(level.first);
+    expect(box.size.height, lessThan(80), reason: '77% on one line');
+    await tester.tap(find.byTooltip('Sleep timer').last);
+    await settle(tester);
+    final label = find.text('Other length (minutes)');
+    expect(label, findsOneWidget);
+    expect(
+      tester.renderObject<RenderBox>(label).size.width,
+      greaterThan(150),
+      reason: 'the label is not squeezed',
+    );
+  });
 }

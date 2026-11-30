@@ -163,35 +163,55 @@ class _SleepSheetState extends State<SleepSheet> {
         ],
       ),
       const SizedBox(height: 20),
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: TextField(
-              controller: _field,
-              keyboardType: TextInputType.number,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(3),
-              ],
-              decoration: InputDecoration(
-                labelText: tr(context, 'timerOther'),
-                errorText: _bad ? tr(context, 'timerInvalid') : null,
+      // The field's label cannot wrap, so at large text the button goes
+      // under the field instead of squeezing it ("Other lengt…", Mac T11).
+      if (MediaQuery.textScalerOf(context).scale(16) >= 24) ...[
+        TextField(
+          controller: _field,
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(3),
+          ],
+          decoration: InputDecoration(
+            labelText: tr(context, 'timerOther'),
+            errorText: _bad ? tr(context, 'timerInvalid') : null,
+          ),
+          onChanged: (_) => setState(() => _bad = false),
+          onSubmitted: (_) => _custom(),
+        ),
+        const SizedBox(height: 10),
+        FilledButton(onPressed: _custom, child: Text(tr(context, 'setTimer'))),
+      ] else
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: TextField(
+                controller: _field,
+                keyboardType: TextInputType.number,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(3),
+                ],
+                decoration: InputDecoration(
+                  labelText: tr(context, 'timerOther'),
+                  errorText: _bad ? tr(context, 'timerInvalid') : null,
+                ),
+                onChanged: (_) => setState(() => _bad = false),
+                onSubmitted: (_) => _custom(),
               ),
-              onChanged: (_) => setState(() => _bad = false),
-              onSubmitted: (_) => _custom(),
             ),
-          ),
-          const SizedBox(width: 10),
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: FilledButton(
-              onPressed: _custom,
-              child: Text(tr(context, 'setTimer')),
+            const SizedBox(width: 10),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: FilledButton(
+                onPressed: _custom,
+                child: Text(tr(context, 'setTimer')),
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
     ],
   );
 }
