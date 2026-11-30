@@ -190,3 +190,25 @@ Build 10 was uploaded and attached to version 0.2.4. The Mac has the TestFlight 
 | T45 widget play/timer | NOT RUN | Needs TestFlight on a real iPhone (owner). |
 
 Suggested fix for the split: keep the level and "%" together, for example with a non-breaking space or one `Text` with `softWrap: false` and a FittedBox, in the Your mix rows.
+
+## Real iPhone (owner), TestFlight 0.2.4 (10), 2026-11-30
+
+**New bug: the rain stays silent after opening another entry.** Seen by the owner on a real iPhone.
+
+Steps:
+1. Open the first entry. Sound is fine.
+2. Open a different entry.
+
+Result: the rain shows as on in the mix, but nothing is heard. Pressing Mute and then Unmute on the rain brings it back.
+
+**Likely cause** (from reading the code, not reproduced on the Mac):
+- `lib/ui/stage.dart` ~839 ("Also here" → `EntryRow.onOpen`) calls `session.listenTo(entry.layer)`. That sets `_selectedLayer`, which is single-entry preview mode.
+- In preview mode, `heardLevel(i)` in `lib/session.dart` ~544 returns 0 for every layer except the previewed one. So the rain (layer 0) is silenced, while the mixer still shows it on.
+- `toggleMute` calls `selectMix()`, which clears `_selectedLayer`. That is why Mute/Unmute "fixes" it.
+- `_selectedLayer = lastLayer` (~233) also restores preview mode at the next launch.
+
+**Suggestion:** decide the intended behaviour.
+- If opening an entry should keep the mix: do not set `_selectedLayer` from the stage "Also here" list.
+- If preview is intended: show clearly that the other layers are paused, for example by dimming the rain row or showing a "Back to mix" chip. Do not show the rain as on while it is silent.
+
+Retest on a real iPhone after the fix.
