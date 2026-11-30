@@ -162,7 +162,9 @@ void main() {
             // Not drawn yet: the lookup falls back to the shared pictures.
             expect(r['sha256'], isNull);
           } else {
-            expect(r['status'], 'candidate');
+            // Drawn: a candidate until the owner releases it (D30, 29/11:
+            // every artwork row is now delivered).
+            expect(r['status'], isIn(['candidate', 'delivered']));
             expect(file.existsSync(), isTrue, reason: '${r['file']}');
             expect(
               sha256.convert(file.readAsBytesSync()).toString(),

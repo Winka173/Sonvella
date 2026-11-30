@@ -260,3 +260,6 @@ Your reading was right (I had not found it from the Windows side). The owner dec
   2. **Entitlement check:** `Transaction.currentEntitlements` was empty while `Transaction.all` held `sonvella_premium_yearly` (env=Xcode, expires 2027-11-30). `entitled()` now also checks `Transaction.latest(for:)` for each plan.
 - **After the fix:** the Premium pack "Birds and Wildlife" shows Download instead of Unlock and downloads to "Offline". **PASS**
 - **Build 14:** includes 9b516f3 and is uploaded.
+
+## Windows 2026-12-01: scenes_test
+- `test/scenes_test.dart` failed because D30 (29/11) released every artwork row (`status: delivered`) while the test still wanted `candidate`. It now accepts both; the file and hash checks are unchanged. Passes with Flutter 3.50.1.
