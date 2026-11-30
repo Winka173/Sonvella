@@ -49,6 +49,24 @@ enum PlayerWidgetStore {
       nil, nil, true)
   }
 
+  /// Waits until the app has written a state other than [previous], so the
+  /// reload WidgetKit runs when an intent returns draws the new state. A
+  /// reload the app asks for from the background right after that one can be
+  /// dropped, which left the play button stale on a device.
+  static func awaitChange(from previous: String?, timeout: TimeInterval = 4) async {
+    let deadline = Date().addingTimeInterval(timeout)
+    while Date() < deadline {
+      try? await Task.sleep(nanoseconds: 100_000_000)
+      if defaults?.string(forKey: stateKey) != previous {
+        // Let a second write in the same change (cover, timer) land too.
+        try? await Task.sleep(nanoseconds: 150_000_000)
+        return
+      }
+    }
+  }
+
+  static var rawState: String? { defaults?.string(forKey: stateKey) }
+
   static func take() -> [String] {
     guard let defaults else { return [] }
     let queue = defaults.stringArray(forKey: actionsKey) ?? []

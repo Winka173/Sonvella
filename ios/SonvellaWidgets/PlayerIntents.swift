@@ -1,5 +1,6 @@
 import AppIntents
 import Foundation
+import WidgetKit
 
 // Compiled into both Runner and the SonvellaWidgets extension. As
 // `AudioPlaybackIntent`s they run in the app's process, which the system
@@ -18,7 +19,10 @@ struct TogglePlaybackIntent: AudioPlaybackIntent {
   init() {}
 
   func perform() async throws -> some IntentResult {
+    let previous = PlayerWidgetStore.rawState
     PlayerWidgetStore.enqueue("toggle")
+    await PlayerWidgetStore.awaitChange(from: previous)
+    WidgetCenter.shared.reloadTimelines(ofKind: PlayerWidgetStore.kind)
     return .result()
   }
 }
@@ -39,7 +43,10 @@ struct StartMixIntent: AudioPlaybackIntent {
   }
 
   func perform() async throws -> some IntentResult {
+    let previous = PlayerWidgetStore.rawState
     PlayerWidgetStore.enqueue("pick:" + pick)
+    await PlayerWidgetStore.awaitChange(from: previous)
+    WidgetCenter.shared.reloadTimelines(ofKind: PlayerWidgetStore.kind)
     return .result()
   }
 }
@@ -60,7 +67,10 @@ struct SleepTimerIntent: AudioPlaybackIntent {
   }
 
   func perform() async throws -> some IntentResult {
+    let previous = PlayerWidgetStore.rawState
     PlayerWidgetStore.enqueue(minutes > 0 ? "sleep:\(min(minutes, 720))" : "sleep:off")
+    await PlayerWidgetStore.awaitChange(from: previous)
+    WidgetCenter.shared.reloadTimelines(ofKind: PlayerWidgetStore.kind)
     return .result()
   }
 }

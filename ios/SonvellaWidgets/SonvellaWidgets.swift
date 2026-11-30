@@ -321,7 +321,7 @@ struct CircularPlayer: View {
       } else {
         Button(intent: TogglePlaybackIntent()) {
           Image(systemName: state.playing ? "pause.fill" : "play.fill")
-            .font(.system(size: 20, weight: .semibold))
+            .font(.system(size: 26, weight: .semibold))
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .buttonStyle(.plain)
@@ -360,9 +360,9 @@ struct RectangularPlayer: View {
       if !state.isEmpty {
         Button(intent: TogglePlaybackIntent()) {
           Image(systemName: state.playing ? "pause.fill" : "play.fill")
-            .font(.system(size: 18, weight: .semibold))
-            .frame(width: 34, height: 34)
-            .background(Circle().strokeBorder(lineWidth: 1.5))
+            .font(.system(size: 22, weight: .semibold))
+            .frame(width: 44, height: 44)
+            .background(Circle().strokeBorder(lineWidth: 2))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(state.playing ? state.label("pause") : "\(state.label("play")) \(state.title)")
