@@ -9,6 +9,7 @@ import '../scene/art.dart';
 import '../session.dart';
 import '../strings.dart';
 import 'common.dart';
+import 'motion.dart';
 
 String fold(String text) {
   var result = text.toLowerCase().trim();
@@ -598,77 +599,90 @@ class _MixRow extends StatelessWidget {
           mix.downloads.length == 1 ? 'mixOneDownload' : 'mixDownloads',
         ).replaceAll('{n}', '${mix.downloads.length}'),
     ].join(' · ');
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: busy
-          ? null
-          : () async {
-              final loaded = await session.loadMix(mix);
-              if (loaded && context.mounted) onLoaded();
-            },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-        child: Row(
-          children: [
-            // The mix's own rain recording as its moon, so mixes are told
-            // apart by sight like every other row.
-            Cover(
-              ArtShelf.instance.resolve(
-                mix.rain == null ? ArtSlot.world : ArtSlot.forRain(mix.rain!),
-              ),
-              size: 56,
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    mix.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    detail.isEmpty ? tr(context, 'restoreMix') : detail,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13, color: soft),
-                  ),
-                ],
-              ),
-            ),
-            IconButton(
-              tooltip: '${tr(context, 'removeMix')} · ${mix.name}',
-              icon: const Icon(Icons.delete_outline_rounded, color: soft),
-              onPressed: () async {
-                final remove = await showDialog<bool>(
-                  context: context,
-                  builder: (ctx) => AlertDialog(
-                    content: Text(
-                      tr(ctx, 'deleteQuestion').replaceAll('{name}', mix.name),
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(ctx, false),
-                        child: Text(tr(ctx, 'cancel')),
-                      ),
-                      TextButton(
-                        style: TextButton.styleFrom(foregroundColor: negative),
-                        onPressed: () => Navigator.pop(ctx, true),
-                        child: Text(tr(ctx, 'remove')),
-                      ),
-                    ],
-                  ),
-                );
-                if (remove == true) session.removeMix(mix);
+    // Pictured when the mix is removed, so it can come apart in threads.
+    final boundary = GlobalObjectKey(mix);
+    return RepaintBoundary(
+      key: boundary,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: busy
+            ? null
+            : () async {
+                final loaded = await session.loadMix(mix);
+                if (loaded && context.mounted) onLoaded();
               },
-            ),
-          ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+          child: Row(
+            children: [
+              // The mix's own rain recording as its moon, so mixes are told
+              // apart by sight like every other row.
+              Cover(
+                ArtShelf.instance.resolve(
+                  mix.rain == null ? ArtSlot.world : ArtSlot.forRain(mix.rain!),
+                ),
+                size: 56,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      mix.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      detail.isEmpty ? tr(context, 'restoreMix') : detail,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 13, color: soft),
+                    ),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: '${tr(context, 'removeMix')} · ${mix.name}',
+                icon: const Icon(Icons.delete_outline_rounded, color: soft),
+                onPressed: () async {
+                  final remove = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      content: Text(
+                        tr(
+                          ctx,
+                          'deleteQuestion',
+                        ).replaceAll('{name}', mix.name),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: Text(tr(ctx, 'cancel')),
+                        ),
+                        TextButton(
+                          style: TextButton.styleFrom(
+                            foregroundColor: negative,
+                          ),
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: Text(tr(ctx, 'remove')),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (remove != true || !context.mounted) return;
+                  touch();
+                  await unravel(context, boundary);
+                  session.removeMix(mix);
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

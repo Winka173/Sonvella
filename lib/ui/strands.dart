@@ -7,6 +7,7 @@ import '../design.dart';
 import '../downloaded_layers.dart';
 import '../session.dart';
 import 'common.dart';
+import 'motion.dart';
 
 /// The signature element: the brand mark's three lines become the mixer.
 /// Each layer is a strand whose wave height is its level, and the strand is
@@ -389,9 +390,29 @@ class Strand extends StatefulWidget {
   State<Strand> createState() => _StrandState();
 }
 
-class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
+class _StrandState extends State<Strand> with TickerProviderStateMixin {
   late final _level = AnimationController(vsync: this, value: widget.value);
+
+  /// Let go of a strand and it is plucked: it shivers along its length and
+  /// dies away, as a string does.
+  late final _pluck = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+    value: 1,
+  );
   bool _dragging = false;
+
+  void _change(double v) {
+    // A tick in the hand at silence and at full.
+    final old = widget.value;
+    if ((v <= 0 && old > 0) || (v >= 1 && old < 1)) touch();
+    widget.onChanged(v);
+  }
+
+  void _release() {
+    _dragging = false;
+    if (motionOf(context) && widget.value > .02) _pluck.forward(from: 0);
+  }
 
   @override
   void didUpdateWidget(Strand oldWidget) {
@@ -411,6 +432,7 @@ class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
   @override
   void dispose() {
     _level.dispose();
+    _pluck.dispose();
     super.dispose();
   }
 
@@ -424,6 +446,7 @@ class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
           child: CustomPaint(
             painter: _StrandPainter(
               level: _level,
+              pluck: _pluck,
               drift: widget.drift,
               offset: widget.offset,
               color: widget.color,
@@ -452,8 +475,8 @@ class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
               value: widget.value.clamp(0.0, 1.0),
               semanticFormatterCallback: (v) => '${(v * 100).round()}%',
               onChangeStart: (_) => _dragging = true,
-              onChangeEnd: (_) => _dragging = false,
-              onChanged: widget.onChanged,
+              onChangeEnd: (_) => _release(),
+              onChanged: _change,
             ),
           ),
         ),
@@ -465,13 +488,14 @@ class _StrandState extends State<Strand> with SingleTickerProviderStateMixin {
 class _StrandPainter extends CustomPainter {
   _StrandPainter({
     required this.level,
+    required this.pluck,
     required this.drift,
     required this.offset,
     required this.color,
     required this.silent,
     required this.thin,
-  }) : super(repaint: Listenable.merge([level, drift]));
-  final Animation<double> level, drift;
+  }) : super(repaint: Listenable.merge([level, drift, pluck]));
+  final Animation<double> level, drift, pluck;
   final double offset;
   final Color color;
   final bool silent, thin;
@@ -492,6 +516,11 @@ class _StrandPainter extends CustomPainter {
     }
     final amp = silent || thin ? 0.0 : 2 + 9 * value;
     final phase = (drift.value + offset) * math.pi * 2;
+    // A plucked string: one standing wave across the heard part, fading.
+    final p = pluck.value;
+    final shiver = p >= 1
+        ? 0.0
+        : 7 * (1 - p) * (1 - p) * math.cos(p * math.pi * 2 * 7);
     final path = Path()..moveTo(start, mid);
     const step = 3.0;
     for (var x = start; x <= end; x += step) {
@@ -502,7 +531,10 @@ class _StrandPainter extends CustomPainter {
             amp *
                 rise *
                 math.sin((x - start) / 17 + phase) *
-                (0.75 + 0.25 * math.sin((x - start) / 53 - phase)),
+                (0.75 + 0.25 * math.sin((x - start) / 53 - phase)) +
+            (end > start
+                ? shiver * math.sin(math.pi * (x - start) / (end - start))
+                : 0),
       );
     }
     path.lineTo(end, mid);
@@ -533,5 +565,6 @@ class _StrandPainter extends CustomPainter {
       old.thin != thin ||
       old.offset != offset ||
       old.level != level ||
+      old.pluck != pluck ||
       old.drift != drift;
 }

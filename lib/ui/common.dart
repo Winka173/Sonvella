@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../design.dart';
 import '../scene/art.dart';
 import '../session.dart';
+import 'motion.dart';
 
 /// Rebuilds only when [select] returns a different value, so a session that
 /// notifies every second (sleep timer) or on every fader event repaints just
@@ -183,11 +184,17 @@ class PlayControl extends StatelessWidget {
             ? 'resume'
             : 'listen',
       );
-      final VoidCallback? action = v.busy
+      final VoidCallback? toggle = v.busy
           ? null
           : entry == null
           ? session.togglePlayback
           : () => session.toggleEntry(entry!.layer);
+      final VoidCallback? action = toggle == null
+          ? null
+          : () {
+              touch(strong: true);
+              toggle();
+            };
       final glyph = v.loading
           ? SizedBox.square(
               dimension: diameter * .38,
@@ -203,15 +210,19 @@ class PlayControl extends StatelessWidget {
           child: Semantics(
             button: true,
             label: label,
-            child: SizedBox.square(
-              dimension: diameter,
-              child: Material(
-                color: paper,
-                shape: const CircleBorder(),
-                clipBehavior: Clip.antiAlias,
-                child: InkWell(
-                  onTap: action,
-                  child: Center(child: ExcludeSemantics(child: glyph)),
+            // The note spreads in rings as the sound starts.
+            child: SoundRings(
+              on: v.playing,
+              child: SizedBox.square(
+                dimension: diameter,
+                child: Material(
+                  color: paper,
+                  shape: const CircleBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: action,
+                    child: Center(child: ExcludeSemantics(child: glyph)),
+                  ),
                 ),
               ),
             ),
@@ -276,18 +287,26 @@ class FavoriteToggle extends StatelessWidget {
     builder: (context, saved) => IconButton(
       tooltip: tr(context, saved ? 'unfavorite' : 'favorite'),
       isSelected: saved,
-      onPressed: () => download == null
-          ? session.toggleFavorite(entry.layer)
-          : session.toggleFavoriteDownload(download!),
-      icon: AnimatedSwitcher(
-        duration: timed(context, quick),
-        transitionBuilder: (child, a) =>
-            ScaleTransition(scale: a, child: child),
-        child: Icon(
-          saved ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
-          key: ValueKey(saved),
-          color: saved ? entry.accent : soft,
-          size: 22,
+      onPressed: () {
+        touch();
+        download == null
+            ? session.toggleFavorite(entry.layer)
+            : session.toggleFavoriteDownload(download!);
+      },
+      // A kept favourite scatters a few stars of its scene's colour.
+      icon: StarBurst(
+        on: saved,
+        color: entry.accent,
+        child: AnimatedSwitcher(
+          duration: timed(context, quick),
+          transitionBuilder: (child, a) =>
+              ScaleTransition(scale: a, child: child),
+          child: Icon(
+            saved ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+            key: ValueKey(saved),
+            color: saved ? entry.accent : soft,
+            size: 22,
+          ),
         ),
       ),
     ),
@@ -537,7 +556,12 @@ class Segmented<T> extends StatelessWidget {
                         label: option.$2,
                         child: InkWell(
                           customBorder: const StadiumBorder(),
-                          onTap: enabled ? () => onChanged(option.$1) : null,
+                          onTap: enabled
+                              ? () {
+                                  touch();
+                                  onChanged(option.$1);
+                                }
+                              : null,
                           child: Center(
                             child: AnimatedDefaultTextStyle(
                               duration: timed(context, quick),

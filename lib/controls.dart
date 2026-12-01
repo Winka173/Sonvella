@@ -225,20 +225,36 @@ class TimerButton extends StatelessWidget {
     select: (s) => s.sleepEnd == null ? null : countdown(s.remaining),
     builder: (context, left) {
       void open() => modal(context, SleepSheet(session));
-      if (left == null) {
-        return IconButton(
-          tooltip: tr(context, 'timer'),
-          onPressed: open,
-          icon: const Icon(Icons.bedtime_outlined),
-        );
-      }
-      return Tooltip(
-        message: tr(context, 'timer'),
-        child: TextButton.icon(
-          onPressed: open,
-          icon: const Icon(Icons.bedtime_rounded, size: 18),
-          label: Text(left, style: const TextStyle(fontFeatures: figures)),
+      // Setting or ending the timer turns the moon over rather than
+      // swapping the button in one frame.
+      return AnimatedSwitcher(
+        duration: timed(context, settle),
+        transitionBuilder: (child, a) => FadeTransition(
+          opacity: a,
+          child: RotationTransition(
+            turns: Tween(begin: -.08, end: 0.0).animate(a),
+            child: child,
+          ),
         ),
+        child: left == null
+            ? IconButton(
+                key: const ValueKey('timer-off'),
+                tooltip: tr(context, 'timer'),
+                onPressed: open,
+                icon: const Icon(Icons.bedtime_outlined),
+              )
+            : Tooltip(
+                key: const ValueKey('timer-on'),
+                message: tr(context, 'timer'),
+                child: TextButton.icon(
+                  onPressed: open,
+                  icon: const Icon(Icons.bedtime_rounded, size: 18),
+                  label: Text(
+                    left,
+                    style: const TextStyle(fontFeatures: figures),
+                  ),
+                ),
+              ),
       );
     },
   );

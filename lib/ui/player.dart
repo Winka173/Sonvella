@@ -9,6 +9,7 @@ import '../design.dart';
 import '../scene/art.dart';
 import '../session.dart';
 import 'common.dart';
+import 'motion.dart';
 import 'stage.dart';
 
 /// Critically damped: the panel settles without bouncing past its rest.
@@ -130,6 +131,8 @@ class PlayerPanelState extends State<PlayerPanel> {
         : v < -.6
         ? 0.0
         : (_t.value > .5 ? 1.0 : 0.0);
+    // The sheet clicks into place, opened or closed.
+    touch();
     _settle(target, velocity: v);
   }
 
