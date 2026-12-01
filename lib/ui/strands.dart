@@ -409,6 +409,18 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
     widget.onChanged(v);
   }
 
+  @override
+  void initState() {
+    super.initState();
+    strandsTied.addListener(_tied);
+  }
+
+  void _tied() {
+    if (mounted && motionOf(context) && widget.value > .02) {
+      _pluck.forward(from: 0);
+    }
+  }
+
   void _release() {
     _dragging = false;
     if (motionOf(context) && widget.value > .02) _pluck.forward(from: 0);
@@ -431,6 +443,7 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
 
   @override
   void dispose() {
+    strandsTied.removeListener(_tied);
     _level.dispose();
     _pluck.dispose();
     super.dispose();

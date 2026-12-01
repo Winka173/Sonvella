@@ -16,6 +16,7 @@ import '../scene/sleep_moon.dart';
 import '../session.dart';
 import '../strings.dart';
 import 'common.dart';
+import 'motion.dart';
 import 'library.dart';
 import 'sky.dart';
 import 'strands.dart';
@@ -479,6 +480,8 @@ class _MixSection extends StatelessWidget {
             onPressed: () async {
               final saved = await modal<bool>(context, SaveSheet(session));
               if (context.mounted && saved == true) {
+                touch();
+                strandsTied.value++;
                 ScaffoldMessenger.of(
                   context,
                 ).showSnackBar(SnackBar(content: Text(tr(context, 'saved'))));

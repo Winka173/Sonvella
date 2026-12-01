@@ -22,6 +22,10 @@ void touch({bool strong = false}) {
   }
 }
 
+/// Bumped when a mix is saved: every strand on screen is plucked at once,
+/// the mix tied together in one shiver.
+final strandsTied = ValueNotifier<int>(0);
+
 /// Two soft rings that leave [child] when [on] turns true (the sound
 /// starting), the way a struck bell's note spreads.
 class SoundRings extends StatefulWidget {
