@@ -78,8 +78,15 @@ class GoogleDriveAuth implements DriveAuth {
   @override
   Future<String?> authorize() async {
     await _init();
+    final client = GoogleSignIn.instance.authorizationClient;
     try {
-      await GoogleSignIn.instance.authorizationClient.authorizeScopes([scope]);
+      await client.authorizeScopes([scope]);
+      if (await client.authorizationForScopes([scope]) == null) {
+        await client.authorizeScopes([scope]);
+      }
+      if (await client.authorizationForScopes([scope]) == null) {
+        throw const DriveException(DriveFailure.canceled);
+      }
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
         throw const DriveException(DriveFailure.canceled);

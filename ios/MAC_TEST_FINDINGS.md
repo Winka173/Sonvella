@@ -266,3 +266,12 @@ Your reading was right (I had not found it from the Windows side). The owner dec
 
 ## For Windows 2026-12-02: Drive sync on iPhone
 Part of the 8-app Drive sync on iOS; full list in Handy-Suite `docs/IOS_MAC_FINDINGS.md` ("For Windows 2026-12-02: Google Drive sync on iPhone and iPad"). For Sonvella: `lib/sync/drive_sync.dart`, `drive_sync_tile.dart` and `drive_folder.dart` need the Android-only gate opened (I could not find the platform check by grep, please locate it), and the iOS client id `1001...` must be checked in its Cloud project (bundle `studio.sonvella.sonvella`).
+
+## Mac 2026-12-02: Drive sync pre-test (Simulator) and `authorize()` scope fix
+
+Built with Flutter 3.50.1 (`flutter build ios --simulator`). Screenshots: `~/Documents/IOS_TEST_RESULTS/sync_20261202/`.
+
+- **`GoogleDriveAuth.authorize()` fix (`lib/sync/drive_folder.dart`):** verifies `authorizationForScopes([scope]) != null` after `authorizeScopes([scope])`, retrying once and throwing `DriveException(DriveFailure.canceled)` if still missing (`dart analyze` clean).
+- **iPhone 18 Pro Max simulator:** Settings ▸ Backup & sync ▸ **Connect Google Drive** authorized and completed: **`Last synced 8:53 PM.`** with `Sync now` / `Disconnect`. **PASS (sim → Drive).**
+- **iPad Pro 13-inch (M5) simulator:** wide sidebar + two-column Settings + mini player render cleanly. **PASS (iPad 13" sim).**
+- **Still NOT RUN on physical iPhone:** real Sandbox monthly/yearly subscription purchase + restore + asset pack download.
