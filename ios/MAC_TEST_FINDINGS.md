@@ -263,3 +263,6 @@ Your reading was right (I had not found it from the Windows side). The owner dec
 
 ## Windows 2026-12-01: scenes_test
 - `test/scenes_test.dart` failed because D30 (29/11) released every artwork row (`status: delivered`) while the test still wanted `candidate`. It now accepts both; the file and hash checks are unchanged. Passes with Flutter 3.50.1.
+
+## For Windows 2026-12-02: Drive sync on iPhone
+Part of the 8-app Drive sync on iOS; full list in Handy-Suite `docs/IOS_MAC_FINDINGS.md` ("For Windows 2026-12-02: Google Drive sync on iPhone and iPad"). For Sonvella: `lib/sync/drive_sync.dart`, `drive_sync_tile.dart` and `drive_folder.dart` need the Android-only gate opened (I could not find the platform check by grep, please locate it), and the iOS client id `1001...` must be checked in its Cloud project (bundle `studio.sonvella.sonvella`).
