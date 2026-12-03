@@ -1,0 +1,1 @@
+Saved mixes have a Play button and a menu to Rename or Remove. The player says Now playing only while sound plays. A recordist's name is fixed.

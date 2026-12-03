@@ -1,0 +1,1 @@
+Bản phối đã lưu có nút Phát và menu Đổi tên, Xóa. Trình phát chỉ ghi Đang phát khi thật sự đang phát. Sửa một tên người thu âm.
