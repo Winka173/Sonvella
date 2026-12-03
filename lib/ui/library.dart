@@ -708,11 +708,29 @@ class _MixRow extends StatelessWidget {
                 ),
               ),
               // Play in sight (the row plays too), and the rest behind ⋯.
-              IconButton(
-                key: ValueKey('mix-play-${mix.name}'),
-                tooltip: '${tr(context, 'playMix')} · ${mix.name}',
-                icon: const Icon(Icons.play_arrow_rounded),
-                onPressed: busy ? null : play,
+              // The same paper disc as every other row's play.
+              Tooltip(
+                message: '${tr(context, 'playMix')} · ${mix.name}',
+                child: Semantics(
+                  button: true,
+                  label: '${tr(context, 'playMix')} · ${mix.name}',
+                  child: SizedBox.square(
+                    key: ValueKey('mix-play-${mix.name}'),
+                    dimension: 40,
+                    child: Material(
+                      color: paper,
+                      shape: const CircleBorder(),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: busy ? null : play,
+                        child: const Icon(
+                          Icons.play_arrow_rounded,
+                          color: background,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
               PopupMenuButton<String>(
                 key: ValueKey('mix-more-${mix.name}'),
