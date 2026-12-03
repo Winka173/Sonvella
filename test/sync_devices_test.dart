@@ -216,6 +216,34 @@ void main() {
     expect(tablet.names, {'Keep', 'Drop'});
   });
 
+  test(
+    'a renamed mix keeps its sounds and is renamed on the other device',
+    () async {
+      final phone = Device(folder);
+      final tablet = Device(folder);
+      await phone.save('Desk');
+      await phone.save('Night');
+      await phone.connect();
+      await tablet.connect();
+
+      final desk = phone.session.mixes.firstWhere((m) => m.name == 'Desk');
+      // A name another mix has is refused; an empty one too.
+      expect(phone.session.renameMix(desk, 'Night'), isFalse);
+      expect(phone.session.renameMix(desk, '  '), isFalse);
+      expect(phone.session.renameMix(desk, ' Reading '), isTrue);
+      final reading = phone.session.mixes.firstWhere(
+        (m) => m.name == 'Reading',
+      );
+      expect(reading.levels, desk.levels);
+      expect(phone.names, {'Reading', 'Night'});
+
+      await phone.syncNow();
+      await tablet.syncNow();
+      expect(tablet.names, {'Reading', 'Night'});
+      expect(driveMixes(folder), {'Reading', 'Night'});
+    },
+  );
+
   test('a mix saved while a sync is under way is not undone', () async {
     final phone = Device(folder);
     final tablet = Device(folder);

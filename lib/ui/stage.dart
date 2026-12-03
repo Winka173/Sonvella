@@ -117,11 +117,20 @@ class _StageState extends State<Stage> {
             onPressed: widget.host.collapse,
             icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 30),
           ),
+          // Says what is true: "Now playing" only while sound plays,
+          // "Paused" after it stopped, nothing before the first play.
           Expanded(
-            child: Text(
-              tr(context, 'nowPlaying'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: soft),
+            child: ListenableBuilder(
+              listenable: session,
+              builder: (context, _) => Text(
+                session.playing
+                    ? tr(context, 'nowPlaying')
+                    : session.heard
+                    ? tr(context, 'playerPaused')
+                    : '',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13, color: soft),
+              ),
             ),
           ),
           TimerButton(session),

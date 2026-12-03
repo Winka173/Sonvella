@@ -601,16 +601,76 @@ class _MixRow extends StatelessWidget {
     ].join(' · ');
     // Pictured when the mix is removed, so it can come apart in threads.
     final boundary = GlobalObjectKey(mix);
+    Future<void> play() async {
+      final loaded = await session.loadMix(mix);
+      if (loaded && context.mounted) onLoaded();
+    }
+
+    Future<void> remove() async {
+      final remove = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          content: Text(
+            tr(ctx, 'deleteQuestion').replaceAll('{name}', mix.name),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: Text(tr(ctx, 'cancel')),
+            ),
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: negative),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: Text(tr(ctx, 'remove')),
+            ),
+          ],
+        ),
+      );
+      if (remove != true || !context.mounted) return;
+      touch();
+      await unravel(context, boundary);
+      session.removeMix(mix);
+    }
+
+    Future<void> rename() async {
+      final field = TextEditingController(text: mix.name);
+      final name = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(tr(ctx, 'renameMix')),
+          content: TextField(
+            controller: field,
+            autofocus: true,
+            maxLength: 40,
+            decoration: InputDecoration(labelText: tr(ctx, 'mixName')),
+            onSubmitted: (v) => Navigator.pop(ctx, v),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(tr(ctx, 'cancel')),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, field.text),
+              child: Text(tr(ctx, 'save')),
+            ),
+          ],
+        ),
+      );
+      field.dispose();
+      if (name == null || name.trim().isEmpty || !context.mounted) return;
+      if (!session.renameMix(mix, name)) {
+        ScaffoldMessenger.maybeOf(
+          context,
+        )?.showSnackBar(SnackBar(content: Text(tr(context, 'mixNameTaken'))));
+      }
+    }
+
     return RepaintBoundary(
       key: boundary,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: busy
-            ? null
-            : () async {
-                final loaded = await session.loadMix(mix);
-                if (loaded && context.mounted) onLoaded();
-              },
+        onTap: busy ? null : play,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           child: Row(
@@ -647,39 +707,31 @@ class _MixRow extends StatelessWidget {
                   ],
                 ),
               ),
+              // Play in sight (the row plays too), and the rest behind ⋯.
               IconButton(
-                tooltip: '${tr(context, 'removeMix')} · ${mix.name}',
-                icon: const Icon(Icons.delete_outline_rounded, color: soft),
-                onPressed: () async {
-                  final remove = await showDialog<bool>(
-                    context: context,
-                    builder: (ctx) => AlertDialog(
-                      content: Text(
-                        tr(
-                          ctx,
-                          'deleteQuestion',
-                        ).replaceAll('{name}', mix.name),
-                      ),
-                      actions: [
-                        TextButton(
-                          onPressed: () => Navigator.pop(ctx, false),
-                          child: Text(tr(ctx, 'cancel')),
-                        ),
-                        TextButton(
-                          style: TextButton.styleFrom(
-                            foregroundColor: negative,
-                          ),
-                          onPressed: () => Navigator.pop(ctx, true),
-                          child: Text(tr(ctx, 'remove')),
-                        ),
-                      ],
+                key: ValueKey('mix-play-${mix.name}'),
+                tooltip: '${tr(context, 'playMix')} · ${mix.name}',
+                icon: const Icon(Icons.play_arrow_rounded),
+                onPressed: busy ? null : play,
+              ),
+              PopupMenuButton<String>(
+                key: ValueKey('mix-more-${mix.name}'),
+                tooltip: '${tr(context, 'moreActions')} · ${mix.name}',
+                icon: const Icon(Icons.more_vert_rounded, color: soft),
+                onSelected: (v) => v == 'rename' ? rename() : remove(),
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: 'rename',
+                    child: Text(tr(context, 'renameMix')),
+                  ),
+                  PopupMenuItem(
+                    value: 'remove',
+                    child: Text(
+                      tr(context, 'removeMix'),
+                      style: const TextStyle(color: negative),
                     ),
-                  );
-                  if (remove != true || !context.mounted) return;
-                  touch();
-                  await unravel(context, boundary);
-                  session.removeMix(mix);
-                },
+                  ),
+                ],
               ),
             ],
           ),

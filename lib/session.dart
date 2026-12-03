@@ -882,6 +882,26 @@ class ListeningSession extends ChangeNotifier {
   Future<bool> loadMix(SavedMix mix) =>
       _changeRain(mix.rain ?? _rain, mix: mix);
 
+  /// Gives a saved mix a new name, keeping its sounds. The old name is
+  /// deleted with a time stamp, so other devices drop it too. False when
+  /// another mix already has the name.
+  bool renameMix(SavedMix mix, String name) {
+    name = name.trim();
+    if (name == mix.name) return true;
+    if (name.isEmpty || mixes.any((m) => m.name == name)) return false;
+    final i = mixes.indexOf(mix);
+    if (i < 0) return false;
+    final at = _now().millisecondsSinceEpoch;
+    mixes[i] = SavedMix.parse({...mix.toJson(), 'name': name, 'at': at});
+    _deletedMixes.remove(name);
+    _deletedMixes[mix.name] = at;
+    while (_deletedMixes.length > _maxDeletedMixes) {
+      _deletedMixes.remove(_deletedMixes.keys.first);
+    }
+    _changed();
+    return true;
+  }
+
   void removeMix(SavedMix mix) {
     if (!mixes.remove(mix)) return;
     // The other devices remove it too; only this time-stamped delete does.
