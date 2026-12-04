@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'audio_transport.dart';
 import 'downloaded_layers.dart';
 import 'rain_edition.dart';
+import 'review_prompt.dart';
 import 'sync/sync_merge.dart';
 
 abstract interface class SettingsStore {
@@ -877,6 +878,7 @@ class ListeningSession extends ChangeNotifier {
       mixes.add(mix);
     }
     _changed();
+    unawaited(ReviewPrompt.instance.moment());
   }
 
   Future<bool> loadMix(SavedMix mix) =>
