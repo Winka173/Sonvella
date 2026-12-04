@@ -21,6 +21,7 @@ dependencies:
   http: 1.6.0
 
 dev_dependencies:
+  msix: ^3.18.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
@@ -58,3 +59,16 @@ flutter:
         - asset: assets/fonts/Spectral-Light.ttf
           weight: 300
         - asset: assets/fonts/Spectral-Regular.ttf
+
+# Windows: the Microsoft Store package, built with `dart run msix:create`.
+# identity_name and publisher come from Partner Center -> Sonvella -> Product identity.
+msix_config:
+  display_name: Sonvella
+  publisher_display_name: Winka Studio
+  identity_name: WinkaStudio.Sonvella
+  publisher: CN=3724097E-8CC0-4570-9FAD-49C603AB8F98
+  msix_version: 0.2.10.0
+  logo_path: store/play_icon_512.png
+  capabilities: internetClient
+  languages: en-us, vi-vn
+  store: true
