@@ -13,6 +13,7 @@ import '../session.dart';
 import '../strings.dart';
 import 'common.dart';
 import 'motion.dart';
+import 'press_menu.dart';
 
 String fold(String text) {
   var result = text.toLowerCase().trim();
@@ -221,8 +222,9 @@ class _LibraryViewState extends State<LibraryView> {
   Widget _collection(BuildContext context) => SessionSelect(
     session: widget.session,
     select: (s) => (
-      favorites: [for (final v in ListeningVisual.values) s.isFavorite(v.layer)]
-          .join(),
+      favorites: [
+        for (final v in ListeningVisual.values) s.isFavorite(v.layer),
+      ].join(),
       heard: s.heard,
       last: s.selectedLayer,
       downloads: s.favoriteDownloads.join(','),
@@ -842,11 +844,31 @@ class _MixRow extends StatelessWidget {
       }
     }
 
+    // A hold lifts the row and opens its choices beside it; the ⋯ stays for
+    // a mouse, a keyboard and a screen reader.
+    Future<void> hold() => showPressMenu(context, boundary, [
+      if (!busy)
+        PressAction(Icons.play_arrow_rounded, tr(context, 'playMix'), play),
+      PressAction(
+        Icons.drive_file_rename_outline,
+        tr(context, 'renameMix'),
+        rename,
+      ),
+      PressAction(
+        Icons.delete_outline,
+        tr(context, 'removeMix'),
+        remove,
+        destructive: true,
+      ),
+    ], fallback: () {});
+
     return RepaintBoundary(
       key: boundary,
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
         onTap: busy ? null : play,
+        onLongPress: hold,
+        onSecondaryTap: hold,
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           child: Row(
