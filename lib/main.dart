@@ -39,6 +39,8 @@ Future<void> main() async {
     }
   });
   final session = ListeningSession(WorldAudio(), LocalSettings());
+  // "Close the app when the timer ends": the sound has already faded out.
+  session.onSleepDone = () => unawaited(SystemNavigator.pop());
   // Which per-sound pictures are bundled; the rest show their fallback.
   await Future.wait([session.restore(), ArtShelf.instance.load(rootBundle)]);
   // Home-screen and lock-screen widgets (Android, iOS). Their taps may have

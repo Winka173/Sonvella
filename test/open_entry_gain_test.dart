@@ -10,7 +10,10 @@ class _Levels extends FakeAudio {
   final log = <String>[];
   bool audible = false;
   @override
-  Future<void> resume(void Function() interrupted) async {
+  Future<void> resume(
+    void Function() interrupted, [
+    void Function()? interruptionEnded,
+  ]) async {
     audible = true;
     log.add('resume');
   }

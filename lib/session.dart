@@ -163,6 +163,22 @@ class ListeningSession extends ChangeNotifier {
 
   /// The length the running sleep timer was set to; null when none runs.
   Duration? sleepLength;
+
+  /// How long the sound fades before the timer ends (chosen on the timer
+  /// sheet, kept with the other settings).
+  static const sleepFades = [20, 60, 180, 600];
+  int sleepFadeSeconds = 20;
+
+  /// When the timer ends, also close the app (a phone left on the nightstand
+  /// then shows no player). The screen that owns the app wires [onSleepDone].
+  bool closeWhenDone = false;
+  VoidCallback? onSleepDone;
+
+  /// A call or another app took the sound; it comes back by itself when
+  /// they let go, but only if it was playing, and never after headphones
+  /// were pulled out.
+  bool _resumeAfterInterruption = false;
+
   Duration get remaining {
     final time = sleepEnd?.difference(_now()) ?? Duration.zero;
     return time.isNegative ? Duration.zero : time;
@@ -226,6 +242,9 @@ class ListeningSession extends ChangeNotifier {
         );
       }
       heard = data['heard'] == true;
+      final fade = data['sleepFade'];
+      sleepFadeSeconds = fade is int && sleepFades.contains(fade) ? fade : 20;
+      closeWhenDone = data['closeWhenDone'] == true;
       locale = ['en', 'vi'].contains(data['locale'])
           ? data['locale'] as String
           : null;
@@ -352,6 +371,8 @@ class ListeningSession extends ChangeNotifier {
     'sheltered': _sheltered,
     'rain': _rain.asset,
     'locale': locale,
+    'sleepFade': sleepFadeSeconds,
+    if (closeWhenDone) 'closeWhenDone': true,
     'muted': muted.toList(),
     'mixes': mixes.map((m) => m.toJson()).toList(),
     if (_deletedMixes.isNotEmpty) 'deletedMixes': _deletedMixes,
@@ -504,7 +525,7 @@ class ListeningSession extends ChangeNotifier {
             } else {
               await audio.useRain(_rain);
             }
-            await audio.resume(() => unawaited(pause()));
+            await audio.resume(_interrupted, _interruptionEnded);
             playing = true;
             if (_wantAudio) {
               _applyLayers();
@@ -802,9 +823,14 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void _applyMaster() {
+    // The fade never starts before the timer does.
+    final span = [
+      sleepFadeSeconds * 1000,
+      sleepLength?.inMilliseconds ?? sleepFadeSeconds * 1000,
+    ].reduce((a, b) => a < b ? a : b);
     final fade = sleepEnd == null
         ? 1.0
-        : (remaining.inMilliseconds / 20000).clamp(0.0, 1.0);
+        : (remaining.inMilliseconds / span).clamp(0.0, 1.0);
     audio.setMaster(master * fade);
   }
 
@@ -925,6 +951,19 @@ class ListeningSession extends ChangeNotifier {
     _notify();
   }
 
+  void setSleepFade(int seconds) {
+    if (!sleepFades.contains(seconds) || seconds == sleepFadeSeconds) return;
+    sleepFadeSeconds = seconds;
+    _applyMaster();
+    _changed();
+  }
+
+  void setCloseWhenDone(bool value) {
+    if (value == closeWhenDone) return;
+    closeWhenDone = value;
+    _changed();
+  }
+
   void checkSleep() {
     if (sleepEnd == null) return;
     _applyMaster();
@@ -932,9 +971,22 @@ class ListeningSession extends ChangeNotifier {
       _clock?.cancel();
       sleepEnd = null;
       sleepLength = null;
+      _resumeAfterInterruption = false;
       unawaited(pause());
+      if (closeWhenDone) onSleepDone?.call();
     }
     _notify();
+  }
+
+  void _interrupted() {
+    _resumeAfterInterruption = playing || _wantAudio;
+    unawaited(pause());
+  }
+
+  void _interruptionEnded() {
+    if (!_resumeAfterInterruption || _disposed) return;
+    _resumeAfterInterruption = false;
+    if (!playing && !_wantAudio) unawaited(start());
   }
 
   @override

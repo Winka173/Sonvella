@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'design.dart';
@@ -76,6 +77,15 @@ class _SleepSheetState extends State<SleepSheet> {
     super.dispose();
   }
 
+  bool get _mobile =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  String _fadeLabel(BuildContext context, int seconds) => seconds < 60
+      ? tr(context, 'secondsShort').replaceAll('{n}', '$seconds')
+      : tr(context, 'min').replaceAll('{n}', '${seconds ~/ 60}');
+
   void _set(int minutes) {
     widget.session.setSleep(Duration(minutes: minutes));
     Navigator.pop(context);
@@ -97,7 +107,16 @@ class _SleepSheetState extends State<SleepSheet> {
     children: [
       Text(tr(context, 'timer'), style: display(28)),
       const SizedBox(height: 6),
-      Text(tr(context, 'timerInfo'), style: const TextStyle(color: soft)),
+      ListenableBuilder(
+        listenable: widget.session,
+        builder: (context, _) => Text(
+          tr(context, 'timerInfoFade').replaceAll(
+            '{fade}',
+            _fadeLabel(context, widget.session.sleepFadeSeconds),
+          ),
+          style: const TextStyle(color: soft),
+        ),
+      ),
       SessionSelect(
         session: widget.session,
         select: (s) => s.sleepEnd == null ? null : countdown(s.remaining),
@@ -162,6 +181,48 @@ class _SleepSheetState extends State<SleepSheet> {
             ),
         ],
       ),
+      const SizedBox(height: 20),
+      Text(
+        tr(context, 'timerFade'),
+        style: const TextStyle(fontSize: 13, color: soft),
+      ),
+      const SizedBox(height: 8),
+      ListenableBuilder(
+        listenable: widget.session,
+        builder: (context, _) => Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final n in ListeningSession.sleepFades)
+              ChoiceChip(
+                key: ValueKey('fade-$n'),
+                label: Text(_fadeLabel(context, n)),
+                selected: widget.session.sleepFadeSeconds == n,
+                onSelected: (_) => widget.session.setSleepFade(n),
+              ),
+          ],
+        ),
+      ),
+      if (_mobile) ...[
+        const SizedBox(height: 8),
+        ListenableBuilder(
+          listenable: widget.session,
+          builder: (context, _) => SwitchListTile(
+            key: const ValueKey('close-when-done'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(tr(context, 'closeWhenDone')),
+            value: widget.session.closeWhenDone,
+            onChanged: widget.session.setCloseWhenDone,
+          ),
+        ),
+      ],
+      if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) ...[
+        const SizedBox(height: 8),
+        Text(
+          tr(context, 'batteryTip'),
+          style: const TextStyle(fontSize: 13, color: soft),
+        ),
+      ],
       const SizedBox(height: 20),
       // The field's label cannot wrap, so at large text the button goes
       // under the field instead of squeezing it ("Other lengt…", Mac T11).

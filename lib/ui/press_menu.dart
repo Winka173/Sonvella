@@ -24,6 +24,32 @@ class PressAction {
   });
 }
 
+/// Wraps a row so a hold (or a right click) lifts it and opens [items]
+/// beside it; the row's own tap is untouched.
+class PressMenu extends StatefulWidget {
+  const PressMenu({super.key, required this.items, required this.child});
+  final List<PressAction> items;
+  final Widget child;
+  @override
+  State<PressMenu> createState() => _PressMenuState();
+}
+
+class _PressMenuState extends State<PressMenu> {
+  final _boundary = GlobalKey();
+
+  void _open() => unawaited(
+    showPressMenu(context, _boundary, widget.items, fallback: () {}),
+  );
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.deferToChild,
+    onLongPress: _open,
+    onSecondaryTap: _open,
+    child: RepaintBoundary(key: _boundary, child: widget.child),
+  );
+}
+
 /// Switches the lifted-item menu off, so a hold goes straight to the
 /// fallback (the full sheet). Tests that drive the sheet by a long press set
 /// it; the menu's own tests turn it back on.
@@ -57,9 +83,8 @@ Future<void> showPressMenu(
       ? Duration.zero
       : const Duration(milliseconds: 260);
   final ratio = MediaQuery.devicePixelRatioOf(context);
-  final dismissLabel = MaterialLocalizations.of(
-    context,
-  ).modalBarrierDismissLabel;
+  final dismissLabel = MaterialLocalizations.of(context)
+      .modalBarrierDismissLabel;
   // A debug build refuses a picture of a box that still has a paint
   // pending (the hold's own ink); one frame settles it.
   if (kDebugMode && object.debugNeedsPaint) {
@@ -330,9 +355,8 @@ class _Row extends StatelessWidget {
                   item.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodyLarge?.copyWith(color: colour),
+                  style: Theme.of(context).textTheme.bodyLarge
+                      ?.copyWith(color: colour),
                 ),
               ),
             ],

@@ -14,6 +14,10 @@ class WorldAudio implements DownloadedAudioBackend {
   final _farBuses = <Bus>[];
   final _events = <StreamSubscription<dynamic>>[];
   AudioSession? _session;
+
+  /// A transient interruption began and nothing since has ruled out going
+  /// back to the sound.
+  bool _mayResume = false;
   bool _audible = false;
   bool _sheltered = false;
   RainEdition _rain = RainEdition.rainfall;
@@ -36,17 +40,31 @@ class WorldAudio implements DownloadedAudioBackend {
           defaultTargetPlatform == TargetPlatform.android);
 
   @override
-  Future<void> resume(void Function() interrupted) async {
+  Future<void> resume(
+    void Function() interrupted, [
+    void Function()? interruptionEnded,
+  ]) async {
     if (_mobile && _session == null) {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.music());
       _events.add(
         session.interruptionEventStream.listen((event) {
-          if (event.begin) interrupted();
+          if (event.begin) {
+            _mayResume = true;
+            interrupted();
+          } else if (_mayResume && event.type == AudioInterruptionType.pause) {
+            _mayResume = false;
+            interruptionEnded?.call();
+          } else {
+            _mayResume = false;
+          }
         }),
       );
       _events.add(
-        session.becomingNoisyEventStream.listen((_) => interrupted()),
+        session.becomingNoisyEventStream.listen((_) {
+          _mayResume = false;
+          interrupted();
+        }),
       );
       _session = session;
     }

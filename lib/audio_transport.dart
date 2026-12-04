@@ -46,7 +46,12 @@ abstract interface class DownloadedAudioBackend implements AudioBackend {
 }
 
 abstract interface class AudioBackend {
-  Future<void> resume(void Function() interrupted);
+  /// [interruptionEnded] runs when a call or another app lets go of the
+  /// sound and playback may continue (not after headphones were unplugged).
+  Future<void> resume(
+    void Function() interrupted, [
+    void Function()? interruptionEnded,
+  ]);
   Future<void> pause();
   void setLayer(int index, double gain);
   void setMaster(double gain);

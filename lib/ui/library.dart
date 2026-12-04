@@ -222,9 +222,8 @@ class _LibraryViewState extends State<LibraryView> {
   Widget _collection(BuildContext context) => SessionSelect(
     session: widget.session,
     select: (s) => (
-      favorites: [
-        for (final v in ListeningVisual.values) s.isFavorite(v.layer),
-      ].join(),
+      favorites: [for (final v in ListeningVisual.values) s.isFavorite(v.layer)]
+          .join(),
       heard: s.heard,
       last: s.selectedLayer,
       downloads: s.favoriteDownloads.join(','),
@@ -914,7 +913,7 @@ class _MixRow extends StatelessWidget {
                   label: '${tr(context, 'playMix')} · ${mix.name}',
                   child: SizedBox.square(
                     key: ValueKey('mix-play-${mix.name}'),
-                    dimension: 40,
+                    dimension: 48,
                     child: Material(
                       color: paper,
                       shape: const CircleBorder(),
@@ -1054,71 +1053,86 @@ class DownloadRow extends StatelessWidget {
             scope,
             onStarted: onOpenStage,
           );
-          return InkWell(
-            borderRadius: BorderRadius.circular(12),
-            onTap: v.busy
-                ? null
-                : ready
-                ? play
-                : () => scope.openPack(asset.pack),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-              child: Row(
-                children: [
-                  Cover(packCover(pack), size: 40),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          displayTitle ?? asset.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 15),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          detail,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: v.current ? mint : soft,
-                            fontFeatures: figures,
+          return PressMenu(
+            items: [
+              if (ready && !v.busy)
+                PressAction(
+                  v.playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                  tr(context, v.playing ? 'pause' : 'contentPlayOffline'),
+                  play,
+                ),
+              PressAction(
+                Icons.folder_open_rounded,
+                tr(context, 'layerOpenDownloads'),
+                () => scope.openPack(asset.pack),
+              ),
+            ],
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: v.busy
+                  ? null
+                  : ready
+                  ? play
+                  : () => scope.openPack(asset.pack),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                child: Row(
+                  children: [
+                    Cover(packCover(pack), size: 40),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            displayTitle ?? asset.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 15),
                           ),
+                          const SizedBox(height: 2),
+                          Text(
+                            detail,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              color: v.current ? mint : soft,
+                              fontFeatures: figures,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    FavoriteToggle(
+                      session,
+                      entry: ListeningVisual.rain,
+                      download: asset.id,
+                    ),
+                    if (ready)
+                      IconButton(
+                        tooltip: tr(
+                          context,
+                          v.playing ? 'pause' : 'contentPlayOffline',
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  FavoriteToggle(
-                    session,
-                    entry: ListeningVisual.rain,
-                    download: asset.id,
-                  ),
-                  if (ready)
-                    IconButton(
-                      tooltip: tr(
-                        context,
-                        v.playing ? 'pause' : 'contentPlayOffline',
+                        onPressed: v.busy ? null : play,
+                        icon: Icon(
+                          v.playing
+                              ? Icons.pause_rounded
+                              : Icons.play_arrow_rounded,
+                        ),
+                      )
+                    else ...[
+                      PackBadge(pack),
+                      const Icon(
+                        Icons.chevron_right_rounded,
+                        color: soft,
+                        size: 20,
                       ),
-                      onPressed: v.busy ? null : play,
-                      icon: Icon(
-                        v.playing
-                            ? Icons.pause_rounded
-                            : Icons.play_arrow_rounded,
-                      ),
-                    )
-                  else ...[
-                    PackBadge(pack),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      color: soft,
-                      size: 20,
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           );

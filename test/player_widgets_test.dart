@@ -27,7 +27,10 @@ class _Audio implements AudioBackend {
   bool fail = false;
 
   @override
-  Future<void> resume(void Function() interrupted) async {
+  Future<void> resume(
+    void Function() interrupted, [
+    void Function()? interruptionEnded,
+  ]) async {
     if (fail) throw StateError('no output');
     await gate?.future;
   }

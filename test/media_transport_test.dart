@@ -26,7 +26,10 @@ class _Audio implements AudioBackend {
   Duration playhead = Duration.zero;
 
   @override
-  Future<void> resume(void Function() interrupted) async {
+  Future<void> resume(
+    void Function() interrupted, [
+    void Function()? interruptionEnded,
+  ]) async {
     interrupt = interrupted;
     if (!starting.isCompleted) starting.complete();
     await ready.future;
