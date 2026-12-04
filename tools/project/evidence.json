@@ -1,4 +1,20 @@
 {
+  "L0501": [
+    "In progress",
+    "Library exposes the six bundled rain recordings and three catalog variations under Nature. See docs/CONTENT_TEST_REPORT.md for local verified playback and pending preference trial."
+  ],
+  "L0524": [
+    "In progress",
+    "Library exposes dry distant rumbles, rain with distant thunder and heavy storm. Before the storm mixes the dry rumble beneath bundled steady rain."
+  ],
+  "L0530": [
+    "In progress",
+    "Nature surfaces small waves, Atlantic surf and waves against rocks from the verified native-store catalog."
+  ],
+  "L0534": [
+    "In progress",
+    "Nature surfaces forest edge, stream, night and tropical variants using sourced catalog recordings. See docs/COMPETITOR_RESEARCH.md."
+  ],
   "L1978": [
     "In progress",
     "50 original pack cover candidates bundled in 0.2.1 with prompts and hashes in content/provenance/pack-covers.md. Publisher review pending."

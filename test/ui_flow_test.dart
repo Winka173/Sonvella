@@ -64,6 +64,36 @@ void main() {
     await shot(tester, 'phone-6-stage-vi');
   });
 
+  testWidgets('nature panel browses sounds and opens the required download', (
+    tester,
+  ) async {
+    await boot(
+      tester,
+      size: const Size(390, 844),
+      route: '/library',
+      content: fakeDelivery(null, true),
+    );
+    await tester.tap(find.text('Listen to nature'));
+    await settle(tester);
+    expect(
+      find.descendant(
+        of: find.byType(ExpansionTile),
+        matching: find.text('Window'),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Thunder'));
+    await settle(tester);
+    expect(find.text('First distant rumbles'), findsOneWidget);
+    expect(find.text('Rocky coast at dusk'), findsNothing);
+    await shot(tester, 'phone-nature-thunder');
+    await tester.ensureVisible(find.text('Before the storm'));
+    await tester.tap(find.text('Before the storm'));
+    await settle(tester);
+    expect(find.text('Weather recordings'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('sleep timer sheet', (tester) async {
     final session = sampleSession();
     await boot(

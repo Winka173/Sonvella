@@ -401,7 +401,7 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L0495 | 4 / T07 | 7. AUDIO CONTENT TARGETS | Never fill the library with low-quality assets simply to reach a number. | Planned | G07 |
 | L0497 | 4 / T07 | 7.1 Natural Sounds — 150 assets | 7.1 Natural Sounds — 150 assets | Planned | G07 |
 | L0499 | 4 / T07 | 7.1 Natural Sounds — 150 assets | Include: | Planned | G07 |
-| L0501 | 4 / T07 | Rain — 30 | Rain — 30 | Planned | G07 |
+| L0501 | 4 / T07 | Rain — 30 | Rain — 30 | In progress | Library exposes the six bundled rain recordings and three catalog variations under Nature. See docs/CONTENT_TEST_REPORT.md for local verified playback and pending preference trial. |
 | L0503 | 4 / T07 | Rain — 30 | Explore meaningful variations such as: | Planned | G07 |
 | L0505 | 4 / T07 | Explore meaningful variations such as: | Light rain | Planned | G07 |
 | L0506 | 4 / T07 | Explore meaningful variations such as: | Heavy rain | Planned | G07 |
@@ -421,12 +421,12 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L0520 | 4 / T07 | Explore meaningful variations such as: | Distant rainfall | Planned | G07 |
 | L0521 | 4 / T07 | Explore meaningful variations such as: | Night rain | Planned | G07 |
 | L0522 | 4 / T07 | Explore meaningful variations such as: | Cozy bedroom rain | Planned | G07 |
-| L0524 | 4 / T07 | Thunder and Storm — 15 | Thunder and Storm — 15 | Planned | G07 |
+| L0524 | 4 / T07 | Thunder and Storm — 15 | Thunder and Storm — 15 | In progress | Library exposes dry distant rumbles, rain with distant thunder and heavy storm. Before the storm mixes the dry rumble beneath bundled steady rain. |
 | L0526 | 4 / T07 | Thunder and Storm — 15 | Include distant thunder, rolling thunder, soft storms, heavy storms, coastal storms, and other distinct environments. | Planned | G07 |
 | L0528 | 4 / T07 | Thunder and Storm — 15 | Avoid sudden excessive loudness in sleep-oriented presets. | Planned | G07 |
-| L0530 | 4 / T07 | Ocean and Water — 25 | Ocean and Water — 25 | Planned | G07 |
+| L0530 | 4 / T07 | Ocean and Water — 25 | Ocean and Water — 25 | In progress | Nature surfaces small waves, Atlantic surf and waves against rocks from the verified native-store catalog. |
 | L0532 | 4 / T07 | Ocean and Water — 25 | Include gentle waves, deep ocean, rocky shores, lakes, streams, waterfalls, rivers, underwater ambience, dripping water, fountains, and tidal environments. | Planned | G07 |
-| L0534 | 4 / T07 | Forest and Jungle — 25 | Forest and Jungle — 25 | Planned | G07 |
+| L0534 | 4 / T07 | Forest and Jungle — 25 | Forest and Jungle — 25 | In progress | Nature surfaces forest edge, stream, night and tropical variants using sourced catalog recordings. See docs/COMPETITOR_RESEARCH.md. |
 | L0536 | 4 / T07 | Forest and Jungle — 25 | Include tropical forests, pine forests, autumn forests, nighttime forests, morning forests, bamboo groves, mountain forests, and rainforest environments. | Planned | G07 |
 | L0538 | 4 / T07 | Birds and Animals — 25 | Birds and Animals — 25 | Planned | G07 |
 | L0540 | 4 / T07 | Birds and Animals — 25 | Include legally sourced birdsong, insects, crickets, frogs, owls, cat purring, and other suitable natural sounds. | Planned | G07 |

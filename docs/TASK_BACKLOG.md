@@ -5,7 +5,7 @@ The precise requirement-level subtasks and statuses are maintained in [the matri
 | Order | Task | Status | Actionable slice and acceptance |
 |---:|---|---|---|
 | 1 | T03/T10 · Runtime playback baseline | In progress | Android 36 emulator passed offline audio, screen-off output and system transport. Test physical route recovery, interruptions and overnight playback. Build iOS on a Mac. |
-| 2 | T06/T08 · First production approval | In progress | Candidates cover all 25 V2 environment slots and the lab offers 15 new music references. Audition complete loops, compare headphones and mono speakers, review terms and record per-file publisher evidence. |
+| 2 | T06/T08 · First production approval | In progress | Candidates cover all 25 V2 environment slots and the lab offers 15 new music references. Compare complete nature loops and the three new mixes on headphones and mono speakers. Record preference by listening purpose and retain per-file rights evidence. |
 | 3 | T35/T38 · Accessible cross-platform baseline | In progress | Expand real browser tests and add Android/iOS device routes. Walk keyboard, large text and screen-reader controls with EN/VI. |
 | 4 | T15/T32 · Project persistence | In progress | Presets and SV1 codes carry rain edition and perspective. Add a backup round trip and migration/rollback tests for all local data. |
 | 5 | T07/T21 · Second collection | In progress | Audition the sourced medieval, fantasy and cyberpunk beds and the measured noise variants. Resolve the remaining frequency source slots. Review the 50 bundled pack covers and their per-file rights evidence, and check their crops in the app on a device. [Pack manifest](../content/provenance/pack-covers.md) |

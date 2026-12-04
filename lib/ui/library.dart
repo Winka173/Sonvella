@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../content/catalog.dart';
 import '../content/delivery.dart';
 import '../content/downloads_page.dart';
+import '../content/nature_listening.dart';
 import '../content/shelf.dart';
 import '../design.dart';
+import '../downloaded_layers.dart';
+import '../rain_edition.dart';
 import '../scene/art.dart';
 import '../session.dart';
 import '../strings.dart';
@@ -135,11 +138,16 @@ class _LibraryViewState extends State<LibraryView> {
     }
     final words = q.split(RegExp(r'\s+'));
     final language = languageOf(context);
+    final natureNames = {
+      for (final family in NatureFamily.values)
+        for (final (id, titleKey) in family.editions)
+          id: '${tr(context, family.titleKey)} ${tr(context, titleKey)}',
+    };
     final found = [
       for (final asset in catalog.assets)
         if (words.every(
           fold(
-            '${asset.title} ${asset.author} ${catalog.packs[asset.pack]?.titleIn(language) ?? ''}',
+            '${asset.title} ${asset.author} ${catalog.packs[asset.pack]?.titleIn(language) ?? ''} ${natureNames[asset.id] ?? ''}',
           ).contains,
         ))
           asset,
@@ -263,6 +271,10 @@ class _LibraryViewState extends State<LibraryView> {
             ],
           ),
           const SizedBox(height: 20),
+          if (_search.text.trim().isEmpty && _type == 'all') ...[
+            _NatureListening(widget.session, onOpenStage: widget.onOpenStage),
+            const SizedBox(height: 24),
+          ],
           SectionHead(
             tr(context, 'collectionTitle'),
             trailing: Text(
@@ -348,6 +360,170 @@ class _LibraryViewState extends State<LibraryView> {
       );
     },
   );
+}
+
+class _NatureListening extends StatefulWidget {
+  const _NatureListening(this.session, {required this.onOpenStage});
+
+  final ListeningSession session;
+  final VoidCallback onOpenStage;
+
+  @override
+  State<_NatureListening> createState() => _NatureListeningState();
+}
+
+class _NatureListeningState extends State<_NatureListening> {
+  NatureFamily _family = NatureFamily.rain;
+  bool _opening = false;
+
+  Future<void> _playRain(RainEdition edition) async {
+    final session = widget.session;
+    if (session.busy || _opening) return;
+    if (await session.chooseRain(edition)) {
+      await session.listenTo(0);
+      if (mounted && session.playing) widget.onOpenStage();
+    }
+  }
+
+  Future<void> _playMix(NatureMix mix, DownloadsScope scope) async {
+    final session = widget.session;
+    if (session.busy || _opening) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final strings = Strings.of(context);
+    setState(() => _opening = true);
+    try {
+      for (final layer in mix.downloads) {
+        final asset = scope.shelf.asset(layer.id);
+        if (asset == null) return;
+        if (!scope.shelf.ready(asset)) {
+          if (mounted) scope.openPack(asset.pack);
+          return;
+        }
+        final result = await scope.shelf.lookup(layer.id);
+        if (!mounted) return;
+        if (result.availability != DownloadAvailability.ready) {
+          final locked = result.availability == DownloadAvailability.locked;
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                strings[locked ? 'layerNeedsPremium' : 'layerNeedsDownload'],
+              ),
+              action: SnackBarAction(
+                label: strings['layerOpenDownloads'],
+                onPressed: () => scope.openPack(asset.pack),
+              ),
+            ),
+          );
+          return;
+        }
+      }
+      if (await session.loadMix(mix.withName(strings[mix.titleKey]))) {
+        await session.start();
+        if (mounted && session.playing) widget.onOpenStage();
+      }
+    } catch (error) {
+      debugPrint('Sonvella nature mix: $error');
+      if (mounted) {
+        messenger.showSnackBar(
+          SnackBar(content: Text(strings['contentPlaybackError'])),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _opening = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = DownloadsScope.maybeOf(context);
+    return ListenableBuilder(
+      listenable: Listenable.merge([widget.session, scope?.shelf]),
+      builder: (context, _) {
+        final shelf = scope?.shelf;
+        final families = [
+          for (final family in NatureFamily.values)
+            if (family == NatureFamily.rain ||
+                family.editions.any((item) => shelf?.asset(item.$1) != null))
+              family,
+        ];
+        final selection = families.contains(_family)
+            ? _family
+            : NatureFamily.rain;
+        final mixes = scope == null
+            ? <NatureMix>[]
+            : [
+                for (final mix in NatureMix.values)
+                  if (mix.downloads.every(
+                    (layer) => shelf?.asset(layer.id) != null,
+                  ))
+                    mix,
+              ];
+        final busy = _opening || widget.session.busy;
+        return ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(tr(context, 'natureListening')),
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (families.length > 1)
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final family in families)
+                    ChoiceChip(
+                      label: Text(tr(context, family.titleKey)),
+                      selected: selection == family,
+                      onSelected: (_) => setState(() => _family = family),
+                    ),
+                ],
+              ),
+            if (selection == NatureFamily.rain)
+              for (final edition in RainEdition.values)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                  leading: Cover(
+                    ArtShelf.instance.resolve(ArtSlot.forRain(edition)),
+                    size: 40,
+                  ),
+                  title: Text(tr(context, edition.title)),
+                  trailing: const Icon(Icons.play_arrow_rounded),
+                  onTap: busy ? null : () => _playRain(edition),
+                ),
+            if (scope != null)
+              for (final (id, titleKey) in selection.editions)
+                if (scope.shelf.asset(id) case final asset?)
+                  DownloadRow(
+                    widget.session,
+                    asset: asset,
+                    scope: scope,
+                    onOpenStage: widget.onOpenStage,
+                    displayTitle: tr(context, titleKey),
+                  ),
+            if (scope != null && mixes.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              SectionHead(tr(context, 'natureMixes')),
+              for (final mix in mixes)
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                  title: Text(tr(context, mix.titleKey)),
+                  subtitle: Text(tr(context, mix.detailKey)),
+                  trailing: Icon(
+                    mix.downloads.every((layer) {
+                          final asset = scope.shelf.asset(layer.id);
+                          return asset != null && scope.shelf.ready(asset);
+                        })
+                        ? Icons.play_arrow_rounded
+                        : Icons.download_outlined,
+                  ),
+                  onTap: busy ? null : () => _playMix(mix, scope),
+                ),
+            ],
+          ],
+        );
+      },
+    );
+  }
 }
 
 /// What the listener has kept on this device: mixes, then downloads.
@@ -817,11 +993,13 @@ class DownloadRow extends StatelessWidget {
     required this.asset,
     required this.scope,
     required this.onOpenStage,
+    this.displayTitle,
   });
   final ListeningSession session;
   final DownloadAsset asset;
   final DownloadsScope scope;
   final VoidCallback onOpenStage;
+  final String? displayTitle;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -872,7 +1050,7 @@ class DownloadRow extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          asset.title,
+                          displayTitle ?? asset.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(fontSize: 15),

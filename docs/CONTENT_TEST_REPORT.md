@@ -2,6 +2,14 @@
 
 Windows development checkpoint, 27 November 2026. Flutter 3.50.1, Dart 3.14.0, Google Play Asset Delivery 2.3.0, Play Billing 9.1.0 and bundletool 1.18.3.
 
+## Nature listening · 4 December 2026
+
+- Pass on Windows. The 16 selected FLAC files were reconstructed from the previously downloaded CC0 source recordings, with no synthetic recordings. All 16 matched the published registry SHA-256 and passed pack validation in 10 debug-only modules. Two editions needed the original overlap length recorded in the registry. Measurements are in `build/qa/nature-listening-qa.json`. The integrated range is −46.02 to −30.00 LUFS and the maximum true peak is −1.50 dBTP.
+- Pass in Chrome. The local listening page at `build/qa/nature-audition/index.html` decoded and advanced all 16 FLAC files and played and stopped the three two-layer mixes. The page links each recording to its publisher. The result is in `build/qa/nature-audition-browser.json`.
+- Pass in the Windows Flutter widget harness. 35 tests across UI, downloaded layers and catalog delivery passed. The new regression checks browsing to distant thunder and opening the required pack for Before the storm. The harness uses fake audio and store services and omits the native SoLoud build hook on Windows. A representative capture is in `build/qa/nature-widget-shots/phone-nature-thunder.png`.
+- Pass on Android API 36 using bundletool local testing. The debug AAB contains the eight starter WAVs and 16 verified FLACs in 10 on-demand packs. The app opened the required packs for the three mixes. Five downloaded FLACs matched their SHA-256 in pack storage. All three mixes reached the playing media session state. The forest and coast presets showed both recordings in the mixer. One UI automation run timed out during scrolling and the final state was verified with a separate UI dump. See `build/qa/nature-android-device.json`. [Local workflow](STORE_CONTENT_SETUP.md)
+- Listening preferences and hosted downloads for this update need a listener trial on enrolled devices. [Research and mixes](COMPETITOR_RESEARCH.md#nature-listening--4-december-2026)
+
 | Scope | Result |
 |---|---|
 | Pack pipeline | Five Python tests passed. Coverage includes regenerated Android and Apple manifests, hashes, versions and duplicate/dependency gates, pending release rejection, optional Apple catalog input and deterministic optimization across 600–20,000 synthetic assets. Two WAV files use 12,480,088 raw bytes and retain their original bytes. |

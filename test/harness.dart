@@ -93,7 +93,10 @@ class FakePacks implements ContentDeliveryProvider {
   Future<bool> entitled(String productId) async => subscribed;
 }
 
-ContentDelivery fakeDelivery([ContentDeliveryProvider? provider]) {
+ContentDelivery fakeDelivery([
+  ContentDeliveryProvider? provider,
+  bool nature = false,
+]) {
   Map<String, Object> pack(
     String id,
     String title,
@@ -138,6 +141,7 @@ ContentDelivery fakeDelivery([ContentDeliveryProvider? provider]) {
     'packs': [
       pack('terrace', 'Terrace rain', 10560044, []),
       pack('window', 'Window rain', 1920044, ['terrace']),
+      if (nature) pack('weather', 'Weather recordings', 1920044, []),
       {
         ...pack('harbour', 'Harbour at night', 24800088, []),
         'titles': {'en': 'Harbour at night', 'vi': 'Bến cảng về đêm'},
@@ -150,6 +154,7 @@ ContentDelivery fakeDelivery([ContentDeliveryProvider? provider]) {
     'assets': [
       asset('rain_terrace', 'terrace', 'Summer rain on concrete', 10560044),
       asset('rain_window', 'window', 'Rain against a windowpane', 1920044),
+      if (nature) asset('fs-717845', 'weather', 'Dry rolling thunder', 1920044),
       asset('harbour_bell', 'harbour', 'Harbour bell and rigging', 12400044),
       asset('harbour_rain', 'harbour', 'Rain on the quay', 12400044),
     ],
