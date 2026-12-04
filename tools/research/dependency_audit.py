@@ -79,6 +79,9 @@ def inventory(paths, by_name, runtime, roots):
     rows = []
     for name in sorted(paths.keys() - roots):
         source = paths[name] / "LICENSE"
+        for alt in ("LICENSE.md", "LICENSE.txt", "COPYING"):
+            if not source.exists():
+                source = paths[name] / alt
         if not source.exists() and paths[name].parent == paths["flutter"].parent:
             source = paths["flutter"].parent.parent / "LICENSE"
         # LF only, so a Windows checkout (CRLF) and the Mac give one digest.
