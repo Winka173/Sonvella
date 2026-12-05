@@ -166,6 +166,21 @@ struct PlayPill: View {
 
 // MARK: - Families
 
+/// Home faces are pinned to the widget's real size, top edge first: a face
+/// taller than the widget is cut at the bottom only, never at both edges.
+struct PinTop: ViewModifier {
+  let active: Bool
+  func body(content: Content) -> some View {
+    if active {
+      GeometryReader { geo in
+        content.frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading).clipped()
+      }
+    } else {
+      content
+    }
+  }
+}
+
 struct PlayerWidgetView: View {
   let entry: PlayerEntry
   @Environment(\.widgetFamily) private var family
@@ -182,6 +197,7 @@ struct PlayerWidgetView: View {
       default: SmallPlayer(state: state, timer: timer)
       }
     }
+    .modifier(PinTop(active: ![.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(family)))
     .containerBackground(for: .widget) {
       switch family {
       case .accessoryCircular, .accessoryRectangular, .accessoryInline: Color.clear
