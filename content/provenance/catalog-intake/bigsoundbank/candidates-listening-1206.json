@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bsb-1010",
+    "title": "Cat Purring #3",
+    "author": "Joseph SARDIN",
+    "sourceUrl": "https://bigsoundbank.com/cat-purring-1-s1010.html",
+    "mediaUrl": "https://bigsoundbank.com/download.php",
+    "license": "CC0-1.0",
+    "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-1010.html",
+    "credit": "Joseph SARDIN",
+    "family": "cozy",
+    "subcategory": "home",
+    "sourceKind": "published existing audio",
+    "reviewRole": "listening expansion candidate (original file)",
+    "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-1010.wav",
+    "sha256": "3d26be9fa79028ef5649750d09f363412386b802168fe95b4315794901927f0b",
+    "seconds": 91.355,
+    "channels": 1,
+    "sampleRate": 48000,
+    "checked": "2026-12-06"
+  },
+  {
+    "id": "bsb-0660",
+    "title": "Electric Kettle",
+    "author": "Joseph SARDIN",
+    "sourceUrl": "https://bigsoundbank.com/electric-kettle-s0660.html",
+    "mediaUrl": "https://bigsoundbank.com/download.php",
+    "license": "CC0-1.0",
+    "licenseEvidence": "content/provenance/catalog-intake/bigsoundbank/bsb-0660.html",
+    "credit": "Joseph SARDIN",
+    "family": "cozy",
+    "subcategory": "home",
+    "sourceKind": "published existing audio",
+    "reviewRole": "listening expansion candidate (original file)",
+    "sourceFile": "content/sources/catalog-intake/bigsoundbank/bsb-0660.wav",
+    "sha256": "85d17d03fa44123c1ae391c11d7a6acc368a7d25f412f6c21f863e7c33723b04",
+    "seconds": 148.94,
+    "channels": 1,
+    "sampleRate": 48000,
+    "checked": "2026-12-06"
+  }
+]
