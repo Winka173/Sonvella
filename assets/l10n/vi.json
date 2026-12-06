@@ -327,5 +327,19 @@
   "contentPlanSave": "Tiết kiệm {percent}%",
   "contentPlanPerYear": "{price} mỗi năm",
   "contentPlanPerMonth": "{price} mỗi tháng",
-  "contentSubscriptionPriceYearly": "{price} mỗi năm. Tự động gia hạn hằng năm cho đến khi bạn huỷ."
+  "contentSubscriptionPriceYearly": "{price} mỗi năm. Tự động gia hạn hằng năm cho đến khi bạn huỷ.",
+  "syncHeadOff": "Đồng bộ đang tắt",
+  "syncHeadReady": "Đã đồng bộ",
+  "syncHeadFailed": "Chưa đồng bộ được",
+  "syncWait": "Vui lòng chờ…",
+  "syncAllowAgain": "Cho phép truy cập lại",
+  "syncProvider": "Dịch vụ",
+  "syncAccount": "Tài khoản",
+  "syncAllowed": "Đã cho phép trong Google",
+  "syncNotConnected": "Chưa kết nối",
+  "syncLastOk": "Đồng bộ thành công gần nhất",
+  "syncNever": "Chưa đồng bộ lần nào",
+  "syncLastError": "Lỗi gần nhất",
+  "syncNone": "Không có",
+  "syncKeeps": "Ngắt kết nối không xóa gì trên máy hoặc trên Drive."
 }

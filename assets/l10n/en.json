@@ -327,5 +327,19 @@
   "contentPlanSave": "Save {percent}%",
   "contentPlanPerYear": "{price} per year",
   "contentPlanPerMonth": "{price} per month",
-  "contentSubscriptionPriceYearly": "{price} per year. Renews automatically each year until you cancel."
+  "contentSubscriptionPriceYearly": "{price} per year. Renews automatically each year until you cancel.",
+  "syncHeadOff": "Sync is off",
+  "syncHeadReady": "In sync",
+  "syncHeadFailed": "Could not sync",
+  "syncWait": "Please wait…",
+  "syncAllowAgain": "Allow access again",
+  "syncProvider": "Provider",
+  "syncAccount": "Account",
+  "syncAllowed": "Access allowed in Google",
+  "syncNotConnected": "Not connected",
+  "syncLastOk": "Last successful sync",
+  "syncNever": "Not synced yet",
+  "syncLastError": "Last error",
+  "syncNone": "None",
+  "syncKeeps": "Disconnecting deletes nothing here or in Drive."
 }

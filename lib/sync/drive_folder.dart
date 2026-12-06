@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -153,9 +154,13 @@ class DriveAppFolder implements AppFolder {
       final token = _token!;
       final http.Response res;
       try {
-        res = await call({'Authorization': 'Bearer $token'});
+        // A request that never answers used to hold the sync forever.
+        res = await call({'Authorization': 'Bearer $token'})
+            .timeout(const Duration(seconds: 45));
       } on http.ClientException catch (e) {
         throw DriveException(DriveFailure.offline, '$e');
+      } on TimeoutException {
+        throw const DriveException(DriveFailure.offline, 'timed out');
       }
       if (res.statusCode == 401 && attempt == 0) {
         await _auth.forget(token);

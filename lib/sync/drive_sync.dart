@@ -71,6 +71,9 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
   Future<void>? _running;
   bool _observing = false;
 
+  /// The longest a sync pass may take before it is shown as offline.
+  static const watchdog = Duration(minutes: 3);
+
   /// Reads whether sync is on; when it is, syncs once and again whenever the
   /// app returns to or leaves the foreground.
   Future<void> start() async {
@@ -106,7 +109,10 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
     error = null;
     notifyListeners();
     try {
-      account = await _auth.authorize();
+      account = await _auth.authorize().timeout(
+        const Duration(minutes: 5),
+        onTimeout: () => throw const DriveException(DriveFailure.canceled),
+      );
     } catch (e) {
       // Closing Google's sheet is a choice, not a failure; anything else
       // (for example an OAuth client that does not match the app's
@@ -153,17 +159,25 @@ class DriveSyncController extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
     try {
       // A change made here while a round runs is kept and sent next round.
-      for (var round = 0; round < 3; round++) {
-        for (var attempt = 0; ; attempt++) {
-          try {
-            await _once();
-            break;
-          } on DriveConflict {
-            if (attempt >= 2) rethrow;
+      // The whole pass gives up after [watchdog] instead of staying on
+      // "Syncing…" (Handy apps had that bug, owner 06/12).
+      await () async {
+        for (var round = 0; round < 3; round++) {
+          for (var attempt = 0; ; attempt++) {
+            try {
+              await _once();
+              break;
+            } on DriveConflict {
+              if (attempt >= 2) rethrow;
+            }
           }
+          if (!_again) break;
         }
-        if (!_again) break;
-      }
+      }().timeout(
+        watchdog,
+        onTimeout: () =>
+            throw const DriveException(DriveFailure.offline, 'timed out'),
+      );
       lastSync = _clock();
       await _prefs.set(_lastKey, lastSync!.toIso8601String());
       phase = DriveSyncPhase.ready;

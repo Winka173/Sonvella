@@ -5,13 +5,13 @@ import '../design.dart';
 import '../player_widgets.dart';
 import '../session.dart';
 import '../sync/drive_sync.dart';
-import '../sync/drive_sync_tile.dart';
+import '../sync/sync_page.dart';
 import 'common.dart';
 import 'credits.dart';
 
 /// The release shown in Settings; `test/ui_flow_test.dart` keeps it equal to
 /// pubspec's version name.
-const appVersion = '0.2.7';
+const appVersion = '0.2.8';
 
 /// How is Sonvella set up on this device?
 class SettingsView extends StatelessWidget {
@@ -58,7 +58,8 @@ class SettingsView extends StatelessWidget {
         title: tr(context, 'syncSection'),
         note: tr(context, 'syncNote'),
         wide: wide,
-        child: DriveSyncTile(controller: sync),
+        padding: EdgeInsets.zero,
+        child: SyncRow(controller: sync),
       ),
       _Section(
         title: tr(context, 'contentDownloads'),
@@ -115,14 +116,6 @@ class SettingsView extends StatelessWidget {
             _Link(
               label: tr(context, 'credits'),
               onTap: () => openPage<void>(context, (_) => const CreditsPage()),
-            ),
-            _Link(
-              label: tr(context, 'licenses'),
-              onTap: () => showLicensePage(
-                context: context,
-                applicationName: 'Sonvella',
-                applicationVersion: '0.1.0',
-              ),
             ),
           ],
         ),
