@@ -1,10 +1,15 @@
+import 'package:flutter/foundation.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../controls.dart';
 import '../design.dart';
 import '../player_widgets.dart';
 import '../session.dart';
 import '../sync/drive_sync.dart';
+import '../strings.dart';
 import '../sync/sync_page.dart';
 import 'common.dart';
 import 'credits.dart';
@@ -12,6 +17,7 @@ import 'credits.dart';
 /// The release shown in Settings; `test/ui_flow_test.dart` keeps it equal to
 /// pubspec's version name.
 const appVersion = '0.2.8';
+const _appStoreId = '6839960742';
 
 /// How is Sonvella set up on this device?
 class SettingsView extends StatelessWidget {
@@ -42,8 +48,8 @@ class SettingsView extends StatelessWidget {
             children: [
               for (final (value, label) in [
                 (null, tr(context, 'system')),
-                ('en', 'English'),
-                ('vi', 'Tiếng Việt'),
+                for (final code in sonvellaLanguages)
+                  (code, languageNames[code]!),
               ])
                 _Choice(
                   label: label,
@@ -104,6 +110,39 @@ class SettingsView extends StatelessWidget {
                 ],
               ),
             ),
+            _Link(
+              icon: Icons.mail_outline,
+              label: tr(context, 'feedback'),
+              onTap: () => _tryLaunch(
+                () => launchUrl(
+                  Uri.parse(
+                    'mailto:apps.winka.studio@gmail.com?subject=Sonvella',
+                  ),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+            ),
+            _Link(
+              icon: Icons.star_outline,
+              label: tr(context, 'rate'),
+              onTap: () => _tryLaunch(
+                () => InAppReview.instance.openStoreListing(
+                  appStoreId: _appStoreId,
+                ),
+              ),
+            ),
+            if (_shareUrl case final url?)
+              _Link(
+                icon: Icons.ios_share,
+                label: tr(context, 'share'),
+                onTap: () => _tryLaunch(() {
+                  final shareText = tr(
+                    context,
+                    'shareText',
+                  ).replaceAll('{url}', url);
+                  return SharePlus.instance.share(ShareParams(text: shareText));
+                }),
+              ),
             for (final (label, asset) in const [
               ('privacyPolicy', 'docs/PRIVACY_POLICY.md'),
               ('termsOfService', 'docs/TERMS_OF_SERVICE.md'),
@@ -122,6 +161,23 @@ class SettingsView extends StatelessWidget {
       ),
     ],
   );
+
+  static String? get _shareUrl => kIsWeb
+      ? null
+      : switch (defaultTargetPlatform) {
+          TargetPlatform.android => 'https://play.google.com/store/apps/details?id=studio.sonvella.sonvella',
+          TargetPlatform.iOS ||
+          TargetPlatform.macOS => 'https://apps.apple.com/app/id$_appStoreId',
+          _ => null,
+        };
+
+  static Future<void> _tryLaunch(Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (_) {
+      // External apps and services can be unavailable on this device.
+    }
+  }
 }
 
 /// A settings section: its name and what it does beside (or above) its panel.

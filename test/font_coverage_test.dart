@@ -93,6 +93,13 @@ const vietnamese =
     'OÒÓÕỎỌÔỒỐỖỔỘƠỜỚỠỞỢUÙÚŨỦỤƯỪỨỮỬỰYỲÝỸỶỴ'
     'đĐ';
 
+/// Languages written in Latin script, whose every string the bundled faces
+/// must draw (file names `<code>.json` and `rituals_<code>.json`).
+const latinLanguages = [
+  'en', 'vi', 'de', 'es', 'fil', 'fr', 'id', 'it', 'ms', 'nl', 'pl', //
+  'pt-BR', 'tr',
+];
+
 const faces = {
   'Be Vietnam Pro': [
     'assets/fonts/BeVietnamPro-Regular.ttf',
@@ -120,7 +127,14 @@ void main() {
         ];
         expect(missing, isEmpty, reason: '$family lacks Vietnamese letters');
         final text = StringBuffer(pangram);
-        for (final f in Directory('assets/l10n').listSync()) {
+        // The bundled faces draw the Latin-script languages; Arabic, Bengali,
+        // Cyrillic, Devanagari, CJK, Thai and Urdu text falls back to the
+        // platform's own fonts, as in every Flutter app.
+        for (final f in Directory('assets/l10n').listSync().where(
+          (f) => latinLanguages.any(
+            (code) => f.uri.pathSegments.last.endsWith('$code.json'),
+          ),
+        )) {
           final strings = jsonDecode(File(f.path).readAsStringSync()) as Map;
           strings.values.forEach(text.write);
         }

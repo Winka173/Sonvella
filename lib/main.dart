@@ -171,8 +171,8 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
     ),
     title: 'Sonvella',
     theme: makeTheme(),
-    supportedLocales: const [Locale('en'), Locale('vi')],
-    locale: _locale == null ? null : Locale(_locale!),
+    supportedLocales: [for (final code in sonvellaLanguages) localeOf(code)],
+    locale: _locale == null ? null : localeOf(_locale!),
     localizationsDelegates: const [
       Strings.delegate,
       ...GlobalMaterialLocalizations.delegates,

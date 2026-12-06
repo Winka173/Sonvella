@@ -12,6 +12,7 @@ import '../scene/scene_view.dart';
 import '../ui/common.dart';
 import '../session.dart';
 import 'timeline.dart';
+import '../strings.dart';
 
 const _focusKey = 'sonvella.rituals.v1';
 const _tags = ['reading', 'writing', 'coding', 'study'];
@@ -62,10 +63,17 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
   }
 
   void _loadStrings() {
-    final lang = widget.locale.languageCode == 'vi' ? 'vi' : 'en';
-    _strings = rootBundle
-        .loadString('assets/l10n/rituals_$lang.json')
+    Future<Map<String, dynamic>> read(String code) => rootBundle
+        .loadString('assets/l10n/rituals_$code.json')
         .then((text) => jsonDecode(text) as Map<String, dynamic>);
+    final code = languageFile(widget.locale);
+    // English fills whatever a language's file lacks.
+    _strings = code == 'en'
+        ? read('en')
+        : Future.wait([
+            read('en'),
+            read(code).catchError((_) => <String, dynamic>{}),
+          ]).then((both) => {...both[0], ...both[1]});
   }
 
   @override
