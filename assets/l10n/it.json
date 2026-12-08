@@ -345,5 +345,9 @@
   "syncNever": "Non ancora sincronizzato",
   "syncLastError": "Ultimo errore",
   "syncNone": "Nessuno",
-  "syncKeeps": "Scollegando l’account non si elimina nulla dal dispositivo né da Drive."
+  "syncKeeps": "Scollegando l’account non si elimina nulla dal dispositivo né da Drive.",
+  "arrangeMixes": "Riordina i mix",
+  "arrangeMixesHint": "Trascina un mix per la maniglia. La Libreria mostra i mix in questo ordine.",
+  "dragToMove": "Trascina per spostare",
+  "done": "Fine"
 }

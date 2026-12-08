@@ -345,5 +345,9 @@
   "syncNever": "아직 동기화되지 않음",
   "syncLastError": "마지막 오류",
   "syncNone": "없음",
-  "syncKeeps": "연결을 해제해도 이 기기나 Drive에서 삭제되는 데이터는 없어요."
+  "syncKeeps": "연결을 해제해도 이 기기나 Drive에서 삭제되는 데이터는 없어요.",
+  "arrangeMixes": "믹스 순서 바꾸기",
+  "arrangeMixesHint": "믹스의 손잡이를 잡고 드래그하세요. 라이브러리에 이 순서대로 표시돼요.",
+  "dragToMove": "드래그하여 이동",
+  "done": "완료"
 }

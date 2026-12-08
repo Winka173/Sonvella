@@ -345,5 +345,9 @@
   "syncNever": "Nog niet gesynchroniseerd",
   "syncLastError": "Laatste fout",
   "syncNone": "Geen",
-  "syncKeeps": "Als je de verbinding verbreekt, wordt hier of in Drive niets verwijderd."
+  "syncKeeps": "Als je de verbinding verbreekt, wordt hier of in Drive niets verwijderd.",
+  "arrangeMixes": "Mixen ordenen",
+  "arrangeMixesHint": "Sleep een mix aan de handgreep. De Bibliotheek toont de mixen in deze volgorde.",
+  "dragToMove": "Slepen om te verplaatsen",
+  "done": "Gereed"
 }

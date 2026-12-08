@@ -345,5 +345,9 @@
   "syncNever": "Ainda não sincronizado",
   "syncLastError": "Último erro",
   "syncNone": "Nenhum",
-  "syncKeeps": "Desconectar não apaga nada neste dispositivo nem no Drive."
+  "syncKeeps": "Desconectar não apaga nada neste dispositivo nem no Drive.",
+  "arrangeMixes": "Organizar mixagens",
+  "arrangeMixesHint": "Arraste uma mixagem pela alça. A Biblioteca mostra as mixagens nesta ordem.",
+  "dragToMove": "Arraste para mover",
+  "done": "Concluído"
 }

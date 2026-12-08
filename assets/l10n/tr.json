@@ -345,5 +345,9 @@
   "syncNever": "Henüz eşitlenmedi",
   "syncLastError": "Son hata",
   "syncNone": "Yok",
-  "syncKeeps": "Bağlantıyı kesmek bu cihazdan veya Drive’dan hiçbir şeyi silmez."
+  "syncKeeps": "Bağlantıyı kesmek bu cihazdan veya Drive’dan hiçbir şeyi silmez.",
+  "arrangeMixes": "Miksleri sırala",
+  "arrangeMixesHint": "Miksi sürükleme tutamacından tutup sürükle. Kitaplık, miksleri bu sırayla listeler.",
+  "dragToMove": "Taşımak için sürükle",
+  "done": "Bitti"
 }

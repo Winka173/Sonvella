@@ -345,5 +345,9 @@
   "syncNever": "Pas encore synchronisé",
   "syncLastError": "Dernière erreur",
   "syncNone": "Aucune",
-  "syncKeeps": "La déconnexion ne supprime rien sur cet appareil ni dans Drive."
+  "syncKeeps": "La déconnexion ne supprime rien sur cet appareil ni dans Drive.",
+  "arrangeMixes": "Réorganiser les mix",
+  "arrangeMixesHint": "Faites glisser un mix par sa poignée. La Bibliothèque affiche les mix dans cet ordre.",
+  "dragToMove": "Faire glisser pour déplacer",
+  "done": "Terminé"
 }

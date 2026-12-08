@@ -345,5 +345,9 @@
   "syncNever": "Not synced yet",
   "syncLastError": "Last error",
   "syncNone": "None",
-  "syncKeeps": "Disconnecting deletes nothing here or in Drive."
+  "syncKeeps": "Disconnecting deletes nothing here or in Drive.",
+  "arrangeMixes": "Arrange mixes",
+  "arrangeMixesHint": "Drag a mix by its grip. The Library lists them in this order.",
+  "dragToMove": "Drag to move",
+  "done": "Done"
 }

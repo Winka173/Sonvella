@@ -345,5 +345,9 @@
   "syncNever": "まだ同期していません",
   "syncLastError": "前回のエラー",
   "syncNone": "なし",
-  "syncKeeps": "接続を解除しても、この端末やDriveのデータは削除されません。"
+  "syncKeeps": "接続を解除しても、この端末やDriveのデータは削除されません。",
+  "arrangeMixes": "ミックスの並べ替え",
+  "arrangeMixesHint": "ハンドルをつかんでミックスをドラッグしてください。ライブラリではこの順番で表示されます。",
+  "dragToMove": "ドラッグして移動",
+  "done": "完了"
 }

@@ -345,5 +345,9 @@
   "syncNever": "Aún sin sincronizar",
   "syncLastError": "Último error",
   "syncNone": "Ninguno",
-  "syncKeeps": "Si desconectas la cuenta, se conservan los datos de este dispositivo y de Drive."
+  "syncKeeps": "Si desconectas la cuenta, se conservan los datos de este dispositivo y de Drive.",
+  "arrangeMixes": "Ordenar mezclas",
+  "arrangeMixesHint": "Usa el control de arrastre para mover una mezcla. La Biblioteca muestra las mezclas en este orden.",
+  "dragToMove": "Arrastra para mover",
+  "done": "Listo"
 }

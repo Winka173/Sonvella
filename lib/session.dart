@@ -930,6 +930,21 @@ class ListeningSession extends ChangeNotifier {
     return true;
   }
 
+  /// Puts the saved mixes in the order of [names]; a name not listed
+  /// keeps its place after them.
+  void arrangeMixes(List<String> names) {
+    final byName = {for (final m in mixes) m.name: m};
+    final next = [
+      for (final n in names) ?byName.remove(n),
+      ...mixes.where((m) => byName.containsKey(m.name)),
+    ];
+    if (next.length != mixes.length) return;
+    mixes
+      ..clear()
+      ..addAll(next);
+    _changed();
+  }
+
   void removeMix(SavedMix mix) {
     if (!mixes.remove(mix)) return;
     // The other devices remove it too; only this time-stamped delete does.

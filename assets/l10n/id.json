@@ -345,5 +345,9 @@
   "syncNever": "Belum disinkronkan",
   "syncLastError": "Kesalahan terakhir",
   "syncNone": "Tidak ada",
-  "syncKeeps": "Memutuskan koneksi tidak menghapus apa pun di sini atau di Drive."
+  "syncKeeps": "Memutuskan koneksi tidak menghapus apa pun di sini atau di Drive.",
+  "arrangeMixes": "Atur urutan paduan",
+  "arrangeMixesHint": "Seret paduan dengan pegangannya. Perpustakaan menampilkan paduan dalam urutan ini.",
+  "dragToMove": "Seret untuk memindahkan",
+  "done": "Selesai"
 }

@@ -345,5 +345,9 @@
   "syncNever": "尚未同步",
   "syncLastError": "最近一次錯誤",
   "syncNone": "無",
-  "syncKeeps": "中斷連線不會刪除這部裝置或 Drive 上的任何資料。"
+  "syncKeeps": "中斷連線不會刪除這部裝置或 Drive 上的任何資料。",
+  "arrangeMixes": "調整混音順序",
+  "arrangeMixesHint": "按住混音的拖曳把手並移動。音訊庫會依照這個順序顯示混音。",
+  "dragToMove": "拖曳以移動",
+  "done": "完成"
 }

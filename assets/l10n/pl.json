@@ -345,5 +345,9 @@
   "syncNever": "Jeszcze nie zsynchronizowano",
   "syncLastError": "Ostatni błąd",
   "syncNone": "Brak",
-  "syncKeeps": "Rozłączenie nie usuwa danych ani tutaj, ani na Dysku."
+  "syncKeeps": "Rozłączenie nie usuwa danych ani tutaj, ani na Dysku.",
+  "arrangeMixes": "Zmień kolejność miksów",
+  "arrangeMixesHint": "Przeciągnij miks za uchwyt. Biblioteka wyświetla miksy w tej kolejności.",
+  "dragToMove": "Przeciągnij, aby przenieść",
+  "done": "Gotowe"
 }

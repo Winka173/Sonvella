@@ -345,5 +345,9 @@
   "syncNever": "Noch nicht synchronisiert",
   "syncLastError": "Letzter Fehler",
   "syncNone": "Keiner",
-  "syncKeeps": "Beim Trennen wird hier und in Drive nichts gelöscht."
+  "syncKeeps": "Beim Trennen wird hier und in Drive nichts gelöscht.",
+  "arrangeMixes": "Mixe sortieren",
+  "arrangeMixesHint": "Ziehe einen Mix am Griff. Die Bibliothek zeigt die Mixe in dieser Reihenfolge an.",
+  "dragToMove": "Zum Verschieben ziehen",
+  "done": "Fertig"
 }

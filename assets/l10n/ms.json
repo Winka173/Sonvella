@@ -345,5 +345,9 @@
   "syncNever": "Belum disegerakkan",
   "syncLastError": "Ralat terakhir",
   "syncNone": "Tiada",
-  "syncKeeps": "Memutuskan sambungan tidak memadamkan apa-apa di sini atau di Drive."
+  "syncKeeps": "Memutuskan sambungan tidak memadamkan apa-apa di sini atau di Drive.",
+  "arrangeMixes": "Susun adunan",
+  "arrangeMixesHint": "Seret adunan menggunakan pemegangnya. Pustaka menyenaraikan adunan mengikut susunan ini.",
+  "dragToMove": "Seret untuk mengalih",
+  "done": "Selesai"
 }

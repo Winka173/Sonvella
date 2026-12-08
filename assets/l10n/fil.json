@@ -345,5 +345,9 @@
   "syncNever": "Hindi pa nasi-sync",
   "syncLastError": "Huling error",
   "syncNone": "Wala",
-  "syncKeeps": "Kapag nagdiskonekta ka, walang mabubura rito o sa Drive."
+  "syncKeeps": "Kapag nagdiskonekta ka, walang mabubura rito o sa Drive.",
+  "arrangeMixes": "Ayusin ang mga halo",
+  "arrangeMixesHint": "I-drag ang halo gamit ang hawakan nito. Ganito rin ang pagkakasunod-sunod ng mga halo sa Aklatan.",
+  "dragToMove": "I-drag para ilipat",
+  "done": "Tapos na"
 }

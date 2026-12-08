@@ -345,5 +345,9 @@
   "syncNever": "Chưa đồng bộ lần nào",
   "syncLastError": "Lỗi gần nhất",
   "syncNone": "Không có",
-  "syncKeeps": "Ngắt kết nối không xóa gì trên máy hoặc trên Drive."
+  "syncKeeps": "Ngắt kết nối không xóa gì trên máy hoặc trên Drive.",
+  "arrangeMixes": "Sắp xếp mix",
+  "arrangeMixesHint": "Kéo tay nắm để đổi chỗ. Thư viện xếp các mix theo thứ tự này.",
+  "dragToMove": "Kéo để đổi chỗ",
+  "done": "Xong"
 }

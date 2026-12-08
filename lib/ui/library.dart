@@ -1,3 +1,5 @@
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../content/catalog.dart';
@@ -859,101 +861,190 @@ class _MixRow extends StatelessWidget {
         remove,
         destructive: true,
       ),
+      if (session.mixes.length > 1)
+        PressAction(
+          Icons.swap_vert_rounded,
+          tr(context, 'arrangeMixes'),
+          () => openArrangeMixes(context, session),
+        ),
     ], fallback: () {});
 
-    return RepaintBoundary(
-      key: boundary,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(12),
-        onTap: busy ? null : play,
-        onLongPress: hold,
-        onSecondaryTap: hold,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-          child: Row(
-            children: [
-              // The mix's own rain recording as its moon, so mixes are told
-              // apart by sight like every other row.
-              Cover(
-                ArtShelf.instance.resolve(
-                  mix.rain == null ? ArtSlot.world : ArtSlot.forRain(mix.rain!),
+    return Semantics(
+      customSemanticsActions: {
+        CustomSemanticsAction(label: tr(context, 'renameMix')): rename,
+        CustomSemanticsAction(label: tr(context, 'removeMix')): remove,
+        if (session.mixes.length > 1)
+          CustomSemanticsAction(label: tr(context, 'arrangeMixes')): () =>
+              openArrangeMixes(context, session),
+      },
+      child: RepaintBoundary(
+        key: boundary,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: busy ? null : play,
+          onLongPress: hold,
+          onSecondaryTap: hold,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+            child: Row(
+              children: [
+                // The mix's own rain recording as its moon, so mixes are told
+                // apart by sight like every other row.
+                Cover(
+                  ArtShelf.instance.resolve(
+                    mix.rain == null
+                        ? ArtSlot.world
+                        : ArtSlot.forRain(mix.rain!),
+                  ),
+                  size: 56,
                 ),
-                size: 56,
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      mix.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w600,
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        mix.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15.5,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      detail.isEmpty ? tr(context, 'restoreMix') : detail,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 13, color: soft),
-                    ),
-                  ],
+                      const SizedBox(height: 2),
+                      Text(
+                        detail.isEmpty ? tr(context, 'restoreMix') : detail,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 13, color: soft),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              // Play in sight (the row plays too), and the rest behind ⋯.
-              // The same paper disc as every other row's play.
-              Tooltip(
-                message: '${tr(context, 'playMix')} · ${mix.name}',
-                child: Semantics(
-                  button: true,
-                  label: '${tr(context, 'playMix')} · ${mix.name}',
-                  child: SizedBox.square(
-                    key: ValueKey('mix-play-${mix.name}'),
-                    dimension: 48,
-                    child: Material(
-                      color: paper,
-                      shape: const CircleBorder(),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        onTap: busy ? null : play,
-                        child: const Icon(
-                          Icons.play_arrow_rounded,
-                          color: background,
+                // Play in sight (the row plays too), and the rest behind ⋯.
+                // The same paper disc as every other row's play.
+                Tooltip(
+                  message: '${tr(context, 'playMix')} · ${mix.name}',
+                  child: Semantics(
+                    button: true,
+                    label: '${tr(context, 'playMix')} · ${mix.name}',
+                    child: SizedBox.square(
+                      key: ValueKey('mix-play-${mix.name}'),
+                      dimension: 48,
+                      child: Material(
+                        color: paper,
+                        shape: const CircleBorder(),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: busy ? null : play,
+                          child: const Icon(
+                            Icons.play_arrow_rounded,
+                            color: background,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              PopupMenuButton<String>(
-                key: ValueKey('mix-more-${mix.name}'),
-                tooltip: '${tr(context, 'moreActions')} · ${mix.name}',
-                icon: const Icon(Icons.more_vert_rounded, color: soft),
-                onSelected: (v) => v == 'rename' ? rename() : remove(),
-                itemBuilder: (_) => [
-                  PopupMenuItem(
-                    value: 'rename',
-                    child: Text(tr(context, 'renameMix')),
+                // A mouse gets the ⋯; a finger holds the row, and a screen
+                // reader finds the same choices as actions.
+                if (RendererBinding.instance.mouseTracker.mouseIsConnected)
+                  PopupMenuButton<String>(
+                    key: ValueKey('mix-more-${mix.name}'),
+                    tooltip: '${tr(context, 'moreActions')} · ${mix.name}',
+                    icon: const Icon(Icons.more_vert_rounded, color: soft),
+                    onSelected: (v) => v == 'rename' ? rename() : remove(),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: 'rename',
+                        child: Text(tr(context, 'renameMix')),
+                      ),
+                      PopupMenuItem(
+                        value: 'remove',
+                        child: Text(
+                          tr(context, 'removeMix'),
+                          style: const TextStyle(color: negative),
+                        ),
+                      ),
+                    ],
                   ),
-                  PopupMenuItem(
-                    value: 'remove',
-                    child: Text(
-                      tr(context, 'removeMix'),
-                      style: const TextStyle(color: negative),
-                    ),
-                  ),
-                ],
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// The saved mixes in a list to drag into order.
+Future<void> openArrangeMixes(BuildContext context, ListeningSession session) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/library/arrange-mixes'),
+        builder: (_) => _ArrangeMixes(session),
+      ),
+    );
+
+class _ArrangeMixes extends StatefulWidget {
+  const _ArrangeMixes(this.session);
+  final ListeningSession session;
+  @override
+  State<_ArrangeMixes> createState() => _ArrangeMixesState();
+}
+
+class _ArrangeMixesState extends State<_ArrangeMixes> {
+  late final names = [for (final m in widget.session.mixes) m.name];
+
+  void _move(int from, int to) {
+    setState(() => names.insert(to, names.removeAt(from)));
+    HapticFeedback.selectionClick();
+    widget.session.arrangeMixes(names);
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: Text(tr(context, 'arrangeMixes')),
+      actions: [
+        TextButton(
+          key: const ValueKey('arrange-mixes-done'),
+          onPressed: () => Navigator.of(context).maybePop(),
+          child: Text(tr(context, 'done')),
+        ),
+        const SizedBox(width: 8),
+      ],
+    ),
+    body: ReorderableListView.builder(
+      buildDefaultDragHandles: false,
+      padding: const EdgeInsets.only(bottom: 24),
+      header: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+        child: Text(
+          tr(context, 'arrangeMixesHint'),
+          style: const TextStyle(color: soft),
+        ),
+      ),
+      itemCount: names.length,
+      onReorderItem: _move,
+      itemBuilder: (context, i) => ListTile(
+        key: ValueKey('arrange-mix-${names[i]}'),
+        contentPadding: const EdgeInsetsDirectional.fromSTEB(20, 2, 8, 2),
+        title: Text(names[i], maxLines: 1, overflow: TextOverflow.ellipsis),
+        trailing: ReorderableDragStartListener(
+          index: i,
+          child: SizedBox.square(
+            dimension: 48,
+            child: Tooltip(
+              message: tr(context, 'dragToMove'),
+              child: const Icon(Icons.drag_handle_rounded, color: soft),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// Plays a downloaded recording alone, or pauses it when it is playing.
