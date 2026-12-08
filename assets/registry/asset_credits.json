@@ -24,6 +24,14 @@
     "sourceUrl": "https://opengameart.org/content/sunset-plains"
   },
   {
+    "id": "anchored_cabin",
+    "title": "Boat cabin at anchor",
+    "author": "KaleidacousticsAudio",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/KaleidacousticsAudio/sounds/627067/"
+  },
+  {
     "id": "atlantic_surf",
     "title": "Sea Waves",
     "author": "Joseph Sardin",
@@ -1152,6 +1160,22 @@
     "sourceUrl": "https://bigsoundbank.com/forest-ambience-sika-deer-rut-calls-s3616.html"
   },
   {
+    "id": "cat_purring",
+    "title": "Cat purring",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://bigsoundbank.com/cat-purring-1-s1010.html"
+  },
+  {
+    "id": "cave_water_drops",
+    "title": "Water drops in a cave",
+    "author": "aurelien.leveque",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/aurelien.leveque/sounds/417631/"
+  },
+  {
     "id": "cinema_at_home",
     "title": "At Home - Orchestral",
     "author": "Wolfgang_",
@@ -1350,6 +1374,14 @@
     "license": "OFL-1.1",
     "attribution": "Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)",
     "sourceUrl": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/spectral/Spectral-Regular.ttf"
+  },
+  {
+    "id": "forest_dawn_bed",
+    "title": "Forest at first light",
+    "author": "sensingtheforest",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/sensingtheforest/sounds/830769/"
   },
   {
     "id": "fs-107518",
@@ -3344,6 +3376,22 @@
     "sourceUrl": "https://bigsoundbank.com/inside-a-house-s0750.html"
   },
   {
+    "id": "kettle_boiling",
+    "title": "Kettle at a steady boil",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://bigsoundbank.com/electric-kettle-s0660.html"
+  },
+  {
+    "id": "lake_ripples",
+    "title": "Small lake ripples",
+    "author": "TRP",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/TRP/sounds/573191/"
+  },
+  {
     "id": "lofi_chills",
     "title": "Chills",
     "author": "Holizna",
@@ -3702,6 +3750,14 @@
     "license": "CC0-1.0",
     "attribution": null,
     "sourceUrl": "https://opengameart.org/content/park-ambiences"
+  },
+  {
+    "id": "night_frogs_pond",
+    "title": "Frogs by a pond at night",
+    "author": "flumpytripod",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/flumpytripod/sounds/828795/"
   },
   {
     "id": "nps-avalanche",
@@ -8352,6 +8408,14 @@
     "sourceUrl": null
   },
   {
+    "id": "pebble_waves",
+    "title": "Small waves on pebbles",
+    "author": "LPA134",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/LPA134/sounds/547232/"
+  },
+  {
     "id": "piano_first_light",
     "title": "First Light Particles – CC0 Atmospheric Piano/Ambient Track",
     "author": "Yoiyami",
@@ -8390,6 +8454,22 @@
     "license": "CC0-1.0",
     "attribution": null,
     "sourceUrl": "https://freesound.org/people/DaniloSFX/sounds/672718/"
+  },
+  {
+    "id": "rain_on_leaves",
+    "title": "Rain on leaves",
+    "author": "nyoz",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/nyoz/sounds/615747/"
+  },
+  {
+    "id": "rain_on_tent",
+    "title": "Rain on a tent",
+    "author": "Breviceps",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/Breviceps/sounds/484723/"
   },
   {
     "id": "rain_roof",
@@ -8576,6 +8656,14 @@
     "sourceUrl": "https://opengameart.org/content/ambience-pack-1-sci-fi-horror"
   },
   {
+    "id": "sea_cave_waves",
+    "title": "Waves heard from a sea cave",
+    "author": "acollier123",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/acollier123/sounds/401161/"
+  },
+  {
     "id": "sfxjar-brown-noise",
     "title": "Brown noise",
     "author": "SFX Jar",
@@ -8670,6 +8758,14 @@
     "license": "CC0-1.0",
     "attribution": null,
     "sourceUrl": "https://bigsoundbank.com/ventilation-5-s3598.html"
+  },
+  {
+    "id": "stream_underwater",
+    "title": "Stream under the surface",
+    "author": "Salomé_Lubczanski",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://freesound.org/people/Salomé_Lubczanski/sounds/733812/"
   },
   {
     "id": "tent_storm",

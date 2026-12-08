@@ -46,6 +46,9 @@ def license_family(name, data):
         return "BSD-2-Clause"
     if "permission is hereby granted, free of charge" in body:
         return "MIT family"
+    if body.startswith("mozilla public license version 2.0"):
+        # dbus (Linux-only transitive of the notifications plugin): never in the Android or Apple build.
+        return "MPL-2.0"
     raise ValueError(f"{name}: unrecognized license. Review before updating the inventory.")
 
 
