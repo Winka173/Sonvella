@@ -30,3 +30,32 @@ Trạng thái: **ứng viên**. Chưa duyệt, chưa phát hành, chưa đụng 
 1. **Chủ dự án nghe duyệt** từng bản (lời nói, tiếng máy thu, cảm giác). File nằm trên máy Windows ở `F:\HandyDev\Sonvella-sounds\content\sources\catalog-intake\`, có trang nghe `review-1206.html` cùng thư mục.
 2. **Ba bản mono** (733812, BigSoundBank 1010 và 0660): `tools/audio/import_recording.py` chỉ nhận stereo. Cần quyết: nhân đôi kênh thành stereo (giữ nguyên âm, không rộng) hoặc bỏ.
 3. **Manifest nguồn**: `tools/audio/source_manifest.py` cần đủ mọi file nguồn trên một máy. Máy Windows chỉ có 12 file của lô này, nên chạy lại manifest trên máy có đủ kho sau khi chép file sang (USB, không qua OneDrive).
+
+
+## Xử lý và duyệt (08/12/2026)
+
+Chủ dự án duyệt toàn bộ 12 bản theo lệnh ngày 08/12 và dặn xử lý trước khi đẩy. Bộ đếm: ứng viên 12, đã review 12 (chủ dự án duyệt cả lô, ghi trong registry), đã phát hành 0 (chưa vào pack nào, chưa dựng AAB).
+
+Cách xử lý (công cụ `tools/audio/import_recording.py`, hồ sơ trong `content/import_profiles/`):
+
+- Ba bản mono (733812, bsb-1010, bsb-0660): nhân kênh thành hai kênh giống hệt (chủ dự án chọn không bỏ). File gốc giữ nguyên hash, bản đã nhân đôi nằm ở `content/sources/catalog-intake/stereo/`.
+- Năm bản bị trần đỉnh -10 dBTP kéo nhỏ (573191, 615747, 484723, 627067, 733812): bộ giới hạn đỉnh 3 ms, chỉ chạm 0,3% mẫu to nhất, rồi mới lấy vòng. Độ to ra khoảng -28 LUFS thay vì -33 đến -44.
+- Mỗi bản lấy đoạn có độ to ổn định nhất (độ lệch chuẩn thấp nhất mỗi giây), vòng nối bằng crossfade công suất đều 3 đến 4 giây với phần đuôi thu thật. fs-627067 bỏ 1,5 giây mỗi đầu. bsb-0660 chỉ lấy đoạn nước sôi đều, tránh lúc bật và tắt.
+- Cả 12 bản qua kiểm tra của công cụ (nối vòng, DC, đỉnh, nhịp âm tiết). Không bản nào có lời nói theo chỉ số nhịp âm tiết 1,0 đến 1,6.
+
+| Id | Nguồn | Bắt đầu (s) | Dài (s) | Crossfade (s) | LUFS | TP dBTP | Nối vòng / giới hạn |
+|---|---|---|---|---|---|---|---|
+| cave_water_drops | fs-417631 | 0 | 85 | 4 | -32.0 | -10.13 | 0.013 / 0.076 |
+| lake_ripples | fs-573191 | 0 | 89 | 4 | -27.99 | -14.22 | 0.001 / 0.147 |
+| rain_on_leaves | fs-615747 | 0 | 58 | 3 | -28.01 | -14.31 | 0.004 / 0.122 |
+| rain_on_tent | fs-484723 | 0 | 82 | 4 | -27.99 | -15.76 | 0.016 / 0.078 |
+| forest_dawn_bed | fs-830769 | 120 | 100 | 4 | -33.0 | -11.94 | 0.001 / 0.117 |
+| night_frogs_pond | fs-828795 | 0 | 43 | 3 | -28.0 | -11.89 | 0.024 / 0.079 |
+| pebble_waves | fs-547232 | 3 | 100 | 4 | -30.64 | -10.0 | 0.005 / 0.084 |
+| sea_cave_waves | fs-401161 | 0 | 48 | 3 | -30.85 | -10.0 | 0.005 / 0.091 |
+| anchored_cabin | fs-627067 | 11.5 | 100 | 4 | -28.18 | -10.0 | 0.006 / 0.047 |
+| stream_underwater | fs-733812 | 0 | 56 | 3 | -33.44 | -10.0 | 0.001 / 0.018 |
+| cat_purring | bsb-1010 | 1 | 86 | 4 | -31.33 | -10.0 | 0.001 / 0.013 |
+| kettle_boiling | bsb-0660 | 33 | 100 | 4 | -27.99 | -13.63 | 0.000 / 0.029 |
+
+Cần nghe kỹ sau: forest_dawn_bed và cave_water_drops (bản gốc rất nhỏ, đã nâng; nghe tiếng nền máy thu), anchored_cabin (tiếng kẽo kẹt không đều), kettle_boiling. File âm thanh nằm trong `assets/audio/` (không đưa vào git); registry và hồ sơ nhập nằm trong nhánh.
