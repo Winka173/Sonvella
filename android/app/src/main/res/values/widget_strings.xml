@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_mix">Play my last mix</string>
+    <string name="widget_choose_mix">Choose a mix</string>
+    <string name="widget_playing">Playing</string>
+    <string name="widget_play">Play</string>
+    <string name="widget_stop">Stop</string>
+</resources>

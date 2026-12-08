@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="160dp" android:height="64dp" android:drawable="@drawable/widget_night_surface" />
+    <item android:left="18dp" android:top="8dp" android:width="48dp" android:height="48dp"
+        android:drawable="@mipmap/launch_image" />
+    <item android:left="104dp" android:top="8dp" android:width="48dp" android:height="48dp"
+        android:drawable="@drawable/widget_transport_surface" />
+    <item android:left="113dp" android:top="17dp" android:width="30dp" android:height="30dp"
+        android:drawable="@drawable/widget_play" />
+</layer-list>

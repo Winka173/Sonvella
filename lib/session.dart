@@ -13,8 +13,9 @@ abstract interface class SettingsStore {
 }
 
 class LocalSettings implements SettingsStore {
+  LocalSettings({this._key = 'sonvella.listening.v1'});
   final _store = SharedPreferencesAsync();
-  static const _key = 'sonvella.listening.v1';
+  final String _key;
 
   @override
   Future<String?> read() => _store.getString(_key);
@@ -98,6 +99,8 @@ class ListeningSession extends ChangeNotifier {
   bool _disposed = false;
   String? locale;
   String? issue;
+  String? _loadedMixName;
+  String? get loadedMixName => _loadedMixName;
   final mixes = <SavedMix>[];
   Timer? _writeTimer;
   Future<void> _writes = Future.value();
@@ -288,6 +291,7 @@ class ListeningSession extends ChangeNotifier {
   void _selectEntry(int? layer) {
     if (_selectedLayer != layer) {
       if (layer != null) {
+        _loadedMixName = null;
         _journeyGains = null;
         audio.seek(layer, Duration.zero);
       }
@@ -404,6 +408,7 @@ class ListeningSession extends ChangeNotifier {
         _rain = edition;
         _downloaded = null;
         if (mix != null) {
+          _loadedMixName = mix.name.isEmpty ? null : mix.name;
           _sheltered = mix.sheltered ?? _sheltered;
           muted.clear();
           solo = null;
@@ -451,6 +456,7 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void updateGains(List<double> levels) {
+    _loadedMixName = null;
     _selectedLayer = null;
     _journeyGains = null;
     _gains = _levels(levels);
@@ -504,6 +510,9 @@ class ListeningSession extends ChangeNotifier {
     } else {
       if (mixes.length >= 40) throw const FormatException();
       mixes.add(mix);
+    }
+    if (_selectedLayer == null && _downloaded == null) {
+      _loadedMixName = mix.name;
     }
     _changed();
   }

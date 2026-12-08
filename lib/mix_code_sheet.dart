@@ -28,12 +28,7 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
     try {
       final mix = MixCode.decodeSettings(_input.text);
       final loaded = await widget.session.loadMix(
-        SavedMix(
-          'Imported mix',
-          mix.levels,
-          rain: mix.rain,
-          sheltered: mix.sheltered,
-        ),
+        SavedMix('', mix.levels, rain: mix.rain, sheltered: mix.sheltered),
       );
       if (!mounted) return;
       if (loaded) {

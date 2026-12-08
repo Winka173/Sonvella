@@ -9,6 +9,7 @@ import 'content/delivery.dart';
 import 'content/downloads_page.dart';
 import 'controls.dart';
 import 'design.dart';
+import 'last_mix_widget.dart';
 import 'media_transport.dart';
 import 'rituals/rituals_view.dart';
 import 'scene/art.dart';
@@ -43,6 +44,23 @@ Future<void> main() async {
   } catch (error) {
     debugPrint('Sonvella system media controls unavailable: $error');
   }
+  LastMixWidget? lastMixWidget;
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    try {
+      final labels = await Future.wait([
+        Strings.delegate.load(const Locale('en')),
+        Strings.delegate.load(const Locale('vi')),
+      ]);
+      lastMixWidget = await LastMixWidget.attach(
+        session,
+        LocalSettings(key: LastMixWidget.historyKey),
+        en: labels[0],
+        vi: labels[1],
+      );
+    } catch (error) {
+      debugPrint('Sonvella widget unavailable: $error');
+    }
+  }
   ContentDelivery? content;
   try {
     content = await StoreContentProvider.open();
@@ -60,7 +78,14 @@ Future<void> main() async {
     },
   );
   unawaited(sync.start());
-  runApp(Sonvella(session: session, content: content, sync: sync));
+  runApp(
+    Sonvella(
+      session: session,
+      content: content,
+      sync: sync,
+      lastMixWidget: lastMixWidget,
+    ),
+  );
 }
 
 class Sonvella extends StatefulWidget {
@@ -70,10 +95,12 @@ class Sonvella extends StatefulWidget {
     required this.sync,
     this.content,
     this.initialRoute,
+    this.lastMixWidget,
   });
   final ListeningSession session;
   final ContentDelivery? content;
   final DriveSyncController sync;
+  final LastMixWidget? lastMixWidget;
 
   /// Starts somewhere other than the platform's route (tests, deep links).
   final String? initialRoute;
@@ -91,6 +118,7 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
       content: widget.content,
       sync: widget.sync,
     ),
+    onPlayLastMix: widget.lastMixWidget?.play,
   );
   late final _provider = PlatformRouteInformationProvider(
     initialRouteInformation: RouteInformation(
@@ -107,6 +135,19 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
     _locale = widget.session.locale;
     WidgetsBinding.instance.addObserver(this);
     widget.session.addListener(_syncLocale);
+    final lastMix = widget.lastMixWidget;
+    if (lastMix != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(lastMix.watchLaunches(_openWidgetLink));
+      });
+    }
+  }
+
+  Future<void> _openWidgetLink(Uri uri) async {
+    final place = await const PlaceParser().parseRouteInformation(
+      RouteInformation(uri: uri),
+    );
+    if (mounted) await _delegate.setNewRoutePath(place);
   }
 
   void _syncLocale() {
@@ -114,6 +155,10 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
       setState(() => _locale = widget.session.locale);
     }
   }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) =>
+      widget.lastMixWidget?.refresh();
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -127,6 +172,7 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   @override
   void dispose() {
     widget.session.removeListener(_syncLocale);
+    widget.lastMixWidget?.detach();
     WidgetsBinding.instance.removeObserver(this);
     _delegate.dispose();
     _provider.dispose();

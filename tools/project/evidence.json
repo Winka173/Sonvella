@@ -31,6 +31,10 @@
     "Implemented",
     "iOS audio background mode and media transport registered in source; Mac and iPhone verification pending"
   ],
+  "L2933": [
+    "Implemented",
+    "Android last-mix widget, Dart tests, x64 debug APK and Android 15 Pixel Launcher checks; see docs/TEST_REPORT.md for scope"
+  ],
   "L0130": [
     "Tested",
     "Chrome playback remained local with zero external requests"

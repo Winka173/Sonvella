@@ -6,15 +6,19 @@ enum Section { library, rituals, settings }
 
 @immutable
 class Place {
-  const Place(this.section, {this.stage = false});
+  const Place(this.section, {this.stage = false, this.playLastMix = false});
   final Section section;
   final bool stage;
+  final bool playLastMix;
 
   @override
   bool operator ==(Object other) =>
-      other is Place && other.section == section && other.stage == stage;
+      other is Place &&
+      other.section == section &&
+      other.stage == stage &&
+      other.playLastMix == playLastMix;
   @override
-  int get hashCode => Object.hash(section, stage);
+  int get hashCode => Object.hash(section, stage, playLastMix);
 }
 
 /// Web URLs: `#/listen`, `#/library`, `#/rituals`, `#/settings`.
@@ -23,7 +27,11 @@ class PlaceParser extends RouteInformationParser<Place> {
 
   @override
   Future<Place> parseRouteInformation(RouteInformation routeInformation) async {
-    final segments = routeInformation.uri.pathSegments;
+    final uri = routeInformation.uri;
+    if (uri.toString() == 'sonvella://launcher/widget/play-last-mix') {
+      return const Place(Section.library, stage: true, playLastMix: true);
+    }
+    final segments = uri.pathSegments;
     final segment = segments.isEmpty ? '' : segments.first;
     return switch (segment) {
       'library' => const Place(Section.library),
@@ -49,8 +57,9 @@ class PlaceParser extends RouteInformationParser<Place> {
 /// Library, then leaves the app.
 class PlaceDelegate extends RouterDelegate<Place>
     with ChangeNotifier, PopNavigatorRouterDelegateMixin<Place> {
-  PlaceDelegate(this.builder);
+  PlaceDelegate(this.builder, {this.onPlayLastMix});
   final Widget Function(PlaceDelegate delegate) builder;
+  final Future<bool> Function()? onPlayLastMix;
 
   @override
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -74,8 +83,13 @@ class PlaceDelegate extends RouterDelegate<Place>
       go(Place(open ? _place.section : _last, stage: open));
 
   @override
-  Future<void> setNewRoutePath(Place configuration) async =>
+  Future<void> setNewRoutePath(Place configuration) async {
+    if (configuration.playLastMix && onPlayLastMix != null) {
+      go(Place(Section.library, stage: await onPlayLastMix!()));
+    } else {
       go(configuration.stage ? Place(_last, stage: true) : configuration);
+    }
+  }
 
   @override
   Future<bool> popRoute() async {

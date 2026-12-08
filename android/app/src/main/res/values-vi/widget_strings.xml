@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_last_mix">Phát bản phối gần nhất</string>
+    <string name="widget_choose_mix">Chọn bản phối</string>
+    <string name="widget_playing">Đang phát</string>
+    <string name="widget_play">Phát</string>
+    <string name="widget_stop">Dừng</string>
+</resources>

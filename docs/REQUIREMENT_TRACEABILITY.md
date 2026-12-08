@@ -2090,7 +2090,7 @@ Find a task or source line with `rg`. Each acceptance gate below applies to the 
 | L2930 | 12 / T33 | Implement or evaluate: | Bluetooth controls | Planned | G33 |
 | L2931 | 12 / T33 | Implement or evaluate: | Headphone controls | Planned | G33 |
 | L2932 | 12 / T33 | Implement or evaluate: | System media metadata | Planned | G33 |
-| L2933 | 12 / T33 | Implement or evaluate: | Home Screen Widgets | Planned | G33 |
+| L2933 | 12 / T33 | Implement or evaluate: | Home Screen Widgets | Implemented | Android last-mix widget, Dart tests, x64 debug APK and Android 15 Pixel Launcher checks; see docs/TEST_REPORT.md for scope |
 | L2934 | 12 / T33 | Implement or evaluate: | Android Quick Settings | Planned | G33 |
 | L2935 | 12 / T33 | Implement or evaluate: | Siri Shortcuts | Planned | G33 |
 | L2936 | 12 / T33 | Implement or evaluate: | App Intents where appropriate | Planned | G33 |

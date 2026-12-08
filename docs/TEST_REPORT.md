@@ -1,5 +1,11 @@
 # Validation report
 
+## Android last-mix widget, 8 December 2026
+
+On Windows with Flutter 3.50.1 and Dart 3.14, `flutter test --no-pub test/last_mix_widget_test.dart test/mix_code_test.dart` passed nine tests. The widget tests cover last-played state, pause through the media handler, restoring a played mix over an unplayed edit, legacy listening history, and dispatching cold and warm deep links. Targeted `dart analyze` reported no issues. `flutter build apk --debug --target-platform android-x64` compiled successfully with `GRADLE_USER_HOME=F:\HandyDev\gradle`.
+
+On an Android 15 x86_64 emulator with Pixel Launcher at 1080×2220, the picker placed the 2×1 widget, the empty action opened Library, and playing a named mix updated the widget. Stop changed the Android media session to Paused with the launcher still in front. Play brought Sonvella forward and restored Playing with a fresh activity and with the app already running. Resizing from 2×1 to 2×2 and back preserved the playback state. Local captures `build/widget-qa/playing-2x1-font200.png` and `build/widget-qa/playing-2x2-font200.png` show the full Playing status and Stop control at 200 percent font scale. Longer titles are ellipsized in the compact layout. The emulator exited during the final retained-task rerun. Physical launcher verification remains open.
+
 ## Second targeted source intake, 27 November 2026
 
 Verified the local SHA-256 and provenance for all 999 archive entries. libsndfile decoded each full file and FFmpeg passed strict decoding on the 68 new selected files. Candidate counts, frequency measurements and same-creator waveform comparisons are recorded alongside the archive hash. The audit retained decoder notices in the source evidence. The development credits check passed for 42 assets. [Coverage ledger](evidence/source-gap-coverage.json) · [Archive QA](evidence/source-archive-qa.json)

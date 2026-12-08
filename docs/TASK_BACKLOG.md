@@ -13,7 +13,7 @@ The precise requirement-level subtasks and statuses are maintained in [the matri
 | 7 | T17–20 · Ritual depth | In progress | Add real Sleep and Focus restoration, timestamp-backed records, optional guidance, explicit reminders and local privacy controls. |
 | 8 | T13/T16 · Authoring | In progress | Transition the first authored journey to editable versioned stages and add an offline semantic rules catalog. |
 | 9 | T12/T14 · Spatial and Infinite Music | Planned | Prototype measured HRTF and genre-aware arrangement graphs with licensing and long-run listening. |
-| 10 | T30/T31/T33 · Store and platform | In progress | Qualify non-game PAD on a Play internal track and Apple Managed Background Assets on signed hardware and TestFlight. Validate subscription lifecycle, transfer recovery and additive Apple updates. [Store setup](STORE_CONTENT_SETUP.md) · [V3 trace](CONTENT_DELIVERY_TRACEABILITY.md) |
+| 10 | T30/T31/T33 · Store and platform | In progress | Qualify non-game PAD on a Play internal track and Apple Managed Background Assets on signed hardware and TestFlight. Validate subscription lifecycle, transfer recovery, additive Apple updates and the last-mix widget on a physical Android launcher. [Store setup](STORE_CONTENT_SETUP.md) · [V3 trace](CONTENT_DELIVERY_TRACEABILITY.md) |
 | 11 | T28/T29/T34/T39–43 · Commercial qualification | Planned | Complete onboarding, settings, all store and support assets, full test matrix, content counts and physical release gates. |
 
 Record new evidence in `tools/project/evidence.json`, regenerate the trace, and update [status](IMPLEMENTATION_STATUS.md) and [next actions](NEXT_ACTIONS.md).
