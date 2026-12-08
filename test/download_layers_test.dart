@@ -82,7 +82,7 @@ Future<ListeningSession> playing(LayerAudio audio, Resolver resolver) async {
 }
 
 void main() {
-  test('a mix keeps downloaded ids and levels through version 3', () async {
+  test('a mix keeps downloaded ids and levels through version 4', () async {
     final store = MemoryStore();
     final resolver = Resolver()
       ..states['harbour_bell'] = DownloadAvailability.ready;
@@ -96,7 +96,7 @@ void main() {
     await session.flush();
 
     final data = jsonDecode(store.value!) as Map<String, dynamic>;
-    expect(data['version'], 3);
+    expect(data['version'], 4);
     // Drive syncs this value: ids and levels only, never audio or paths.
     expect(data['downloads'], [
       {'id': 'harbour_bell', 'level': .35},

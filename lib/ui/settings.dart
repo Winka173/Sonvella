@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../controls.dart';
 import '../design.dart';
 import '../player_widgets.dart';
+import '../pro/entitlement.dart';
+import '../pro/pro_sheet.dart';
 import '../session.dart';
 import '../sync/drive_sync.dart';
 import '../strings.dart';
@@ -27,9 +29,11 @@ class SettingsView extends StatelessWidget {
     required this.sync,
     required this.openDownloads,
     required this.wide,
+    this.entitlement,
   });
   final ListeningSession session;
   final DriveSyncController sync;
+  final SubscriptionEntitlement? entitlement;
   final VoidCallback? openDownloads;
   final bool wide;
 
@@ -67,6 +71,34 @@ class SettingsView extends StatelessWidget {
         padding: EdgeInsets.zero,
         child: SyncRow(controller: sync),
       ),
+      if (entitlement != null)
+        _Section(
+          title: tr(context, 'proTitle'),
+          note: tr(context, 'proSettingsNote'),
+          wide: wide,
+          padding: EdgeInsets.zero,
+          child: ListenableBuilder(
+            listenable: entitlement!,
+            builder: (context, _) => ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              leading: const ProTag(),
+              title: Text(
+                tr(
+                  context,
+                  entitlement!.active
+                      ? 'contentSubscriptionActive'
+                      : 'proManage',
+                ),
+                style: const TextStyle(fontSize: 15),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => modal<void>(context, ProSheet(entitlement!)),
+            ),
+          ),
+        ),
       _Section(
         title: tr(context, 'contentDownloads'),
         note: tr(context, 'packsDetail'),

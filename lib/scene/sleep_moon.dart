@@ -21,13 +21,20 @@ const _audioFade = 20000;
 /// The moon and the dim for a sleep timer with [remaining] of [length] left.
 /// The moon wanes linearly with the share of time left; the screen dims a
 /// little across the timer and further while the audio itself fades.
-SleepPhase sleepPhaseOf(Duration remaining, Duration length) {
+SleepPhase sleepPhaseOf(
+  Duration remaining,
+  Duration length, {
+  Duration fadeLength = const Duration(milliseconds: _audioFade),
+}) {
   if (length <= Duration.zero) return fullMoon;
   final left = (remaining.inMilliseconds / length.inMilliseconds).clamp(
     0.0,
     1.0,
   );
-  final fade = (remaining.inMilliseconds / _audioFade).clamp(0.0, 1.0);
+  final fadeMs = fadeLength.inMilliseconds;
+  final fade = fadeMs <= 0
+      ? (remaining > Duration.zero ? 1.0 : 0.0)
+      : (remaining.inMilliseconds / fadeMs).clamp(0.0, 1.0);
   return (
     lit: crescent + (1 - crescent) * left,
     dim: .2 * (1 - left) + .3 * (1 - fade),
@@ -38,7 +45,11 @@ SleepPhase sleepPhaseOf(Duration remaining, Duration length) {
 SleepPhase sleepPhaseFor(ListeningSession session) {
   final length = session.sleepLength;
   if (session.sleepEnd == null || length == null) return fullMoon;
-  return sleepPhaseOf(session.remaining, length);
+  return sleepPhaseOf(
+    session.remaining,
+    length,
+    fadeLength: session.activeSleepFadeLength,
+  );
 }
 
 /// Follows the session's timer and hands a [ValueListenable] of the phase to

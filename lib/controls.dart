@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'design.dart';
+import 'pro/entitlement.dart';
+import 'pro/pro_sheet.dart';
+import 'pro/sleep_program_sheet.dart';
 import 'ui/common.dart';
 import 'session.dart';
 
@@ -62,18 +65,27 @@ Widget? nearLimitCounter(
       );
 
 class SleepSheet extends StatefulWidget {
-  const SleepSheet(this.session, {super.key});
+  const SleepSheet(this.session, {super.key, this.entitlement});
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   @override
   State<SleepSheet> createState() => _SleepSheetState();
 }
 
 class _SleepSheetState extends State<SleepSheet> {
   final _field = TextEditingController(text: '30');
+  late final SubscriptionEntitlement _fallbackEntitlement =
+      SubscriptionEntitlement.none();
   bool _bad = false;
+  late bool _programsTab = widget.session.activeSleepProgram != null;
+
+  SubscriptionEntitlement get _entitlement =>
+      widget.entitlement ?? _fallbackEntitlement;
+
   @override
   void dispose() {
     _field.dispose();
+    _fallbackEntitlement.dispose();
     super.dispose();
   }
 
@@ -101,154 +113,205 @@ class _SleepSheetState extends State<SleepSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(tr(context, 'timer'), style: display(28)),
-      const SizedBox(height: 6),
-      ListenableBuilder(
-        listenable: widget.session,
-        builder: (context, _) => Text(
-          tr(context, 'timerInfoFade').replaceAll(
-            '{fade}',
-            _fadeLabel(context, widget.session.sleepFadeSeconds),
-          ),
-          style: const TextStyle(color: soft),
-        ),
-      ),
-      SessionSelect(
-        session: widget.session,
-        select: (s) => s.sleepEnd == null ? null : countdown(s.remaining),
-        builder: (context, left) => AnimatedSize(
-          duration: timed(context, settle),
-          curve: ease,
-          child: left == null
-              ? const SizedBox(width: double.infinity)
-              : Padding(
-                  padding: const EdgeInsets.only(top: 18),
-                  child: Panel(
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                tr(context, 'timerLeft'),
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  color: soft,
-                                ),
-                              ),
-                              Text(
-                                left,
-                                style: const TextStyle(
-                                  fontSize: 32,
-                                  fontWeight: FontWeight.w300,
-                                  fontFeatures: figures,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        OutlinedButton(
-                          onPressed: () {
-                            widget.session.setSleep(null);
-                            Navigator.pop(context);
-                          },
-                          child: Text(tr(context, 'stopTimer')),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-        ),
-      ),
-      const SizedBox(height: 20),
-      Wrap(
-        spacing: 8,
-        runSpacing: 8,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _entitlement,
+    builder: (context, _) {
+      final isPro = _entitlement.active;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          for (final n in [15, 30, 45, 60, 90])
-            OutlinedButton(
-              onPressed: () => _set(n),
-              style: OutlinedButton.styleFrom(minimumSize: const Size(76, 48)),
-              child: Text(
-                tr(context, 'min').replaceAll('{n}', '$n'),
-                style: const TextStyle(fontFeatures: figures),
+          Text(tr(context, 'timer'), style: display(28)),
+          const SizedBox(height: 6),
+          if (_programsTab)
+            Text(
+              tr(context, 'proSleepBody'),
+              style: const TextStyle(color: soft),
+            )
+          else
+            ListenableBuilder(
+              listenable: widget.session,
+              builder: (context, _) => Text(
+                tr(context, 'timerInfoFade').replaceAll(
+                  '{fade}',
+                  _fadeLabel(context, widget.session.sleepFadeSeconds),
+                ),
+                style: const TextStyle(color: soft),
               ),
             ),
-        ],
-      ),
-      const SizedBox(height: 20),
-      Text(
-        tr(context, 'timerFade'),
-        style: const TextStyle(fontSize: 13, color: soft),
-      ),
-      const SizedBox(height: 8),
-      ListenableBuilder(
-        listenable: widget.session,
-        builder: (context, _) => Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final n in ListeningSession.sleepFades)
-              ChoiceChip(
-                key: ValueKey('fade-$n'),
-                label: Text(_fadeLabel(context, n)),
-                selected: widget.session.sleepFadeSeconds == n,
-                onSelected: (_) => widget.session.setSleepFade(n),
+          SessionSelect(
+            session: widget.session,
+            select: (s) => s.sleepEnd == null
+                ? null
+                : (
+                    left: countdown(s.remaining),
+                    programName: s.activeSleepProgram == null
+                        ? null
+                        : (s.activeSleepProgram!.builtIn
+                              ? s.activeSleepProgram!.name
+                              : 'custom:${s.activeSleepProgram!.name}'),
+                    stepIndex: s.sleepProgramState?.stepIndex,
+                    stepCount: s.sleepProgramState?.stepCount,
+                    inFade: s.sleepProgramState?.inFade ?? false,
+                  ),
+            builder: (context, active) => AnimatedSize(
+              duration: timed(context, settle),
+              curve: ease,
+              child: active == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 18),
+                      child: Panel(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    tr(context, 'timerLeft'),
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: soft,
+                                    ),
+                                  ),
+                                  Text(
+                                    active.left,
+                                    style: const TextStyle(
+                                      fontSize: 32,
+                                      fontWeight: FontWeight.w300,
+                                      fontFeatures: figures,
+                                    ),
+                                  ),
+                                  if (active.programName != null) ...[
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      [
+                                        if (active.programName!.startsWith(
+                                          'custom:',
+                                        ))
+                                          active.programName!.substring(7)
+                                        else
+                                          tr(context, active.programName!),
+                                        if (active.stepCount != null &&
+                                            active.stepCount! > 1 &&
+                                            active.stepIndex != null)
+                                          tr(context, 'sleepStepProgress')
+                                              .replaceAll(
+                                                '{n}',
+                                                '${active.stepIndex! + 1}',
+                                              )
+                                              .replaceAll(
+                                                '{total}',
+                                                '${active.stepCount}',
+                                              ),
+                                        if (active.inFade)
+                                          tr(context, 'sleepFading'),
+                                      ].join(' · '),
+                                      style: const TextStyle(
+                                        fontSize: 12.5,
+                                        color: mint,
+                                      ),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                            OutlinedButton(
+                              onPressed: () {
+                                widget.session.setSleep(null);
+                                Navigator.pop(context);
+                              },
+                              child: Text(tr(context, 'stopTimer')),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: Segmented<bool>(
+                  value: _programsTab,
+                  options: [
+                    (false, tr(context, 'sleepTabTimer')),
+                    (true, tr(context, 'sleepTabPrograms')),
+                  ],
+                  onChanged: (v) => setState(() => _programsTab = v),
+                ),
               ),
-          ],
-        ),
-      ),
-      if (_mobile) ...[
-        const SizedBox(height: 8),
-        ListenableBuilder(
-          listenable: widget.session,
-          builder: (context, _) => SwitchListTile(
-            key: const ValueKey('close-when-done'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(tr(context, 'closeWhenDone')),
-            value: widget.session.closeWhenDone,
-            onChanged: widget.session.setCloseWhenDone,
+              if (!isPro) ...[const SizedBox(width: 10), const ProTag()],
+            ],
           ),
-        ),
-      ],
-      if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) ...[
-        const SizedBox(height: 8),
-        Text(
-          tr(context, 'batteryTip'),
-          style: const TextStyle(fontSize: 13, color: soft),
-        ),
-      ],
-      const SizedBox(height: 20),
-      // The field's label cannot wrap, so at large text the button goes
-      // under the field instead of squeezing it ("Other lengt…", Mac T11).
-      if (MediaQuery.textScalerOf(context).scale(16) >= 24) ...[
-        TextField(
-          controller: _field,
-          keyboardType: TextInputType.number,
-          inputFormatters: [
-            FilteringTextInputFormatter.digitsOnly,
-            LengthLimitingTextInputFormatter(3),
-          ],
-          decoration: InputDecoration(
-            labelText: tr(context, 'timerOther'),
-            errorText: _bad ? tr(context, 'timerInvalid') : null,
-          ),
-          onChanged: (_) => setState(() => _bad = false),
-          onSubmitted: (_) => _custom(),
-        ),
-        const SizedBox(height: 10),
-        FilledButton(onPressed: _custom, child: Text(tr(context, 'setTimer'))),
-      ] else
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: TextField(
+          const SizedBox(height: 18),
+          if (!_programsTab) ...[
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final n in [15, 30, 45, 60, 90])
+                  OutlinedButton(
+                    onPressed: () => _set(n),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(76, 48),
+                    ),
+                    child: Text(
+                      tr(context, 'min').replaceAll('{n}', '$n'),
+                      style: const TextStyle(fontFeatures: figures),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            Text(
+              tr(context, 'timerFade'),
+              style: const TextStyle(fontSize: 13, color: soft),
+            ),
+            const SizedBox(height: 8),
+            ListenableBuilder(
+              listenable: widget.session,
+              builder: (context, _) => Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final n in ListeningSession.sleepFades)
+                    ChoiceChip(
+                      key: ValueKey('fade-$n'),
+                      label: Text(_fadeLabel(context, n)),
+                      selected: widget.session.sleepFadeSeconds == n,
+                      onSelected: (_) => widget.session.setSleepFade(n),
+                    ),
+                ],
+              ),
+            ),
+            if (_mobile) ...[
+              const SizedBox(height: 8),
+              ListenableBuilder(
+                listenable: widget.session,
+                builder: (context, _) => SwitchListTile(
+                  key: const ValueKey('close-when-done'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tr(context, 'closeWhenDone')),
+                  value: widget.session.closeWhenDone,
+                  onChanged: widget.session.setCloseWhenDone,
+                ),
+              ),
+            ],
+            if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) ...[
+              const SizedBox(height: 8),
+              Text(
+                tr(context, 'batteryTip'),
+                style: const TextStyle(fontSize: 13, color: soft),
+              ),
+            ],
+            const SizedBox(height: 20),
+            // The field's label cannot wrap, so at large text the button goes
+            // under the field instead of squeezing it ("Other lengt…", Mac T11).
+            if (MediaQuery.textScalerOf(context).scale(16) >= 24) ...[
+              TextField(
                 controller: _field,
                 keyboardType: TextInputType.number,
                 inputFormatters: [
@@ -262,30 +325,64 @@ class _SleepSheetState extends State<SleepSheet> {
                 onChanged: (_) => setState(() => _bad = false),
                 onSubmitted: (_) => _custom(),
               ),
-            ),
-            const SizedBox(width: 10),
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: FilledButton(
+              const SizedBox(height: 10),
+              FilledButton(
                 onPressed: _custom,
                 child: Text(tr(context, 'setTimer')),
               ),
+            ] else
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _field,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(3),
+                      ],
+                      decoration: InputDecoration(
+                        labelText: tr(context, 'timerOther'),
+                        errorText: _bad ? tr(context, 'timerInvalid') : null,
+                      ),
+                      onChanged: (_) => setState(() => _bad = false),
+                      onSubmitted: (_) => _custom(),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: FilledButton(
+                      onPressed: _custom,
+                      child: Text(tr(context, 'setTimer')),
+                    ),
+                  ),
+                ],
+              ),
+          ] else
+            SleepProgramsPanel(
+              widget.session,
+              entitlement: _entitlement,
+              onStarted: () => Navigator.pop(context),
             ),
-          ],
-        ),
-    ],
+        ],
+      );
+    },
   );
 }
 
 class TimerButton extends StatelessWidget {
-  const TimerButton(this.session, {super.key});
+  const TimerButton(this.session, {super.key, this.entitlement});
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   @override
   Widget build(BuildContext context) => SessionSelect(
     session: session,
     select: (s) => s.sleepEnd == null ? null : countdown(s.remaining),
     builder: (context, left) {
-      void open() => modal(context, SleepSheet(session));
+      void open() =>
+          modal(context, SleepSheet(session, entitlement: entitlement));
       // Setting or ending the timer turns the moon over rather than
       // swapping the button in one frame.
       return AnimatedSwitcher(
@@ -322,59 +419,146 @@ class TimerButton extends StatelessWidget {
 }
 
 class SaveSheet extends StatefulWidget {
-  const SaveSheet(this.session, {super.key});
+  const SaveSheet(this.session, {super.key, this.entitlement});
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   @override
   State<SaveSheet> createState() => _SaveSheetState();
 }
 
 class _SaveSheetState extends State<SaveSheet> {
   final field = TextEditingController();
+  late final SubscriptionEntitlement _fallbackEntitlement =
+      SubscriptionEntitlement.none();
   bool bad = false;
+  bool limitHit = false;
+
+  SubscriptionEntitlement get _entitlement =>
+      widget.entitlement ?? _fallbackEntitlement;
+
   @override
   void dispose() {
     field.dispose();
+    _fallbackEntitlement.dispose();
     super.dispose();
+  }
+
+  Future<void> _openPro() async {
+    await requirePro(
+      context,
+      entitlement: _entitlement,
+      feature: ProFeature.unlimitedMixes,
+      activeSleepSession: widget.session.sleepEnd != null,
+    );
+    if (mounted) setState(() => limitHit = false);
   }
 
   void submit() {
     try {
-      widget.session.saveMix(field.text);
+      widget.session.saveMix(field.text, unlimited: _entitlement.active);
       Navigator.pop(context, true);
+    } on MixLimitReached {
+      setState(() {
+        bad = false;
+        limitHit = true;
+      });
     } on FormatException {
-      setState(() => bad = true);
+      setState(() {
+        bad = true;
+        limitHit = false;
+      });
     }
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(tr(context, 'saveMix'), style: display(28)),
-      const SizedBox(height: 6),
-      Text(tr(context, 'mixNamesHint'), style: const TextStyle(color: soft)),
-      const SizedBox(height: 16),
-      TextField(
-        controller: field,
-        autofocus: true,
-        maxLength: 64,
-        buildCounter: nearLimitCounter,
-        decoration: InputDecoration(
-          labelText: tr(context, 'mixName'),
-          errorText: bad ? tr(context, 'mixInvalid') : null,
-        ),
-        onSubmitted: (_) => submit(),
-      ),
-      const SizedBox(height: 12),
-      Align(
-        alignment: AlignmentDirectional.centerEnd,
-        child: FilledButton(
-          onPressed: submit,
-          child: Text(tr(context, 'save')),
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _entitlement,
+    builder: (context, _) {
+      final atFreeLimit =
+          !_entitlement.active &&
+          !widget.session.canAddNewMix(unlimited: false);
+      final limitText = tr(
+        context,
+        'mixLimitNotice',
+      ).replaceAll('{limit}', '${widget.session.freeMixLimit}');
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(tr(context, 'saveMix'), style: display(28)),
+          const SizedBox(height: 6),
+          Text(
+            tr(context, 'mixNamesHint'),
+            style: const TextStyle(color: soft),
+          ),
+          if (atFreeLimit || limitHit) ...[
+            const SizedBox(height: 14),
+            Panel(
+              color: raised,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const ProTag(),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          tr(context, 'proMixesTitle'),
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w600,
+                            color: paper,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    limitText,
+                    style: const TextStyle(fontSize: 13, color: soft),
+                  ),
+                  const SizedBox(height: 10),
+                  OutlinedButton(
+                    onPressed: _openPro,
+                    child: Text(tr(context, 'proManage')),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 16),
+          TextField(
+            controller: field,
+            autofocus: true,
+            maxLength: 64,
+            buildCounter: nearLimitCounter,
+            decoration: InputDecoration(
+              labelText: tr(context, 'mixName'),
+              errorText: bad ? tr(context, 'mixNameInvalid') : null,
+            ),
+            onChanged: (_) {
+              if (bad || limitHit) {
+                setState(() {
+                  bad = false;
+                  limitHit = false;
+                });
+              }
+            },
+            onSubmitted: (_) => submit(),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: FilledButton(
+              onPressed: submit,
+              child: Text(tr(context, 'save')),
+            ),
+          ),
+        ],
+      );
+    },
   );
 }
 

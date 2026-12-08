@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'drive_folder.dart';
 
 /// Newest listening-state version this build reads (see `session.dart`).
-const syncedListeningVersion = 3;
+const syncedListeningVersion = 4;
 
 /// Newest rituals-state version this build reads (see `rituals_view.dart`).
 const syncedRitualsVersion = 1;
@@ -115,6 +115,8 @@ const _listeningRecords = {
   'favorite',
   'favoriteLayers',
   'favoriteDownloads',
+  'legacyMixAllowance',
+  'sleepPrograms',
 };
 
 Map<String, Object?> _listening(
@@ -189,6 +191,37 @@ Map<String, Object?> _listening(
         : mine == theirs || mine == (b['favorite'] == true)
         ? theirs
         : mine;
+  }
+  if (l.containsKey('legacyMixAllowance') ||
+      r.containsKey('legacyMixAllowance')) {
+    out['legacyMixAllowance'] =
+        l['legacyMixAllowance'] == true || r['legacyMixAllowance'] == true;
+  }
+  if (l.containsKey('sleepPrograms') || r.containsKey('sleepPrograms')) {
+    Map<String, Map<String, Object?>> byId(Map<String, Object?>? side) => {
+      for (final p in (side?['sleepPrograms'] as List?) ?? const [])
+        if (p is Map<String, Object?> && p['id'] is String)
+          p['id'] as String: p,
+    };
+    final lp = byId(l), rp = byId(r), bp = b == null ? null : byId(b);
+    final programs = <Map<String, Object?>>[];
+    for (final id in {...lp.keys, ...rp.keys}) {
+      final mine = lp[id], theirs = rp[id];
+      if (mine != null && theirs != null) {
+        if (_same(mine, theirs)) {
+          programs.add(mine);
+        } else if (bp == null) {
+          programs.add(theirs);
+        } else {
+          programs.add(_same(mine, bp[id]) ? theirs : mine);
+        }
+      } else if (mine != null) {
+        if (bp == null || !bp.containsKey(id)) programs.add(mine);
+      } else if (theirs != null) {
+        if (bp == null || !bp.containsKey(id)) programs.add(theirs);
+      }
+    }
+    out['sleepPrograms'] = programs.take(40).toList();
   }
   return out;
 }

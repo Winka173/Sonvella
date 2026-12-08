@@ -7,6 +7,8 @@ import '../content/nature_listening.dart';
 import '../content/shelf.dart';
 import '../design.dart';
 import '../downloaded_layers.dart';
+import '../pro/entitlement.dart';
+import '../pro/pro_sheet.dart';
 import '../rain_edition.dart';
 import '../scene/art.dart';
 import '../session.dart';
@@ -41,10 +43,12 @@ class LibraryView extends StatefulWidget {
     required this.onOpenStage,
     required this.openDownloads,
     required this.wide,
+    this.entitlement,
     this.catalog,
     this.openPack,
   });
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   final void Function(ListeningVisual visual, Rect? from) onOpen;
   final VoidCallback onOpenStage;
   final VoidCallback? openDownloads;
@@ -191,6 +195,7 @@ class _LibraryViewState extends State<LibraryView> {
     final collection = _collection(context);
     final kept = _Kept(
       widget.session,
+      entitlement: widget.entitlement,
       onOpenStage: widget.onOpenStage,
       openDownloads: widget.openDownloads,
       catalog: widget.catalog,
@@ -533,10 +538,12 @@ class _Kept extends StatelessWidget {
     this.session, {
     required this.onOpenStage,
     required this.openDownloads,
+    this.entitlement,
     this.catalog,
     this.openPack,
   });
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   final VoidCallback onOpenStage;
   final VoidCallback? openDownloads;
   final ContentCatalog? catalog;
@@ -599,101 +606,149 @@ class _Kept extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      SessionSelect(
-        session: session,
-        select: (s) => (
-          // Mixes are replaced, never mutated, so identity tracks changes.
-          mixes: Object.hashAll(s.mixes),
-          busy: s.busy,
-        ),
-        builder: (context, v) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SectionHead(
-              tr(context, 'savedMixes'),
-              // The cap of 40 is shown only once it is near.
-              trailing: Text(
-                session.mixes.length > 30
-                    ? tr(
-                        context,
-                        'mixCount',
-                      ).replaceAll('{n}', '${session.mixes.length}')
-                    : session.mixes.isEmpty
-                    ? ''
-                    : '${session.mixes.length}',
-                style: const TextStyle(
-                  fontSize: 13,
-                  color: soft,
-                  fontFeatures: figures,
-                ),
-              ),
-            ),
-            if (session.mixes.isEmpty)
-              Panel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      tr(context, 'mixEmpty'),
-                      style: const TextStyle(color: soft),
+  Widget build(BuildContext context) {
+    final sub = entitlement;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListenableBuilder(
+          listenable: sub == null ? session : Listenable.merge([session, sub]),
+          builder: (context, _) {
+            final isPro = sub?.active ?? false;
+            final count = session.mixes.length;
+            final limit = session.freeMixLimit;
+            final showCap = !isPro && count <= limit;
+            final countLabel = showCap
+                ? tr(
+                    context,
+                    'mixCountFree',
+                  ).replaceAll('{n}', '$count').replaceAll('{limit}', '$limit')
+                : tr(context, 'mixCountUnlimited').replaceAll('{n}', '$count');
+            final atCap = !isPro && count >= limit;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionHead(
+                  tr(context, 'savedMixes'),
+                  trailing: Text(
+                    countLabel,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: soft,
+                      fontFeatures: figures,
                     ),
-                    const SizedBox(height: 8),
-                    TextButton.icon(
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                      ),
-                      onPressed: onOpenStage,
-                      icon: const Icon(Icons.tune_rounded, size: 18),
-                      label: Text(tr(context, 'openMixer')),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
-            for (final mix in session.mixes)
-              _MixRow(
-                session,
-                mix,
-                key: ObjectKey(mix),
-                busy: v.busy,
-                onLoaded: onOpenStage,
-              ),
-          ],
+                if (session.mixes.isEmpty)
+                  Panel(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          tr(context, 'mixEmpty'),
+                          style: const TextStyle(color: soft),
+                        ),
+                        const SizedBox(height: 8),
+                        TextButton.icon(
+                          style: TextButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                          ),
+                          onPressed: onOpenStage,
+                          icon: const Icon(Icons.tune_rounded, size: 18),
+                          label: Text(tr(context, 'openMixer')),
+                        ),
+                      ],
+                    ),
+                  ),
+                for (final mix in session.mixes)
+                  _MixRow(
+                    session,
+                    mix,
+                    key: ObjectKey(mix),
+                    busy: session.busy,
+                    onLoaded: onOpenStage,
+                  ),
+                if (atCap && sub != null) ...[
+                  const SizedBox(height: 10),
+                  Panel(
+                    color: raised,
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const ProTag(),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                tr(context, 'proMixesTitle'),
+                                style: const TextStyle(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          tr(
+                            context,
+                            'mixLimitBanner',
+                          ).replaceAll('{limit}', '$limit'),
+                          style: const TextStyle(fontSize: 13, color: soft),
+                        ),
+                        const SizedBox(height: 8),
+                        OutlinedButton(
+                          onPressed: () => requirePro(
+                            context,
+                            entitlement: sub,
+                            feature: ProFeature.unlimitedMixes,
+                            activeSleepSession: session.sleepEnd != null,
+                          ),
+                          child: Text(tr(context, 'proManage')),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
         ),
-      ),
-      const SizedBox(height: 32),
-      SectionHead(tr(context, 'contentDownloads')),
-      Panel(
-        padding: EdgeInsets.zero,
-        child: ListTile(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4,
-          ),
-          enabled: openDownloads != null,
-          leading: const Icon(Icons.download_for_offline_outlined),
-          title: Text(tr(context, 'packsTitle')),
-          subtitle: Text(
-            tr(
-              context,
-              openDownloads == null ? 'packsUnavailable' : 'packsDetail',
+        const SizedBox(height: 32),
+        SectionHead(tr(context, 'contentDownloads')),
+        Panel(
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
-            style: const TextStyle(color: soft, fontSize: 13),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 4,
+            ),
+            enabled: openDownloads != null,
+            leading: const Icon(Icons.download_for_offline_outlined),
+            title: Text(tr(context, 'packsTitle')),
+            subtitle: Text(
+              tr(
+                context,
+                openDownloads == null ? 'packsUnavailable' : 'packsDetail',
+              ),
+              style: const TextStyle(color: soft, fontSize: 13),
+            ),
+            trailing: openDownloads == null
+                ? null
+                : const Icon(Icons.chevron_right_rounded),
+            onTap: openDownloads,
           ),
-          trailing: openDownloads == null
-              ? null
-              : const Icon(Icons.chevron_right_rounded),
-          onTap: openDownloads,
         ),
-      ),
-      ..._packs(context),
-    ],
-  );
+        ..._packs(context),
+      ],
+    );
+  }
 }
 
 /// One downloadable collection or recording: name, detail and access badge.

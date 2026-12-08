@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../controls.dart';
 import '../design.dart';
+import '../pro/entitlement.dart';
 import '../scene/art.dart';
 import '../session.dart';
 import 'common.dart';
@@ -34,8 +35,10 @@ class PlayerPanel extends StatefulWidget {
     required this.barInset,
     required this.wide,
     required this.desktop,
+    this.entitlement,
   });
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   final AnimationController progress;
   final ValueChanged<bool> onSettled;
   final double barHeight, bottomReserve, barInset;
@@ -200,6 +203,7 @@ class PlayerPanelState extends State<PlayerPanel> {
             height: h,
             child: Stage(
               widget.session,
+              entitlement: widget.entitlement,
               host: host,
               artKey: _artKey,
               showArt: _showArt,

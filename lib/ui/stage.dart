@@ -11,6 +11,7 @@ import '../design.dart';
 import '../downloaded_layers.dart';
 import '../listening.dart';
 import '../mix_code_sheet.dart';
+import '../pro/entitlement.dart';
 import '../rain_edition.dart';
 import '../scene/sleep_moon.dart';
 import '../session.dart';
@@ -46,8 +47,10 @@ class Stage extends StatefulWidget {
     required this.artKey,
     required this.showArt,
     required this.wide,
+    this.entitlement,
   });
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
   final StageHost host;
   final GlobalKey artKey;
   final ValueListenable<bool> showArt;
@@ -133,7 +136,7 @@ class _StageState extends State<Stage> {
               ),
             ),
           ),
-          TimerButton(session),
+          TimerButton(session, entitlement: widget.entitlement),
           IconButton(
             tooltip: tr(context, 'hideControls'),
             onPressed: widget.host.toggleImmersive,
@@ -205,7 +208,9 @@ class _StageState extends State<Stage> {
                     const SizedBox(height: 8),
                     inset(_Details(session, visual: visual)),
                     const SizedBox(height: 32),
-                    inset(_MixSection(session)),
+                    inset(
+                      _MixSection(session, entitlement: widget.entitlement),
+                    ),
                     const SizedBox(height: 32),
                     inset(_Others(session, visual: visual)),
                   ],
@@ -260,7 +265,7 @@ class _StageState extends State<Stage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _MixSection(session),
+                        _MixSection(session, entitlement: widget.entitlement),
                         const SizedBox(height: 28),
                         _Others(session, visual: visual),
                       ],
@@ -420,8 +425,9 @@ class _Issue extends StatelessWidget {
 }
 
 class _MixSection extends StatelessWidget {
-  const _MixSection(this.session);
+  const _MixSection(this.session, {this.entitlement});
   final ListeningSession session;
+  final SubscriptionEntitlement? entitlement;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -487,7 +493,10 @@ class _MixSection extends StatelessWidget {
         children: [
           OutlinedButton.icon(
             onPressed: () async {
-              final saved = await modal<bool>(context, SaveSheet(session));
+              final saved = await modal<bool>(
+                context,
+                SaveSheet(session, entitlement: entitlement),
+              );
               if (context.mounted && saved == true) {
                 touch();
                 strandsTied.value++;

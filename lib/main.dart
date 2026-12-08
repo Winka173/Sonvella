@@ -12,6 +12,7 @@ import 'controls.dart';
 import 'design.dart';
 import 'media_transport.dart';
 import 'player_widgets.dart';
+import 'pro/entitlement.dart';
 import 'rituals/rituals_view.dart';
 import 'scene/art.dart';
 import 'session.dart';
@@ -65,6 +66,8 @@ Future<void> main() async {
   } catch (error) {
     debugPrint('Sonvella content configuration: $error');
   }
+  final entitlement = SubscriptionEntitlement(content);
+  unawaited(entitlement.refresh());
   final sync = DriveSyncController(
     // Drive brought mixes or settings from another device. The session merges
     // them with what is on screen (levels stay put while sound plays), so a
@@ -74,7 +77,14 @@ Future<void> main() async {
     },
   );
   unawaited(sync.start());
-  runApp(Sonvella(session: session, content: content, sync: sync));
+  runApp(
+    Sonvella(
+      session: session,
+      content: content,
+      entitlement: entitlement,
+      sync: sync,
+    ),
+  );
 }
 
 class Sonvella extends StatefulWidget {
@@ -83,10 +93,12 @@ class Sonvella extends StatefulWidget {
     required this.session,
     required this.sync,
     this.content,
+    this.entitlement,
     this.initialRoute,
   });
   final ListeningSession session;
   final ContentDelivery? content;
+  final SubscriptionEntitlement? entitlement;
   final DriveSyncController sync;
 
   /// Starts somewhere other than the platform's route (tests, deep links).
@@ -98,6 +110,9 @@ class Sonvella extends StatefulWidget {
 
 class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   String? _locale;
+  late final SubscriptionEntitlement _entitlement =
+      widget.entitlement ?? SubscriptionEntitlement(widget.content);
+  late final bool _ownsEntitlement = widget.entitlement == null;
   late final _shelf = widget.content == null
       ? null
       : DownloadShelf(widget.content!);
@@ -106,6 +121,7 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
       widget.session,
       delegate: delegate,
       content: widget.content,
+      entitlement: _entitlement,
       shelf: _shelf,
       sync: widget.sync,
     ),
@@ -141,7 +157,10 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) widget.session.checkSleep();
+    if (state == AppLifecycleState.resumed) {
+      widget.session.checkSleep();
+      unawaited(_entitlement.refresh());
+    }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
       unawaited(widget.session.flush());
@@ -155,6 +174,7 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
     _delegate.dispose();
     _provider.dispose();
     _shelf?.dispose();
+    if (_ownsEntitlement) _entitlement.dispose();
     super.dispose();
   }
 
@@ -196,12 +216,14 @@ class Shell extends StatefulWidget {
     super.key,
     required this.delegate,
     required this.sync,
+    required this.entitlement,
     this.content,
     this.shelf,
   });
   final ListeningSession session;
   final PlaceDelegate delegate;
   final DriveSyncController sync;
+  final SubscriptionEntitlement entitlement;
   final ContentDelivery? content;
   final DownloadShelf? shelf;
   @override
@@ -322,6 +344,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
       ),
     );
     await widget.shelf?.refresh();
+    await widget.entitlement.refresh();
     await session.refreshDownloadLayers();
   }
 
@@ -420,6 +443,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 child: PlayerPanel(
                   session,
                   key: _panel,
+                  entitlement: widget.entitlement,
                   progress: _player,
                   onSettled: _router.stage,
                   barHeight: barH,
@@ -484,6 +508,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     final body = switch (section) {
       Section.library => LibraryView(
         session,
+        entitlement: widget.entitlement,
         onOpen: _openEntry,
         onOpenStage: _openStage,
         openDownloads: widget.content == null ? null : _openDownloads,
@@ -499,6 +524,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
       Section.settings => SettingsView(
         session,
         sync: widget.sync,
+        entitlement: widget.entitlement,
         openDownloads: widget.content == null ? null : _openDownloads,
         wide: columns,
       ),
@@ -524,7 +550,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 Row(
                   children: [
                     Expanded(child: title),
-                    TimerButton(session),
+                    TimerButton(session, entitlement: widget.entitlement),
                   ],
                 ),
                 SizedBox(height: phone ? 12 : 24),

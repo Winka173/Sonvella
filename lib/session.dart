@@ -8,6 +8,7 @@ import 'audio_transport.dart';
 import 'downloaded_layers.dart';
 import 'rain_edition.dart';
 import 'review_prompt.dart';
+import 'sleep_program.dart';
 import 'sync/sync_merge.dart';
 
 abstract interface class SettingsStore {
@@ -78,14 +79,30 @@ class SavedMix {
   }
 }
 
-/// Version 3 added downloaded layers (`downloads` on the listening state and
-/// on each mix) and `favoriteDownloads`; versions 1 and 2 still restore.
-const listeningVersion = 3;
-const _maxFavoriteDownloads = 500;
+/// Version 4 added `legacyMixAllowance` (preserving the prior 40-mix allowance
+/// for upgraded installs while capping new free installs at 10) and custom
+/// `sleepPrograms`; versions 1, 2 and 3 still restore.
+const listeningVersion = 4;
 
-/// Mixes a device may read: the mixer saves up to 40, and Drive sync can join
-/// two devices' mixes, so a merged library still restores.
-const _maxStoredMixes = 120;
+/// Alias for schema version checks.
+const listeningSchemaVersion = listeningVersion;
+
+/// Free saved mix cap for new installs (Master §30.2).
+const freeMixCap = 10;
+
+/// Previous flat cap preserved for installs upgraded from schema v1/v2/v3.
+const legacyFreeMixCap = 40;
+
+/// Upper bound on settings JSON size so unlimited mixes restore safely.
+const maxSettingsBytes = 4 * 1024 * 1024;
+
+/// Thrown when adding a new saved mix exceeds the active free limit.
+class MixLimitReached implements Exception {
+  const MixLimitReached(this.limit);
+  final int limit;
+}
+
+const _maxFavoriteDownloads = 500;
 const _maxDeletedMixes = 200;
 
 List<double> _levels(Object? raw) {
@@ -108,7 +125,9 @@ class ListeningSession extends ChangeNotifier {
   final DateTime Function() _now;
   List<double> _gains = [...defaultGains];
   List<double>? _journeyGains;
-  List<double> get gains => List.unmodifiable(_journeyGains ?? _gains);
+  List<double>? _sleepGains;
+  List<double> get gains =>
+      List.unmodifiable(_sleepGains ?? _journeyGains ?? _gains);
   final muted = <int>{};
   int? solo;
   int? _selectedLayer;
@@ -147,6 +166,18 @@ class ListeningSession extends ChangeNotifier {
   String? locale;
   String? issue;
   final mixes = <SavedMix>[];
+  final customSleepPrograms = <SleepProgram>[];
+  bool _legacyMixAllowance = false;
+
+  /// True for installs upgraded from schema v1/v2/v3, preserving their prior cap.
+  bool get legacyMixAllowance => _legacyMixAllowance;
+
+  /// Effective free saved-mix limit for this install (10 new, 40 upgraded).
+  int get freeMixLimit => _legacyMixAllowance ? legacyFreeMixCap : freeMixCap;
+
+  /// Whether saving a brand-new mix name is allowed under the current plan.
+  bool canAddNewMix({required bool unlimited}) =>
+      unlimited || mixes.length < freeMixLimit;
 
   /// Mixes removed on purpose: name to time (ms). Drive sync sends these so
   /// the other devices remove them too; a missing mix alone never does.
@@ -161,8 +192,20 @@ class ListeningSession extends ChangeNotifier {
   Timer? _clock;
   DateTime? sleepEnd;
 
-  /// The length the running sleep timer was set to; null when none runs.
+  /// The length the running sleep timer or program was set to; null when off.
   Duration? sleepLength;
+  SleepProgram? _sleepProgram;
+  DateTime? _sleepProgramStart;
+  List<double>? _sleepProgramInitialLevels;
+  RainEdition? _sleepProgramInitialRain;
+  bool? _sleepProgramInitialSheltered;
+  SleepScheduleState? _sleepScheduleState;
+  RainEdition? _pendingSleepRain;
+
+  SleepProgram? get activeSleepProgram => _sleepProgram;
+  SleepScheduleState? get sleepProgramState => _sleepScheduleState;
+  Duration get activeSleepFadeLength =>
+      _sleepProgram?.effectiveFadeLength ?? Duration(seconds: sleepFadeSeconds);
 
   /// How long the sound fades before the timer ends (chosen on the timer
   /// sheet, kept with the other settings).
@@ -189,10 +232,11 @@ class ListeningSession extends ChangeNotifier {
     try {
       value ??= await preferences.read();
       if (value == null) return;
-      _persisted = value;
-      if (value.length > 64000) throw const FormatException();
+      if (value.length > maxSettingsBytes) throw const FormatException();
       final data = jsonDecode(value);
-      if (data is! Map || ![1, 2, 3].contains(data['version'])) {
+      if (data is! Map) throw const FormatException();
+      final version = data['version'];
+      if (version is! int || ![1, 2, 3, listeningVersion].contains(version)) {
         throw const FormatException();
       }
       final levels = _levels(data['levels']);
@@ -204,14 +248,40 @@ class ListeningSession extends ChangeNotifier {
         throw const FormatException();
       }
       final rawMixes = data['mixes'];
-      if (rawMixes is! List || rawMixes.length > _maxStoredMixes) {
+      if (rawMixes is! List) {
         throw const FormatException();
       }
       final parsed = rawMixes.map(SavedMix.parse).toList();
       final layers = MixDownload.parseList(data['downloads']);
+
+      final parsedPrograms = <SleepProgram>[];
+      if (version >= 4 && data['sleepPrograms'] != null) {
+        final rawPrograms = data['sleepPrograms'];
+        if (rawPrograms is! List ||
+            rawPrograms.length > maxCustomSleepPrograms) {
+          throw const FormatException();
+        }
+        final seenIds = <String>{};
+        for (final entry in rawPrograms) {
+          final program = SleepProgram.parse(entry);
+          if (!seenIds.add(program.id)) throw const FormatException();
+          parsedPrograms.add(program);
+        }
+      }
+
+      final rawLegacy = data['legacyMixAllowance'];
+      if (rawLegacy != null && rawLegacy is! bool) {
+        throw const FormatException();
+      }
+      final upgradedFromLegacy = version == 1 || version == 2 || version == 3;
+      final legacyAllowance = upgradedFromLegacy || rawLegacy == true;
+
+      // All validation succeeded: commit state atomically.
+      _persisted = value;
       final favoriteDownloads = data['favoriteDownloads'];
       // A second restore (Drive brought newer settings) replaces, never adds.
       mixes.clear();
+      customSleepPrograms.clear();
       _readDeleted(data['deletedMixes']);
       muted.clear();
       _favoriteLayers.clear();
@@ -226,7 +296,7 @@ class ListeningSession extends ChangeNotifier {
       }
       _useLayers(layers);
       const previousDefaults = [0.77, 0.42, 0.62];
-      _gains = data['version'] == 1 && listEquals(levels, previousDefaults)
+      _gains = version == 1 && listEquals(levels, previousDefaults)
           ? [...defaultGains]
           : levels;
       master = masterValue.toDouble();
@@ -248,7 +318,9 @@ class ListeningSession extends ChangeNotifier {
       locale = ['en', 'vi'].contains(data['locale'])
           ? data['locale'] as String
           : null;
+      _legacyMixAllowance = legacyAllowance;
       mixes.addAll(parsed);
+      customSleepPrograms.addAll(parsedPrograms);
       if (_downloads != null && _layers.isNotEmpty) {
         unawaited(refreshDownloadLayers());
       }
@@ -260,8 +332,11 @@ class ListeningSession extends ChangeNotifier {
           ),
         );
       }
+      issue = null;
+      _notify();
     } catch (_) {
       issue = 'restoreError';
+      _notify();
     }
   }
 
@@ -296,9 +371,28 @@ class ListeningSession extends ChangeNotifier {
       try {
         final data = jsonDecode(merged) as Map<String, Object?>;
         final parsed = (data['mixes'] as List).map(SavedMix.parse).toList();
+        final parsedPrograms = <SleepProgram>[];
+        if (data['sleepPrograms'] is List) {
+          final rawPrograms = data['sleepPrograms'] as List;
+          if (rawPrograms.length <= maxCustomSleepPrograms) {
+            final seenIds = <String>{};
+            for (final entry in rawPrograms) {
+              final program = SleepProgram.parse(entry);
+              if (seenIds.add(program.id)) parsedPrograms.add(program);
+            }
+          }
+        }
         mixes
           ..clear()
-          ..addAll(parsed.take(_maxStoredMixes));
+          ..addAll(parsed);
+        if (data.containsKey('sleepPrograms')) {
+          customSleepPrograms
+            ..clear()
+            ..addAll(parsedPrograms);
+        }
+        if (data['legacyMixAllowance'] == true) {
+          _legacyMixAllowance = true;
+        }
         _readDeleted(data['deletedMixes']);
         if (data['favorite'] is bool) favorite = data['favorite'] as bool;
         final layers = data['favoriteLayers'];
@@ -378,6 +472,8 @@ class ListeningSession extends ChangeNotifier {
     if (_deletedMixes.isNotEmpty) 'deletedMixes': _deletedMixes,
     'downloads': _layers.map((l) => l.saved.toJson()).toList(),
     'favoriteDownloads': _favoriteDownloads.toList(),
+    'legacyMixAllowance': _legacyMixAllowance,
+    'sleepPrograms': customSleepPrograms.map((p) => p.toJson()).toList(),
   });
 
   void changeLocale(String? value) {
@@ -563,7 +659,7 @@ class ListeningSession extends ChangeNotifier {
   /// and a single-entry preview applied. The scene overlay reads it.
   double heardLevel(int i) {
     final preview = _soloLayer;
-    final gain = (_journeyGains ?? _gains)[i];
+    final gain = (_sleepGains ?? _journeyGains ?? _gains)[i];
     return preview == null
         ? (muted.contains(i) || (solo != null && solo != i) ? 0 : gain)
         : (preview == i ? (gain > 0 ? gain : _auditionGains[i]) : 0);
@@ -823,14 +919,19 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void _applyMaster() {
-    // The fade never starts before the timer does.
-    final span = [
-      sleepFadeSeconds * 1000,
-      sleepLength?.inMilliseconds ?? sleepFadeSeconds * 1000,
-    ].reduce((a, b) => a < b ? a : b);
-    final fade = sleepEnd == null
-        ? 1.0
-        : (remaining.inMilliseconds / span).clamp(0.0, 1.0);
+    final double fade;
+    if (_sleepScheduleState != null) {
+      fade = _sleepScheduleState!.masterFade;
+    } else if (sleepEnd == null) {
+      fade = 1.0;
+    } else {
+      // The fade never starts before the timer does.
+      final span = [
+        sleepFadeSeconds * 1000,
+        sleepLength?.inMilliseconds ?? sleepFadeSeconds * 1000,
+      ].reduce((a, b) => a < b ? a : b);
+      fade = (remaining.inMilliseconds / span).clamp(0.0, 1.0);
+    }
     audio.setMaster(master * fade);
   }
 
@@ -883,7 +984,7 @@ class ListeningSession extends ChangeNotifier {
       if (muted.contains(i) || (solo != null && solo != i)) 0 else _gains[i],
   ];
 
-  void saveMix(String name) {
+  void saveMix(String name, {bool unlimited = false}) {
     final mix = SavedMix.parse({
       'name': name,
       'levels': audibleLevels,
@@ -900,7 +1001,9 @@ class ListeningSession extends ChangeNotifier {
     if (existing >= 0) {
       mixes[existing] = mix;
     } else {
-      if (mixes.length >= 40) throw const FormatException();
+      if (!unlimited && mixes.length >= freeMixLimit) {
+        throw MixLimitReached(freeMixLimit);
+      }
       mixes.add(mix);
     }
     _changed();
@@ -940,8 +1043,47 @@ class ListeningSession extends ChangeNotifier {
     _changed();
   }
 
+  void saveSleepProgram(SleepProgram program) {
+    final validated = SleepProgram.parse(program.toJson());
+    final existing = customSleepPrograms.indexWhere(
+      (p) => p.id == validated.id,
+    );
+    if (existing >= 0) {
+      customSleepPrograms[existing] = validated;
+    } else {
+      if (customSleepPrograms.length >= maxCustomSleepPrograms) {
+        throw const FormatException('Too many custom sleep programs');
+      }
+      customSleepPrograms.add(validated);
+    }
+    _changed();
+  }
+
+  void removeSleepProgram(String id) {
+    customSleepPrograms.removeWhere((p) => p.id == id);
+    if (_sleepProgram?.id == id) {
+      setSleep(null);
+    }
+    _changed();
+  }
+
+  void _clearSleepProgramState() {
+    _sleepProgram = null;
+    _sleepProgramStart = null;
+    _sleepProgramInitialLevels = null;
+    _sleepProgramInitialRain = null;
+    _sleepProgramInitialSheltered = null;
+    _sleepScheduleState = null;
+    _pendingSleepRain = null;
+    if (_sleepGains != null) {
+      _sleepGains = null;
+      _applyLayers();
+    }
+  }
+
   void setSleep(Duration? duration) {
     _clock?.cancel();
+    _clearSleepProgramState();
     sleepEnd = duration == null ? null : _now().add(duration);
     sleepLength = duration;
     if (duration != null) {
@@ -949,6 +1091,68 @@ class ListeningSession extends ChangeNotifier {
     }
     _applyMaster();
     _notify();
+  }
+
+  void startSleepProgram(SleepProgram program) {
+    _clock?.cancel();
+    _clearSleepProgramState();
+    final now = _now();
+    _sleepProgram = program;
+    _sleepProgramStart = now;
+    _sleepProgramInitialLevels = List.of(_gains);
+    _sleepProgramInitialRain = _rain;
+    _sleepProgramInitialSheltered = _sheltered;
+    sleepLength = program.totalDuration;
+    sleepEnd = now.add(program.totalDuration);
+    _selectedLayer = null;
+    solo = null;
+    _evaluateSleepProgram(now);
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) => checkSleep());
+    _notify();
+  }
+
+  void _evaluateSleepProgram(DateTime now) {
+    final program = _sleepProgram;
+    final started = _sleepProgramStart;
+    if (program == null || started == null) return;
+    final elapsed = now.difference(started);
+    final state = program.evaluate(
+      elapsed,
+      initialLevels: _sleepProgramInitialLevels ?? _gains,
+      initialRain: _sleepProgramInitialRain ?? _rain,
+      initialSheltered: _sleepProgramInitialSheltered ?? _sheltered,
+    );
+    _sleepScheduleState = state;
+    _sleepGains = state.levels;
+    if (_sheltered != state.sheltered) {
+      _sheltered = state.sheltered;
+    }
+    if (_rain != state.rain && _pendingSleepRain != state.rain) {
+      _switchSleepRain(state.rain);
+    }
+    _applyLayers();
+    _applyMaster();
+  }
+
+  void _switchSleepRain(RainEdition edition) {
+    _pendingSleepRain = edition;
+    _transport = _transport.then((_) async {
+      if (_disposed || _sleepProgram == null || _pendingSleepRain != edition) {
+        return;
+      }
+      try {
+        await audio.useRain(edition);
+        if (_disposed) return;
+        _rain = edition;
+        _downloaded = null;
+        _applyLayers();
+        _notify();
+      } catch (error) {
+        debugPrint('Sonvella sleep program rain change failed: $error');
+      } finally {
+        if (_pendingSleepRain == edition) _pendingSleepRain = null;
+      }
+    });
   }
 
   void setSleepFade(int seconds) {
@@ -966,6 +1170,21 @@ class ListeningSession extends ChangeNotifier {
 
   void checkSleep() {
     if (sleepEnd == null) return;
+    if (_sleepProgram != null) {
+      _evaluateSleepProgram(_now());
+      if (_sleepScheduleState?.finished == true) {
+        _clock?.cancel();
+        _clearSleepProgramState();
+        sleepEnd = null;
+        sleepLength = null;
+        _resumeAfterInterruption = false;
+        _applyMaster();
+        unawaited(pause());
+        if (closeWhenDone) onSleepDone?.call();
+      }
+      _notify();
+      return;
+    }
     _applyMaster();
     if (remaining == Duration.zero) {
       _clock?.cancel();

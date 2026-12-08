@@ -14,6 +14,7 @@ import 'package:sonvella/content/catalog.dart';
 import 'package:sonvella/content/delivery.dart';
 import 'package:sonvella/design.dart';
 import 'package:sonvella/main.dart';
+import 'package:sonvella/pro/entitlement.dart';
 import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/scene/art.dart';
 import 'package:sonvella/session.dart';
@@ -232,6 +233,7 @@ Future<void> boot(
   ListeningSession? session,
   DriveSyncController? sync,
   ContentDelivery? content,
+  SubscriptionEntitlement? entitlement,
   bool reduceMotion = false,
 }) async {
   tester.view.physicalSize = size;
@@ -247,6 +249,7 @@ Future<void> boot(
         session: session ?? sampleSession(),
         sync: sync ?? DriveSyncController(),
         content: content,
+        entitlement: entitlement,
         initialRoute: route,
       ),
     ),
