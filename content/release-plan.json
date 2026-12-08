@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "minAppVersion": "0.2.0",
  "packs": [
   {
@@ -240,7 +240,9 @@
     "oga-rain-loopable-3",
     "oga-rain-loopable-3-mp3-alternate",
     "oga-rain-loopable-4",
-    "oga-rain-loopable-4-mp3-alternate"
+    "oga-rain-loopable-4-mp3-alternate",
+    "rain_on_leaves",
+    "rain_on_tent"
    ]
   },
   {
@@ -298,7 +300,11 @@
     "bsb-3222",
     "nps-sounds-ocean",
     "nps-sounds-stream",
-    "woodland_brook"
+    "woodland_brook",
+    "lake_ripples",
+    "pebble_waves",
+    "sea_cave_waves",
+    "stream_underwater"
    ]
   },
   {
@@ -347,7 +353,8 @@
     "fs-662096",
     "fs-804838",
     "fs-826326",
-    "fs-854010"
+    "fs-854010",
+    "forest_dawn_bed"
    ]
   },
   {
@@ -402,7 +409,8 @@
     "nps-sounds-western-gull",
     "nps-sounds-white-crowned-sparrow",
     "nps-sounds-wolf",
-    "nps-sounds-yellow-rumped-warbler"
+    "nps-sounds-yellow-rumped-warbler",
+    "night_frogs_pond"
    ]
   },
   {
@@ -556,7 +564,9 @@
     "oga-the-shop-theshopcollection-convenience-store-drinks-fridge-drone",
     "oga-the-shop-theshopcollection-convenience-store-drinks-fridge-drone-2",
     "tent_storm",
-    "wws-38181126"
+    "wws-38181126",
+    "cat_purring",
+    "kettle_boiling"
    ]
   },
   {
@@ -583,7 +593,8 @@
     "fs-860228",
     "wws-36472255",
     "wws-36472627",
-    "wws-40328124"
+    "wws-40328124",
+    "anchored_cabin"
    ]
   },
   {
@@ -1392,7 +1403,8 @@
     "oga-book-flip-sounds-bookflip9",
     "oga-dripping-water-loop-atmosbasement-mp3",
     "oga-old-pagesflip-with-sound-flippingpages-0",
-    "oga-ticking-clock-ticking-clock"
+    "oga-ticking-clock-ticking-clock",
+    "cave_water_drops"
    ]
   },
   {
