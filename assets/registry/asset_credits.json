@@ -8784,6 +8784,30 @@
     "sourceUrl": "https://openai.com/policies/row-terms-of-use/"
   },
   {
+    "id": "ui.empty-favorites.art",
+    "title": "No favourites yet",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "ui.empty-mixes.art",
+    "title": "No saved mixes",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "ui.empty-search.art",
+    "title": "Nothing found",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
     "id": "wnoise-001-brown-noise-1",
     "title": "Brown Noise 1",
     "author": "wNoise.org",
