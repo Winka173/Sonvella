@@ -299,7 +299,13 @@ class _LibraryViewState extends State<LibraryView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (items.isEmpty && saved.isEmpty)
+                if (items.isEmpty && saved.isEmpty) ...[
+                  const SizedBox(height: 8),
+                  EmptyArt(
+                    _type == 'favorites' && _search.text.isEmpty
+                        ? 'empty-favorites'
+                        : 'empty-search',
+                  ),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Row(
@@ -326,6 +332,7 @@ class _LibraryViewState extends State<LibraryView> {
                       ],
                     ),
                   ),
+                ],
                 for (final visual in items)
                   EntryRow(
                     widget.session,
@@ -646,6 +653,7 @@ class _Kept extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    const EmptyArt('empty-mixes', height: 88),
                     Text(
                       tr(context, 'mixEmpty'),
                       style: const TextStyle(color: soft),

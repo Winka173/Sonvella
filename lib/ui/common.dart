@@ -665,3 +665,27 @@ class PageHeader extends StatelessWidget {
     );
   }
 }
+
+/// A small picture above an empty list (Search found nothing, no
+/// favourites, no saved mixes): moonlit spot art, decorative only, and
+/// nothing at all if the file is missing.
+class EmptyArt extends StatelessWidget {
+  const EmptyArt(this.name, {super.key, this.height = 104});
+
+  /// File name in `assets/art/`, without the extension.
+  final String name;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Image.asset(
+        'assets/art/$name.webp',
+        height: height,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+    ),
+  );
+}
