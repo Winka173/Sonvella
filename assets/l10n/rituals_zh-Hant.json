@@ -48,5 +48,20 @@
   "writing": "寫作",
   "coding": "寫程式",
   "study": "學習",
-  "asideNote": "每次完成的專注練習都會保存在這部裝置上，包含活動與分心記錄。"
+  "asideNote": "每次完成的專注練習都會保存在這部裝置上，包含活動與分心記錄。",
+  "observatory": "觀測站",
+  "ownJourney": "你的旅程",
+  "ownMake": "建立自己的旅程 · Premium",
+  "ownEdit": "編輯你的旅程",
+  "ownIntro": "串接兩到四組已儲存的混音。每組混音會播放你設定的分鐘數，然後平順地切換到下一組。",
+  "ownMinutes": "分鐘",
+  "ownAddStep": "新增混音",
+  "ownRemoveStep": "移除此步驟",
+  "ownDelete": "刪除旅程",
+  "ownSave": "儲存旅程",
+  "ownPremiumTitle": "自訂旅程是 Premium 功能",
+  "ownPremiumBody": "有了 Sonvella Premium，你可以串接已儲存的混音，打造專屬於你的夜晚，也能聆聽所有 Premium 系列。",
+  "ownPremiumOpen": "查看 Premium",
+  "ownMissingMix": "旅程中的一組混音已重新命名或移除。請編輯旅程以重新選擇混音。",
+  "ownNeedsMix": "請先在播放器儲存一組混音，再用你的混音建立旅程。"
 }

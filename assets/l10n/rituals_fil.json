@@ -48,5 +48,20 @@
   "writing": "Pagsusulat",
   "coding": "Pagko-code",
   "study": "Pag-aaral",
-  "asideNote": "Nananatili sa device na ito ang bawat natapos na sesyon ng pagtutok, kasama ang aktibidad at mga sagabal."
+  "asideNote": "Nananatili sa device na ito ang bawat natapos na sesyon ng pagtutok, kasama ang aktibidad at mga sagabal.",
+  "observatory": "Ang obserbatoryo",
+  "ownJourney": "Paglalakbay mo",
+  "ownMake": "Gumawa ng sarili mong paglalakbay · Premium",
+  "ownEdit": "Baguhin ang paglalakbay mo",
+  "ownIntro": "Pagsunud-sunurin ang dalawa hanggang apat sa mga naka-save mong halo. Tutugtog ang bawat halo sa loob ng itinakda mong bilang ng minuto, saka unti-unting lilipat sa susunod.",
+  "ownMinutes": "Minuto",
+  "ownAddStep": "Magdagdag ng halo",
+  "ownRemoveStep": "Alisin ang hakbang na ito",
+  "ownDelete": "Burahin ang paglalakbay",
+  "ownSave": "I-save ang paglalakbay",
+  "ownPremiumTitle": "Sarili mong mga paglalakbay sa Premium",
+  "ownPremiumBody": "Sa Sonvella Premium, maaari mong pagsunud-sunurin ang mga naka-save mong halo para makinig sa mga tunog na pinili mo para sa gabi. Magagamit mo rin ang lahat ng koleksiyong Premium.",
+  "ownPremiumOpen": "Tingnan ang Premium",
+  "ownMissingMix": "May halo sa paglalakbay mo na pinalitan ng pangalan o inalis. Baguhin ang paglalakbay para makapili ulit.",
+  "ownNeedsMix": "Mag-save muna ng halo sa player, saka gumawa ng paglalakbay gamit ang mga halo mo."
 }

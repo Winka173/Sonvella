@@ -349,5 +349,9 @@
   "arrangeMixes": "Изменить порядок миксов",
   "arrangeMixesHint": "Перетащите микс за ручку перетаскивания. В разделе «Библиотека» миксы будут показаны в этом порядке.",
   "dragToMove": "Перетащите, чтобы переместить",
-  "done": "Готово"
+  "done": "Готово",
+  "premiumPerkCollections": "Коллекции Premium ({collections}) · записи ({recordings})",
+  "premiumPerkOffline": "Скачивайте и слушайте без интернета",
+  "premiumPerkJourneys": "Свои путешествия в разделе «Ритуалы»",
+  "premiumPerkOneCollection": "Коллекции Premium (1) · записи ({recordings})"
 }

@@ -48,5 +48,20 @@
   "writing": "Viết",
   "coding": "Lập trình",
   "study": "Học bài",
-  "asideNote": "Mỗi phiên tập trung đã xong được lưu trên thiết bị này, kèm hoạt động và số lần xao nhãng."
+  "asideNote": "Mỗi phiên tập trung đã xong được lưu trên thiết bị này, kèm hoạt động và số lần xao nhãng.",
+  "observatory": "Đài quan sát",
+  "ownJourney": "Hành trình của bạn",
+  "ownMake": "Tạo hành trình của riêng bạn · Premium",
+  "ownEdit": "Sửa hành trình",
+  "ownIntro": "Nối hai đến bốn mix đã lưu. Mỗi mix phát đủ số phút của nó rồi chuyển êm sang mix sau.",
+  "ownMinutes": "Số phút",
+  "ownAddStep": "Thêm một mix",
+  "ownRemoveStep": "Bỏ bước này",
+  "ownDelete": "Xoá hành trình",
+  "ownSave": "Lưu hành trình",
+  "ownPremiumTitle": "Hành trình riêng thuộc Premium",
+  "ownPremiumBody": "Với Sonvella Premium, bạn nối các mix đã lưu thành một buổi tối của riêng mình, cùng mọi bộ sưu tập Premium.",
+  "ownPremiumOpen": "Xem Premium",
+  "ownMissingMix": "Một mix trong hành trình đã đổi tên hoặc bị xoá. Sửa hành trình để chọn lại.",
+  "ownNeedsMix": "Hãy lưu một mix trên sân khấu trước, rồi tạo hành trình từ các mix của bạn."
 }

@@ -349,5 +349,9 @@
   "arrangeMixes": "Змінити порядок міксів",
   "arrangeMixesHint": "Перетягніть мікс за ручку перетягування. У розділі «Бібліотека» мікси відображаються в цьому порядку.",
   "dragToMove": "Перетягніть, щоб перемістити",
-  "done": "Готово"
+  "done": "Готово",
+  "premiumPerkCollections": "Колекції Premium ({collections}) · записи ({recordings})",
+  "premiumPerkOffline": "Завантажуйте й слухайте офлайн",
+  "premiumPerkJourneys": "Власні подорожі в розділі «Ритуали»",
+  "premiumPerkOneCollection": "Колекції Premium (1) · записи ({recordings})"
 }

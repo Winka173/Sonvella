@@ -226,17 +226,21 @@ void main() {
     await pumpPage(tester, packs, size: const Size(840, 1100));
     expect(find.text('Offline'), findsOneWidget);
     await shot(tester, 'downloads-tablet-ready');
-    await tester.tap(find.byTooltip('More for Terrace rain'));
+    // No ⋯ for a finger: a hold on the card opens its choices.
+    expect(find.byTooltip('More for Terrace rain'), findsNothing);
+    await tester.longPress(find.text('Terrace rain').first);
     await settle(tester);
-    await tester.tap(find.text('Remove collection'));
+    await tester.tap(find.text('Remove collection').last);
     await settle(tester);
     expect(find.text('Remove Terrace rain from this device?'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await settle(tester);
     expect(packs.removed, isEmpty);
-    await tester.tap(find.byTooltip('More for Terrace rain'));
+    // No ⋯ for a finger: a hold on the card opens its choices.
+    expect(find.byTooltip('More for Terrace rain'), findsNothing);
+    await tester.longPress(find.text('Terrace rain').first);
     await settle(tester);
-    await tester.tap(find.text('Remove collection'));
+    await tester.tap(find.text('Remove collection').last);
     await settle(tester);
     await tester.tap(find.text('Remove'));
     await tester.pump();

@@ -48,5 +48,20 @@
   "writing": "Pisanie",
   "coding": "Programowanie",
   "study": "Nauka",
-  "asideNote": "Każda ukończona sesja skupienia jest zapisywana na tym urządzeniu wraz z aktywnością i rozproszeniami."
+  "asideNote": "Każda ukończona sesja skupienia jest zapisywana na tym urządzeniu wraz z aktywnością i rozproszeniami.",
+  "observatory": "Obserwatorium",
+  "ownJourney": "Twoja podróż",
+  "ownMake": "Stwórz własną podróż · Premium",
+  "ownEdit": "Edytuj podróż",
+  "ownIntro": "Ułóż od dwóch do czterech zapisanych miksów w wybranej kolejności. Każdy będzie odtwarzany przez ustawioną liczbę minut, a potem płynnie przejdzie w następny.",
+  "ownMinutes": "Minuty",
+  "ownAddStep": "Dodaj miks",
+  "ownRemoveStep": "Usuń ten krok",
+  "ownDelete": "Usuń podróż",
+  "ownSave": "Zapisz podróż",
+  "ownPremiumTitle": "Własne podróże z Premium",
+  "ownPremiumBody": "Z Sonvella Premium możesz łączyć zapisane miksy, by spędzić wieczór po swojemu. Zyskujesz też dostęp do wszystkich kolekcji Premium.",
+  "ownPremiumOpen": "Zobacz Premium",
+  "ownMissingMix": "Zmieniono nazwę jednego z miksów w Twojej podróży lub go usunięto. Edytuj podróż, aby ponownie wybrać miks.",
+  "ownNeedsMix": "Najpierw zapisz miks w odtwarzaczu, a potem ułóż podróż z zapisanych miksów."
 }

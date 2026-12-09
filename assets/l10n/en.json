@@ -349,5 +349,9 @@
   "arrangeMixes": "Arrange mixes",
   "arrangeMixesHint": "Drag a mix by its grip. The Library lists them in this order.",
   "dragToMove": "Drag to move",
-  "done": "Done"
+  "done": "Done",
+  "premiumPerkCollections": "{collections} Premium collections · {recordings} recordings",
+  "premiumPerkOffline": "Download them and listen offline",
+  "premiumPerkJourneys": "Your own journeys in Rituals",
+  "premiumPerkOneCollection": "1 Premium collection · {recordings} recordings"
 }

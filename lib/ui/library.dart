@@ -462,67 +462,75 @@ class _NatureListeningState extends State<_NatureListening> {
                     mix,
               ];
         final busy = _opening || widget.session.busy;
-        return ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          title: Text(tr(context, 'natureListening')),
-          childrenPadding: const EdgeInsets.only(bottom: 8),
-          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (families.length > 1)
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  for (final family in families)
-                    ChoiceChip(
-                      label: Text(tr(context, family.titleKey)),
-                      selected: selection == family,
-                      onSelected: (_) => setState(() => _family = family),
+        // Its own Material: the panel behind it is coloured, which hid the
+        // header's ink.
+        return Material(
+          type: MaterialType.transparency,
+          child: ExpansionTile(
+            // Its own storage slot: without it the open state is read from the
+            // list's saved scroll offset (a double) and the tile throws.
+            key: const PageStorageKey<String>('nature-listening'),
+            tilePadding: EdgeInsets.zero,
+            title: Text(tr(context, 'natureListening')),
+            childrenPadding: const EdgeInsets.only(bottom: 8),
+            expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (families.length > 1)
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  children: [
+                    for (final family in families)
+                      ChoiceChip(
+                        label: Text(tr(context, family.titleKey)),
+                        selected: selection == family,
+                        onSelected: (_) => setState(() => _family = family),
+                      ),
+                  ],
+                ),
+              if (selection == NatureFamily.rain)
+                for (final edition in RainEdition.values)
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    leading: Cover(
+                      ArtShelf.instance.resolve(ArtSlot.forRain(edition)),
+                      size: 40,
                     ),
-                ],
-              ),
-            if (selection == NatureFamily.rain)
-              for (final edition in RainEdition.values)
-                ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  leading: Cover(
-                    ArtShelf.instance.resolve(ArtSlot.forRain(edition)),
-                    size: 40,
+                    title: Text(tr(context, edition.title)),
+                    trailing: const Icon(Icons.play_arrow_rounded),
+                    onTap: busy ? null : () => _playRain(edition),
                   ),
-                  title: Text(tr(context, edition.title)),
-                  trailing: const Icon(Icons.play_arrow_rounded),
-                  onTap: busy ? null : () => _playRain(edition),
-                ),
-            if (scope != null)
-              for (final (id, titleKey) in selection.editions)
-                if (scope.shelf.asset(id) case final asset?)
-                  DownloadRow(
-                    widget.session,
-                    asset: asset,
-                    scope: scope,
-                    onOpenStage: widget.onOpenStage,
-                    displayTitle: tr(context, titleKey),
+              if (scope != null)
+                for (final (id, titleKey) in selection.editions)
+                  if (scope.shelf.asset(id) case final asset?)
+                    DownloadRow(
+                      widget.session,
+                      asset: asset,
+                      scope: scope,
+                      onOpenStage: widget.onOpenStage,
+                      displayTitle: tr(context, titleKey),
+                    ),
+              if (scope != null && mixes.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                SectionHead(tr(context, 'natureMixes')),
+                for (final mix in mixes)
+                  ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    title: Text(tr(context, mix.titleKey)),
+                    subtitle: Text(tr(context, mix.detailKey)),
+                    trailing: Icon(
+                      mix.downloads.every((layer) {
+                            final asset = scope.shelf.asset(layer.id);
+                            return asset != null && scope.shelf.ready(asset);
+                          })
+                          ? Icons.play_arrow_rounded
+                          : Icons.download_outlined,
+                    ),
+                    onTap: busy ? null : () => _playMix(mix, scope),
                   ),
-            if (scope != null && mixes.isNotEmpty) ...[
-              const SizedBox(height: 16),
-              SectionHead(tr(context, 'natureMixes')),
-              for (final mix in mixes)
-                ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                  title: Text(tr(context, mix.titleKey)),
-                  subtitle: Text(tr(context, mix.detailKey)),
-                  trailing: Icon(
-                    mix.downloads.every((layer) {
-                          final asset = scope.shelf.asset(layer.id);
-                          return asset != null && scope.shelf.ready(asset);
-                        })
-                        ? Icons.play_arrow_rounded
-                        : Icons.download_outlined,
-                  ),
-                  onTap: busy ? null : () => _playMix(mix, scope),
-                ),
+              ],
             ],
-          ],
+          ),
         );
       },
     );

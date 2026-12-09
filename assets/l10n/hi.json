@@ -349,5 +349,9 @@
   "arrangeMixes": "मिक्स का क्रम बदलें",
   "arrangeMixesHint": "मिक्स को उसके हैंडल से खींचें। लाइब्रेरी में मिक्स इसी क्रम में दिखेंगे।",
   "dragToMove": "जगह बदलने के लिए खींचें",
-  "done": "हो गया"
+  "done": "हो गया",
+  "premiumPerkCollections": "{collections} Premium संग्रह · {recordings} रिकॉर्डिंग",
+  "premiumPerkOffline": "इन्हें डाउनलोड करें और ऑफ़लाइन सुनें",
+  "premiumPerkJourneys": "अभ्यास में अपनी यात्राएँ",
+  "premiumPerkOneCollection": "1 Premium संग्रह · {recordings} रिकॉर्डिंग"
 }

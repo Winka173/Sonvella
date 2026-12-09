@@ -349,5 +349,9 @@
   "arrangeMixes": "Susun adunan",
   "arrangeMixesHint": "Seret adunan menggunakan pemegangnya. Pustaka menyenaraikan adunan mengikut susunan ini.",
   "dragToMove": "Seret untuk mengalih",
-  "done": "Selesai"
+  "done": "Selesai",
+  "premiumPerkCollections": "{collections} koleksi Premium · {recordings} rakaman",
+  "premiumPerkOffline": "Muat turun dan dengar di luar talian",
+  "premiumPerkJourneys": "Perjalanan anda sendiri dalam Ritual",
+  "premiumPerkOneCollection": "1 koleksi Premium · {recordings} rakaman"
 }

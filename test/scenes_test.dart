@@ -225,7 +225,7 @@ void main() {
   group('moon phase', () {
     test('wanes with the share of time left', () {
       const length = Duration(minutes: 30);
-      expect(sleepPhaseOf(length, length), (lit: 1.0, dim: 0.0));
+      expect(sleepPhaseOf(length, length), (lit: 1.0, dim: 0.0, stars: 1.0));
       expect(
         sleepPhaseOf(const Duration(minutes: 15), length).lit,
         closeTo(.54, 1e-9),

@@ -349,5 +349,9 @@
   "arrangeMixes": "ミックスの並べ替え",
   "arrangeMixesHint": "ハンドルをつかんでミックスをドラッグしてください。ライブラリではこの順番で表示されます。",
   "dragToMove": "ドラッグして移動",
-  "done": "完了"
+  "done": "完了",
+  "premiumPerkCollections": "Premiumコレクション{collections}件 · 録音{recordings}件",
+  "premiumPerkOffline": "ダウンロードしてオフラインで聴く",
+  "premiumPerkJourneys": "リチュアルで自分だけの旅",
+  "premiumPerkOneCollection": "Premiumコレクション1件 · 録音{recordings}件"
 }

@@ -349,5 +349,9 @@
   "arrangeMixes": "ترتيب المزيجات",
   "arrangeMixesHint": "اسحب المزيج من مقبض السحب. تظهر المزيجات في المكتبة بهذا الترتيب.",
   "dragToMove": "اسحب لتغيير الموضع",
-  "done": "تم"
+  "done": "تم",
+  "premiumPerkCollections": "مجموعات Premium ({collections}) · تسجيلات ({recordings})",
+  "premiumPerkOffline": "نزّلها واستمع إليها دون اتصال",
+  "premiumPerkJourneys": "رحلاتك الخاصة في تبويب «طقوس»",
+  "premiumPerkOneCollection": "مجموعات Premium (1) · تسجيلات ({recordings})"
 }

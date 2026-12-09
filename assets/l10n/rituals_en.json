@@ -48,5 +48,20 @@
   "writing": "Writing",
   "coding": "Coding",
   "study": "Study",
-  "asideNote": "Each finished focus session is kept on this device, with its activity and distractions."
+  "asideNote": "Each finished focus session is kept on this device, with its activity and distractions.",
+  "observatory": "The observatory",
+  "ownJourney": "Your journey",
+  "ownMake": "Make your own journey · Premium",
+  "ownEdit": "Change your journey",
+  "ownIntro": "Chain two to four of your saved mixes. Each plays for its minutes, then eases into the next.",
+  "ownMinutes": "Minutes",
+  "ownAddStep": "Add a mix",
+  "ownRemoveStep": "Remove this step",
+  "ownDelete": "Delete journey",
+  "ownSave": "Save journey",
+  "ownPremiumTitle": "Your own journeys are Premium",
+  "ownPremiumBody": "With Sonvella Premium you can chain your saved mixes into an evening of your own, alongside every Premium collection.",
+  "ownPremiumOpen": "See Premium",
+  "ownMissingMix": "A mix in your journey was renamed or removed. Change the journey to pick it again.",
+  "ownNeedsMix": "Save a mix on the stage first, then build a journey from your mixes."
 }

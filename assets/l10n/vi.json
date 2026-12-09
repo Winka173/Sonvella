@@ -349,5 +349,9 @@
   "arrangeMixes": "Sắp xếp mix",
   "arrangeMixesHint": "Kéo tay nắm để đổi chỗ. Thư viện xếp các mix theo thứ tự này.",
   "dragToMove": "Kéo để đổi chỗ",
-  "done": "Xong"
+  "done": "Xong",
+  "premiumPerkCollections": "{collections} bộ sưu tập Premium · {recordings} bản thu",
+  "premiumPerkOffline": "Tải về và nghe không cần mạng",
+  "premiumPerkJourneys": "Hành trình của riêng bạn trong Nghi thức",
+  "premiumPerkOneCollection": "1 bộ sưu tập Premium · {recordings} bản thu"
 }

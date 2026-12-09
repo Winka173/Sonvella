@@ -48,5 +48,20 @@
   "writing": "Menulis",
   "coding": "Menulis kode",
   "study": "Belajar",
-  "asideNote": "Setiap sesi fokus yang selesai disimpan di perangkat ini bersama aktivitas dan gangguannya."
+  "asideNote": "Setiap sesi fokus yang selesai disimpan di perangkat ini bersama aktivitas dan gangguannya.",
+  "observatory": "Observatorium",
+  "ownJourney": "Perjalanan Anda",
+  "ownMake": "Buat perjalanan sendiri · Premium",
+  "ownEdit": "Ubah perjalanan Anda",
+  "ownIntro": "Susun dua hingga empat paduan yang sudah Anda simpan. Setiap paduan diputar selama jumlah menit yang Anda tentukan, lalu beralih perlahan ke paduan berikutnya.",
+  "ownMinutes": "Menit",
+  "ownAddStep": "Tambahkan paduan",
+  "ownRemoveStep": "Hapus tahap ini",
+  "ownDelete": "Hapus perjalanan",
+  "ownSave": "Simpan perjalanan",
+  "ownPremiumTitle": "Perjalanan buatan sendiri tersedia di Premium",
+  "ownPremiumBody": "Dengan Sonvella Premium, Anda dapat merangkai paduan tersimpan untuk menikmati malam dengan cara Anda sendiri. Anda juga dapat mengakses semua koleksi Premium.",
+  "ownPremiumOpen": "Lihat Premium",
+  "ownMissingMix": "Salah satu paduan dalam perjalanan Anda telah diganti namanya atau dihapus. Ubah perjalanan untuk memilih ulang.",
+  "ownNeedsMix": "Simpan satu paduan di pemutar terlebih dahulu, lalu buat perjalanan dari paduan Anda."
 }

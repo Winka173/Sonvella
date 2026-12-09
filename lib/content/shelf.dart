@@ -86,6 +86,18 @@ class DownloadShelf extends ChangeNotifier implements DownloadResolver {
     );
   }
 
+  /// Whether any Premium collection is open to this listener.
+  Future<bool> premium() async {
+    for (final pack in catalog.packs.values) {
+      if (pack.premium && await delivery.allowed(pack)) return true;
+    }
+    return false;
+  }
+
+  /// What Premium opens: its collections and their recordings.
+  ({int collections, int recordings}) get premiumContents =>
+      premiumContentsOf(catalog);
+
   /// Recordings that stop being playable when [pack] is removed.
   Set<String> assetsNeeding(ContentPack pack) => {
     for (final asset in catalog.assets)
@@ -113,4 +125,16 @@ class DownloadsScope extends InheritedWidget {
   @override
   bool updateShouldNotify(DownloadsScope old) =>
       old.shelf != shelf || old.openPack != openPack;
+}
+
+/// What Premium opens in [catalog]: its collections and their recordings.
+({int collections, int recordings}) premiumContentsOf(ContentCatalog catalog) {
+  final packs = {
+    for (final p in catalog.packs.values)
+      if (p.premium) p.id,
+  };
+  return (
+    collections: packs.length,
+    recordings: catalog.assets.where((a) => packs.contains(a.pack)).length,
+  );
 }

@@ -279,11 +279,13 @@ class _SkyPainter extends CustomPainter {
       final twinkle = live
           ? .72 + .28 * math.sin(turn * s.beat + s.phase)
           : 1.0;
+      // The stars go out with the sound as a sleep timer fades it.
       final alpha =
-          (s.base * (.3 + .7 * level * (.55 + .45 * l.master)) * twinkle).clamp(
-            0.0,
-            1.0,
-          );
+          (s.base *
+                  (.3 + .7 * level * (.55 + .45 * l.master)) *
+                  twinkle *
+                  sleep.value.stars)
+              .clamp(0.0, 1.0);
       star.color = Color.lerp(
         paper,
         layerColors[s.layer],

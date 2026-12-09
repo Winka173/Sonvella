@@ -349,5 +349,9 @@
   "arrangeMixes": "Ordenar mezclas",
   "arrangeMixesHint": "Usa el control de arrastre para mover una mezcla. La Biblioteca muestra las mezclas en este orden.",
   "dragToMove": "Arrastra para mover",
-  "done": "Listo"
+  "done": "Listo",
+  "premiumPerkCollections": "{collections} colecciones Premium · {recordings} grabaciones",
+  "premiumPerkOffline": "Descárgalas y escúchalas sin conexión",
+  "premiumPerkJourneys": "Tus propios viajes en Rituales",
+  "premiumPerkOneCollection": "1 colección Premium · {recordings} grabaciones"
 }

@@ -349,5 +349,9 @@
   "arrangeMixes": "จัดลำดับมิกซ์",
   "arrangeMixesHint": "ลากมิกซ์ด้วยตัวจับ คลังเสียงจะแสดงมิกซ์ตามลำดับนี้",
   "dragToMove": "ลากเพื่อย้าย",
-  "done": "เสร็จสิ้น"
+  "done": "เสร็จสิ้น",
+  "premiumPerkCollections": "คอลเลกชัน Premium {collections} ชุด · เสียงบันทึก {recordings} รายการ",
+  "premiumPerkOffline": "ดาวน์โหลดแล้วฟังแบบออฟไลน์",
+  "premiumPerkJourneys": "การเดินทางของคุณเองในกิจวัตร",
+  "premiumPerkOneCollection": "คอลเลกชัน Premium 1 ชุด · เสียงบันทึก {recordings} รายการ"
 }

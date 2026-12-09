@@ -349,5 +349,9 @@
   "arrangeMixes": "Riordina i mix",
   "arrangeMixesHint": "Trascina un mix per la maniglia. La Libreria mostra i mix in questo ordine.",
   "dragToMove": "Trascina per spostare",
-  "done": "Fine"
+  "done": "Fine",
+  "premiumPerkCollections": "{collections} collezioni Premium · {recordings} registrazioni",
+  "premiumPerkOffline": "Scaricale e ascoltale offline",
+  "premiumPerkJourneys": "I tuoi viaggi personalizzati in Rituali",
+  "premiumPerkOneCollection": "1 collezione Premium · {recordings} registrazioni"
 }

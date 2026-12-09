@@ -48,5 +48,20 @@
   "writing": "Écriture",
   "coding": "Programmation",
   "study": "Étude",
-  "asideNote": "Chaque séance de concentration terminée est enregistrée sur cet appareil avec son activité et ses distractions."
+  "asideNote": "Chaque séance de concentration terminée est enregistrée sur cet appareil avec son activité et ses distractions.",
+  "observatory": "L’observatoire",
+  "ownJourney": "Ton voyage",
+  "ownMake": "Crée ton propre voyage · Premium",
+  "ownEdit": "Modifie ton voyage",
+  "ownIntro": "Enchaîne deux à quatre de tes mix enregistrés. Chaque mix joue pendant le nombre de minutes choisi, puis laisse doucement place au suivant.",
+  "ownMinutes": "Minutes",
+  "ownAddStep": "Ajouter un mix",
+  "ownRemoveStep": "Retirer cette étape",
+  "ownDelete": "Supprimer le voyage",
+  "ownSave": "Enregistrer le voyage",
+  "ownPremiumTitle": "Tes propres voyages avec Premium",
+  "ownPremiumBody": "Avec Sonvella Premium, enchaîne tes mix enregistrés pour composer une soirée à ton goût. Tu as aussi accès à toutes les collections Premium.",
+  "ownPremiumOpen": "Voir Premium",
+  "ownMissingMix": "Un mix de ton voyage a été renommé ou supprimé. Modifie le voyage pour refaire ton choix.",
+  "ownNeedsMix": "Enregistre d’abord un mix dans le lecteur, puis crée un voyage avec tes mix."
 }

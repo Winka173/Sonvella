@@ -48,5 +48,20 @@
   "writing": "글쓰기",
   "coding": "코딩",
   "study": "공부",
-  "asideNote": "완료한 집중 세션은 활동과 집중이 흐트러진 횟수와 함께 이 기기에 저장돼요."
+  "asideNote": "완료한 집중 세션은 활동과 집중이 흐트러진 횟수와 함께 이 기기에 저장돼요.",
+  "observatory": "관측소",
+  "ownJourney": "나의 여정",
+  "ownMake": "나만의 여정 만들기 · Premium",
+  "ownEdit": "여정 편집",
+  "ownIntro": "저장한 믹스 2~4개를 이어 보세요. 각 믹스가 설정한 시간만큼 재생된 뒤 다음 믹스로 부드럽게 넘어가요.",
+  "ownMinutes": "분",
+  "ownAddStep": "믹스 추가",
+  "ownRemoveStep": "이 단계 제거",
+  "ownDelete": "여정 삭제",
+  "ownSave": "여정 저장",
+  "ownPremiumTitle": "나만의 여정은 Premium에서",
+  "ownPremiumBody": "Sonvella Premium에서는 저장한 믹스를 이어 나만의 저녁을 꾸밀 수 있어요. 모든 Premium 컬렉션도 이용할 수 있어요.",
+  "ownPremiumOpen": "Premium 보기",
+  "ownMissingMix": "여정에 포함된 믹스의 이름이 바뀌었거나 믹스가 삭제됐어요. 여정을 편집해 믹스를 다시 선택해 주세요.",
+  "ownNeedsMix": "먼저 플레이어에서 믹스를 저장한 뒤, 저장한 믹스로 여정을 만들어 보세요."
 }

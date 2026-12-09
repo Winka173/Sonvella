@@ -349,5 +349,9 @@
   "arrangeMixes": "Miksleri sırala",
   "arrangeMixesHint": "Miksi sürükleme tutamacından tutup sürükle. Kitaplık, miksleri bu sırayla listeler.",
   "dragToMove": "Taşımak için sürükle",
-  "done": "Bitti"
+  "done": "Bitti",
+  "premiumPerkCollections": "{collections} Premium koleksiyon · {recordings} kayıt",
+  "premiumPerkOffline": "İndir ve çevrimdışı dinle",
+  "premiumPerkJourneys": "Ritüeller sekmesinde kendi yolculukların",
+  "premiumPerkOneCollection": "1 Premium koleksiyon · {recordings} kayıt"
 }

@@ -48,5 +48,20 @@
   "writing": "Schreiben",
   "coding": "Programmieren",
   "study": "Lernen",
-  "asideNote": "Jede abgeschlossene Konzentrationssitzung wird mit Aktivität und Ablenkungen auf diesem Gerät gespeichert."
+  "asideNote": "Jede abgeschlossene Konzentrationssitzung wird mit Aktivität und Ablenkungen auf diesem Gerät gespeichert.",
+  "observatory": "Das Observatorium",
+  "ownJourney": "Deine Reise",
+  "ownMake": "Eigene Reise erstellen · Premium",
+  "ownEdit": "Deine Reise bearbeiten",
+  "ownIntro": "Reihe zwei bis vier gespeicherte Mixe aneinander. Jeder Mix läuft so viele Minuten, wie du festlegst, und geht dann sanft in den nächsten über.",
+  "ownMinutes": "Minuten",
+  "ownAddStep": "Mix hinzufügen",
+  "ownRemoveStep": "Diesen Schritt entfernen",
+  "ownDelete": "Reise löschen",
+  "ownSave": "Reise speichern",
+  "ownPremiumTitle": "Eigene Reisen mit Premium",
+  "ownPremiumBody": "Mit Sonvella Premium kannst du deine gespeicherten Mixe zu deinem eigenen Abendprogramm verbinden. Außerdem hast du Zugriff auf alle Premium-Kollektionen.",
+  "ownPremiumOpen": "Premium ansehen",
+  "ownMissingMix": "Ein Mix in deiner Reise wurde umbenannt oder entfernt. Bearbeite die Reise, um ihn erneut auszuwählen.",
+  "ownNeedsMix": "Speichere zuerst einen Mix im Player. Erstelle dann aus deinen Mixen eine Reise."
 }

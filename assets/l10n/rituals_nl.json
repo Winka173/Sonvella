@@ -48,5 +48,20 @@
   "writing": "Schrijven",
   "coding": "Programmeren",
   "study": "Studeren",
-  "asideNote": "Elke voltooide concentratiesessie wordt op dit apparaat bewaard, samen met de activiteit en de afleidingen."
+  "asideNote": "Elke voltooide concentratiesessie wordt op dit apparaat bewaard, samen met de activiteit en de afleidingen.",
+  "observatory": "Het observatorium",
+  "ownJourney": "Je reis",
+  "ownMake": "Maak je eigen reis · Premium",
+  "ownEdit": "Pas je reis aan",
+  "ownIntro": "Zet twee tot vier opgeslagen mixen achter elkaar. Elke mix speelt het aantal minuten dat je instelt en gaat dan geleidelijk over in de volgende.",
+  "ownMinutes": "Minuten",
+  "ownAddStep": "Mix toevoegen",
+  "ownRemoveStep": "Deze stap verwijderen",
+  "ownDelete": "Reis verwijderen",
+  "ownSave": "Reis opslaan",
+  "ownPremiumTitle": "Je eigen reizen met Premium",
+  "ownPremiumBody": "Met Sonvella Premium kun je je opgeslagen mixen achter elkaar zetten voor een avond op jouw manier. Je krijgt ook toegang tot alle Premium-collecties.",
+  "ownPremiumOpen": "Bekijk Premium",
+  "ownMissingMix": "Een mix in je reis heeft een andere naam gekregen of is verwijderd. Pas je reis aan om opnieuw een mix te kiezen.",
+  "ownNeedsMix": "Sla eerst een mix op in de speler en maak daarna een reis met je mixen."
 }

@@ -48,5 +48,20 @@
   "writing": "Yazma",
   "coding": "Kodlama",
   "study": "Ders çalışma",
-  "asideNote": "Tamamlanan her odaklanma oturumu, etkinlik ve dikkat dağılması bilgileriyle birlikte bu cihazda saklanır."
+  "asideNote": "Tamamlanan her odaklanma oturumu, etkinlik ve dikkat dağılması bilgileriyle birlikte bu cihazda saklanır.",
+  "observatory": "Gözlemevi",
+  "ownJourney": "Yolculuğun",
+  "ownMake": "Kendi yolculuğunu oluştur · Premium",
+  "ownEdit": "Yolculuğunu düzenle",
+  "ownIntro": "Kayıtlı mikslerinden iki ila dördünü sıraya diz. Her miks belirlediğin süre boyunca çalar, ardından ses yumuşakça bir sonraki mikse geçer.",
+  "ownMinutes": "Dakika",
+  "ownAddStep": "Miks ekle",
+  "ownRemoveStep": "Bu adımı kaldır",
+  "ownDelete": "Yolculuğu sil",
+  "ownSave": "Yolculuğu kaydet",
+  "ownPremiumTitle": "Premium ile kendi yolculukların",
+  "ownPremiumBody": "Sonvella Premium ile kayıtlı mikslerini art arda dizip akşamı dilediğin gibi geçirebilirsin. Ayrıca tüm Premium koleksiyonlara erişebilirsin.",
+  "ownPremiumOpen": "Premium’u incele",
+  "ownMissingMix": "Yolculuğundaki bir miksin adı değiştirilmiş veya miks kaldırılmış. Yeniden seçim yapmak için yolculuğunu düzenle.",
+  "ownNeedsMix": "Önce oynatıcıda bir miks kaydet, ardından mikslerinden bir yolculuk oluştur."
 }

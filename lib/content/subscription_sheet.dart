@@ -12,9 +12,11 @@ Future<String?> showSubscriptionOffer(
   BuildContext context,
   SubscriptionOffer offer, {
   required bool apple,
+  ({int collections, int recordings})? contents,
 }) => showDialog<String>(
   context: context,
-  builder: (context) => SubscriptionOfferDialog(offer: offer, apple: apple),
+  builder: (context) =>
+      SubscriptionOfferDialog(offer: offer, apple: apple, contents: contents),
 );
 
 class SubscriptionOfferDialog extends StatefulWidget {
@@ -22,9 +24,14 @@ class SubscriptionOfferDialog extends StatefulWidget {
     super.key,
     required this.offer,
     required this.apple,
+    this.contents,
   });
   final SubscriptionOffer offer;
   final bool apple;
+
+  /// What Premium opens, counted from the catalog; the lines are left out
+  /// when unknown.
+  final ({int collections, int recordings})? contents;
 
   @override
   State<SubscriptionOfferDialog> createState() =>
@@ -45,6 +52,35 @@ class _SubscriptionOfferDialogState extends State<SubscriptionOfferDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // What Premium opens, before the price (polish 2).
+          if (widget.contents case final c? when c.collections > 0) ...[
+            for (final (icon, line) in [
+              (
+                Icons.library_music_outlined,
+                tr(
+                      context,
+                      c.collections == 1
+                          ? 'premiumPerkOneCollection'
+                          : 'premiumPerkCollections',
+                    )
+                    .replaceAll('{collections}', '${c.collections}')
+                    .replaceAll('{recordings}', '${c.recordings}'),
+              ),
+              (Icons.download_done_rounded, tr(context, 'premiumPerkOffline')),
+              (Icons.route_outlined, tr(context, 'premiumPerkJourneys')),
+            ])
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Row(
+                  children: [
+                    Icon(icon, size: 20, color: mint),
+                    const SizedBox(width: 10),
+                    Expanded(child: Text(line)),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 8),
+          ],
           for (final plan in offer.plans)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),

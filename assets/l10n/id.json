@@ -349,5 +349,9 @@
   "arrangeMixes": "Atur urutan paduan",
   "arrangeMixesHint": "Seret paduan dengan pegangannya. Perpustakaan menampilkan paduan dalam urutan ini.",
   "dragToMove": "Seret untuk memindahkan",
-  "done": "Selesai"
+  "done": "Selesai",
+  "premiumPerkCollections": "{collections} koleksi Premium · {recordings} rekaman",
+  "premiumPerkOffline": "Unduh dan dengarkan secara offline",
+  "premiumPerkJourneys": "Perjalanan buatan Anda di Ritual",
+  "premiumPerkOneCollection": "1 koleksi Premium · {recordings} rekaman"
 }

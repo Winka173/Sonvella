@@ -6,31 +6,40 @@ import 'package:material_ui/material_ui.dart';
 import '../design.dart';
 import '../session.dart';
 
-/// How lit the moon is (1 full, [crescent] at the end) and how far the
-/// screen is dimmed (0 none).
-typedef SleepPhase = ({double lit, double dim});
+/// How lit the moon is (1 full, [crescent] at the end), how far the
+/// screen is dimmed (0 none) and how bright the stars still are (1 all,
+/// fading with the sound in its last moments).
+typedef SleepPhase = ({double lit, double dim, double stars});
 
-const SleepPhase fullMoon = (lit: 1, dim: 0);
+const SleepPhase fullMoon = (lit: 1, dim: 0, stars: 1);
 
 /// The thinnest the moon gets: a crescent, never gone.
 const crescent = .08;
 
-/// The session fades the audio over the last 20 seconds (`_applyMaster`).
-const _audioFade = 20000;
-
-/// The moon and the dim for a sleep timer with [remaining] of [length] left.
-/// The moon wanes linearly with the share of time left; the screen dims a
-/// little across the timer and further while the audio itself fades.
-SleepPhase sleepPhaseOf(Duration remaining, Duration length) {
+/// The moon, the dim and the stars for a sleep timer with [remaining] of
+/// [length] left. The moon wanes linearly with the share of time left; the
+/// screen dims a little across the timer and further, and the stars go out,
+/// while the audio itself fades over [fade] (the session's `_applyMaster`:
+/// never longer than the timer).
+SleepPhase sleepPhaseOf(
+  Duration remaining,
+  Duration length, {
+  Duration fade = const Duration(seconds: 20),
+}) {
   if (length <= Duration.zero) return fullMoon;
   final left = (remaining.inMilliseconds / length.inMilliseconds).clamp(
     0.0,
     1.0,
   );
-  final fade = (remaining.inMilliseconds / _audioFade).clamp(0.0, 1.0);
+  final span = math.max(
+    1,
+    math.min(fade.inMilliseconds, length.inMilliseconds),
+  );
+  final fading = (remaining.inMilliseconds / span).clamp(0.0, 1.0);
   return (
     lit: crescent + (1 - crescent) * left,
-    dim: .2 * (1 - left) + .3 * (1 - fade),
+    dim: .2 * (1 - left) + .3 * (1 - fading),
+    stars: .12 + .88 * fading,
   );
 }
 
@@ -38,7 +47,11 @@ SleepPhase sleepPhaseOf(Duration remaining, Duration length) {
 SleepPhase sleepPhaseFor(ListeningSession session) {
   final length = session.sleepLength;
   if (session.sleepEnd == null || length == null) return fullMoon;
-  return sleepPhaseOf(session.remaining, length);
+  return sleepPhaseOf(
+    session.remaining,
+    length,
+    fade: Duration(seconds: session.sleepFadeSeconds),
+  );
 }
 
 /// Follows the session's timer and hands a [ValueListenable] of the phase to
@@ -95,7 +108,8 @@ class _SleepWatchState extends State<SleepWatch>
     final now = _phase.value;
     final jump =
         (target.lit - now.lit).abs() > .03 ||
-        (target.dim - now.dim).abs() > .03;
+        (target.dim - now.dim).abs() > .03 ||
+        (target.stars - now.stars).abs() > .03;
     if (jump && _motion) {
       _from = now;
       _ease.forward(from: 0);
@@ -110,6 +124,7 @@ class _SleepWatchState extends State<SleepWatch>
     _phase.value = (
       lit: _from.lit + (_to.lit - _from.lit) * t,
       dim: _from.dim + (_to.dim - _from.dim) * t,
+      stars: _from.stars + (_to.stars - _from.stars) * t,
     );
   }
 

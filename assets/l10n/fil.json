@@ -349,5 +349,9 @@
   "arrangeMixes": "Ayusin ang mga halo",
   "arrangeMixesHint": "I-drag ang halo gamit ang hawakan nito. Ganito rin ang pagkakasunod-sunod ng mga halo sa Aklatan.",
   "dragToMove": "I-drag para ilipat",
-  "done": "Tapos na"
+  "done": "Tapos na",
+  "premiumPerkCollections": "{collections} koleksiyong Premium · {recordings} rekording",
+  "premiumPerkOffline": "I-download at pakinggan offline",
+  "premiumPerkJourneys": "Sarili mong mga paglalakbay sa “Mga ritwal”",
+  "premiumPerkOneCollection": "1 koleksiyong Premium · {recordings} rekording"
 }

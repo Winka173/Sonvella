@@ -48,5 +48,20 @@
   "writing": "執筆",
   "coding": "コーディング",
   "study": "勉強",
-  "asideNote": "完了した集中セッションは、活動の種類や気が散った回数とともにこの端末に保存されます。"
+  "asideNote": "完了した集中セッションは、活動の種類や気が散った回数とともにこの端末に保存されます。",
+  "observatory": "観測所",
+  "ownJourney": "あなたの旅",
+  "ownMake": "自分だけの旅を作る · Premium",
+  "ownEdit": "旅を編集",
+  "ownIntro": "保存したミックスを2〜4個つなげます。各ミックスは設定した時間だけ再生され、次のミックスへなめらかに切り替わります。",
+  "ownMinutes": "分",
+  "ownAddStep": "ミックスを追加",
+  "ownRemoveStep": "このステップを削除",
+  "ownDelete": "旅を削除",
+  "ownSave": "旅を保存",
+  "ownPremiumTitle": "自分だけの旅はPremiumで",
+  "ownPremiumBody": "Sonvella Premiumなら、保存したミックスをつないで自分だけの夜を演出できます。すべてのPremiumコレクションも利用できます。",
+  "ownPremiumOpen": "Premiumを見る",
+  "ownMissingMix": "旅に含まれるミックスの名前が変わったか、ミックスが削除されています。旅を編集して選び直してください。",
+  "ownNeedsMix": "まずプレーヤーでミックスを保存してから、保存したミックスで旅を作りましょう。"
 }

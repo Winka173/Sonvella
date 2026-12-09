@@ -217,29 +217,15 @@ class _Toggle extends StatelessWidget {
             fontWeight: FontWeight.w600,
             color: selected ? background : soft,
           ),
-          // Under 340 px the words give way to icons, so the layer's name
-          // and source keep their width; the tooltip keeps the word.
-          child: _StrandRow.compactOf(context)
-              ? Tooltip(
-                  message: semantic,
-                  child: SizedBox.square(
-                    dimension: 40,
-                    child: Icon(
-                      icon,
-                      size: 18,
-                      color: selected ? background : soft,
-                    ),
-                  ),
-                )
-              : Container(
-                  constraints: const BoxConstraints(
-                    minWidth: 52,
-                    minHeight: 34,
-                  ),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(label),
-                ),
+          // Icons at every width (polish 2), so the strand keeps its width;
+          // the tooltip and the screen reader keep the word.
+          child: Tooltip(
+            message: semantic,
+            child: SizedBox.square(
+              dimension: 36,
+              child: Icon(icon, size: 18, color: selected ? background : soft),
+            ),
+          ),
         ),
       ),
     ),
@@ -268,9 +254,6 @@ class _StrandRow extends StatelessWidget {
   final bool silent, thin;
   final ValueChanged<double> onChanged;
   final List<Widget> toggles;
-
-  static bool compactOf(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_Compact>()?.on ?? false;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(

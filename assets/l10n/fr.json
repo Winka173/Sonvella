@@ -349,5 +349,9 @@
   "arrangeMixes": "Réorganiser les mix",
   "arrangeMixesHint": "Faites glisser un mix par sa poignée. La Bibliothèque affiche les mix dans cet ordre.",
   "dragToMove": "Faire glisser pour déplacer",
-  "done": "Terminé"
+  "done": "Terminé",
+  "premiumPerkCollections": "{collections} collections Premium · {recordings} enregistrements",
+  "premiumPerkOffline": "Télécharge-les et écoute-les hors connexion",
+  "premiumPerkJourneys": "Tes propres voyages dans Rituels",
+  "premiumPerkOneCollection": "1 collection Premium · {recordings} enregistrements"
 }

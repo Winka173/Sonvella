@@ -48,5 +48,20 @@
   "writing": "Escritura",
   "coding": "Programación",
   "study": "Estudio",
-  "asideNote": "Cada sesión de concentración completada queda guardada en este dispositivo con su actividad y sus distracciones."
+  "asideNote": "Cada sesión de concentración completada queda guardada en este dispositivo con su actividad y sus distracciones.",
+  "observatory": "El observatorio",
+  "ownJourney": "Tu viaje",
+  "ownMake": "Crea tu propio viaje · Premium",
+  "ownEdit": "Edita tu viaje",
+  "ownIntro": "Encadena de dos a cuatro mezclas guardadas. Cada una se reproduce durante los minutos que elijas y pasa suavemente a la siguiente.",
+  "ownMinutes": "Minutos",
+  "ownAddStep": "Añadir una mezcla",
+  "ownRemoveStep": "Quitar este paso",
+  "ownDelete": "Eliminar viaje",
+  "ownSave": "Guardar viaje",
+  "ownPremiumTitle": "Tus propios viajes con Premium",
+  "ownPremiumBody": "Con Sonvella Premium puedes encadenar tus mezclas guardadas para disfrutar de una velada a tu manera. También tienes acceso a todas las colecciones Premium.",
+  "ownPremiumOpen": "Ver Premium",
+  "ownMissingMix": "Una de las mezclas de tu viaje cambió de nombre o se eliminó. Edita el viaje para volver a elegirla.",
+  "ownNeedsMix": "Guarda primero una mezcla en el reproductor y luego crea un viaje con tus mezclas."
 }

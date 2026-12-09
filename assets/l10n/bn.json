@@ -349,5 +349,9 @@
   "arrangeMixes": "মিশ্রণ সাজান",
   "arrangeMixesHint": "ড্র্যাগ হ্যান্ডেল ধরে মিশ্রণটি টানুন। লাইব্রেরিতে মিশ্রণগুলো এই ক্রমেই দেখা যাবে।",
   "dragToMove": "সরাতে টানুন",
-  "done": "সম্পন্ন"
+  "done": "সম্পন্ন",
+  "premiumPerkCollections": "{collections}টি Premium সংগ্রহ · {recordings}টি রেকর্ডিং",
+  "premiumPerkOffline": "ডাউনলোড করে অফলাইনে শুনুন",
+  "premiumPerkJourneys": "আচার ট্যাবে নিজের যাত্রা",
+  "premiumPerkOneCollection": "1টি Premium সংগ্রহ · {recordings}টি রেকর্ডিং"
 }

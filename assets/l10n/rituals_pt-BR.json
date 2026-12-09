@@ -48,5 +48,20 @@
   "writing": "Escrita",
   "coding": "Programação",
   "study": "Estudo",
-  "asideNote": "Cada sessão de foco concluída fica neste dispositivo, com a atividade e as distrações."
+  "asideNote": "Cada sessão de foco concluída fica neste dispositivo, com a atividade e as distrações.",
+  "observatory": "O observatório",
+  "ownJourney": "Sua jornada",
+  "ownMake": "Crie sua própria jornada · Premium",
+  "ownEdit": "Edite sua jornada",
+  "ownIntro": "Coloque de duas a quatro mixagens salvas em sequência. Cada uma toca pelo número de minutos que você definir e passa suavemente para a próxima.",
+  "ownMinutes": "Minutos",
+  "ownAddStep": "Adicionar mixagem",
+  "ownRemoveStep": "Remover esta etapa",
+  "ownDelete": "Excluir jornada",
+  "ownSave": "Salvar jornada",
+  "ownPremiumTitle": "Suas próprias jornadas com Premium",
+  "ownPremiumBody": "Com Sonvella Premium, você pode combinar suas mixagens salvas para criar uma noite do seu jeito. Você também tem acesso a todas as coleções Premium.",
+  "ownPremiumOpen": "Ver Premium",
+  "ownMissingMix": "Uma mixagem da sua jornada foi renomeada ou removida. Edite a jornada para escolher novamente.",
+  "ownNeedsMix": "Primeiro, salve uma mixagem no player. Depois, monte uma jornada com suas mixagens."
 }

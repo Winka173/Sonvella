@@ -349,5 +349,9 @@
   "arrangeMixes": "Mixen ordenen",
   "arrangeMixesHint": "Sleep een mix aan de handgreep. De Bibliotheek toont de mixen in deze volgorde.",
   "dragToMove": "Slepen om te verplaatsen",
-  "done": "Gereed"
+  "done": "Gereed",
+  "premiumPerkCollections": "{collections} Premium-collecties · {recordings} opnamen",
+  "premiumPerkOffline": "Download ze en luister offline",
+  "premiumPerkJourneys": "Je eigen reizen in Rituelen",
+  "premiumPerkOneCollection": "1 Premium-collectie · {recordings} opnamen"
 }

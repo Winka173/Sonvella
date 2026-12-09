@@ -151,7 +151,7 @@ void main() {
     await tester.tapAt(tester.getTopLeft(strand) + const Offset(30, 22));
     await settle(tester);
     expect(session.gains[0], lessThan(.2));
-    await tester.tap(find.text('Mute').first);
+    await tester.tap(find.byIcon(Icons.volume_off_rounded).first);
     await settle(tester);
     expect(session.muted.contains(0), isTrue);
     await tester.tap(find.text('Reset levels'));

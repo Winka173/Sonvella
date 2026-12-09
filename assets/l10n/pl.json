@@ -349,5 +349,9 @@
   "arrangeMixes": "Zmień kolejność miksów",
   "arrangeMixesHint": "Przeciągnij miks za uchwyt. Biblioteka wyświetla miksy w tej kolejności.",
   "dragToMove": "Przeciągnij, aby przenieść",
-  "done": "Gotowe"
+  "done": "Gotowe",
+  "premiumPerkCollections": "Kolekcje Premium ({collections}) · nagrania ({recordings})",
+  "premiumPerkOffline": "Pobierz i słuchaj offline",
+  "premiumPerkJourneys": "Własne podróże w zakładce „Rytuały”",
+  "premiumPerkOneCollection": "Kolekcje Premium (1) · nagrania ({recordings})"
 }

@@ -48,5 +48,20 @@
   "writing": "Menulis",
   "coding": "Mengekod",
   "study": "Belajar",
-  "asideNote": "Setiap sesi fokus yang selesai disimpan pada peranti ini bersama aktiviti dan gangguan."
+  "asideNote": "Setiap sesi fokus yang selesai disimpan pada peranti ini bersama aktiviti dan gangguan.",
+  "observatory": "Balai cerap",
+  "ownJourney": "Perjalanan anda",
+  "ownMake": "Bina perjalanan anda sendiri · Premium",
+  "ownEdit": "Sunting perjalanan anda",
+  "ownIntro": "Susun dua hingga empat adunan yang telah anda simpan. Setiap adunan dimainkan selama bilangan minit yang anda tetapkan sebelum beralih perlahan-lahan ke adunan seterusnya.",
+  "ownMinutes": "Minit",
+  "ownAddStep": "Tambah adunan",
+  "ownRemoveStep": "Buang langkah ini",
+  "ownDelete": "Padam perjalanan",
+  "ownSave": "Simpan perjalanan",
+  "ownPremiumTitle": "Perjalanan sendiri dengan Premium",
+  "ownPremiumBody": "Dengan Sonvella Premium, anda boleh menyusun adunan yang disimpan untuk menikmati malam mengikut cita rasa anda. Anda juga boleh mengakses semua koleksi Premium.",
+  "ownPremiumOpen": "Lihat Premium",
+  "ownMissingMix": "Satu adunan dalam perjalanan anda telah ditukar nama atau dibuang. Sunting perjalanan untuk memilih semula.",
+  "ownNeedsMix": "Simpan satu adunan dalam pemain dahulu, kemudian bina perjalanan daripada adunan anda."
 }

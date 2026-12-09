@@ -349,5 +349,9 @@
   "arrangeMixes": "Organizar mixagens",
   "arrangeMixesHint": "Arraste uma mixagem pela alça. A Biblioteca mostra as mixagens nesta ordem.",
   "dragToMove": "Arraste para mover",
-  "done": "Concluído"
+  "done": "Concluído",
+  "premiumPerkCollections": "{collections} coleções Premium · {recordings} gravações",
+  "premiumPerkOffline": "Baixe e ouça offline",
+  "premiumPerkJourneys": "Suas próprias jornadas em Rituais",
+  "premiumPerkOneCollection": "1 coleção Premium · {recordings} gravações"
 }

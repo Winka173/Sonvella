@@ -6,16 +6,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../content/shelf.dart';
 import '../design.dart';
 import '../scene/art.dart';
 import '../scene/scene_view.dart';
 import '../ui/common.dart';
+import '../ui/motion.dart';
 import '../session.dart';
 import 'timeline.dart';
 import '../strings.dart';
 
 const _focusKey = 'sonvella.rituals.v1';
 const _tags = ['reading', 'writing', 'coding', 'study'];
+
+/// Tests set this to say whether Premium is open, without a store.
+bool? debugOwnJourneyPremium;
 
 class RitualsView extends StatefulWidget {
   const RitualsView({
@@ -53,6 +58,25 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
   String? _cleared;
   FocusPlan get _plan => FocusPlan(_work * 60, _rest * 60, _longRest * 60);
   ObservatoryJourney get _journey => ObservatoryJourney(_journeyMinutes * 60);
+
+  /// The listener's own journey (Premium) and whether it is the one chosen.
+  OwnJourney? _own;
+  var _useOwn = false;
+  bool get _ownChosen => _useOwn && _own != null;
+
+  /// Each step's levels from its saved mix; null when a mix is gone.
+  List<List<double>>? get _ownLevels {
+    final own = _own;
+    if (own == null) return null;
+    final byName = {for (final m in widget.session.mixes) m.name: m};
+    final levels = <List<double>>[];
+    for (final step in own.steps) {
+      final mix = byName[step.mix];
+      if (mix == null) return null;
+      levels.add(mix.levels);
+    }
+    return levels;
+  }
 
   @override
   void initState() {
@@ -134,6 +158,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         _tag = tag as String;
         _distractions = count;
         _history.addAll(rows);
+        _own = OwnJourney.parse(saved['own']);
+        _useOwn = saved['useOwn'] == true && _own != null;
         final cleared = saved['cleared'];
         _cleared = cleared is String && DateTime.tryParse(cleared) != null
             ? cleared
@@ -158,6 +184,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       'start': _mode == Practice.focus ? _started?.toIso8601String() : null,
       'history': _history,
       'cleared': ?_cleared,
+      'own': ?_own?.toJson(),
+      if (_useOwn) 'useOwn': true,
     });
     _writes = _writes.then((_) async {
       try {
@@ -181,6 +209,14 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       _starting = true;
       _message = null;
     });
+    if (_mode == Practice.journey && _ownChosen) {
+      if (_ownLevels == null) {
+        setState(() => _message = 'ownMissingMix');
+        return;
+      }
+      if (!await _premium()) return;
+      if (!mounted) return;
+    }
     if (_mode == Practice.journey) {
       _ownedPlayback = !widget.session.playing;
       _initial = List.of(widget.session.gains);
@@ -208,7 +244,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
   int get _duration => switch (_mode) {
     Practice.focus => _plan.duration,
     Practice.breathe => _length * 60,
-    Practice.journey => _journey.duration,
+    Practice.journey => _ownChosen ? _own!.duration : _journey.duration,
   };
 
   void _tick() {
@@ -225,12 +261,25 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         return;
       }
       if (_lastApplied != elapsed) {
-        final next = _journey.gains(elapsed, _initial);
+        final levels = _ownChosen ? _ownLevels : null;
+        if (_ownChosen && levels == null) {
+          _finish();
+          return;
+        }
+        final next = levels != null
+            ? _own!.gains(elapsed, _initial, levels)
+            : _journey.gains(elapsed, _initial);
         if (!_sameLevels(widget.session.gains, next)) {
           widget.session.applyJourneyGains(next);
         }
         _lastApplied = elapsed;
       }
+    }
+    if (_mode == Practice.focus && elapsed != _elapsed) {
+      // A focus period or a break has just ended: a light tap in the hand
+      // (the bar glows with it).
+      final before = _plan.position(_elapsed), after = _plan.position(elapsed);
+      if (before.onBreak != after.onBreak && _elapsed > 0) touch(strong: true);
     }
     if (elapsed != _elapsed) setState(() => _elapsed = elapsed);
   }
@@ -275,6 +324,163 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     if (_mode == Practice.focus) _save();
   }
 
+  /// Own journeys are Premium. Free listeners are told so and offered the
+  /// collections page, where Premium is bought.
+  Future<bool> _premium() async {
+    if (debugOwnJourneyPremium case final forced?) {
+      if (forced) return true;
+    } else {
+      final shelf = DownloadsScope.maybeOf(context)?.shelf;
+      if (shelf != null && await shelf.premium()) return true;
+    }
+    if (!mounted) return false;
+    final words = await _strings;
+    if (!mounted) return false;
+    final scope = DownloadsScope.maybeOf(context);
+    final open = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(words['ownPremiumTitle'] as String),
+        content: Text(words['ownPremiumBody'] as String),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(tr(dialog, 'cancel')),
+          ),
+          if (scope != null)
+            FilledButton(
+              key: const ValueKey('own-journey-premium'),
+              onPressed: () => Navigator.pop(dialog, true),
+              child: Text(words['ownPremiumOpen'] as String),
+            ),
+        ],
+      ),
+    );
+    if (open == true) scope?.openPack(null);
+    return false;
+  }
+
+  /// Makes or changes the own journey: 2 to 4 saved mixes, minutes each.
+  Future<void> _editOwn(
+    String Function(String) t,
+    String Function(int, String) number,
+  ) async {
+    final mixes = [for (final m in widget.session.mixes) m.name];
+    if (mixes.isEmpty) {
+      setState(() => _message = 'ownNeedsMix');
+      return;
+    }
+    if (!await _premium() || !mounted) return;
+    final steps = <JourneyStep>[
+      ...?_own?.steps.where((s) => mixes.contains(s.mix)),
+    ];
+    while (steps.length < OwnJourney.minSteps) {
+      steps.add((mix: mixes[steps.length % mixes.length], minutes: 10));
+    }
+    final result = await showModalBottomSheet<List<JourneyStep>?>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheet) => StatefulBuilder(
+        builder: (sheet, set) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(t('ownJourney'), style: display(24)),
+                const SizedBox(height: 6),
+                Text(t('ownIntro'), style: const TextStyle(color: soft)),
+                const SizedBox(height: 12),
+                for (final (i, step) in steps.indexed) ...[
+                  Row(
+                    children: [
+                      Text(
+                        '${i + 1}.',
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: DropdownButton<String>(
+                          key: ValueKey('own-step-$i'),
+                          isExpanded: true,
+                          value: step.mix,
+                          items: [
+                            for (final name in mixes)
+                              DropdownMenuItem(value: name, child: Text(name)),
+                          ],
+                          onChanged: (name) => set(
+                            () => steps[i] = (
+                              mix: name ?? step.mix,
+                              minutes: step.minutes,
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (steps.length > OwnJourney.minSteps)
+                        IconButton(
+                          tooltip: t('ownRemoveStep'),
+                          onPressed: () => set(() => steps.removeAt(i)),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                    ],
+                  ),
+                  _Stepper(
+                    label: t('ownMinutes'),
+                    value: step.minutes,
+                    limit: OwnJourney.maxMinutes,
+                    format: (n) => number(n, 'minutes'),
+                    onChanged: (v) =>
+                        set(() => steps[i] = (mix: step.mix, minutes: v)),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                if (steps.length < OwnJourney.maxSteps)
+                  TextButton.icon(
+                    key: const ValueKey('own-step-add'),
+                    onPressed: () => set(
+                      () => steps.add((
+                        mix: mixes[steps.length % mixes.length],
+                        minutes: 10,
+                      )),
+                    ),
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(t('ownAddStep')),
+                  ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    if (_own != null)
+                      TextButton(
+                        onPressed: () => Navigator.pop(sheet, <JourneyStep>[]),
+                        child: Text(
+                          t('ownDelete'),
+                          style: const TextStyle(color: negative),
+                        ),
+                      ),
+                    const Spacer(),
+                    FilledButton(
+                      key: const ValueKey('own-journey-save'),
+                      onPressed: () => Navigator.pop(sheet, [...steps]),
+                      child: Text(t('ownSave')),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      _own = result.isEmpty ? null : OwnJourney(result);
+      _useOwn = _own != null;
+      _message = null;
+    });
+    _save();
+  }
+
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
@@ -315,7 +521,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           focus.onBreak ? 'breaking' : 'working',
         ),
         Practice.breathe => t(cue),
-        Practice.journey => t('stage${_journey.stage(_elapsed) + 1}'),
+        Practice.journey =>
+          _ownChosen
+              ? _own!.steps[_own!.stage(_elapsed)].mix
+              : t('stage${_journey.stage(_elapsed) + 1}'),
       };
 
       Widget stepper(
@@ -370,18 +579,62 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           stepper('length', _length, 30, (v) => _length = v),
         ],
         Practice.journey => [
-          stepper('length', _journeyMinutes, 60, (v) => _journeyMinutes = v),
-          const SizedBox(height: 4),
-          Text(t('restore'), style: const TextStyle(fontSize: 13, color: soft)),
+          if (_own != null) ...[
+            Segmented<bool>(
+              value: _ownChosen,
+              options: [(false, t('observatory')), (true, t('ownJourney'))],
+              onChanged: (own) {
+                setState(() => _useOwn = own);
+                _save();
+              },
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (_ownChosen) ...[
+            for (final (i, step) in _own!.steps.indexed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  '${i + 1}. ${step.mix} · ${number(step.minutes, 'minutes')}',
+                  style: const TextStyle(fontSize: 15),
+                ),
+              ),
+            const SizedBox(height: 4),
+            OutlinedButton.icon(
+              key: const ValueKey('own-journey-edit'),
+              onPressed: () => _editOwn(t, number),
+              icon: const Icon(Icons.edit_outlined, size: 18),
+              label: Text(t('ownEdit')),
+            ),
+          ] else ...[
+            stepper('length', _journeyMinutes, 60, (v) => _journeyMinutes = v),
+            const SizedBox(height: 4),
+            Text(
+              t('restore'),
+              style: const TextStyle(fontSize: 13, color: soft),
+            ),
+            if (_own == null) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const ValueKey('own-journey-make'),
+                onPressed: () => _editOwn(t, number),
+                icon: const Icon(Icons.route_outlined, size: 18),
+                label: Text(t('ownMake')),
+              ),
+            ],
+          ],
         ],
       };
 
       final figure = switch (_mode) {
-        Practice.focus => _PlanBar(
-          plan: _plan,
-          elapsed: running ? _elapsed : null,
-          start: number(0, 'minutes'),
-          end: number(_plan.duration ~/ 60, 'minutes'),
+        Practice.focus => _PeriodGlow(
+          period: running ? focus.round * 2 + (focus.onBreak ? 1 : 0) : 0,
+          child: _PlanBar(
+            plan: _plan,
+            elapsed: running ? _elapsed : null,
+            start: number(0, 'minutes'),
+            end: number(_plan.duration ~/ 60, 'minutes'),
+          ),
         ),
         Practice.breathe => Center(
           child: _BreathOrb(
@@ -392,6 +645,16 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
             // says what it will do before Begin.
             cue: running ? t(cue) : '${t('inhale')} · 4',
           ),
+        ),
+        Practice.journey when _ownChosen => _StageBar(
+          names: [for (final s in _own!.steps) s.mix],
+          times: [
+            for (var i = 0; i < _own!.steps.length; i++)
+              clock(_own!.startOf(i)),
+          ],
+          flex: [for (final s in _own!.steps) s.minutes],
+          stage: running ? _own!.stage(_elapsed) : null,
+          progress: running ? _elapsed / _own!.duration : null,
         ),
         Practice.journey => _StageBar(
           names: [for (var i = 1; i <= 3; i++) t('stage$i')],
@@ -498,7 +761,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         Practice.focus => ArtSlot.ritualFocus,
         Practice.breathe => ArtSlot.ritualBreathe,
         Practice.journey =>
-          running
+          running && !_ownChosen
               ? ArtSlot.journeyStages[_journey.stage(_elapsed)]
               : ArtSlot.ritualJourney,
       };
@@ -841,8 +1104,12 @@ class _StageBar extends StatelessWidget {
     required this.times,
     required this.stage,
     required this.progress,
+    this.flex,
   });
   final List<String> names, times;
+
+  /// Each stage's share of the bar (its minutes); equal when null.
+  final List<int>? flex;
   final int? stage;
   final double? progress;
 
@@ -857,9 +1124,10 @@ class _StageBar extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  for (var i = 0; i < 3; i++) ...[
+                  for (var i = 0; i < names.length; i++) ...[
                     if (i > 0) const SizedBox(width: 3),
                     Expanded(
+                      flex: flex?[i] ?? 1,
                       child: AnimatedContainer(
                         duration: timed(context, travel),
                         curve: ease,
@@ -891,9 +1159,10 @@ class _StageBar extends StatelessWidget {
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (var i = 0; i < 3; i++) ...[
+          for (var i = 0; i < names.length; i++) ...[
             if (i > 0) const SizedBox(width: 3),
             Expanded(
+              flex: flex?[i] ?? 1,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1062,5 +1331,67 @@ class _HistoryRow extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+/// When a focus period or a break ends, the plan bar glows once in mint
+/// and settles, felt with a light tap. Still on reduced motion.
+class _PeriodGlow extends StatefulWidget {
+  const _PeriodGlow({required this.period, required this.child});
+
+  /// Changes each time a period ends (0 when nothing runs).
+  final int period;
+  final Widget child;
+
+  @override
+  State<_PeriodGlow> createState() => _PeriodGlowState();
+}
+
+class _PeriodGlowState extends State<_PeriodGlow>
+    with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+    value: 1,
+  );
+
+  @override
+  void didUpdateWidget(_PeriodGlow old) {
+    super.didUpdateWidget(old);
+    if (old.period != 0 &&
+        widget.period != 0 &&
+        old.period != widget.period &&
+        motionOf(context)) {
+      _c.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    child: widget.child,
+    builder: (context, child) {
+      final glow = math.sin(_c.value * math.pi);
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: [
+            if (glow > .01)
+              BoxShadow(
+                color: mint.withValues(alpha: .35 * glow),
+                blurRadius: 18 * glow,
+                spreadRadius: 2 * glow,
+              ),
+          ],
+        ),
+        child: child,
+      );
+    },
   );
 }

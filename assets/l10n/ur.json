@@ -349,5 +349,9 @@
   "arrangeMixes": "مکس کی ترتیب بدلیں",
   "arrangeMixesHint": "مکس کو اس کے ہینڈل سے پکڑ کر گھسیٹیں۔ لائبریری میں مکس اسی ترتیب سے دکھائی دیں گے۔",
   "dragToMove": "منتقل کرنے کے لیے گھسیٹیں",
-  "done": "ہو گیا"
+  "done": "ہو گیا",
+  "premiumPerkCollections": "Premium مجموعے ({collections}) · ریکارڈنگز ({recordings})",
+  "premiumPerkOffline": "انہیں ڈاؤن لوڈ کریں اور آف لائن سنیں",
+  "premiumPerkJourneys": "معمولات ٹیب میں اپنے سفر",
+  "premiumPerkOneCollection": "Premium مجموعے (1) · ریکارڈنگز ({recordings})"
 }

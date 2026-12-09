@@ -349,5 +349,9 @@
   "arrangeMixes": "믹스 순서 바꾸기",
   "arrangeMixesHint": "믹스의 손잡이를 잡고 드래그하세요. 라이브러리에 이 순서대로 표시돼요.",
   "dragToMove": "드래그하여 이동",
-  "done": "완료"
+  "done": "완료",
+  "premiumPerkCollections": "Premium 컬렉션 {collections}개 · 녹음 {recordings}개",
+  "premiumPerkOffline": "다운로드해 오프라인으로 듣기",
+  "premiumPerkJourneys": "루틴에서 나만의 여정",
+  "premiumPerkOneCollection": "Premium 컬렉션 1개 · 녹음 {recordings}개"
 }

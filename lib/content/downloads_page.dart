@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/rendering.dart' show RendererBinding;
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +8,8 @@ import '../downloaded_layers.dart';
 import '../design.dart';
 import '../scene/art.dart';
 import '../ui/common.dart';
+import '../ui/motion.dart';
+import '../ui/press_menu.dart';
 import '../session.dart';
 import 'catalog.dart';
 import 'credit.dart';
@@ -140,6 +143,10 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
   /// Whether the store account holds each premium product; absent until the
   /// first check, so an unknown pack offers Download and the store decides.
   final _entitled = <String, bool>{};
+
+  /// Each card's ready state at its last build, so the moment a download
+  /// finishes is seen (rings from the cover, the Offline tick pops in).
+  final _wasReady = <String, bool>{};
 
   /// The pack whose files are being removed.
   String? _removing;
@@ -371,6 +378,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
           context,
           offer,
           apple: provider.platform == 'apple',
+          contents: premiumContentsOf(_catalog),
         );
         if (plan == null || !mounted) return;
         final status = await provider.purchase(pack, plan: plan);
@@ -676,11 +684,13 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
         .fold(0, (sum, item) => sum + item.bytes);
     final store = native is StoreContentProvider ? native : null;
     final canRemove = ready && !removing && _canRemove(pack);
+    final arrived = ready && _wasReady[pack.id] == false;
+    _wasReady[pack.id] = ready;
     final subscription = product != null && store != null;
 
     Widget action(bool compact, bool stacked) {
       if (removing) return const PackRing(value: null);
-      if (ready) return PackOffline(flush: stacked);
+      if (ready) return PackOffline(flush: stacked, pop: arrived);
       if (confirmation && _provider.canConfirm) {
         return PackButton(
           label: tr(context, 'contentContinue'),
@@ -739,7 +749,26 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       );
     }
 
-    return Panel(
+    // A hold (or right click) opens the card's choices; a mouse also gets
+    // the ⋯, and a screen reader finds them as actions (no ⋯ for a finger).
+    final choices = [
+      if (subscription)
+        PressAction(
+          Icons.workspace_premium_outlined,
+          tr(context, 'contentSubscription'),
+          busy ? null : () => _subscribe(store, pack),
+          key: ValueKey('hold-subscription-${pack.id}'),
+        ),
+      if (canRemove)
+        PressAction(
+          Icons.delete_outline_rounded,
+          tr(context, 'contentRemove'),
+          busy ? null : () => _remove(pack),
+          destructive: true,
+          key: ValueKey('hold-remove-${pack.id}'),
+        ),
+    ];
+    final card = Panel(
       padding: const EdgeInsets.fromLTRB(16, 16, 8, 4),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -767,7 +796,10 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                 padding: const EdgeInsets.only(right: 8),
                 child: Row(
                   children: [
-                    Cover(packCover(pack), size: 56),
+                    SoundRings(
+                      on: ready && !removing,
+                      child: Cover(packCover(pack), size: 56),
+                    ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
@@ -878,7 +910,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
                       ),
                     ),
                   const Spacer(),
-                  if (subscription || canRemove)
+                  if ((subscription || canRemove) &&
+                      RendererBinding.instance.mouseTracker.mouseIsConnected)
                     PopupMenuButton<String>(
                       key: ValueKey('more-${pack.id}'),
                       enabled: !busy,
@@ -957,6 +990,14 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
           );
         },
       ),
+    );
+    if (choices.isEmpty) return card;
+    return Semantics(
+      customSemanticsActions: {
+        for (final c in choices)
+          if (c.onTap != null) CustomSemanticsAction(label: c.label): c.onTap!,
+      },
+      child: PressMenu(items: choices, child: card),
     );
   }
 }
@@ -1070,10 +1111,14 @@ class PackRing extends StatelessWidget {
 
 /// A collection that plays without a connection: a quiet check, not a button.
 class PackOffline extends StatelessWidget {
-  const PackOffline({super.key, this.flush = false});
+  const PackOffline({super.key, this.flush = false, this.pop = false});
 
   /// Under the name (narrow cards) the check lines up with the text.
   final bool flush;
+
+  /// The download has just finished: the tick pops in (still on reduced
+  /// motion).
+  final bool pop;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -1084,7 +1129,14 @@ class PackOffline extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.check_rounded, color: mint, size: 18),
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: pop && motionOf(context) ? 0 : 1, end: 1),
+            duration: const Duration(milliseconds: 520),
+            curve: Curves.elasticOut,
+            builder: (context, t, child) =>
+                Transform.scale(scale: .2 + .8 * t, child: child),
+            child: const Icon(Icons.check_rounded, color: mint, size: 18),
+          ),
           const SizedBox(width: 6),
           Text(
             tr(context, 'contentOffline'),
