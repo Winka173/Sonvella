@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} collezioni Premium · {recordings} registrazioni",
   "premiumPerkOffline": "Scaricale e ascoltale offline",
   "premiumPerkJourneys": "I tuoi viaggi personalizzati in Rituali",
-  "premiumPerkOneCollection": "1 collezione Premium · {recordings} registrazioni"
+  "premiumPerkOneCollection": "1 collezione Premium · {recordings} registrazioni",
+  "playbackNotificationTitle": "Mostrare i comandi di riproduzione?",
+  "playbackNotificationBody": "Sonvella può mostrare un piccolo lettore nelle notifiche e sulla schermata di blocco. Usalo per mettere in pausa o interrompere il suono senza aprire l’app. Il suono continuerà con entrambe le opzioni.",
+  "playbackNotificationContinue": "Continua",
+  "playbackNotificationLater": "Non ora"
 }

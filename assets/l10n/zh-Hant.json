@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} 個 Premium 系列 · {recordings} 段錄音",
   "premiumPerkOffline": "下載後即可離線聆聽",
   "premiumPerkJourneys": "在「儀式」中打造自己的旅程",
-  "premiumPerkOneCollection": "1 個 Premium 系列 · {recordings} 段錄音"
+  "premiumPerkOneCollection": "1 個 Premium 系列 · {recordings} 段錄音",
+  "playbackNotificationTitle": "要顯示播放控制項嗎？",
+  "playbackNotificationBody": "Sonvella 可以在通知和鎖定畫面上顯示小型播放器，讓你無需開啟應用程式就能暫停或停止聲音。無論選擇哪個選項，聲音都會繼續播放。",
+  "playbackNotificationContinue": "繼續",
+  "playbackNotificationLater": "暫時不要"
 }

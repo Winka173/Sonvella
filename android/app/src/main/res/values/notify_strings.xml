@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="notify_title">Show playback controls?</string>
-    <string name="notify_body">Sonvella can keep a small player in your notifications and on the lock screen, so you can pause or stop the sound without opening the app. The sound plays either way.</string>
-    <string name="notify_allow">Continue</string>
-    <string name="notify_later">Not now</string>
-</resources>

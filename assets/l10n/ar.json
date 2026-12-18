@@ -357,5 +357,9 @@
   "premiumPerkCollections": "مجموعات Premium ({collections}) · تسجيلات ({recordings})",
   "premiumPerkOffline": "نزّلها واستمع إليها دون اتصال",
   "premiumPerkJourneys": "رحلاتك الخاصة في تبويب «طقوس»",
-  "premiumPerkOneCollection": "مجموعات Premium (1) · تسجيلات ({recordings})"
+  "premiumPerkOneCollection": "مجموعات Premium (1) · تسجيلات ({recordings})",
+  "playbackNotificationTitle": "عرض أدوات التحكم في التشغيل؟",
+  "playbackNotificationBody": "يمكن لـ Sonvella عرض مشغّل صغير في الإشعارات وعلى شاشة القفل. يمكنك إيقاف الصوت مؤقتًا أو إيقافه دون فتح التطبيق. سيستمر تشغيل الصوت أيًا كان اختيارك.",
+  "playbackNotificationContinue": "متابعة",
+  "playbackNotificationLater": "ليس الآن"
 }

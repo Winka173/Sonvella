@@ -357,5 +357,9 @@
   "premiumPerkCollections": "Premiumコレクション{collections}件 · 録音{recordings}件",
   "premiumPerkOffline": "ダウンロードしてオフラインで聴く",
   "premiumPerkJourneys": "リチュアルで自分だけの旅",
-  "premiumPerkOneCollection": "Premiumコレクション1件 · 録音{recordings}件"
+  "premiumPerkOneCollection": "Premiumコレクション1件 · 録音{recordings}件",
+  "playbackNotificationTitle": "再生コントロールを表示しますか？",
+  "playbackNotificationBody": "Sonvella は通知とロック画面に小さなプレーヤーを表示できます。アプリを開かずに音を一時停止したり、停止したりできます。どちらを選んでも音は再生されます。",
+  "playbackNotificationContinue": "続ける",
+  "playbackNotificationLater": "今はしない"
 }

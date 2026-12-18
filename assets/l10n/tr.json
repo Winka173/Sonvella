@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} Premium koleksiyon · {recordings} kayıt",
   "premiumPerkOffline": "İndir ve çevrimdışı dinle",
   "premiumPerkJourneys": "Ritüeller sekmesinde kendi yolculukların",
-  "premiumPerkOneCollection": "1 Premium koleksiyon · {recordings} kayıt"
+  "premiumPerkOneCollection": "1 Premium koleksiyon · {recordings} kayıt",
+  "playbackNotificationTitle": "Oynatma denetimleri gösterilsin mi?",
+  "playbackNotificationBody": "Sonvella, bildirimlerde ve kilit ekranında küçük bir oynatıcı gösterebilir. Uygulamayı açmadan sesi duraklatmak veya durdurmak için kullanabilirsiniz. Hangi seçeneği seçerseniz seçin ses çalmaya devam eder.",
+  "playbackNotificationContinue": "Devam et",
+  "playbackNotificationLater": "Şimdi değil"
 }

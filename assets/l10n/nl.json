@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} Premium-collecties · {recordings} opnamen",
   "premiumPerkOffline": "Download ze en luister offline",
   "premiumPerkJourneys": "Je eigen reizen in Rituelen",
-  "premiumPerkOneCollection": "1 Premium-collectie · {recordings} opnamen"
+  "premiumPerkOneCollection": "1 Premium-collectie · {recordings} opnamen",
+  "playbackNotificationTitle": "Afspeelbediening tonen?",
+  "playbackNotificationBody": "Sonvella kan een kleine speler in je meldingen en op je vergrendelscherm tonen. Daarmee kun je het geluid pauzeren of stoppen zonder de app te openen. Het geluid blijft bij beide keuzes spelen.",
+  "playbackNotificationContinue": "Doorgaan",
+  "playbackNotificationLater": "Niet nu"
 }

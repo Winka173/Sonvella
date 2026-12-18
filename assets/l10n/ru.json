@@ -357,5 +357,9 @@
   "premiumPerkCollections": "Коллекции Premium ({collections}) · записи ({recordings})",
   "premiumPerkOffline": "Скачивайте и слушайте без интернета",
   "premiumPerkJourneys": "Свои путешествия в разделе «Ритуалы»",
-  "premiumPerkOneCollection": "Коллекции Premium (1) · записи ({recordings})"
+  "premiumPerkOneCollection": "Коллекции Premium (1) · записи ({recordings})",
+  "playbackNotificationTitle": "Показывать управление воспроизведением?",
+  "playbackNotificationBody": "Sonvella может показывать мини-плеер в уведомлениях и на экране блокировки. С его помощью можно приостановить или остановить звук, не открывая приложение. Звук продолжит воспроизводиться при любом выборе.",
+  "playbackNotificationContinue": "Продолжить",
+  "playbackNotificationLater": "Не сейчас"
 }

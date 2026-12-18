@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} Premium collections · {recordings} recordings",
   "premiumPerkOffline": "Download them and listen offline",
   "premiumPerkJourneys": "Your own journeys in Rituals",
-  "premiumPerkOneCollection": "1 Premium collection · {recordings} recordings"
+  "premiumPerkOneCollection": "1 Premium collection · {recordings} recordings",
+  "playbackNotificationTitle": "Show playback controls?",
+  "playbackNotificationBody": "Sonvella can show a small player in your notifications and on the lock screen. Use it to pause or stop the sound without opening the app. The sound plays either way.",
+  "playbackNotificationContinue": "Continue",
+  "playbackNotificationLater": "Not now"
 }

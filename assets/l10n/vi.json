@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} bộ sưu tập Premium · {recordings} bản thu",
   "premiumPerkOffline": "Tải về và nghe không cần mạng",
   "premiumPerkJourneys": "Hành trình của riêng bạn trong Nghi thức",
-  "premiumPerkOneCollection": "1 bộ sưu tập Premium · {recordings} bản thu"
+  "premiumPerkOneCollection": "1 bộ sưu tập Premium · {recordings} bản thu",
+  "playbackNotificationTitle": "Hiện nút điều khiển phát?",
+  "playbackNotificationBody": "Sonvella có thể hiển thị trình phát nhỏ trong thông báo và trên màn hình khóa. Bạn có thể tạm dừng hoặc tắt âm thanh mà không cần mở ứng dụng. Âm thanh vẫn phát dù bạn chọn gì.",
+  "playbackNotificationContinue": "Tiếp tục",
+  "playbackNotificationLater": "Để sau"
 }

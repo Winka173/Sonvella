@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="notify_title">Hiện nút điều khiển phát?</string>
-    <string name="notify_body">Sonvella có thể giữ một trình phát nhỏ trong thông báo và trên màn hình khóa để bạn tạm dừng hoặc tắt âm thanh mà không cần mở ứng dụng. Âm thanh vẫn phát dù bạn chọn gì.</string>
-    <string name="notify_allow">Tiếp tục</string>
-    <string name="notify_later">Để sau</string>
-</resources>

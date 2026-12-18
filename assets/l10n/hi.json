@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} Premium संग्रह · {recordings} रिकॉर्डिंग",
   "premiumPerkOffline": "इन्हें डाउनलोड करें और ऑफ़लाइन सुनें",
   "premiumPerkJourneys": "अभ्यास में अपनी यात्राएँ",
-  "premiumPerkOneCollection": "1 Premium संग्रह · {recordings} रिकॉर्डिंग"
+  "premiumPerkOneCollection": "1 Premium संग्रह · {recordings} रिकॉर्डिंग",
+  "playbackNotificationTitle": "प्लेबैक नियंत्रण दिखाएँ?",
+  "playbackNotificationBody": "Sonvella सूचनाओं और लॉक स्क्रीन पर एक छोटा प्लेयर दिखा सकता है। इसकी मदद से आप ऐप खोले बिना आवाज़ रोक सकते हैं या कुछ देर के लिए रोक सकते हैं। आप जो भी चुनें, आवाज़ चलती रहेगी।",
+  "playbackNotificationContinue": "जारी रखें",
+  "playbackNotificationLater": "अभी नहीं"
 }

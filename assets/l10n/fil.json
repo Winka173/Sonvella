@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} koleksiyong Premium · {recordings} rekording",
   "premiumPerkOffline": "I-download at pakinggan offline",
   "premiumPerkJourneys": "Sarili mong mga paglalakbay sa “Mga ritwal”",
-  "premiumPerkOneCollection": "1 koleksiyong Premium · {recordings} rekording"
+  "premiumPerkOneCollection": "1 koleksiyong Premium · {recordings} rekording",
+  "playbackNotificationTitle": "Ipakita ang mga kontrol sa pag-play?",
+  "playbackNotificationBody": "Maaaring magpakita ang Sonvella ng maliit na player sa mga notification at sa lock screen. Magagamit mo ito para i-pause o ihinto ang tunog nang hindi binubuksan ang app. Tutugtog pa rin ang tunog anuman ang piliin mo.",
+  "playbackNotificationContinue": "Magpatuloy",
+  "playbackNotificationLater": "Huwag muna"
 }

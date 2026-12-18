@@ -5,11 +5,14 @@ import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/audio_transport.dart';
 import 'package:sonvella/media_transport.dart';
 import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/strings.dart';
+
+import 'harness.dart';
 
 class _MemorySettings implements SettingsStore {
   String? data;
@@ -59,6 +62,8 @@ class _Audio implements AudioBackend {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(loadFonts);
+  setUp(resetForTest);
 
   test(
     'system controls use the app session through load, seek and interruption',
@@ -147,29 +152,91 @@ void main() {
     },
   );
 
-  test(
-    'first play requests Android notification permission without gating audio',
-    () async {
+  for (final accept in [true, false]) {
+    testWidgets('first play explains notifications once (accept: $accept)', (
+      tester,
+    ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       addTearDown(() => debugDefaultTargetPlatformOverride = null);
       const channel = MethodChannel('studio.sonvella/playback-notifications');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      var requests = 0;
+      final calls = <String>[];
       messenger.setMockMethodCallHandler(channel, (call) async {
-        expect(call.method, 'request');
-        requests++;
-        return false;
+        calls.add(call.method);
+        return call.method == 'begin' && calls.length == 1 ? true : null;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-      final audio = _Audio()..ready.complete();
-      final session = ListeningSession(audio, _MemorySettings())
-        ..onPlaybackRequested = () => unawaited(requestPlaybackNotifications());
+
+      final session = ListeningSession(FakeAudio(), MemoryStore());
       addTearDown(session.dispose);
-      await session.restore();
-      expect(requests, 0);
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await boot(
+        tester,
+        size: const Size(360, 800),
+        route: '/',
+        session: session,
+      );
+      expect(calls, isEmpty);
+
       await session.start();
-      expect(requests, 1);
+      await settle(tester);
+      expect(session.playing, isTrue);
+      expect(calls, ['begin']);
+      final sheet = find.byType(BottomSheet);
+      expect(sheet, findsOneWidget);
+      expect(find.text('Show playback controls?'), findsOneWidget);
+      final choice = find.text(accept ? 'Continue' : 'Not now');
+      await tester.ensureVisible(choice);
+      await tester.tap(choice);
+      await settle(tester);
+      expect(calls, ['begin', if (accept) 'request']);
+      expect(sheet, findsNothing);
+
+      await session.pause();
+      await session.start();
+      await settle(tester);
+      expect(sheet, findsNothing);
+      expect(calls, ['begin', if (accept) 'request', 'begin']);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+    'Space toggles on Now playing and leaves the search field alone',
+    (tester) async {
+      final session = ListeningSession(FakeAudio(), MemoryStore());
+      addTearDown(session.dispose);
+      await boot(
+        tester,
+        size: const Size(1100, 800),
+        route: '/listen',
+        session: session,
+      );
+      await session.start();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
+      await settle(tester);
+      expect(session.playing, isFalse);
+      await tester.sendKeyRepeatEvent(LogicalKeyboardKey.space);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
+      await settle(tester);
+      expect(session.playing, isFalse);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await settle(tester);
+      expect(session.playing, isTrue);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await settle(tester);
+      final field = find.byType(TextField);
+      expect(field, findsOneWidget);
+      await tester.tap(field);
+      await tester.enterText(field, 'rain ');
+      final editable = tester.widget<EditableText>(find.byType(EditableText));
+      expect(editable.focusNode.hasFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await settle(tester);
+      expect(editable.focusNode.hasFocus, isTrue);
       expect(session.playing, isTrue);
     },
   );

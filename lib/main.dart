@@ -38,8 +38,7 @@ Future<void> main() async {
       ], await rootBundle.loadString(entry.value));
     }
   });
-  final session = ListeningSession(WorldAudio(), LocalSettings())
-    ..onPlaybackRequested = () => unawaited(requestPlaybackNotifications());
+  final session = ListeningSession(WorldAudio(), LocalSettings());
   // "Close the app when the timer ends": the sound has already faded out.
   session.onSleepDone = () => unawaited(SystemNavigator.pop());
   // Which per-sound pictures are bundled; the rest show their fallback.
@@ -226,7 +225,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   bool _precached = false;
 
   /// Holds the shortcuts. When the focus falls back above the shell (the
-  /// pages under an open stage give it up), it returns here, so Esc, Space
+  /// pages under an open stage give it up), it returns here, so Esc
   /// and the number keys keep working.
   final _keys = FocusNode(debugLabel: 'shell keys', skipTraversal: true);
 
@@ -240,6 +239,28 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     FocusManager.instance.addListener(_keepKeys);
+    FocusManager.instance.addEarlyKeyEventHandler(_playbackKey);
+    session.onPlaybackRequested = _explainPlaybackNotifications;
+  }
+
+  void _explainPlaybackNotifications() =>
+      unawaited(requestPlaybackNotifications(context));
+
+  KeyEventResult _playbackKey(KeyEvent event) {
+    const space = SingleActivator(LogicalKeyboardKey.space);
+    if (!space.accepts(event, HardwareKeyboard.instance) ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return KeyEventResult.ignored;
+    }
+    final focused = FocusManager.instance.primaryFocus?.context;
+    if (focused?.widget is EditableText ||
+        focused?.findAncestorWidgetOfExactType<EditableText>() != null) {
+      return KeyEventResult.ignored;
+    }
+    if (event is KeyDownEvent && !session.busy) {
+      unawaited(session.togglePlayback());
+    }
+    return KeyEventResult.handled;
   }
 
   PlaceDelegate get _router => widget.delegate;
@@ -260,6 +281,10 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(Shell oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.session != session) {
+      oldWidget.session.onPlaybackRequested = null;
+      session.onPlaybackRequested = _explainPlaybackNotifications;
+    }
     final place = _router.place;
     if (place.section != _section) _show(place.section);
     final panel = _panel.currentState;
@@ -271,6 +296,8 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   @override
   void dispose() {
     FocusManager.instance.removeListener(_keepKeys);
+    FocusManager.instance.removeEarlyKeyEventHandler(_playbackKey);
+    session.onPlaybackRequested = null;
     _keys.dispose();
     _player.dispose();
     _fade.dispose();
@@ -336,9 +363,6 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     SingleActivator key(LogicalKeyboardKey k) =>
         SingleActivator(k, control: !apple, meta: apple);
     return {
-      const SingleActivator(LogicalKeyboardKey.space): () {
-        if (!session.busy) unawaited(session.togglePlayback());
-      },
       const SingleActivator(LogicalKeyboardKey.escape): () {
         final panel = _panel.currentState;
         if (panel == null) return;

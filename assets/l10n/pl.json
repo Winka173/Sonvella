@@ -357,5 +357,9 @@
   "premiumPerkCollections": "Kolekcje Premium ({collections}) · nagrania ({recordings})",
   "premiumPerkOffline": "Pobierz i słuchaj offline",
   "premiumPerkJourneys": "Własne podróże w zakładce „Rytuały”",
-  "premiumPerkOneCollection": "Kolekcje Premium (1) · nagrania ({recordings})"
+  "premiumPerkOneCollection": "Kolekcje Premium (1) · nagrania ({recordings})",
+  "playbackNotificationTitle": "Wyświetlić sterowanie odtwarzaniem?",
+  "playbackNotificationBody": "Sonvella może wyświetlać mały odtwarzacz w powiadomieniach i na ekranie blokady. Możesz wstrzymać lub zatrzymać dźwięk bez otwierania aplikacji. Dźwięk będzie odtwarzany niezależnie od wyboru.",
+  "playbackNotificationContinue": "Kontynuuj",
+  "playbackNotificationLater": "Nie teraz"
 }

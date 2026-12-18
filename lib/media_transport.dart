@@ -3,17 +3,59 @@ import 'dart:async';
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'controls.dart';
+import 'design.dart';
 
 import 'now_playing.dart';
 import 'session.dart';
 import 'strings.dart';
 
-Future<void> requestPlaybackNotifications() async {
+Future<void> requestPlaybackNotifications(BuildContext context) async {
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+  const channel = MethodChannel('studio.sonvella/playback-notifications');
   try {
-    await const MethodChannel('studio.sonvella/playback-notifications')
-        .invokeMethod<void>('request');
+    final show = await channel.invokeMethod<bool>('begin');
+    if (show != true || !context.mounted) return;
+    final strings = Strings.of(context);
+    final allowed = await modal<bool>(
+      context,
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(strings['playbackNotificationTitle'], style: display(28)),
+          const SizedBox(height: 6),
+          Text(
+            strings['playbackNotificationBody'],
+            style: const TextStyle(color: soft),
+          ),
+          const SizedBox(height: 20),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Builder(
+              builder: (context) => Wrap(
+                alignment: WrapAlignment.end,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(strings['playbackNotificationLater']),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: Text(strings['playbackNotificationContinue']),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (allowed == true) await channel.invokeMethod<void>('request');
   } on MissingPluginException {
     // The audio engine may be running without an activity.
   } on PlatformException catch (error) {

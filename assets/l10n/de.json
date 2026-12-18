@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} Premium-Kollektionen · {recordings} Aufnahmen",
   "premiumPerkOffline": "Herunterladen und offline anhören",
   "premiumPerkJourneys": "Eigene Reisen unter „Rituale“",
-  "premiumPerkOneCollection": "1 Premium-Kollektion · {recordings} Aufnahmen"
+  "premiumPerkOneCollection": "1 Premium-Kollektion · {recordings} Aufnahmen",
+  "playbackNotificationTitle": "Wiedergabesteuerung anzeigen?",
+  "playbackNotificationBody": "Sonvella kann einen kleinen Player in den Benachrichtigungen und auf dem Sperrbildschirm anzeigen. Damit kannst du den Ton pausieren oder stoppen, ohne die App zu öffnen. Der Ton läuft bei beiden Optionen weiter.",
+  "playbackNotificationContinue": "Weiter",
+  "playbackNotificationLater": "Jetzt nicht"
 }

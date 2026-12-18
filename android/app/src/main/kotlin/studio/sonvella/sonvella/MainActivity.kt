@@ -2,7 +2,6 @@ package studio.sonvella.sonvella
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.app.AlertDialog
 import android.os.Build
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -20,11 +19,15 @@ class MainActivity : AudioServiceActivity() {
             "studio.sonvella/playback-notifications"
         ).also { channel ->
             channel.setMethodCallHandler { call, result ->
-                if (call.method == "request") {
-                    requestPlaybackNotifications()
-                    result.success(null)
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "begin" -> result.success(beginPlaybackNotificationPrompt())
+                    "request" -> {
+                        if (canRequestPlaybackNotifications()) {
+                            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 41)
+                        }
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
                 }
             }
         }
@@ -41,23 +44,17 @@ class MainActivity : AudioServiceActivity() {
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
-    private fun requestPlaybackNotifications() {
-        // A background widget or media button may also start the audio engine.
-        if (Build.VERSION.SDK_INT < 33 || !hasWindowFocus()) return
-        val permission = Manifest.permission.POST_NOTIFICATIONS
-        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) return
+    // A background widget or media button may also start the audio engine.
+    private fun canRequestPlaybackNotifications() =
+        Build.VERSION.SDK_INT >= 33 && hasWindowFocus() &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+
+    private fun beginPlaybackNotificationPrompt(): Boolean {
+        if (!canRequestPlaybackNotifications()) return false
         val preferences = getPreferences(MODE_PRIVATE)
         val asked = "playback_notifications_requested"
-        if (preferences.getBoolean(asked, false)) return
+        if (preferences.getBoolean(asked, false)) return false
         preferences.edit().putBoolean(asked, true).apply()
-        // Say why before the system asks, and what is lost if it is refused.
-        AlertDialog.Builder(this)
-            .setTitle(R.string.notify_title)
-            .setMessage(R.string.notify_body)
-            .setPositiveButton(R.string.notify_allow) { _, _ ->
-                requestPermissions(arrayOf(permission), 41)
-            }
-            .setNegativeButton(R.string.notify_later, null)
-            .show()
+        return true
     }
 }

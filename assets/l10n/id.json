@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} koleksi Premium · {recordings} rekaman",
   "premiumPerkOffline": "Unduh dan dengarkan secara offline",
   "premiumPerkJourneys": "Perjalanan buatan Anda di Ritual",
-  "premiumPerkOneCollection": "1 koleksi Premium · {recordings} rekaman"
+  "premiumPerkOneCollection": "1 koleksi Premium · {recordings} rekaman",
+  "playbackNotificationTitle": "Tampilkan kontrol pemutaran?",
+  "playbackNotificationBody": "Sonvella dapat menampilkan pemutar kecil di notifikasi dan layar kunci. Gunakan untuk menjeda atau menghentikan suara tanpa membuka aplikasi. Suara tetap diputar apa pun pilihan Anda.",
+  "playbackNotificationContinue": "Lanjutkan",
+  "playbackNotificationLater": "Nanti saja"
 }

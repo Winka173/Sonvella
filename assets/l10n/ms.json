@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} koleksi Premium · {recordings} rakaman",
   "premiumPerkOffline": "Muat turun dan dengar di luar talian",
   "premiumPerkJourneys": "Perjalanan anda sendiri dalam Ritual",
-  "premiumPerkOneCollection": "1 koleksi Premium · {recordings} rakaman"
+  "premiumPerkOneCollection": "1 koleksi Premium · {recordings} rakaman",
+  "playbackNotificationTitle": "Paparkan kawalan main balik?",
+  "playbackNotificationBody": "Sonvella boleh memaparkan pemain kecil dalam pemberitahuan dan pada skrin kunci. Gunakannya untuk menjeda atau menghentikan bunyi tanpa membuka aplikasi. Bunyi tetap dimainkan dengan kedua-dua pilihan.",
+  "playbackNotificationContinue": "Teruskan",
+  "playbackNotificationLater": "Bukan sekarang"
 }

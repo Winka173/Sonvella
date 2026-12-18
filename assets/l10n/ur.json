@@ -357,5 +357,9 @@
   "premiumPerkCollections": "Premium مجموعے ({collections}) · ریکارڈنگز ({recordings})",
   "premiumPerkOffline": "انہیں ڈاؤن لوڈ کریں اور آف لائن سنیں",
   "premiumPerkJourneys": "معمولات ٹیب میں اپنے سفر",
-  "premiumPerkOneCollection": "Premium مجموعے (1) · ریکارڈنگز ({recordings})"
+  "premiumPerkOneCollection": "Premium مجموعے (1) · ریکارڈنگز ({recordings})",
+  "playbackNotificationTitle": "پلے بیک کے کنٹرول دکھائیں؟",
+  "playbackNotificationBody": "Sonvella اطلاعات اور لاک اسکرین پر ایک چھوٹا پلیئر دکھا سکتا ہے۔ اس سے آپ ایپ کھولے بغیر آواز روک سکتے ہیں یا عارضی طور پر بند کر سکتے ہیں۔ آپ جو بھی چنیں، آواز چلتی رہے گی۔",
+  "playbackNotificationContinue": "جاری رکھیں",
+  "playbackNotificationLater": "ابھی نہیں"
 }

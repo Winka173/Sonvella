@@ -357,5 +357,9 @@
   "premiumPerkCollections": "{collections} collections Premium · {recordings} enregistrements",
   "premiumPerkOffline": "Télécharge-les et écoute-les hors connexion",
   "premiumPerkJourneys": "Tes propres voyages dans Rituels",
-  "premiumPerkOneCollection": "1 collection Premium · {recordings} enregistrements"
+  "premiumPerkOneCollection": "1 collection Premium · {recordings} enregistrements",
+  "playbackNotificationTitle": "Afficher les commandes de lecture ?",
+  "playbackNotificationBody": "Sonvella peut afficher un petit lecteur dans vos notifications et sur l’écran de verrouillage. Vous pouvez ainsi mettre le son en pause ou l’arrêter sans ouvrir l’application. Le son continuera quel que soit votre choix.",
+  "playbackNotificationContinue": "Continuer",
+  "playbackNotificationLater": "Pas maintenant"
 }
