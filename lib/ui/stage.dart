@@ -123,7 +123,9 @@ class _StageState extends State<Stage> {
             child: ListenableBuilder(
               listenable: session,
               builder: (context, _) => Text(
-                session.playing
+                session.sleepFinished
+                    ? tr(context, 'timerFinished')
+                    : session.playing
                     ? tr(context, 'nowPlaying')
                     : session.heard
                     ? tr(context, 'playerPaused')
@@ -183,7 +185,6 @@ class _StageState extends State<Stage> {
       ),
     );
     return SafeArea(
-      bottom: false,
       child: Column(
         children: [
           _header(context),
@@ -192,9 +193,7 @@ class _StageState extends State<Stage> {
               onNotification: _onScroll,
               child: SingleChildScrollView(
                 physics: const ClampingScrollPhysics(),
-                padding: EdgeInsets.only(
-                  bottom: 28 + MediaQuery.paddingOf(context).bottom,
-                ),
+                padding: const EdgeInsets.only(bottom: 28),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -406,7 +405,7 @@ class _Issue extends StatelessWidget {
                     ),
                     const SizedBox(width: 10),
                     Expanded(child: Text(tr(context, v.issue!))),
-                    if (v.issue == 'playError')
+                    if (session.playbackFailed)
                       TextButton(
                         onPressed: v.busy ? null : session.start,
                         child: Text(tr(context, 'retry')),

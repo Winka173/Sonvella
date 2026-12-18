@@ -127,7 +127,7 @@ Strings _stringsFor(ListeningSession session, Strings en, Strings vi) {
 /// Maps the session to what the widgets draw.
 PlayerWidgetState widgetStateOf(ListeningSession session, Strings strings) {
   final now = nowPlaying(session, strings);
-  final failed = session.issue == 'playError';
+  final failed = session.playbackFailed;
   final engaged = session.wantsPlayback || session.playing;
   final status = failed
       ? 'error'

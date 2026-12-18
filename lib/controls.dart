@@ -87,6 +87,7 @@ class _SleepSheetState extends State<SleepSheet> {
       : tr(context, 'min').replaceAll('{n}', '${seconds ~/ 60}');
 
   void _set(int minutes) {
+    if (!widget.session.playing) return;
     widget.session.setSleep(Duration(minutes: minutes));
     Navigator.pop(context);
   }
@@ -101,7 +102,13 @@ class _SleepSheetState extends State<SleepSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
+  Widget build(BuildContext context) => SessionSelect(
+    session: widget.session,
+    select: (s) => s.playing,
+    builder: _build,
+  );
+
+  Widget _build(BuildContext context, bool playing) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     mainAxisSize: MainAxisSize.min,
     children: [
@@ -117,6 +124,13 @@ class _SleepSheetState extends State<SleepSheet> {
           style: const TextStyle(color: soft),
         ),
       ),
+      if (!playing) ...[
+        const SizedBox(height: 8),
+        Text(
+          tr(context, 'timerNothingPlaying'),
+          style: const TextStyle(color: soft),
+        ),
+      ],
       SessionSelect(
         session: widget.session,
         select: (s) => s.sleepEnd == null ? null : countdown(s.remaining),
@@ -172,7 +186,7 @@ class _SleepSheetState extends State<SleepSheet> {
         children: [
           for (final n in [15, 30, 45, 60, 90])
             OutlinedButton(
-              onPressed: () => _set(n),
+              onPressed: playing ? () => _set(n) : null,
               style: OutlinedButton.styleFrom(minimumSize: const Size(76, 48)),
               child: Text(
                 tr(context, 'min').replaceAll('{n}', '$n'),
@@ -229,6 +243,7 @@ class _SleepSheetState extends State<SleepSheet> {
       if (MediaQuery.textScalerOf(context).scale(16) >= 24) ...[
         TextField(
           controller: _field,
+          enabled: playing,
           keyboardType: TextInputType.number,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
@@ -242,7 +257,10 @@ class _SleepSheetState extends State<SleepSheet> {
           onSubmitted: (_) => _custom(),
         ),
         const SizedBox(height: 10),
-        FilledButton(onPressed: _custom, child: Text(tr(context, 'setTimer'))),
+        FilledButton(
+          onPressed: playing ? _custom : null,
+          child: Text(tr(context, 'setTimer')),
+        ),
       ] else
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -250,6 +268,7 @@ class _SleepSheetState extends State<SleepSheet> {
             Expanded(
               child: TextField(
                 controller: _field,
+                enabled: playing,
                 keyboardType: TextInputType.number,
                 inputFormatters: [
                   FilteringTextInputFormatter.digitsOnly,
@@ -267,7 +286,7 @@ class _SleepSheetState extends State<SleepSheet> {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: FilledButton(
-                onPressed: _custom,
+                onPressed: playing ? _custom : null,
                 child: Text(tr(context, 'setTimer')),
               ),
             ),
@@ -286,7 +305,7 @@ class TimerButton extends StatelessWidget {
     select: (s) => s.sleepEnd == null ? null : countdown(s.remaining),
     builder: (context, left) {
       void open() => modal(context, SleepSheet(session));
-      // Setting or ending the timer turns the moon over rather than
+      // Setting or ending the timer turns the icon over rather than
       // swapping the button in one frame.
       return AnimatedSwitcher(
         duration: timed(context, settle),
@@ -302,14 +321,14 @@ class TimerButton extends StatelessWidget {
                 key: const ValueKey('timer-off'),
                 tooltip: tr(context, 'timer'),
                 onPressed: open,
-                icon: const Icon(Icons.bedtime_outlined),
+                icon: const Icon(Icons.timer_outlined),
               )
             : Tooltip(
                 key: const ValueKey('timer-on'),
                 message: tr(context, 'timer'),
                 child: TextButton.icon(
                   onPressed: open,
-                  icon: const Icon(Icons.bedtime_rounded, size: 18),
+                  icon: const Icon(Icons.timer_rounded, size: 18),
                   label: Text(
                     left,
                     style: const TextStyle(fontFeatures: figures),

@@ -374,12 +374,18 @@ class _Bar extends StatelessWidget {
       download: s.downloadedTrack?.id,
       art: sceneArt(playingVisual(s), s),
       issue: s.issue,
+      failed: s.playbackFailed,
+      timerFinished: s.sleepFinished,
     ),
     builder: (context, v) {
       // The bar says what plays; the sleep countdown has one place, the
       // timer button in the page header (and in this bar on a desktop).
-      final subtitle = v.issue != null
+      final subtitle = v.failed
+          ? tr(context, 'playError')
+          : v.issue != null
           ? tr(context, v.issue!)
+          : v.timerFinished
+          ? tr(context, 'timerFinished')
           : playingDetail(context, session);
       return Material(
         type: MaterialType.transparency,
@@ -406,7 +412,7 @@ class _Bar extends StatelessWidget {
                       // The bar has a fixed height: its two lines grow a
                       // little with Dynamic Type, never past it (Mac T11).
                       child: MediaQuery.withClampedTextScaling(
-                        maxScaleFactor: 1.3,
+                        maxScaleFactor: height < 64 ? 1.35 : 1.65,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -417,6 +423,7 @@ class _Bar extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontSize: 15,
+                                height: 1.24,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -426,6 +433,7 @@ class _Bar extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 13,
+                                height: 1.24,
                                 color: v.issue != null ? negative : soft,
                                 fontFeatures: figures,
                               ),

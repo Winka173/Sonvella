@@ -38,7 +38,8 @@ Future<void> main() async {
       ], await rootBundle.loadString(entry.value));
     }
   });
-  final session = ListeningSession(WorldAudio(), LocalSettings());
+  final session = ListeningSession(WorldAudio(), LocalSettings())
+    ..onPlaybackRequested = () => unawaited(requestPlaybackNotifications());
   // "Close the app when the timer ends": the sound has already faded out.
   session.onSleepDone = () => unawaited(SystemNavigator.pop());
   // Which per-sound pictures are bundled; the rest show their fallback.
@@ -297,6 +298,9 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   void _openStage({Rect? from}) => _panel.currentState?.open(from: from);
 
   void _openEntry(ListeningVisual visual, Rect? from) {
+    if (MediaQuery.viewInsetsOf(context).bottom > 0) {
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
     unawaited(session.listenTo(visual.layer));
     _openStage(from: from);
   }
@@ -394,22 +398,31 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
           final pad = MediaQuery.paddingOf(context);
           final viewPad = MediaQuery.viewPaddingOf(context);
           final viewInsets = MediaQuery.viewInsetsOf(context);
+          final keyboard = viewInsets.bottom > 0;
+          final compactLandscape = !phone && !desktop && box.maxHeight < 480;
           final visibleViewPadBottom = (viewPad.bottom - viewInsets.bottom)
               .clamp(0.0, double.infinity)
               .toDouble();
           final systemBottom = pad.bottom > visibleViewPadBottom
               ? pad.bottom
               : visibleViewPadBottom;
-          final barH = desktop ? 76.0 : 64.0;
-          final navH = phone ? 64.0 + systemBottom : 0.0;
+          final barH = desktop
+              ? 76.0
+              : compactLandscape
+              ? 54.0
+              : 64.0;
+          final showNav = phone && !keyboard;
+          final navH = showNav ? 64.0 + systemBottom : 0.0;
           final gap = desktop ? 0.0 : 8.0;
-          final bottomReserve = (phone ? navH : systemBottom) + gap;
+          final bottomReserve = keyboard
+              ? 0.0
+              : (phone ? navH : systemBottom) + gap;
           final contentWidth = w - (phone ? 0 : (desktop ? 232 : 88));
           final stageOpen = _router.place.stage;
           final content = Stack(
             children: [
               Positioned.fill(
-                bottom: barH + bottomReserve,
+                bottom: keyboard ? 0 : barH + bottomReserve,
                 // Pages pushed beside the navigation (Downloads, credits,
                 // legal text) ride on this navigator; back closes them first
                 // unless the stage is open over them.
@@ -451,19 +464,22 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 ),
               ),
               Positioned.fill(
-                child: PlayerPanel(
-                  session,
-                  key: _panel,
-                  progress: _player,
-                  onSettled: _router.stage,
-                  barHeight: barH,
-                  bottomReserve: bottomReserve,
-                  barInset: desktop ? 0 : 8,
-                  wide: contentWidth >= 900 && !big,
-                  desktop: desktop,
+                child: Offstage(
+                  offstage: keyboard && !stageOpen,
+                  child: PlayerPanel(
+                    session,
+                    key: _panel,
+                    progress: _player,
+                    onSettled: _router.stage,
+                    barHeight: barH,
+                    bottomReserve: bottomReserve,
+                    barInset: desktop ? 0 : 8,
+                    wide: contentWidth >= 900 && !big,
+                    desktop: desktop,
+                  ),
                 ),
               ),
-              if (phone)
+              if (showNav)
                 Positioned(
                   left: 0,
                   right: 0,

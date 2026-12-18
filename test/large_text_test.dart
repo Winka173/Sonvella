@@ -1,5 +1,8 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sonvella/ui/common.dart';
+import 'package:sonvella/ui/player.dart';
 
 import 'harness.dart';
 
@@ -32,16 +35,20 @@ void main() {
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 3.1;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await boot(tester, size: const Size(390, 844), route: '/listen');
+    await boot(
+      tester,
+      size: const Size(390, 844),
+      route: '/listen',
+      session: sampleSession()..changeGain(1, .28),
+    );
     await tester.drag(
       find.byType(SingleChildScrollView).last,
       const Offset(0, -620),
     );
     await settle(tester);
-    final level = find.text('77%');
-    expect(level, findsWidgets);
-    final box = tester.renderObject<RenderBox>(level.first);
-    expect(box.size.height, lessThan(80), reason: '77% on one line');
+    for (final value in ['77%', '68%', '28%']) {
+      _expectWholeText(tester, value);
+    }
     await tester.tap(find.byTooltip('Sleep timer').last);
     await settle(tester);
     final label = find.text('Other length (minutes)');
@@ -52,4 +59,86 @@ void main() {
       reason: 'the label is not squeezed',
     );
   });
+
+  testWidgets('large Rituals intervals and mini-player are readable', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await boot(tester, size: const Size(360, 800), route: '/rituals');
+    _expectWholeText(tester, 'Focus interval', oneLine: false);
+    _expectWholeText(tester, '25 min', oneLine: false);
+    final barTitle = find
+        .descendant(
+          of: find.byType(PlayerPanel),
+          matching: find.text('Rain Observatory'),
+        )
+        .last;
+    final title = tester.renderObject<RenderParagraph>(barTitle);
+    expect(title.textScaler.scale(15), greaterThan(20));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('idle breathing has no cue and journey labels have a gap', (
+    tester,
+  ) async {
+    await boot(tester, size: const Size(390, 844), route: '/rituals');
+    await tester.tap(find.text('Breathe'));
+    await settle(tester);
+    expect(find.textContaining('Breathe in'), findsNothing);
+    await tester.tap(find.text('Journey'));
+    await settle(tester);
+    final dome = tester.getRect(find.text('Under the dome'));
+    final clearing = tester.getRect(find.text('The clearing'));
+    expect(clearing.left - dome.right, closeTo(8, .1));
+  });
+
+  testWidgets('root shows Library and search gives the keyboard its space', (
+    tester,
+  ) async {
+    final session = sampleSession()..changeLocale('vi');
+    await session.start();
+    await boot(
+      tester,
+      size: const Size(390, 844),
+      route: '/',
+      session: session,
+    );
+    expect(find.byTooltip('Đóng trình phát').hitTestable(), findsNothing);
+    final panel = find.byType(PlayerPanel);
+    expect(panel, findsOneWidget);
+    final field = find.byType(TextField).first;
+    await tester.enterText(field, 'mua');
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await settle(tester);
+    expect(panel, findsNothing);
+    final rows = find.byType(EntryRow);
+    expect(rows, findsExactly(2));
+    await tester.ensureVisible(rows.last);
+    expect(tester.getBottomLeft(rows.last).dy, lessThanOrEqualTo(544));
+    tester.view.resetViewInsets();
+    await settle(tester);
+    expect(panel, findsOneWidget);
+  });
+}
+
+void _expectWholeText(WidgetTester tester, String text, {bool oneLine = true}) {
+  final paragraph = tester.renderObject<RenderParagraph>(find.text(text).first);
+  final boxes = paragraph.getBoxesForSelection(
+    TextSelection(baseOffset: 0, extentOffset: text.length),
+  );
+  expect(boxes, isNotEmpty, reason: text);
+  if (oneLine) expect(boxes, hasLength(1), reason: text);
+  for (final box in boxes) {
+    expect(
+      box.right,
+      lessThanOrEqualTo(paragraph.size.width + .5),
+      reason: text,
+    );
+    expect(
+      box.bottom,
+      lessThanOrEqualTo(paragraph.size.height + .5),
+      reason: text,
+    );
+  }
 }

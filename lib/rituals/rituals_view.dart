@@ -641,9 +641,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
             running: running,
             box: _box,
             elapsed: _elapsed,
-            // At rest the orb already shows its first cue, so the circle
-            // says what it will do before Begin.
-            cue: running ? t(cue) : '${t('inhale')} · 4',
+            cue: running ? t(cue) : null,
           ),
         ),
         Practice.journey when _ownChosen => _StageBar(
@@ -742,7 +740,9 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
             child: Semantics(
               liveRegion: true,
               child: Text(
-                t(_message!),
+                _message == 'unavailable' && widget.session.playbackFailed
+                    ? tr(context, widget.session.issue!)
+                    : t(_message!),
                 style: TextStyle(color: _message == 'finish' ? mint : negative),
               ),
             ),
@@ -963,6 +963,37 @@ class _Stepper extends StatelessWidget {
       if (next != value) onChanged(next);
     }
 
+    final text = Text(label, style: const TextStyle(fontSize: 15));
+    final controls = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton.outlined(
+          tooltip: '−',
+          onPressed: value > 1 ? () => step(-1) : null,
+          icon: const Icon(Icons.remove_rounded, size: 20),
+        ),
+        Flexible(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 76),
+            child: Text(
+              format(value),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                fontFeatures: figures,
+              ),
+            ),
+          ),
+        ),
+        IconButton.outlined(
+          tooltip: '+',
+          onPressed: value < limit ? () => step(1) : null,
+          icon: const Icon(Icons.add_rounded, size: 20),
+        ),
+      ],
+    );
+
     return Semantics(
       label: label,
       value: format(value),
@@ -971,37 +1002,26 @@ class _Stepper extends StatelessWidget {
       onIncrease: value < limit ? () => step(1) : null,
       onDecrease: value > 1 ? () => step(-1) : null,
       child: ExcludeSemantics(
-        child: SizedBox(
-          height: 52,
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(label, style: const TextStyle(fontSize: 15)),
-              ),
-              IconButton.outlined(
-                tooltip: '−',
-                onPressed: value > 1 ? () => step(-1) : null,
-                icon: const Icon(Icons.remove_rounded, size: 20),
-              ),
-              SizedBox(
-                width: 76,
-                child: Text(
-                  format(value),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    fontFeatures: figures,
+        child: LayoutBuilder(
+          builder: (context, box) =>
+              MediaQuery.textScalerOf(context).scale(15) >= 23 ||
+                  box.maxWidth < 240
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [text, controls],
+                  ),
+                )
+              : ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 52),
+                  child: Row(
+                    children: [
+                      Expanded(child: text),
+                      controls,
+                    ],
                   ),
                 ),
-              ),
-              IconButton.outlined(
-                tooltip: '+',
-                onPressed: value < limit ? () => step(1) : null,
-                icon: const Icon(Icons.add_rounded, size: 20),
-              ),
-            ],
-          ),
         ),
       ),
     );
@@ -1160,7 +1180,7 @@ class _StageBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (var i = 0; i < names.length; i++) ...[
-            if (i > 0) const SizedBox(width: 3),
+            if (i > 0) const SizedBox(width: 8),
             Expanded(
               flex: flex?[i] ?? 1,
               child: Column(

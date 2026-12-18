@@ -82,20 +82,24 @@ class WorldAudio implements DownloadedAudioBackend {
       }
       if (_sources.isEmpty) {
         // Sequential decode bounds transient memory; keep each loop independent.
-        final download = _downloaded;
-        _sources.add(
-          download == null
-              ? await _engine.loadAsset('assets/audio/${_rain.asset}.wav')
-              : await _loadDownload(download),
-        );
-        for (final name in layerFiles.skip(1)) {
-          _sources.add(await _engine.loadAsset('assets/audio/$name.wav'));
+        try {
+          final download = _downloaded;
+          _sources.add(
+            download == null
+                ? await _engine.loadAsset('assets/audio/${_rain.asset}.wav')
+                : await _loadDownload(download),
+          );
+          for (final name in layerFiles.skip(1)) {
+            _sources.add(await _engine.loadAsset('assets/audio/$name.wav'));
+          }
+          _sources.add(
+            download == null && _rain == _detail
+                ? _sources.first
+                : await _engine.loadAsset('assets/audio/${_detail.asset}.wav'),
+          );
+        } catch (error) {
+          throw SoundLoadFailure(error);
         }
-        _sources.add(
-          download == null && _rain == _detail
-              ? _sources.first
-              : await _engine.loadAsset('assets/audio/${_detail.asset}.wav'),
-        );
       }
       if (_voices.isEmpty) {
         // The Web build supports bus filters for individual routes.
@@ -130,8 +134,12 @@ class WorldAudio implements DownloadedAudioBackend {
         _engine.setPause(handle, false);
       }
       _audible = true;
-    } catch (_) {
+    } catch (error) {
       await close();
+      if (error is SoLoudNoPlaybackDevicesFoundCppException ||
+          error is SoLoudAudioDeviceFailedToStartCppException) {
+        throw OutputDeviceFailure(error);
+      }
       rethrow;
     }
   }

@@ -2,11 +2,24 @@ import 'dart:async';
 
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import 'now_playing.dart';
 import 'session.dart';
 import 'strings.dart';
+
+Future<void> requestPlaybackNotifications() async {
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+  try {
+    await const MethodChannel('studio.sonvella/playback-notifications')
+        .invokeMethod<void>('request');
+  } on MissingPluginException {
+    // The audio engine may be running without an activity.
+  } on PlatformException catch (error) {
+    debugPrint('Sonvella notification permission unavailable: $error');
+  }
+}
 
 /// [artwork] is the current picture's file (written by the widget bridge),
 /// shown on the notification, the lock screen and Now Playing.
@@ -28,7 +41,8 @@ Future<void> initializeMediaTransport(
       session,
       en: locales[0],
       vi: locales[1],
-      artwork: artwork,
+      // Android System UI cannot read the home widget's private PNG path.
+      artwork: defaultTargetPlatform == TargetPlatform.iOS ? artwork : null,
     ),
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'studio.sonvella.sonvella.playback',
@@ -117,7 +131,8 @@ class SonvellaMediaTransport extends BaseAudioHandler {
 
   void _sync({bool forcePosition = false}) {
     if (session.wantsPlayback) _engaged = true;
-    final active = _engaged && session.issue != 'playError';
+    if (session.sleepFinished || session.playbackFailed) _engaged = false;
+    final active = _engaged;
     final playing = active && (session.wantsPlayback || session.playing);
     final processing = !active
         ? AudioProcessingState.idle

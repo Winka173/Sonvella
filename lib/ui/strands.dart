@@ -304,10 +304,8 @@ class _StrandRow extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(
-              // The number grows with the text; "77" and "%" stay on one
-              // line (Mac session T11/P11).
-              width: MediaQuery.textScalerOf(context).scale(46),
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 8),
               child: Text(
                 '${(value * 100).round()}%',
                 softWrap: false,

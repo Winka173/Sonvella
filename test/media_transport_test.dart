@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:audio_service/audio_service.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/audio_transport.dart';
 import 'package:sonvella/media_transport.dart';
@@ -70,7 +72,9 @@ void main() {
       });
       final audio = _Audio();
       final settings = _MemorySettings();
-      final session = ListeningSession(audio, settings)..changeLocale('en');
+      var now = DateTime(2026, 12, 5, 22);
+      final session = ListeningSession(audio, settings, now: () => now)
+        ..changeLocale('en');
       final handler = SonvellaMediaTransport(session, en: labels, vi: labels)
         ..attach();
       addTearDown(() {
@@ -115,6 +119,18 @@ void main() {
       session.setSleep(const Duration(minutes: 5));
       // The lock screen shows the timer beside the detail line.
       expect(handler.mediaItem.value?.artist, 'Piano · 5 min left');
+      now = now.add(const Duration(minutes: 5));
+      session.checkSleep();
+      await pumpEventQueue();
+      expect(session.playing, isFalse);
+      expect(handler.mediaItem.value, isNull);
+      expect(
+        handler.playbackState.value.processingState,
+        AudioProcessingState.idle,
+      );
+      expect(handler.playbackState.value.controls, isEmpty);
+      await handler.play();
+      expect(handler.playbackState.value.playing, isTrue);
       await handler.onTaskRemoved();
       expect(
         handler.playbackState.value.processingState,
@@ -130,6 +146,52 @@ void main() {
       );
     },
   );
+
+  test(
+    'first play requests Android notification permission without gating audio',
+    () async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      const channel = MethodChannel('studio.sonvella/playback-notifications');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      var requests = 0;
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'request');
+        requests++;
+        return false;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      final audio = _Audio()..ready.complete();
+      final session = ListeningSession(audio, _MemorySettings())
+        ..onPlaybackRequested = () => unawaited(requestPlaybackNotifications());
+      addTearDown(session.dispose);
+      await session.restore();
+      expect(requests, 0);
+      await session.start();
+      expect(requests, 1);
+      expect(session.playing, isTrue);
+    },
+  );
+
+  test('sound load and output failures have distinct messages', () async {
+    for (final (failure, message) in [
+      (const SoundLoadFailure('missing file'), 'soundLoadError'),
+      (const OutputDeviceFailure('no device'), 'audioOutputError'),
+      (StateError('denied focus'), 'playError'),
+    ]) {
+      final audio = _Audio();
+      final session = ListeningSession(audio, _MemorySettings());
+      addTearDown(session.dispose);
+      final start = session.start();
+      await audio.starting.future;
+      audio.ready.completeError(failure);
+      await start;
+      expect(session.issue, message);
+      expect(session.playbackFailed, isTrue);
+      expect(session.playing, isFalse);
+    }
+  });
 
   test('release builds keep the media control icons', () {
     // audio_service finds these drawables by name, which resource shrinking

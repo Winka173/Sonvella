@@ -40,15 +40,22 @@ void main() {
     );
     var closed = 0;
     session.onSleepDone = () => closed++;
+    await session.start();
     session.setSleep(const Duration(minutes: 1));
     now = now.add(const Duration(minutes: 2));
     session.checkSleep();
+    await pumpEventQueue();
+    expect(session.playing, isFalse);
+    expect(session.sleepFinished, isTrue);
     expect(closed, 0, reason: 'not asked to close');
 
     session.setCloseWhenDone(true);
+    await session.start();
+    expect(session.sleepFinished, isFalse);
     session.setSleep(const Duration(minutes: 1));
     now = now.add(const Duration(minutes: 2));
     session.checkSleep();
+    await pumpEventQueue();
     expect(closed, 1);
   });
 

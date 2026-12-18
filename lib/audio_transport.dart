@@ -4,6 +4,20 @@ import 'rain_edition.dart';
 
 const layerFiles = ['rain_glass', 'mountain_air', 'goldberg_aria'];
 
+class SoundLoadFailure implements Exception {
+  const SoundLoadFailure(this.cause);
+  final Object cause;
+  @override
+  String toString() => 'Sound load failed: $cause';
+}
+
+class OutputDeviceFailure implements Exception {
+  const OutputDeviceFailure(this.cause);
+  final Object cause;
+  @override
+  String toString() => 'Audio output failed: $cause';
+}
+
 class DownloadedTrack {
   const DownloadedTrack(
     this.id,

@@ -107,6 +107,15 @@ void main() {
     );
     await tester.tap(find.byTooltip('Sleep timer').last);
     await settle(tester);
+    expect(find.text('Nothing is playing.'), findsOneWidget);
+    expect(
+      tester
+          .widget<OutlinedButton>(find.widgetWithText(OutlinedButton, '45 min'))
+          .onPressed,
+      isNull,
+    );
+    await session.start();
+    await settle(tester);
     await shot(tester, 'phone-7-timer-sheet');
     await tester.tap(find.text('45 min'));
     await settle(tester);

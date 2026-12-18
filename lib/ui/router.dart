@@ -26,10 +26,10 @@ class PlaceParser extends RouteInformationParser<Place> {
     final segments = routeInformation.uri.pathSegments;
     final segment = segments.isEmpty ? '' : segments.first;
     return switch (segment) {
-      'library' => const Place(Section.library),
       'rituals' => const Place(Section.rituals),
       'settings' => const Place(Section.settings),
-      _ => const Place(Section.library, stage: true),
+      'listen' => const Place(Section.library, stage: true),
+      _ => const Place(Section.library),
     };
   }
 
@@ -55,7 +55,7 @@ class PlaceDelegate extends RouterDelegate<Place>
   @override
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  Place _place = const Place(Section.library, stage: true);
+  Place _place = const Place(Section.library);
   Section _last = Section.library;
   Place get place => _place;
 

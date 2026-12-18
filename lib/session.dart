@@ -146,6 +146,10 @@ class ListeningSession extends ChangeNotifier {
   bool _disposed = false;
   String? locale;
   String? issue;
+  bool get playbackFailed =>
+      issue == 'playError' ||
+      issue == 'soundLoadError' ||
+      issue == 'audioOutputError';
   final mixes = <SavedMix>[];
 
   /// Mixes removed on purpose: name to time (ms). Drive sync sends these so
@@ -160,6 +164,8 @@ class ListeningSession extends ChangeNotifier {
   Future<void> _transport = Future.value();
   Timer? _clock;
   DateTime? sleepEnd;
+  bool sleepFinished = false;
+  VoidCallback? onPlaybackRequested;
 
   /// The length the running sleep timer was set to; null when none runs.
   Duration? sleepLength;
@@ -417,7 +423,13 @@ class ListeningSession extends ChangeNotifier {
   }
 
   Future<void> togglePlayback() => _wantAudio || playing ? pause() : start();
-  Future<void> start() => _request(true);
+  Future<void> start() {
+    if (!_wantAudio && !playing) onPlaybackRequested?.call();
+    sleepFinished = false;
+    if (playbackFailed) issue = null;
+    return _request(true);
+  }
+
   Future<void> pause() => _request(false);
 
   Future<void> toggleEntry(int? layer) =>
@@ -546,7 +558,11 @@ class ListeningSession extends ChangeNotifier {
         debugPrint('Sonvella audio transport failed: $error');
         _wantAudio = false;
         playing = false;
-        issue = 'playError';
+        issue = switch (error) {
+          SoundLoadFailure() => 'soundLoadError',
+          OutputDeviceFailure() => 'audioOutputError',
+          _ => 'playError',
+        };
         _attached.clear();
         try {
           await audio.close();
@@ -957,6 +973,7 @@ class ListeningSession extends ChangeNotifier {
 
   void setSleep(Duration? duration) {
     _clock?.cancel();
+    if (duration != null) sleepFinished = false;
     sleepEnd = duration == null ? null : _now().add(duration);
     sleepLength = duration;
     if (duration != null) {
@@ -987,8 +1004,14 @@ class ListeningSession extends ChangeNotifier {
       sleepEnd = null;
       sleepLength = null;
       _resumeAfterInterruption = false;
-      unawaited(pause());
-      if (closeWhenDone) onSleepDone?.call();
+      sleepFinished = true;
+      final close = closeWhenDone;
+      unawaited(
+        pause().then((_) {
+          if (!_disposed && close && sleepFinished) onSleepDone?.call();
+        }),
+      );
+      return; // pause() already notified listeners.
     }
     _notify();
   }
