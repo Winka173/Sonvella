@@ -2,6 +2,7 @@ package studio.sonvella.sonvella
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.app.AlertDialog
 import android.os.Build
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -48,7 +49,15 @@ class MainActivity : AudioServiceActivity() {
         val preferences = getPreferences(MODE_PRIVATE)
         val asked = "playback_notifications_requested"
         if (preferences.getBoolean(asked, false)) return
-        requestPermissions(arrayOf(permission), 41)
         preferences.edit().putBoolean(asked, true).apply()
+        // Say why before the system asks, and what is lost if it is refused.
+        AlertDialog.Builder(this)
+            .setTitle(R.string.notify_title)
+            .setMessage(R.string.notify_body)
+            .setPositiveButton(R.string.notify_allow) { _, _ ->
+                requestPermissions(arrayOf(permission), 41)
+            }
+            .setNegativeButton(R.string.notify_later, null)
+            .show()
     }
 }
