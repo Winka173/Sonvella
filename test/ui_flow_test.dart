@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,8 @@ import 'package:sonvella/main.dart';
 import 'package:sonvella/downloaded_layers.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/sync/drive_sync.dart';
+import 'package:sonvella/ui/common.dart';
+import 'package:sonvella/ui/player.dart';
 import 'package:sonvella/ui/settings.dart';
 
 import 'harness.dart';
@@ -136,6 +139,127 @@ void main() {
     expect(session.selectedLayer, 1);
     expect(find.byTooltip('Close player'), findsOneWidget);
   });
+
+  testWidgets('system Back collapses the startup player before exiting', (
+    tester,
+  ) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final backHandling = <bool>[];
+    var exits = 0;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+          backHandling.add(call.arguments as bool);
+        } else if (call.method == 'SystemNavigator.pop') {
+          exits++;
+        }
+        return null;
+      },
+    );
+    await boot(
+      tester,
+      size: sizes['phone']!,
+      route: '/',
+      session: ListeningSession(FakeAudio(), MemoryStore()),
+    );
+
+    expect(backHandling, isNotEmpty);
+    expect(backHandling.last, isTrue);
+    expect(await tester.binding.handlePopRoute(), isTrue);
+    await settle(tester);
+    expect(find.text('Collection').hitTestable(), findsOneWidget);
+    expect(exits, 0);
+    expect(backHandling.last, isFalse);
+
+    expect(await tester.binding.handlePopRoute(), isFalse);
+    expect(exits, 1);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+  testWidgets('the startup player hides Library semantics until collapsed', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    try {
+      final session = ListeningSession(FakeAudio(), MemoryStore());
+      await boot(tester, size: sizes['phone']!, route: '/', session: session);
+
+      List<String> semanticLabels() {
+        final labels = <String>[];
+        void visit(SemanticsNode node) {
+          if (node.label.isNotEmpty) labels.add(node.label);
+          node.visitChildren((child) {
+            visit(child);
+            return true;
+          });
+        }
+
+        visit(tester.getSemantics(find.byType(Sonvella)));
+        return labels;
+      }
+
+      final openLabels = semanticLabels();
+      expect(openLabels, isNot(contains('Collection')));
+      expect(openLabels, isNot(contains('Library')));
+      expect(openLabels, isNot(contains('Rituals')));
+      expect(openLabels, isNot(contains('Settings')));
+      // Only the Stage's primary PlayControl and its 3 "Also here" rows are in
+      // the accessibility tree — none of the 4 Library rows behind the sheet.
+      expect(openLabels.where((l) => l == 'Listen now'), hasLength(4));
+      expect(find.text('Collection'), findsNothing);
+
+      await tester.tap(find.bySemanticsLabel('Listen now').first);
+      await settle(tester);
+      expect(session.playing, isTrue);
+
+      await tester.tap(find.byTooltip('Close player'));
+      await settle(tester);
+      expect(semanticLabels(), contains('Collection'));
+      expect(find.bySemanticsLabel('Collection'), findsOneWidget);
+    } finally {
+      semantics.dispose();
+    }
+  });
+
+  for (final width in [840.0, 1280.0]) {
+    testWidgets('the mini-player clears the system bar at width $width', (
+      tester,
+    ) async {
+      const height = 700.0;
+      const bottomInset = 96.0;
+      tester.view.padding = const FakeViewPadding(bottom: bottomInset);
+      tester.view.viewPadding = const FakeViewPadding(bottom: bottomInset);
+      final session = sampleSession();
+      await boot(
+        tester,
+        size: Size(width, height),
+        route: '/library',
+        session: session,
+      );
+      final play = find
+          .descendant(
+            of: find.byType(PlayerPanel),
+            matching: find.byWidgetPredicate(
+              (widget) => widget is PlayControl && widget.round,
+            ),
+          )
+          .hitTestable();
+      const safeBottom = height - bottomInset;
+      expect(tester.getBottomRight(play).dy, lessThanOrEqualTo(safeBottom));
+      await tester.tap(play);
+      await settle(tester);
+      expect(session.playing, isTrue);
+
+      for (final section in ['Rituals', 'Settings']) {
+        await tester.tap(find.text(section).first);
+        await settle(tester);
+        expect(tester.getBottomRight(play).dy, lessThanOrEqualTo(safeBottom));
+      }
+      await tester.tap(play);
+      await settle(tester);
+      expect(session.playing, isFalse);
+    });
+  }
 
   testWidgets('a strand is the slider and a saved mix reloads', (tester) async {
     final session = sampleSession();

@@ -362,9 +362,20 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final shelf = widget.shelf;
     final shell = _shell(context);
-    return shelf == null
-        ? shell
-        : DownloadsScope(shelf: shelf, openPack: _openDownloads, child: shell);
+    final stageOpen = _router.place.stage;
+    return PopScope<void>(
+      canPop: !stageOpen,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && stageOpen) _router.stage(false);
+      },
+      child: shelf == null
+          ? shell
+          : DownloadsScope(
+              shelf: shelf,
+              openPack: _openDownloads,
+              child: shell,
+            ),
+    );
   }
 
   Widget _shell(BuildContext context) => CallbackShortcuts(
@@ -381,37 +392,60 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
           final phone = w < 600;
           final desktop = w >= 1024 && !big;
           final pad = MediaQuery.paddingOf(context);
+          final viewPad = MediaQuery.viewPaddingOf(context);
+          final viewInsets = MediaQuery.viewInsetsOf(context);
+          final visibleViewPadBottom = (viewPad.bottom - viewInsets.bottom)
+              .clamp(0.0, double.infinity)
+              .toDouble();
+          final systemBottom = pad.bottom > visibleViewPadBottom
+              ? pad.bottom
+              : visibleViewPadBottom;
           final barH = desktop ? 76.0 : 64.0;
-          final navH = phone ? 64.0 + pad.bottom : 0.0;
+          final navH = phone ? 64.0 + systemBottom : 0.0;
           final gap = desktop ? 0.0 : 8.0;
+          final bottomReserve = (phone ? navH : systemBottom) + gap;
           final contentWidth = w - (phone ? 0 : (desktop ? 232 : 88));
+          final stageOpen = _router.place.stage;
           final content = Stack(
             children: [
               Positioned.fill(
-                bottom: barH + gap + navH,
+                bottom: barH + bottomReserve,
                 // Pages pushed beside the navigation (Downloads, credits,
                 // legal text) ride on this navigator; back closes them first
                 // unless the stage is open over them.
                 // Under an open stage the pages take no Tab (Mac M3: Tab
                 // went through the sections hidden behind the stage).
                 child: ExcludeFocus(
-                  excluding: _router.place.stage,
-                  child: NavigatorPopHandler(
-                    enabled: !_router.place.stage,
-                    onPopWithResult: (_) =>
-                        unawaited(_pages.currentState?.maybePop()),
-                    child: Navigator(
-                      key: _pages,
-                      pages: [
-                        MaterialPage<void>(
-                          key: const ValueKey('sections'),
-                          child: _sectionsView(
-                            phone: phone,
-                            width: contentWidth,
+                  excluding: stageOpen,
+                  child: AnimatedBuilder(
+                    animation: _player,
+                    builder: (context, child) => ExcludeSemantics(
+                      excluding: _player.value > .5,
+                      child: Offstage(
+                        offstage: _player.value == 1,
+                        child: child,
+                      ),
+                    ),
+                    child: NavigatorPopHandler(
+                      enabled: !stageOpen,
+                      onPopWithResult: (_) {
+                        if (!stageOpen) {
+                          unawaited(_pages.currentState?.maybePop());
+                        }
+                      },
+                      child: Navigator(
+                        key: _pages,
+                        pages: [
+                          MaterialPage<void>(
+                            key: const ValueKey('sections'),
+                            child: _sectionsView(
+                              phone: phone,
+                              width: contentWidth,
+                            ),
                           ),
-                        ),
-                      ],
-                      onDidRemovePage: (_) {},
+                        ],
+                        onDidRemovePage: (_) {},
+                      ),
                     ),
                   ),
                 ),
@@ -423,7 +457,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                   progress: _player,
                   onSettled: _router.stage,
                   barHeight: barH,
-                  bottomReserve: navH + gap,
+                  bottomReserve: bottomReserve,
                   barInset: desktop ? 0 : 8,
                   wide: contentWidth >= 900 && !big,
                   desktop: desktop,
@@ -439,14 +473,20 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                     animation: _player,
                     builder: (context, child) => Transform.translate(
                       offset: Offset(0, _player.value * navH),
-                      child: child,
+                      child: ExcludeSemantics(
+                        excluding: _player.value > .5,
+                        child: Offstage(
+                          offstage: _player.value == 1,
+                          child: child,
+                        ),
+                      ),
                     ),
                     child: ExcludeFocus(
-                      excluding: _router.place.stage,
+                      excluding: stageOpen,
                       child: _BottomNav(
                         current: _section,
                         onSelect: _go,
-                        bottom: pad.bottom,
+                        bottom: systemBottom,
                       ),
                     ),
                   ),
