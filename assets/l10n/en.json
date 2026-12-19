@@ -248,7 +248,7 @@
   "syncSection": "Backup & sync",
   "syncNote": "Optional. Listening never needs an account.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Keeps your mixes, rituals and settings in a hidden folder in your own Drive. Audio packs are never uploaded.",
+  "syncWhat": "Keeps your mixes, rituals and settings in a private app folder in your own Google Drive that only Sonvella can open. Audio packs are never uploaded.",
   "syncUnsupported": "Not available on this device.",
   "syncOff": "Off. Everything stays on this device.",
   "syncConnectFailed": "Couldn’t connect to Google Drive. Try again later; everything stays on this device.",

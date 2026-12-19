@@ -246,7 +246,7 @@
   "syncSection": "Yedekleme ve eşitleme",
   "syncNote": "İsteğe bağlı. Dinlemek için hesap gerekmez.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Mikslerini, ritüellerini ve ayarlarını kendi Drive’ındaki gizli bir klasörde tutar. Ses paketleri hiçbir zaman yüklenmez.",
+  "syncWhat": "Mikslerini, ritüellerini ve ayarlarını kendi Google Drive’ında yalnızca Sonvella’nın açabileceği özel bir uygulama klasöründe tutar. Ses paketleri hiçbir zaman yüklenmez.",
   "syncUnsupported": "Bu cihazda kullanılamıyor.",
   "syncOff": "Kapalı. Her şey bu cihazda kalır.",
   "syncConnectFailed": "Google Drive’a bağlanılamadı. Daha sonra tekrar dene. Her şey bu cihazda kalır.",

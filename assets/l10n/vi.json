@@ -248,7 +248,7 @@
   "syncSection": "Sao lưu & đồng bộ",
   "syncNote": "Không bắt buộc. Nghe không bao giờ cần tài khoản.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Lưu bản phối, nếp nghe và cài đặt của bạn trong một thư mục ẩn trên Drive của chính bạn. Gói âm thanh không bao giờ được tải lên.",
+  "syncWhat": "Lưu bản phối, nếp nghe và cài đặt của bạn trong thư mục riêng của Sonvella trong Google Drive của bạn, chỉ Sonvella mở được. Gói âm thanh không bao giờ được tải lên.",
   "syncUnsupported": "Không khả dụng trên thiết bị này.",
   "syncOff": "Đang tắt. Mọi thứ chỉ nằm trên thiết bị này.",
   "syncConnectFailed": "Chưa kết nối được Google Drive. Hãy thử lại sau; mọi thứ vẫn ở trên máy này.",

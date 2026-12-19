@@ -246,7 +246,7 @@
   "syncSection": "Back-up en synchronisatie",
   "syncNote": "Optioneel. Luisteren kan zonder account.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Bewaart je mixen, rituelen en instellingen in een verborgen map in je eigen Drive. Audiopakketten worden nooit geüpload.",
+  "syncWhat": "Bewaart je mixen, rituelen en instellingen in een privémap van de app in je eigen Google Drive die alleen Sonvella kan openen. Audiopakketten worden nooit geüpload.",
   "syncUnsupported": "Niet beschikbaar op dit apparaat.",
   "syncOff": "Uit. Alles blijft op dit apparaat.",
   "syncConnectFailed": "Verbinding met Google Drive is mislukt. Probeer het later opnieuw. Alles blijft op dit apparaat.",

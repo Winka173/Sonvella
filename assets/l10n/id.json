@@ -246,7 +246,7 @@
   "syncSection": "Cadangan dan sinkronisasi",
   "syncNote": "Opsional. Anda dapat mendengarkan tanpa akun.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Menyimpan paduan, ritual, dan setelan di folder tersembunyi dalam Drive Anda sendiri. Paket audio tidak pernah diunggah.",
+  "syncWhat": "Menyimpan paduan, ritual, dan setelan di folder pribadi aplikasi di Google Drive Anda sendiri yang hanya bisa dibuka oleh Sonvella. Paket audio tidak pernah diunggah.",
   "syncUnsupported": "Tidak tersedia di perangkat ini.",
   "syncOff": "Nonaktif. Semuanya tetap di perangkat ini.",
   "syncConnectFailed": "Tidak dapat terhubung ke Google Drive. Coba lagi nanti. Semuanya tetap di perangkat ini.",

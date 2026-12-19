@@ -16,7 +16,7 @@ When you copy a mix code, Sonvella writes the selected mix settings to your clip
 
 ## Google Drive sync (optional)
 
-Sync is off until you connect Google Drive in the app (Android, iPhone, iPad and Mac). Google then asks you to let Sonvella use its own hidden folder in **your** Google Drive (the `drive.appdata` permission); Sonvella cannot see your other Drive files. Your saved mixes, playback settings and rituals are copied there as one small file, so your other devices signed in to the same Google account get them back. Audio files and downloaded packs are never uploaded.
+Sync is off until you connect Google Drive in the app (Android, iPhone, iPad and Mac). Google then asks you to let Sonvella use a private app folder in **your** own Google Drive that only Sonvella can open (the `drive.appdata` permission); Sonvella cannot see your other Drive files. Your saved mixes, playback settings and rituals are copied there as one small file, so your other devices signed in to the same Google account get them back. Audio files and downloaded packs are never uploaded.
 
 The file goes from your device straight to Google; the developer has no server in between and receives nothing. Google stores it under its own terms; it is ordinary Drive data, not end-to-end encrypted. Disconnecting in the app stops sync and removes Sonvella's access, and deletes nothing. To delete the Drive copy, open Google Drive › Settings › Manage apps › Sonvella › Delete hidden app data.
 
@@ -52,7 +52,7 @@ Khi bạn sao chép mã bản phối, Sonvella đưa thiết lập của bản p
 
 ## Đồng bộ Google Drive (tuỳ chọn)
 
-Đồng bộ tắt cho tới khi bạn kết nối Google Drive trong ứng dụng (Android, iPhone, iPad và Mac). Khi đó Google hỏi bạn có cho Sonvella dùng thư mục ẩn riêng của ứng dụng trong Google Drive **của bạn** không (quyền `drive.appdata`); Sonvella không thấy được các tệp khác trong Drive. Bản phối đã lưu, thiết lập phát và nghi thức của bạn được chép vào đó thành một tệp nhỏ, để các thiết bị khác đăng nhập cùng tài khoản Google lấy lại được. Tệp âm thanh và gói đã tải không bao giờ được tải lên.
+Đồng bộ tắt cho tới khi bạn kết nối Google Drive trong ứng dụng (Android, iPhone, iPad và Mac). Khi đó Google hỏi bạn có cho Sonvella dùng thư mục riêng trong Google Drive **của bạn** không (quyền `drive.appdata`); chỉ Sonvella mở được thư mục này. Sonvella không thấy được các tệp khác trong Drive. Bản phối đã lưu, thiết lập phát và nghi thức của bạn được chép vào đó thành một tệp nhỏ, để các thiết bị khác đăng nhập cùng tài khoản Google lấy lại được. Tệp âm thanh và gói đã tải không bao giờ được tải lên.
 
 Tệp đi thẳng từ thiết bị của bạn tới Google; nhà phát triển không có máy chủ ở giữa và không nhận được gì. Google lưu tệp theo điều khoản của họ; đây là dữ liệu Drive thông thường, không mã hoá đầu cuối. Ngắt kết nối trong ứng dụng sẽ dừng đồng bộ, thu hồi quyền của Sonvella và không xoá gì. Muốn xoá bản trên Drive: mở Google Drive › Cài đặt › Quản lý ứng dụng › Sonvella › Xoá dữ liệu ẩn của ứng dụng.
 

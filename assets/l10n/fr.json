@@ -246,7 +246,7 @@
   "syncSection": "Sauvegarde et synchronisation",
   "syncNote": "Facultatif. Aucun compte n’est nécessaire pour écouter.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Enregistre tes mix, rituels et paramètres dans un dossier masqué de ton Drive. Les packs audio ne sont jamais envoyés.",
+  "syncWhat": "Enregistre tes mix, rituels et paramètres dans un dossier privé de l’application, dans ton propre Google Drive, que seule Sonvella peut ouvrir. Les packs audio ne sont jamais envoyés.",
   "syncUnsupported": "Indisponible sur cet appareil.",
   "syncOff": "Désactivée. Tout reste sur cet appareil.",
   "syncConnectFailed": "Impossible de se connecter à Google Drive. Réessaie plus tard. Tout reste sur cet appareil.",

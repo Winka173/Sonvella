@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/design.dart';
@@ -17,29 +18,62 @@ class _Folder extends MemoryFolder {
   }
 }
 
-Future<void> open(WidgetTester t, DriveSyncController c) async {
+class _LoadedStrings extends LocalizationsDelegate<Strings> {
+  const _LoadedStrings(this.strings);
+
+  final Strings strings;
+
+  @override
+  bool isSupported(Locale locale) => Strings.delegate.isSupported(locale);
+
+  @override
+  Future<Strings> load(Locale locale) => SynchronousFuture(strings);
+
+  @override
+  bool shouldReload(_LoadedStrings old) => old.strings != strings;
+}
+
+Future<void> open(
+  WidgetTester t,
+  DriveSyncController c, {
+  Locale locale = const Locale('en'),
+}) async {
+  final strings = await t.runAsync(() => Strings.delegate.load(locale));
   await t.pumpWidget(
     MaterialApp(
       theme: makeTheme(),
-      locale: const Locale('en'),
+      locale: locale,
       supportedLocales: const [Locale('en'), Locale('vi')],
-      localizationsDelegates: const [
-        Strings.delegate,
+      localizationsDelegates: [
+        _LoadedStrings(strings!),
         ...GlobalMaterialLocalizations.delegates,
       ],
       home: SyncPage(controller: c),
     ),
   );
-  for (var i = 0; i < 50 && find.byType(Scaffold).evaluate().isEmpty; i++) {
-    await t.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 20)),
-    );
-    await t.pump();
-  }
   await t.pump(const Duration(milliseconds: 500));
 }
 
 void main() {
+  const privacyCopy = {
+    'en': 'a private app folder in your own Google Drive that only Sonvella can open',
+    'vi': 'thư mục riêng của Sonvella trong Google Drive của bạn, chỉ Sonvella mở được',
+  };
+  for (final entry in privacyCopy.entries) {
+    testWidgets('explains the private Drive folder in ${entry.key}', (t) async {
+      final c = DriveSyncController(
+        auth: FakeAuth(),
+        folder: MemoryFolder(),
+        prefs: MemoryPrefs(),
+      );
+      addTearDown(c.dispose);
+      await open(t, c, locale: Locale(entry.key));
+
+      final privacy = t.widget<Text>(find.byKey(const Key('sync-privacy')));
+      expect(privacy.data, contains(entry.value));
+    });
+  }
+
   testWidgets('off, in sync, a failure said in words, then off again', (
     t,
   ) async {

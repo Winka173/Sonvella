@@ -246,7 +246,7 @@
   "syncSection": "Backup at pag-sync",
   "syncNote": "Opsyonal. Puwedeng makinig kahit walang account.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Itinatago ang mga halo, ritwal at setting mo sa nakatagong folder sa sarili mong Drive. Hindi kailanman ina-upload ang mga audio pack.",
+  "syncWhat": "Sine-save ang mga halo, ritwal at setting mo sa pribadong folder ng app sa sarili mong Google Drive na mabubuksan lang ng Sonvella. Hindi kailanman ina-upload ang mga audio pack.",
   "syncUnsupported": "Hindi available sa device na ito.",
   "syncOff": "Naka-off. Nananatili ang lahat sa device na ito.",
   "syncConnectFailed": "Hindi makakonekta sa Google Drive. Subukan ulit mamaya. Nananatili ang lahat sa device na ito.",

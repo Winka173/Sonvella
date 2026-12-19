@@ -246,7 +246,7 @@
   "syncSection": "Sicherung und Synchronisierung",
   "syncNote": "Optional. Zum Hören brauchst du kein Konto.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Speichert deine Mixe, Rituale und Einstellungen in einem ausgeblendeten Ordner in deinem Drive. Audiopakete werden nie hochgeladen.",
+  "syncWhat": "Speichert deine Mixe, Rituale und Einstellungen in einem privaten App-Ordner in deinem eigenen Google Drive, den nur Sonvella öffnen kann. Audiopakete werden nie hochgeladen.",
   "syncUnsupported": "Auf diesem Gerät nicht verfügbar.",
   "syncOff": "Aus. Alles bleibt auf diesem Gerät.",
   "syncConnectFailed": "Verbindung zu Google Drive fehlgeschlagen. Versuche es später erneut. Alles bleibt auf diesem Gerät.",

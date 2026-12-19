@@ -246,7 +246,7 @@
   "syncSection": "Copias de seguridad y sincronización",
   "syncNote": "Opcional. Puedes escuchar sin cuenta.",
   "syncTitle": "Google Drive",
-  "syncWhat": "Guarda tus mezclas, rituales y ajustes en una carpeta oculta de tu Drive. Los paquetes de audio nunca se suben.",
+  "syncWhat": "Guarda tus mezclas, rituales y ajustes en una carpeta privada de la aplicación en tu propio Google Drive que solo Sonvella puede abrir. Los paquetes de audio nunca se suben.",
   "syncUnsupported": "No disponible en este dispositivo.",
   "syncOff": "Desactivada. Todo permanece en este dispositivo.",
   "syncConnectFailed": "No se pudo conectar con Google Drive. Inténtalo más tarde. Todo permanece en este dispositivo.",

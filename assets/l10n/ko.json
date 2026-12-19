@@ -246,7 +246,7 @@
   "syncSection": "백업 및 동기화",
   "syncNote": "선택 사항이에요. 듣는 데 계정은 필요하지 않아요.",
   "syncTitle": "Google Drive",
-  "syncWhat": "내 Drive의 숨겨진 폴더에 믹스, 루틴, 설정을 보관합니다. 오디오 팩은 업로드하지 않아요.",
+  "syncWhat": "내 Google Drive에 있는, Sonvella만 열 수 있는 앱 전용 비공개 폴더에 믹스, 루틴, 설정을 보관합니다. 오디오 팩은 업로드하지 않아요.",
   "syncUnsupported": "이 기기에서는 이용할 수 없어요.",
   "syncOff": "꺼져 있어요. 모든 데이터는 이 기기에 남습니다.",
   "syncConnectFailed": "Google Drive에 연결할 수 없어요. 나중에 다시 시도하세요. 모든 데이터는 이 기기에 남습니다.",

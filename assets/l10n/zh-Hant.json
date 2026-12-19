@@ -246,7 +246,7 @@
   "syncSection": "備份與同步",
   "syncNote": "可自行選用。聆聽無需帳戶。",
   "syncTitle": "Google Drive",
-  "syncWhat": "將混音、儀式與設定儲存在你自己的 Drive 隱藏資料夾中。音訊套件不會上傳。",
+  "syncWhat": "將混音、儀式與設定儲存到你自己的 Google 雲端硬碟內的私人應用程式資料夾，只有 Sonvella 能開啟該資料夾。音訊套件不會上傳。",
   "syncUnsupported": "這部裝置無法使用此功能。",
   "syncOff": "已關閉。所有資料都留在這部裝置上。",
   "syncConnectFailed": "無法連接 Google Drive。請稍後再試。所有資料都留在這部裝置上。",
