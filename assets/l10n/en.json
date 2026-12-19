@@ -222,6 +222,8 @@
   "contentSubscriptionTermsApple": "Payment is charged to your Apple Account when you confirm. Cancel any time in Settings > your name > Subscriptions, at least 24 hours before the renewal date, to avoid the next charge.",
   "contentSubscriptionContinue": "Continue to store",
   "contentSubscriptionUnavailable": "The store could not verify this subscription. Try again later.",
+  "contentSubscribeOffline": "Connect to the internet to subscribe.",
+  "contentRestoreUnreachable": "Could not reach the store. Try again when you’re online.",
   "contentRestorePurchases": "Restore purchases",
   "contentCatalogUpdated": "New collections are ready to browse.",
   "contentCatalogCurrent": "Your collection catalog is up to date.",

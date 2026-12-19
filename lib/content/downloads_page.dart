@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/rendering.dart' show RendererBinding;
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../downloaded_layers.dart';
@@ -231,7 +232,11 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       if (mounted) setState(() => _message = 'contentLocked');
     } catch (error) {
       debugPrint('Sonvella store content: $error');
-      final key = storageShortage(error) ? 'contentStorageLow' : failure;
+      final key = switch (error) {
+        PlatformException(code: 'offline') => 'contentSubscribeOffline',
+        _ when storageShortage(error) => 'contentStorageLow',
+        _ => failure,
+      };
       if (mounted) setState(() => _message = key);
     } finally {
       await _refresh();
@@ -244,8 +249,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
 
   String? _announced;
 
-  /// The result line sits above the list, out of sight once the listener has
-  /// scrolled to a pack, so each new result is also shown in a snack bar.
+  /// Overlay action feedback so the recording rows keep their tap targets.
   void _announce(String? message) {
     if (message == _announced) return;
     _announced = message;
@@ -254,7 +258,12 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       if (!mounted || _message != message) return;
       ScaffoldMessenger.maybeOf(context)
         ?..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(tr(context, message))));
+        ..showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            content: Text(tr(context, message)),
+          ),
+        );
     });
   }
 
@@ -387,29 +396,35 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
           () => _message = switch (status) {
             'active' => 'contentSubscriptionActive',
             'pending' => 'contentSubscriptionPending',
+            'offline' => 'contentSubscribeOffline',
             _ => 'contentSubscriptionUnavailable',
           },
         );
       }, 'contentSubscriptionUnavailable');
 
   Future<void> _restore(StoreContentProvider provider) => _run(() async {
-    final packs = _catalog.packs.values.where((pack) => pack.productId != null);
-    final seen = <String>{};
+    final products = _catalog.packs.values
+        .map((pack) => pack.productId)
+        .nonNulls
+        .toSet();
     await provider.syncPurchases();
     var active = false;
-    for (final pack in packs) {
-      if (seen.add(pack.productId!)) {
-        active = await _delivery.allowed(pack) || active;
-      }
+    var storeReached = true;
+    for (final product in products) {
+      final access = await provider.subscriptionAccess(product);
+      active |= access.active && access.storeReached;
+      storeReached &= access.storeReached;
     }
     if (mounted) {
       setState(
-        () => _message = active
-            ? 'contentSubscriptionActive'
-            : 'contentSubscriptionMissing',
+        () => _message = switch ((active, storeReached)) {
+          (true, _) => 'contentSubscriptionActive',
+          (false, false) => 'contentRestoreUnreachable',
+          (false, true) => 'contentSubscriptionMissing',
+        },
       );
     }
-  }, 'contentSubscriptionUnavailable');
+  }, 'contentRestoreUnreachable');
 
   @override
   Widget build(BuildContext context) {
@@ -442,16 +457,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
     final provider = _provider;
     final store = provider is StoreContentProvider ? provider : null;
     final paid = store != null && packs.any((pack) => pack.productId != null);
-    final message = _message;
-    _announce(message);
-    final good = const {
-      'contentSubscriptionActive',
-      'contentCatalogUpdated',
-      'contentCatalogCurrent',
-      'layerAdded',
-      'layerPresent',
-    }.contains(message);
-    final pending = message == 'contentSubscriptionPending';
+    _announce(_message);
     final refreshing = _busy || widget.session.downloadedTrack != null;
     // Restore and refresh are rare: they live in the header's menu, by name,
     // so the collections start right under one line of intro.
@@ -505,9 +511,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
             maxWidth: _column,
             actions: [?menu],
           ),
-          Expanded(
-            child: _list(context, entries, paid, message, good, pending),
-          ),
+          Expanded(child: _list(context, entries, paid)),
         ],
       ),
     );
@@ -516,100 +520,59 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
   /// One readable column at every width (cards stay about 600 px wide).
   static const _column = 640.0;
 
-  Widget _list(
-    BuildContext context,
-    List<Object> entries,
-    bool paid,
-    String? message,
-    bool good,
-    bool pending,
-  ) => SafeArea(
-    top: false,
-    child: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _column),
-        child: ListenableBuilder(
-          listenable: widget.session,
-          builder: (context, _) => ListView.builder(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
-            itemCount: entries.length + 1,
-            itemBuilder: (context, index) {
-              if (index > 0) {
-                final entry = entries[index - 1];
-                if (entry is String) {
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 28, bottom: 2),
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        entry,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          letterSpacing: .4,
-                          color: soft,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  );
-                }
-                final pack = entry as ContentPack;
-                return Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: _card(context, pack, _tracks[pack.id] ?? const []),
-                );
-              }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    tr(context, paid ? 'contentIntroPremium' : 'contentIntro'),
-                    style: const TextStyle(color: soft, fontSize: 15),
-                  ),
-                  AnimatedSize(
-                    duration: timed(context, settle),
-                    curve: ease,
-                    child: message == null
-                        ? const SizedBox(width: double.infinity)
-                        : Padding(
-                            padding: const EdgeInsets.only(top: 16),
-                            child: Semantics(
-                              liveRegion: true,
-                              child: Panel(
-                                color: raised,
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Icon(
-                                      good
-                                          ? Icons.check_circle_outline
-                                          : pending
-                                          ? Icons.schedule_rounded
-                                          : Icons.info_outline_rounded,
-                                      size: 20,
-                                      color: good
-                                          ? mint
-                                          : pending
-                                          ? amber
-                                          : negative,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(child: Text(tr(context, message))),
-                                  ],
-                                ),
-                              ),
+  Widget _list(BuildContext context, List<Object> entries, bool paid) =>
+      SafeArea(
+        top: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _column),
+            child: ListenableBuilder(
+              listenable: widget.session,
+              builder: (context, _) => ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+                itemCount: entries.length + 1,
+                itemBuilder: (context, index) {
+                  if (index > 0) {
+                    final entry = entries[index - 1];
+                    if (entry is String) {
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 28, bottom: 2),
+                        child: Semantics(
+                          header: true,
+                          child: Text(
+                            entry,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              letterSpacing: .4,
+                              color: soft,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                  ),
-                  const SizedBox(height: 4),
-                ],
-              );
-            },
+                        ),
+                      );
+                    }
+                    final pack = entry as ContentPack;
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 12),
+                      child: _card(context, pack, _tracks[pack.id] ?? const []),
+                    );
+                  }
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      tr(
+                        context,
+                        paid ? 'contentIntroPremium' : 'contentIntro',
+                      ),
+                      style: const TextStyle(color: soft, fontSize: 15),
+                    ),
+                  );
+                },
+              ),
+            ),
           ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget _card(
     BuildContext context,

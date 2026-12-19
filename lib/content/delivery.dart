@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'catalog.dart';
 import 'subscription.dart';
@@ -125,12 +127,22 @@ Future<bool> verifyAudioFile(DownloadAsset asset, String path) async {
   return digest.toString() == asset.hash;
 }
 
+/// Maximum time since Play last verified an active subscription.
+const playOfflineLeaseWindow = Duration(days: 7);
+
 class StoreContentProvider implements ContentDeliveryProvider {
-  const StoreContentProvider(this.platform, {this.catalogUpdates = false});
+  StoreContentProvider(
+    this.platform, {
+    this.catalogUpdates = false,
+    DateTime Function()? clock,
+  }) : _clock = clock ?? DateTime.now;
 
   static const channel = MethodChannel('studio.sonvella/store-content');
   final String platform;
   final bool catalogUpdates;
+  final DateTime Function() _clock;
+  late final _prefs = SharedPreferencesAsync();
+  Future<void> _playUpdate = Future.value();
 
   @override
   bool get canCancel => true;
@@ -224,7 +236,86 @@ class StoreContentProvider implements ContentDeliveryProvider {
 
   @override
   Future<bool> entitled(String productId) async =>
-      await channel.invokeMethod<bool>('entitled', productId) ?? false;
+      (await subscriptionAccess(productId)).active;
+
+  /// Restore needs to distinguish store verification from offline access.
+  Future<({bool active, bool storeReached})> subscriptionAccess(
+    String productId,
+  ) async {
+    if (platform != 'android') {
+      final active = await channel.invokeMethod<bool>('entitled', productId);
+      return (active: active == true, storeReached: active != null);
+    }
+    return _updatePlayLease(() async {
+      bool? active;
+      try {
+        active = await channel.invokeMethod<bool>('entitled', productId);
+      } on PlatformException {
+        // A failed query cannot revoke or renew a verified lease.
+      }
+      final key = _playLeaseKey(productId);
+      if (active == false) {
+        await _prefs.remove(key);
+        return (active: false, storeReached: true);
+      }
+
+      final lease = await _readPlayLease(productId);
+      if (active == true) {
+        // Play's ownership query supplies the product ID. The base plan is
+        // known only if this installation completed the purchase flow.
+        await _savePlayLease(productId, lease?['plan'] as String?);
+        return (active: true, storeReached: true);
+      }
+
+      final verifiedAt = lease?['verifiedAt'] as int?;
+      if (verifiedAt == null) return (active: false, storeReached: false);
+      final age = Duration(
+        milliseconds: _clock().millisecondsSinceEpoch - verifiedAt,
+      );
+      final valid = !age.isNegative && age < playOfflineLeaseWindow;
+      if (!valid) await _prefs.remove(key);
+      return (active: valid, storeReached: false);
+    });
+  }
+
+  // Keep overlapping foreground, Restore and playback checks in order.
+  Future<T> _updatePlayLease<T>(Future<T> Function() action) {
+    final result = _playUpdate.then((_) => action());
+    _playUpdate = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
+
+  String _playLeaseKey(String productId) => 'play_entitlement_lease.$productId';
+
+  Future<Map<String, Object?>?> _readPlayLease(String productId) async {
+    final raw = await _prefs.getString(_playLeaseKey(productId));
+    if (raw == null) return null;
+    try {
+      final data = jsonDecode(raw);
+      if (data is Map<String, Object?> &&
+          data['productId'] == productId &&
+          data['verifiedAt'] is int &&
+          (data['plan'] == null || data['plan'] is String)) {
+        return data;
+      }
+    } on FormatException {
+      // Ignore malformed preferences.
+    }
+    return null;
+  }
+
+  Future<void> _savePlayLease(String productId, String? plan) =>
+      _prefs.setString(
+        _playLeaseKey(productId),
+        jsonEncode({
+          'verifiedAt': _clock().millisecondsSinceEpoch,
+          'productId': productId,
+          'plan': plan,
+        }),
+      );
 
   @override
   Future<int?> availableBytes() => channel.invokeMethod<int>('disk');
@@ -246,8 +337,18 @@ class StoreContentProvider implements ContentDeliveryProvider {
 
   /// Buys [plan] (a base plan id) of the pack's subscription; the pack's
   /// own base plan when none is named.
-  Future<String?> purchase(ContentPack pack, {String? plan}) => channel
-      .invokeMethod<String>('purchase', {..._plan(pack), 'basePlan': ?plan});
+  Future<String?> purchase(ContentPack pack, {String? plan}) async {
+    final selected = plan ?? pack.basePlanId;
+    final status = await channel.invokeMethod<String>('purchase', {
+      ..._plan(pack),
+      'basePlan': selected,
+    });
+    final productId = pack.productId;
+    if (status == 'active' && platform == 'android' && productId != null) {
+      await _updatePlayLease(() => _savePlayLease(productId, selected));
+    }
+    return status;
+  }
 
   Future<Uint8List?> updateCandidate() =>
       channel.invokeMethod<Uint8List>('updateCandidate');

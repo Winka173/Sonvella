@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sonvella/content/delivery.dart';
 import 'package:sonvella/content/subscription_sheet.dart';
 import 'package:sonvella/design.dart';
@@ -108,6 +111,7 @@ void main() {
   group('the store bridge', () {
     final calls = <MethodCall>[];
     setUp(() {
+      resetForTest();
       calls.clear();
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(StoreContentProvider.channel, (call) async {
@@ -115,6 +119,7 @@ void main() {
             return switch (call.method) {
               'offer' => playOffer(),
               'purchase' => 'active',
+              'entitled' => true,
               _ => null,
             };
           });
@@ -125,7 +130,7 @@ void main() {
     );
 
     test('offer reads every plan; purchase sends the chosen one', () async {
-      const store = StoreContentProvider('android');
+      final store = StoreContentProvider('android');
       final pack = fakeDelivery().catalog.packs['harbour']!;
       final offer = await store.offer(pack);
       expect(offer!.plans.length, 2);
@@ -138,6 +143,11 @@ void main() {
         'product': 'sonvella_premium_monthly',
         'basePlan': 'yearly',
       });
+      expect(await store.entitled(pack.productId!), isTrue);
+      final lease = await SharedPreferencesAsync().getString(
+        'play_entitlement_lease.${pack.productId}',
+      );
+      expect(jsonDecode(lease!)['plan'], 'yearly');
       await store.purchase(pack);
       expect((calls.last.arguments as Map)['basePlan'], 'monthly');
     });

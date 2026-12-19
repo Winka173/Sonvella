@@ -222,6 +222,8 @@
   "contentSubscriptionTermsApple": "Tiền được trừ vào Tài khoản Apple khi bạn xác nhận. Huỷ bất cứ lúc nào trong Cài đặt > tên của bạn > Đăng ký, ít nhất 24 giờ trước ngày gia hạn, để không bị trừ kỳ tiếp theo.",
   "contentSubscriptionContinue": "Tiếp tục trong cửa hàng",
   "contentSubscriptionUnavailable": "Cửa hàng chưa xác minh được gói đăng ký. Vui lòng thử lại sau.",
+  "contentSubscribeOffline": "Hãy kết nối Internet để đăng ký.",
+  "contentRestoreUnreachable": "Không thể kết nối với cửa hàng. Hãy thử lại khi bạn có mạng.",
   "contentRestorePurchases": "Khôi phục giao dịch",
   "contentCatalogUpdated": "Đã có bộ sưu tập mới để khám phá.",
   "contentCatalogCurrent": "Danh sách bộ sưu tập đã được cập nhật.",

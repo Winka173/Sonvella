@@ -56,7 +56,7 @@ class StatePacks implements ContentDeliveryProvider {
 
 Future<void> pumpPage(
   WidgetTester tester,
-  StatePacks packs, {
+  ContentDeliveryProvider packs, {
   Size size = const Size(390, 844),
   String language = 'en',
   String? focus,
@@ -159,6 +159,7 @@ void main() {
     final premium = find.byKey(const ValueKey('premium-harbour'));
     await tester.ensureVisible(premium);
     await settle(tester);
+    final position = tester.getTopLeft(premium);
     expect(find.byKey(const ValueKey('download-harbour')), findsNothing);
     await tester.tap(premium);
     await settle(tester);
@@ -169,6 +170,64 @@ void main() {
       ),
       findsOneWidget,
     );
+    expect(tester.getTopLeft(premium), position);
+    await close(tester);
+  });
+
+  testWidgets('offline Restore reports the connection and keeps Premium', (
+    tester,
+  ) async {
+    bool? onlineAccess = true;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(StoreContentProvider.channel, (
+      call,
+    ) async {
+      return call.method == 'entitled' ? onlineAccess : null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(
+        StoreContentProvider.channel,
+        null,
+      ),
+    );
+    await pumpPage(tester, StoreContentProvider('android'));
+    final download = find.byKey(const ValueKey('download-harbour'));
+    expect(download, findsOneWidget);
+
+    onlineAccess = null;
+    await tester.tap(find.byKey(const ValueKey('downloads-menu')));
+    await settle(tester);
+    await tester.tap(find.text('Restore purchases'));
+    await settle(tester);
+    expect(find.textContaining('Could not reach the store'), findsOneWidget);
+    expect(find.textContaining('No active subscription'), findsNothing);
+    expect(download, findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('offline Unlock asks the listener to connect to subscribe', (
+    tester,
+  ) async {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(StoreContentProvider.channel, (
+      call,
+    ) async {
+      if (call.method == 'offer') throw PlatformException(code: 'offline');
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(
+        StoreContentProvider.channel,
+        null,
+      ),
+    );
+    await pumpPage(tester, StoreContentProvider('android'));
+    final premium = find.byKey(const ValueKey('premium-harbour'));
+    await tester.ensureVisible(premium);
+    await settle(tester);
+    await tester.tap(premium);
+    await settle(tester);
+    expect(find.text('Connect to the internet to subscribe.'), findsOneWidget);
     await close(tester);
   });
 

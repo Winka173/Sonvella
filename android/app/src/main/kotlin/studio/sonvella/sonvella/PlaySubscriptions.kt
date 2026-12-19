@@ -57,19 +57,32 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
 
     fun entitled(product: String, result: MethodChannel.Result) {
         if (key == null || !online) {
-            result.success(false)
+            result.success(null)
             return
         }
-        Session(result, 12000, false).connect { session ->
+        Session(result, 12000, null).connect { session ->
             val query = QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
             session.client.queryPurchasesAsync(query) { status, purchases ->
-                val purchase = purchases.firstOrNull {
-                    it.purchaseState == Purchase.PurchaseState.PURCHASED && verified(it, product)
+                if (status.responseCode != BillingClient.BillingResponseCode.OK || !online) {
+                    session.finish(null)
+                    return@queryPurchasesAsync
                 }
-                if (status.responseCode != BillingClient.BillingResponseCode.OK || purchase == null) {
+                val owned = purchases.filter {
+                    product in it.products && it.purchaseState == Purchase.PurchaseState.PURCHASED && !it.isSuspended
+                }
+                val purchase = owned.firstOrNull { verified(it, product) }
+                if (owned.isEmpty()) {
                     session.finish(false)
+                } else if (purchase == null) {
+                    session.finish(null)
                 } else {
-                    acknowledge(session.client, purchase, session::finish)
+                    // Play can serve the owned-items query from cache. Require a
+                    // successful Play network query before renewing offline access.
+                    session.findProduct(product) {
+                        acknowledge(session.client, purchase) { approved ->
+                            session.finish(if (approved && online) true else null)
+                        }
+                    }
                 }
             }
         }
@@ -77,7 +90,11 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
 
     /** Every base plan of [product] (monthly, yearly) with Play's localized price. */
     fun offer(product: String, result: MethodChannel.Result) {
-        require(key != null && online)
+        if (!online) {
+            result.error("offline", null, null)
+            return
+        }
+        require(key != null)
         Session(result, 12000, null).connect { session ->
             session.findProduct(product) { details ->
                 val plans = details.subscriptionOfferDetails.orEmpty()
@@ -99,7 +116,11 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
     }
 
     fun purchase(product: String, basePlan: String, result: MethodChannel.Result) {
-        require(key != null && online)
+        if (!online) {
+            result.success("offline")
+            return
+        }
+        require(key != null)
         Session(result, 180000, "unavailable") { session, response, purchases ->
             if (response.responseCode == BillingClient.BillingResponseCode.USER_CANCELED) {
                 session.finish("cancelled")
@@ -110,7 +131,7 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
                 when (purchase?.purchaseState) {
                     Purchase.PurchaseState.PENDING -> session.finish("pending")
                     Purchase.PurchaseState.PURCHASED -> acknowledge(session.client, purchase) { approved ->
-                        session.finish(if (approved) "active" else "unavailable")
+                        session.finish(if (approved && online) "active" else "unavailable")
                     }
                     else -> session.finish("unavailable")
                 }
@@ -188,7 +209,7 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
             finished = true
             handler.removeCallbacks(alarm)
             client.endConnection()
-            result.success(value)
+            result.success(if (value == "unavailable" && !online) "offline" else value)
         }
     }
 }
