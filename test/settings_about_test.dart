@@ -8,6 +8,52 @@ void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
 
+  testWidgets('Settings opens a language picker at 2x text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final session = sampleSession()..changeLocale('en');
+    await boot(
+      tester,
+      size: const Size(360, 800),
+      route: '/settings',
+      session: session,
+    );
+
+    final language = find.widgetWithText(ListTile, 'English');
+    expect(find.text('Backup & sync').hitTestable(), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('About Sonvella')).dy,
+      lessThan(tester.getTopLeft(language).dy),
+    );
+    expect(find.text('Deutsch'), findsNothing);
+    expect(find.text('Device language'), findsNothing);
+    await tester.ensureVisible(language);
+    await tester.tap(language);
+    await tester.pumpAndSettle();
+
+    final picker = find.byType(BottomSheet);
+    final english = find.descendant(of: picker, matching: find.text('English'));
+    expect(english, findsOneWidget);
+    final lastLanguage = find.descendant(
+      of: picker,
+      matching: find.text('繁體中文'),
+    );
+    expect(lastLanguage.hitTestable(), findsNothing);
+    await tester.ensureVisible(lastLanguage);
+    expect(lastLanguage.hitTestable(), findsOneWidget);
+    final vietnamese = find.descendant(
+      of: picker,
+      matching: find.text('Tiếng Việt'),
+    );
+    await tester.ensureVisible(vietnamese);
+    await tester.tap(vietnamese);
+    await tester.pumpAndSettle();
+    expect(session.locale, 'vi');
+    expect(picker, findsNothing);
+    expect(find.widgetWithText(ListTile, 'Tiếng Việt'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Settings About shows feedback, rate, and share in English', (
     tester,
   ) async {

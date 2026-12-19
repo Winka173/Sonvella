@@ -38,29 +38,6 @@ class SettingsView extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       _Section(
-        title: tr(context, 'language'),
-        note: tr(context, 'languageNote'),
-        wide: wide,
-        child: SessionSelect(
-          session: session,
-          select: (s) => s.locale,
-          builder: (context, locale) => Column(
-            children: [
-              for (final (value, label) in [
-                (null, tr(context, 'system')),
-                for (final code in sonvellaLanguages)
-                  (code, languageNames[code]!),
-              ])
-                _Choice(
-                  label: label,
-                  selected: locale == value,
-                  onTap: () => session.changeLocale(value),
-                ),
-            ],
-          ),
-        ),
-      ),
-      _Section(
         title: tr(context, 'syncSection'),
         note: tr(context, 'syncNote'),
         wide: wide,
@@ -87,7 +64,6 @@ class SettingsView extends StatelessWidget {
         note: tr(context, 'privacy'),
         wide: wide,
         padding: EdgeInsets.zero,
-        last: true,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -159,8 +135,56 @@ class SettingsView extends StatelessWidget {
           ],
         ),
       ),
+      _Section(
+        title: tr(context, 'language'),
+        note: tr(context, 'languageNote'),
+        wide: wide,
+        padding: EdgeInsets.zero,
+        last: true,
+        child: SessionSelect(
+          session: session,
+          select: (s) => s.locale,
+          builder: (context, locale) => _Link(
+            icon: Icons.language,
+            label:
+                languageNames[locale ??
+                    languageFile(Localizations.localeOf(context))] ??
+                tr(context, 'system'),
+            onTap: () => _pickLanguage(context, locale),
+          ),
+        ),
+      ),
     ],
   );
+
+  Future<void> _pickLanguage(BuildContext context, String? locale) async {
+    final choice = await modal<(String?,)>(
+      context,
+      Builder(
+        builder: (context) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(tr(context, 'language'), style: display(28)),
+            ),
+            for (final (value, label) in [
+              (null, tr(context, 'system')),
+              for (final code in sonvellaLanguages)
+                (code, languageNames[code]!),
+            ])
+              _Choice(
+                label: label,
+                selected: locale == value,
+                onTap: () => Navigator.pop(context, (value,)),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (choice != null && context.mounted) session.changeLocale(choice.$1);
+  }
 
   static String? get _shareUrl => kIsWeb
       ? null
