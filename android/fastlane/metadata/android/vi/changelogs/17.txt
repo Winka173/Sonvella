@@ -1,0 +1,1 @@
+Các bản thu premium đã tải vẫn phát khi không có mạng tối đa 7 ngày kể từ lần cửa hàng xác nhận gói gần nhất. Thông báo khi mất mạng rõ hơn và nút trong Thư viện lớn hơn.
