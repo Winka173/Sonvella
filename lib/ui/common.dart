@@ -213,15 +213,29 @@ class PlayControl extends StatelessWidget {
             // The note spreads in rings as the sound starts.
             child: SoundRings(
               on: v.playing,
-              child: SizedBox.square(
-                dimension: diameter,
-                child: Material(
-                  color: paper,
-                  shape: const CircleBorder(),
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    onTap: action,
-                    child: Center(child: ExcludeSemantics(child: glyph)),
+              child: Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: action,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minWidth: 44,
+                      minHeight: 44,
+                    ),
+                    child: Center(
+                      widthFactor: 1,
+                      heightFactor: 1,
+                      child: Ink(
+                        width: diameter,
+                        height: diameter,
+                        decoration: const ShapeDecoration(
+                          color: paper,
+                          shape: CircleBorder(),
+                        ),
+                        child: Center(child: ExcludeSemantics(child: glyph)),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -285,6 +299,7 @@ class FavoriteToggle extends StatelessWidget {
         ? s.isFavorite(entry.layer)
         : s.isFavoriteDownload(download!),
     builder: (context, saved) => IconButton(
+      constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
       tooltip: tr(context, saved ? 'unfavorite' : 'favorite'),
       isSelected: saved,
       onPressed: () {

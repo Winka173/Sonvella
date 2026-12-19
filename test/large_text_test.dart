@@ -14,6 +14,23 @@ void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
 
+  testWidgets('Library row actions have 44 dp targets at 2x text', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await boot(tester, size: const Size(390, 844), route: '/library');
+    final row = find.byType(EntryRow).first;
+    for (final control in [
+      find.byType(PlayControl),
+      find.byType(FavoriteToggle),
+    ]) {
+      final size = tester.getSize(find.descendant(of: row, matching: control));
+      expect(size.width, greaterThanOrEqualTo(44));
+      expect(size.height, greaterThanOrEqualTo(44));
+    }
+  });
+
   const sizes = {'phone': Size(390, 844), 'tablet landscape': Size(1366, 1024)};
 
   for (final MapEntry(key: name, value: size) in sizes.entries) {
