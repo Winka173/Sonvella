@@ -200,10 +200,21 @@ class _LibraryViewState extends State<LibraryView> {
       catalog: widget.catalog,
       openPack: widget.openPack,
     );
+    // A phone on its side: the mini player floats over the last rows, so
+    // the list ends with room for it (the last row scrolls fully clear).
+    final landscapeClear = MediaQuery.sizeOf(context).height < 500 ? 72.0 : 0.0;
     if (!widget.wide) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [collection, const SizedBox(height: 36), kept],
+        children: [
+          collection,
+          const SizedBox(height: 36),
+          kept,
+          SizedBox(
+            key: const ValueKey('library-bottom-clear'),
+            height: landscapeClear,
+          ),
+        ],
       );
     }
     // Desktop: 384 px kept column after a 40 px gap. Tablet (688 px of
@@ -211,13 +222,16 @@ class _LibraryViewState extends State<LibraryView> {
     return LayoutBuilder(
       builder: (context, box) {
         final roomy = box.maxWidth >= 960;
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(child: collection),
-            SizedBox(width: roomy ? 40 : 24),
-            SizedBox(width: roomy ? 384 : 312, child: kept),
-          ],
+        return Padding(
+          padding: EdgeInsets.only(bottom: landscapeClear),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: collection),
+              SizedBox(width: roomy ? 40 : 24),
+              SizedBox(width: roomy ? 384 : 312, child: kept),
+            ],
+          ),
         );
       },
     );
@@ -226,9 +240,8 @@ class _LibraryViewState extends State<LibraryView> {
   Widget _collection(BuildContext context) => SessionSelect(
     session: widget.session,
     select: (s) => (
-      favorites: [
-        for (final v in ListeningVisual.values) s.isFavorite(v.layer),
-      ].join(),
+      favorites: [for (final v in ListeningVisual.values) s.isFavorite(v.layer)]
+          .join(),
       heard: s.heard,
       last: s.selectedLayer,
       downloads: s.favoriteDownloads.join(','),

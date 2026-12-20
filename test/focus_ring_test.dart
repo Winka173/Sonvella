@@ -27,4 +27,33 @@ void main() {
     await t.pump();
     expect(focusRingRect(screen), isNotNull);
   });
+
+  testWidgets('KeyRing: light line outside, dark line inside', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => FocusRing(child: child!),
+        home: Scaffold(
+          body: Center(
+            child: KeyRing(
+              child: FilledButton(onPressed: () {}, child: const Text('Play')),
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pump();
+    final rings = t
+        .widgetList<DecoratedBox>(find.byType(DecoratedBox))
+        .where((d) => d.position == DecorationPosition.foreground)
+        .map((d) => d.decoration)
+        .whereType<BoxDecoration>()
+        .where((d) => d.border != null)
+        .map((d) => (d.border! as Border).top)
+        .toList();
+    expect(rings.length, 2);
+    expect(rings.first.strokeAlign, BorderSide.strokeAlignOutside);
+    expect(rings.first.color.computeLuminance(), greaterThan(.8));
+    expect(rings.last.color.computeLuminance(), lessThan(.1));
+  });
 }

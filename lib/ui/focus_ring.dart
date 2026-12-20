@@ -218,12 +218,15 @@ class _KeyRingState extends State<KeyRing> {
       child: DecoratedBox(
         position: DecorationPosition.foreground,
         decoration: ring(
-          const Color(0xFF10131C),
+          const Color(0xFFFFF1D6),
           align: BorderSide.strokeAlignOutside,
         ),
         child: DecoratedBox(
           position: DecorationPosition.foreground,
-          decoration: ring(const Color(0xFFFFF1D6)),
+          // Light outside, dark inside: one of the two parts from any ground
+          // (the pale Play pill hid a pale inner line; cork-dark pages hid a
+          // dark outer one).
+          decoration: ring(const Color(0xFF10131C)),
           child: widget.child,
         ),
       ),
