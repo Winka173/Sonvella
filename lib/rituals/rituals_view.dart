@@ -570,10 +570,17 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         Practice.breathe => [
           Text(t('pattern'), style: const TextStyle(fontSize: 13, color: soft)),
           const SizedBox(height: 8),
-          Segmented<bool>(
-            value: _box,
-            options: [(false, t('gentle')), (true, t('box'))],
-            onChanged: (box) => setState(() => _box = box),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (box, label) in [(false, 'gentle'), (true, 'box')])
+                ChoiceChip(
+                  label: Text(t(label)),
+                  selected: _box == box,
+                  onSelected: (_) => setState(() => _box = box),
+                ),
+            ],
           ),
           const SizedBox(height: 8),
           stepper('length', _length, 30, (v) => _length = v),

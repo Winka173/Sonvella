@@ -56,6 +56,43 @@ void main() {
     });
   }
 
+  testWidgets('breathing patterns wrap at 2x and remain selectable', (
+    tester,
+  ) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await boot(tester, size: const Size(360, 800), route: '/rituals');
+    await tester.tap(find.text('Breathe').last);
+    await settle(tester);
+
+    final slow = find.widgetWithText(ChoiceChip, 'Gentle · 4 in, 6 out');
+    final box = find.widgetWithText(ChoiceChip, 'Box · 4–4–4–4');
+    expect(slow, findsOneWidget);
+    expect(box, findsOneWidget);
+    expect(
+      tester.getTopLeft(box).dy,
+      greaterThan(tester.getBottomLeft(slow).dy),
+    );
+    await tester.ensureVisible(box);
+    await tester.tap(box);
+    await settle(tester);
+    expect(tester.widget<ChoiceChip>(box).selected, isTrue);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('download status in Settings has no disabled action', (
+    tester,
+  ) async {
+    await boot(tester, size: const Size(360, 800), route: '/settings');
+    expect(
+      find.text(
+        "Sound packs can't be downloaded right now. The included collection still plays offline.",
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Manage downloads and subscription'), findsNothing);
+  });
+
   testWidgets('Vietnamese stage', (tester) async {
     final session = sampleSession()..changeLocale('vi');
     await boot(

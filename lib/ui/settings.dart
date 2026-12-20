@@ -46,17 +46,19 @@ class SettingsView extends StatelessWidget {
       ),
       _Section(
         title: tr(context, 'contentDownloads'),
-        note: tr(context, 'packsDetail'),
+        note: tr(
+          context,
+          openDownloads == null ? 'packsUnavailable' : 'packsDetail',
+        ),
         wide: wide,
         padding: EdgeInsets.zero,
-        child: _Link(
-          icon: Icons.download_for_offline_outlined,
-          label: tr(
-            context,
-            openDownloads == null ? 'packsUnavailable' : 'packsManage',
-          ),
-          onTap: openDownloads,
-        ),
+        child: openDownloads == null
+            ? null
+            : _Link(
+                icon: Icons.download_for_offline_outlined,
+                label: tr(context, 'packsManage'),
+                onTap: openDownloads,
+              ),
       ),
       _WidgetPin(wide: wide),
       _Section(
@@ -215,7 +217,7 @@ class _Section extends StatelessWidget {
     this.last = false,
   });
   final String title, note;
-  final Widget child;
+  final Widget? child;
   final bool wide, last;
   final EdgeInsetsGeometry padding;
 
@@ -229,12 +231,15 @@ class _Section extends StatelessWidget {
         Text(note, style: const TextStyle(fontSize: 14, color: soft)),
       ],
     );
-    final panel = Panel(padding: padding, child: child);
+    final body = child;
+    final panel = body == null ? null : Panel(padding: padding, child: body);
     return Padding(
       padding: EdgeInsets.only(bottom: last ? 0 : 32),
       // Label beside panel from tablet width: 300 px on a desktop, 240 px on
       // a tablet (688 px of column leaves the panel 448 px).
-      child: wide
+      child: panel == null
+          ? label
+          : wide
           ? LayoutBuilder(
               builder: (context, box) => Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
