@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/ui/focus_ring.dart';
+import 'package:sonvella/ui/stage.dart';
 
 import 'harness.dart';
 
@@ -10,6 +11,84 @@ import 'harness.dart';
 void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
+
+  for (final playing in [false, true]) {
+    testWidgets(
+      'each player button has a visible Tab ring (playing=$playing)',
+      (tester) async {
+        final session = sampleSession();
+        if (playing) await session.start();
+        await boot(
+          tester,
+          size: const Size(390, 844),
+          route: '/listen',
+          session: session,
+        );
+        final stage = find.byType(Stage);
+        final controls = <String, Finder>{
+          playing ? 'Pause' : 'Listen now': find.text(
+            playing ? 'Pause' : 'Listen now',
+          ),
+          'Reset levels': find.text('Reset levels'),
+          for (final label in [
+            'Close player',
+            'Sleep timer',
+            'Hide controls',
+            'Remove from favorites',
+            for (final layer in ['Rain', 'Wind', 'Piano']) ...[
+              'Mute · $layer',
+              'Solo · $layer',
+            ],
+          ])
+            label: find.byTooltip(label),
+        };
+        final rings = {
+          for (final MapEntry(:key, :value) in controls.entries)
+            key: find.ancestor(
+              of: find.descendant(of: stage, matching: value).first,
+              matching: find.byType(KeyRing),
+            ),
+        };
+        final visited = <String>{};
+        for (var i = 0; i < 40 && visited.length < rings.length; i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pump(const Duration(milliseconds: 16));
+          final FocusNode node = FocusManager.instance.primaryFocus!;
+          final focusedRing = find
+              .ancestor(
+                of: find.byElementPredicate(
+                  (element) => identical(element, node.context),
+                ),
+                matching: find.byType(KeyRing),
+              )
+              .evaluate()
+              .firstOrNull;
+          if (focusedRing == null) continue;
+          for (final MapEntry(:key, :value) in rings.entries) {
+            if (!value.evaluate().contains(focusedRing)) continue;
+            final decoration = find
+                .descendant(
+                  of: value,
+                  matching: find.byWidgetPredicate(
+                    (widget) =>
+                        widget is DecoratedBox &&
+                        widget.position == DecorationPosition.foreground &&
+                        widget.decoration is BoxDecoration &&
+                        (widget.decoration as BoxDecoration)
+                                .border
+                                ?.isUniform ==
+                            true,
+                  ),
+                )
+                .hitTestable();
+            expect(decoration, findsNWidgets(2), reason: key);
+            visited.add(key);
+          }
+        }
+        expect(visited, unorderedEquals(controls.keys));
+      },
+    );
+  }
 
   for (final size in const [Size(1100, 800), Size(515, 351), Size(390, 844)]) {
     testWidgets('every Tab stop on the stage draws a ring at ${size.width}', (

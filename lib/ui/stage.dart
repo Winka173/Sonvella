@@ -113,10 +113,13 @@ class _StageState extends State<Stage> {
       padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
       child: Row(
         children: [
-          IconButton(
-            tooltip: tr(context, 'closePlayer'),
-            onPressed: widget.host.collapse,
-            icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 30),
+          KeyRing(
+            circle: true,
+            child: IconButton(
+              tooltip: tr(context, 'closePlayer'),
+              onPressed: widget.host.collapse,
+              icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 30),
+            ),
           ),
           // Says what is true: "Now playing" only while sound plays,
           // "Paused" after it stopped, nothing before the first play.
@@ -136,11 +139,14 @@ class _StageState extends State<Stage> {
               ),
             ),
           ),
-          TimerButton(session),
-          IconButton(
-            tooltip: tr(context, 'hideControls'),
-            onPressed: widget.host.toggleImmersive,
-            icon: const Icon(Icons.fullscreen_rounded),
+          KeyRing(circle: true, child: TimerButton(session)),
+          KeyRing(
+            circle: true,
+            child: IconButton(
+              tooltip: tr(context, 'hideControls'),
+              onPressed: widget.host.toggleImmersive,
+              icon: const Icon(Icons.fullscreen_rounded),
+            ),
           ),
         ],
       ),
@@ -321,9 +327,8 @@ class _Details extends StatelessWidget {
                 textAlign: textAlign,
                 // A display title already reads at a distance: past 1.4x it
                 // broke mid-word ("Rain Obs / ervatory", Mac session T11).
-                textScaler: MediaQuery.textScalerOf(
-                  context,
-                ).clamp(maxScaleFactor: 1.4),
+                textScaler: MediaQuery.textScalerOf(context)
+                    .clamp(maxScaleFactor: 1.4),
                 style: display(large ? 40 : 32),
               ),
             ),
@@ -362,7 +367,14 @@ class _Details extends StatelessWidget {
                 ),
               ),
             const SizedBox(width: 4),
-            FavoriteToggle(session, entry: visual, download: download?.id),
+            KeyRing(
+              circle: true,
+              child: FavoriteToggle(
+                session,
+                entry: visual,
+                download: download?.id,
+              ),
+            ),
             if (visual.layer != null)
               SessionSelect(
                 session: session,
@@ -908,9 +920,8 @@ class _Immersive extends StatelessWidget {
                               child: Text(
                                 playingTitle(context, session),
                                 textAlign: TextAlign.center,
-                                textScaler: MediaQuery.textScalerOf(
-                                  context,
-                                ).clamp(maxScaleFactor: 1.4),
+                                textScaler: MediaQuery.textScalerOf(context)
+                                    .clamp(maxScaleFactor: 1.4),
                                 style: display(30),
                               ),
                             ),

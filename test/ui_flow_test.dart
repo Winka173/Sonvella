@@ -186,86 +186,94 @@ void main() {
     expect(find.byTooltip('Close player'), findsOneWidget);
   });
 
-  testWidgets('system Back collapses the startup player before exiting', (
-    tester,
-  ) async {
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-    final backHandling = <bool>[];
-    var exits = 0;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
-          backHandling.add(call.arguments as bool);
-        } else if (call.method == 'SystemNavigator.pop') {
-          exits++;
+  testWidgets(
+    'system Back collapses the player opened at /listen before exiting',
+    (tester) async {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      final backHandling = <bool>[];
+      var exits = 0;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+            backHandling.add(call.arguments as bool);
+          } else if (call.method == 'SystemNavigator.pop') {
+            exits++;
+          }
+          return null;
+        },
+      );
+      await boot(
+        tester,
+        size: sizes['phone']!,
+        route: '/listen',
+        session: ListeningSession(FakeAudio(), MemoryStore()),
+      );
+
+      expect(backHandling, isNotEmpty);
+      expect(backHandling.last, isTrue);
+      expect(await tester.binding.handlePopRoute(), isTrue);
+      await settle(tester);
+      expect(find.text('Collection').hitTestable(), findsOneWidget);
+      expect(exits, 0);
+      expect(backHandling.last, isFalse);
+
+      expect(await tester.binding.handlePopRoute(), isFalse);
+      expect(exits, 1);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.android),
+  );
+
+  testWidgets(
+    'the player opened at /listen hides Library semantics until collapsed',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      try {
+        final session = ListeningSession(FakeAudio(), MemoryStore());
+        await boot(
+          tester,
+          size: sizes['phone']!,
+          route: '/listen',
+          session: session,
+        );
+
+        List<String> semanticLabels() {
+          final labels = <String>[];
+          void visit(SemanticsNode node) {
+            if (node.label.isNotEmpty) labels.add(node.label);
+            node.visitChildren((child) {
+              visit(child);
+              return true;
+            });
+          }
+
+          visit(tester.getSemantics(find.byType(Sonvella)));
+          return labels;
         }
-        return null;
-      },
-    );
-    await boot(
-      tester,
-      size: sizes['phone']!,
-      route: '/',
-      session: ListeningSession(FakeAudio(), MemoryStore()),
-    );
 
-    expect(backHandling, isNotEmpty);
-    expect(backHandling.last, isTrue);
-    expect(await tester.binding.handlePopRoute(), isTrue);
-    await settle(tester);
-    expect(find.text('Collection').hitTestable(), findsOneWidget);
-    expect(exits, 0);
-    expect(backHandling.last, isFalse);
+        final openLabels = semanticLabels();
+        expect(openLabels, isNot(contains('Collection')));
+        expect(openLabels, isNot(contains('Library')));
+        expect(openLabels, isNot(contains('Rituals')));
+        expect(openLabels, isNot(contains('Settings')));
+        // Only the Stage's primary PlayControl and its 3 "Also here" rows are in
+        // the accessibility tree — none of the 4 Library rows behind the sheet.
+        expect(openLabels.where((l) => l == 'Listen now'), hasLength(4));
+        expect(find.text('Collection'), findsNothing);
 
-    expect(await tester.binding.handlePopRoute(), isFalse);
-    expect(exits, 1);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+        await tester.tap(find.bySemanticsLabel('Listen now').first);
+        await settle(tester);
+        expect(session.playing, isTrue);
 
-  testWidgets('the startup player hides Library semantics until collapsed', (
-    tester,
-  ) async {
-    final semantics = tester.ensureSemantics();
-    try {
-      final session = ListeningSession(FakeAudio(), MemoryStore());
-      await boot(tester, size: sizes['phone']!, route: '/', session: session);
-
-      List<String> semanticLabels() {
-        final labels = <String>[];
-        void visit(SemanticsNode node) {
-          if (node.label.isNotEmpty) labels.add(node.label);
-          node.visitChildren((child) {
-            visit(child);
-            return true;
-          });
-        }
-
-        visit(tester.getSemantics(find.byType(Sonvella)));
-        return labels;
+        await tester.tap(find.byTooltip('Close player'));
+        await settle(tester);
+        expect(semanticLabels(), contains('Collection'));
+        expect(find.bySemanticsLabel('Collection'), findsOneWidget);
+      } finally {
+        semantics.dispose();
       }
-
-      final openLabels = semanticLabels();
-      expect(openLabels, isNot(contains('Collection')));
-      expect(openLabels, isNot(contains('Library')));
-      expect(openLabels, isNot(contains('Rituals')));
-      expect(openLabels, isNot(contains('Settings')));
-      // Only the Stage's primary PlayControl and its 3 "Also here" rows are in
-      // the accessibility tree — none of the 4 Library rows behind the sheet.
-      expect(openLabels.where((l) => l == 'Listen now'), hasLength(4));
-      expect(find.text('Collection'), findsNothing);
-
-      await tester.tap(find.bySemanticsLabel('Listen now').first);
-      await settle(tester);
-      expect(session.playing, isTrue);
-
-      await tester.tap(find.byTooltip('Close player'));
-      await settle(tester);
-      expect(semanticLabels(), contains('Collection'));
-      expect(find.bySemanticsLabel('Collection'), findsOneWidget);
-    } finally {
-      semantics.dispose();
-    }
-  });
+    },
+  );
 
   for (final width in [840.0, 1280.0]) {
     testWidgets('the mini-player clears the system bar at width $width', (

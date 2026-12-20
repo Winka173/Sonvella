@@ -160,7 +160,7 @@ class _RingPainter extends CustomPainter {
 /// or inside it: a pale line with a dark outline, so it reads on the cream
 /// Play button as well as on the night scene. Used on the player controls
 /// that sit on bright or moving grounds.
-class KeyRing extends StatelessWidget {
+class KeyRing extends StatefulWidget {
   const KeyRing({
     super.key,
     required this.child,
@@ -172,33 +172,61 @@ class KeyRing extends StatelessWidget {
   final bool circle;
 
   @override
-  Widget build(BuildContext context) => Focus(
-    canRequestFocus: false,
-    skipTraversal: true,
-    child: Builder(
-      builder: (context) {
-        final on =
-            Focus.of(context).hasFocus &&
-            FocusManager.instance.highlightMode ==
-                FocusHighlightMode.traditional;
-        return DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: on
-              ? BoxDecoration(
-                  shape: circle ? BoxShape.circle : BoxShape.rectangle,
-                  borderRadius: circle ? null : BorderRadius.circular(radius),
-                  border: Border.all(
-                    color: const Color(0xFFFFF1D6),
-                    width: 2.5,
-                  ),
-                  boxShadow: const [
-                    BoxShadow(color: Color(0xFF10131C), spreadRadius: 2),
-                  ],
-                )
-              : const BoxDecoration(),
-          child: child,
-        );
+  State<KeyRing> createState() => _KeyRingState();
+}
+
+class _KeyRingState extends State<KeyRing> {
+  bool _focused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addHighlightModeListener(_modeChanged);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_modeChanged);
+    super.dispose();
+  }
+
+  void _modeChanged(FocusHighlightMode _) {
+    if (_focused) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final showRing =
+        _focused &&
+        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    BoxDecoration ring(
+      Color color, {
+      double align = BorderSide.strokeAlignInside,
+    }) => BoxDecoration(
+      shape: widget.circle ? BoxShape.circle : BoxShape.rectangle,
+      borderRadius: widget.circle ? null : BorderRadius.circular(widget.radius),
+      border: showRing
+          ? Border.all(color: color, width: 2.5, strokeAlign: align)
+          : null,
+    );
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      onFocusChange: (focused) {
+        if (focused != _focused) setState(() => _focused = focused);
       },
-    ),
-  );
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: ring(
+          const Color(0xFF10131C),
+          align: BorderSide.strokeAlignOutside,
+        ),
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: ring(const Color(0xFFFFF1D6)),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
 }
