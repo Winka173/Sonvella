@@ -29,7 +29,7 @@ class RemoteFile {
   final String version;
 }
 
-/// One file in the hidden app folder of the listener's own Drive.
+/// One file in the private app folder in the listener's own Drive.
 abstract interface class AppFolder {
   Future<RemoteFile?> read(String name);
 
@@ -38,7 +38,7 @@ abstract interface class AppFolder {
   Future<String> write(String name, Uint8List bytes, {String? ifMatch});
 }
 
-/// Access tokens for Drive's hidden app folder.
+/// Access tokens for the private app folder in Google Drive.
 abstract interface class DriveAuth {
   bool get supported =>
       // Web needs a Web OAuth client for the site's origin; add it when the

@@ -8,6 +8,30 @@ void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
 
+  for (final (locale, message) in const [
+    (
+      'en',
+      "Sound packs can't be downloaded right now. The included collection still plays offline.",
+    ),
+    (
+      'vi',
+      'Hiện không thể tải gói âm thanh. Bạn vẫn có thể nghe bộ sưu tập có sẵn khi không có mạng.',
+    ),
+  ]) {
+    testWidgets('Settings explains pack downloads in $locale', (tester) async {
+      await boot(
+        tester,
+        size: const Size(390, 844),
+        route: '/settings',
+        session: sampleSession()..changeLocale(locale),
+      );
+      final copy = find.text(message);
+      expect(copy, findsOneWidget);
+      await tester.ensureVisible(copy);
+      expect(copy.hitTestable(), findsOneWidget);
+    });
+  }
+
   testWidgets('Settings opens a language picker at 2x text', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

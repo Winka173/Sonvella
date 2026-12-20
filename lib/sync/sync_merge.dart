@@ -2,10 +2,10 @@ import 'dart:convert';
 
 import 'drive_folder.dart';
 
-/// Newest listening-state version this build reads (see `session.dart`).
+/// Newest supported listening-state version (see `session.dart`).
 const syncedListeningVersion = 3;
 
-/// Newest rituals-state version this build reads (see `rituals_view.dart`).
+/// Newest supported rituals-state version (see `rituals_view.dart`).
 const syncedRitualsVersion = 1;
 
 const _listeningKey = 'sonvella.listening.v1';

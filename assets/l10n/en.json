@@ -243,7 +243,7 @@
   "packsTitle": "Collections to download",
   "packsDetail": "Packs, storage, subscription and restoring purchases.",
   "packsManage": "Manage downloads and subscription",
-  "packsUnavailable": "Pack downloads are unavailable in this app installation. The bundled collection plays offline.",
+  "packsUnavailable": "Sound packs can't be downloaded right now. The included collection still plays offline.",
   "languageNote": "Sonvella speaks 23 languages. Pick one, or follow your device.",
   "syncSection": "Backup & sync",
   "syncNote": "Optional. Listening never needs an account.",
