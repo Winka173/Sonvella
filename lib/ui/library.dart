@@ -224,8 +224,9 @@ class _LibraryViewState extends State<LibraryView> {
   Widget _collection(BuildContext context) => SessionSelect(
     session: widget.session,
     select: (s) => (
-      favorites: [for (final v in ListeningVisual.values) s.isFavorite(v.layer)]
-          .join(),
+      favorites: [
+        for (final v in ListeningVisual.values) s.isFavorite(v.layer),
+      ].join(),
       heard: s.heard,
       last: s.selectedLayer,
       downloads: s.favoriteDownloads.join(','),
@@ -233,6 +234,10 @@ class _LibraryViewState extends State<LibraryView> {
     builder: (context, v) {
       final items = _matches(context);
       final saved = _favoriteDownloads(context);
+      // A phone on its side: the filters scroll in one line and the nature
+      // card sits after the sounds, so rows show above the mini player.
+      final compact = MediaQuery.sizeOf(context).height < 500;
+      final showNature = _search.text.trim().isEmpty && _type == 'all';
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -252,29 +257,54 @@ class _LibraryViewState extends State<LibraryView> {
                     ),
             ),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: compact ? 8 : 12),
           // The filters wrap rather than scroll: a row cut at the edge read
-          // as clipped, with no sign that more follow.
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final key in [
-                'all',
-                'sounds',
-                'tracks',
-                'layers',
-                'favorites',
-              ])
-                ChoiceChip(
-                  label: Text(tr(context, key)),
-                  selected: _type == key,
-                  onSelected: (_) => setState(() => _type = key),
-                ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          if (_search.text.trim().isEmpty && _type == 'all') ...[
+          // as clipped, with no sign that more follow. On a short screen they
+          // run in one line, with the cut edge showing there is more.
+          if (compact)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final key in [
+                    'all',
+                    'sounds',
+                    'tracks',
+                    'layers',
+                    'favorites',
+                  ])
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ChoiceChip(
+                        label: Text(tr(context, key)),
+                        selected: _type == key,
+                        onSelected: (_) => setState(() => _type = key),
+                      ),
+                    ),
+                ],
+              ),
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final key in [
+                  'all',
+                  'sounds',
+                  'tracks',
+                  'layers',
+                  'favorites',
+                ])
+                  ChoiceChip(
+                    label: Text(tr(context, key)),
+                    selected: _type == key,
+                    onSelected: (_) => setState(() => _type = key),
+                  ),
+              ],
+            ),
+          SizedBox(height: compact ? 8 : 20),
+          if (showNature && !compact) ...[
             _NatureListening(widget.session, onOpenStage: widget.onOpenStage),
             const SizedBox(height: 24),
           ],
@@ -345,6 +375,10 @@ class _LibraryViewState extends State<LibraryView> {
               ],
             ),
           ),
+          if (showNature && compact) ...[
+            const SizedBox(height: 8),
+            _NatureListening(widget.session, onOpenStage: widget.onOpenStage),
+          ],
           if (v.heard) ...[
             const SizedBox(height: 8),
             Row(

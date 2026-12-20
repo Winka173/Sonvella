@@ -11,6 +11,20 @@ class MainActivity : AudioServiceActivity() {
     private var storeContent: StoreContentBridge? = null
     private var playbackNotifications: MethodChannel? = null
 
+    override fun onResume() {
+        super.onResume()
+        // Android outlines the whole Flutter view once a key is pressed; the
+        // app draws its own ring around the focused control instead.
+        window.decorView.post { noFocusHighlight(window.decorView) }
+    }
+
+    private fun noFocusHighlight(view: android.view.View) {
+        if (Build.VERSION.SDK_INT >= 26) view.defaultFocusHighlightEnabled = false
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) noFocusHighlight(view.getChildAt(i))
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         storeContent = StoreContentBridge(this, flutterEngine.dartExecutor.binaryMessenger)

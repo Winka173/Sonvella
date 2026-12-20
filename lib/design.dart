@@ -166,10 +166,18 @@ ThemeData makeTheme() {
       ).copyWith(shape: pill),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(
-        minimumSize: const Size(48, 48),
-        foregroundColor: paper,
-      ),
+      style:
+          IconButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            foregroundColor: paper,
+          ).copyWith(
+            // Tab shows where the keyboard is: a ring on the focused button.
+            side: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.focused)
+                  ? const BorderSide(color: paper, width: 2)
+                  : null,
+            ),
+          ),
     ),
     // A chosen chip is filled and outlined in light, so the choice reads on
     // the ground and inside a panel alike (Library filters, Focus activity).
