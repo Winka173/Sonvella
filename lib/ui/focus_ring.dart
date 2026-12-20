@@ -136,22 +136,69 @@ class _RingPainter extends CustomPainter {
     final r = rect.shortestSide <= 56 ? rect.shortestSide / 2 : 14.0;
     final shape = RRect.fromRectAndRadius(rect, Radius.circular(r));
     canvas.drawRRect(
-      shape.inflate(2),
+      shape.inflate(1.5),
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = halo,
+        ..strokeWidth = 5
+        ..color = const Color(0xFF10131C),
     );
     canvas.drawRRect(
       shape,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 2
-        ..color = line,
+        ..strokeWidth = 2.5
+        ..color = const Color(0xFFFFF1D6),
     );
   }
 
   @override
   bool shouldRepaint(_RingPainter old) =>
       old.line != line || old.halo != halo || old.host != host;
+}
+
+/// A ring drawn on the control itself while the keyboard holds focus on it
+/// or inside it: a pale line with a dark outline, so it reads on the cream
+/// Play button as well as on the night scene. Used on the player controls
+/// that sit on bright or moving grounds.
+class KeyRing extends StatelessWidget {
+  const KeyRing({
+    super.key,
+    required this.child,
+    this.radius = 24,
+    this.circle = false,
+  });
+  final Widget child;
+  final double radius;
+  final bool circle;
+
+  @override
+  Widget build(BuildContext context) => Focus(
+    canRequestFocus: false,
+    skipTraversal: true,
+    child: Builder(
+      builder: (context) {
+        final on =
+            Focus.of(context).hasFocus &&
+            FocusManager.instance.highlightMode ==
+                FocusHighlightMode.traditional;
+        return DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: on
+              ? BoxDecoration(
+                  shape: circle ? BoxShape.circle : BoxShape.rectangle,
+                  borderRadius: circle ? null : BorderRadius.circular(radius),
+                  border: Border.all(
+                    color: const Color(0xFFFFF1D6),
+                    width: 2.5,
+                  ),
+                  boxShadow: const [
+                    BoxShadow(color: Color(0xFF10131C), spreadRadius: 2),
+                  ],
+                )
+              : const BoxDecoration(),
+          child: child,
+        );
+      },
+    ),
+  );
 }

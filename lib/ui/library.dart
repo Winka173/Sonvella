@@ -241,50 +241,75 @@ class _LibraryViewState extends State<LibraryView> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(
-            controller: _search,
-            onChanged: (_) => setState(() {}),
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: tr(context, 'search'),
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: _search.text.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: tr(context, 'resetSearch'),
-                      onPressed: () => setState(_search.clear),
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-            ),
-          ),
-          SizedBox(height: compact ? 8 : 12),
-          // The filters wrap rather than scroll: a row cut at the edge read
-          // as clipped, with no sign that more follow. On a short screen they
-          // run in one line, with the cut edge showing there is more.
           if (compact)
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (final key in [
-                    'all',
-                    'sounds',
-                    'tracks',
-                    'layers',
-                    'favorites',
-                  ])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        label: Text(tr(context, key)),
-                        selected: _type == key,
-                        onSelected: (_) => setState(() => _type = key),
-                      ),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextField(
+                    controller: _search,
+                    onChanged: (_) => setState(() {}),
+                    textInputAction: TextInputAction.search,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      hintText: tr(context, 'search'),
+                      prefixIcon: const Icon(Icons.search_rounded),
+                      suffixIcon: _search.text.isEmpty
+                          ? null
+                          : IconButton(
+                              tooltip: tr(context, 'resetSearch'),
+                              onPressed: () => setState(_search.clear),
+                              icon: const Icon(Icons.close_rounded),
+                            ),
                     ),
-                ],
-              ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  flex: 3,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final key in [
+                          'all',
+                          'sounds',
+                          'tracks',
+                          'layers',
+                          'favorites',
+                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              label: Text(tr(context, key)),
+                              selected: _type == key,
+                              onSelected: (_) => setState(() => _type = key),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             )
-          else
+          else ...[
+            TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: tr(context, 'search'),
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _search.text.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: tr(context, 'resetSearch'),
+                        onPressed: () => setState(_search.clear),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+              ),
+            ),
+            SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 8,
@@ -303,25 +328,26 @@ class _LibraryViewState extends State<LibraryView> {
                   ),
               ],
             ),
-          SizedBox(height: compact ? 8 : 20),
+          ],
+          SizedBox(height: compact ? 4 : 20),
           if (showNature && !compact) ...[
             _NatureListening(widget.session, onOpenStage: widget.onOpenStage),
             const SizedBox(height: 24),
           ],
-          SectionHead(
-            tr(context, 'collectionTitle'),
-            trailing: Text(
-              tr(
-                context,
-                'countOfTotal',
-              ).replaceAll('{n}', '${items.length}').replaceAll('{total}', '4'),
-              style: const TextStyle(
-                fontSize: 13,
-                color: soft,
-                fontFeatures: figures,
+          if (!compact)
+            SectionHead(
+              tr(context, 'collectionTitle'),
+              trailing: Text(
+                tr(context, 'countOfTotal')
+                    .replaceAll('{n}', '${items.length}')
+                    .replaceAll('{total}', '4'),
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: soft,
+                  fontFeatures: figures,
+                ),
               ),
             ),
-          ),
           AnimatedSize(
             duration: timed(context, settle),
             curve: ease,

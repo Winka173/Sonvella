@@ -7,6 +7,7 @@ import '../design.dart';
 import '../downloaded_layers.dart';
 import '../session.dart';
 import 'common.dart';
+import 'focus_ring.dart';
 import 'motion.dart';
 
 /// The signature element: the brand mark's three lines become the mixer.
@@ -203,27 +204,34 @@ class _Toggle extends StatelessWidget {
 
   Widget _pill(BuildContext context) => MouseRegion(
     cursor: SystemMouseCursors.click,
-    child: Material(
-      color: selected ? paper : raised,
-      shape: const StadiumBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: AnimatedDefaultTextStyle(
-          duration: timed(context, quick),
-          style: TextStyle(
-            fontFamily: sans,
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: selected ? background : soft,
-          ),
-          // Icons at every width (polish 2), so the strand keeps its width;
-          // the tooltip and the screen reader keep the word.
-          child: Tooltip(
-            message: semantic,
-            child: SizedBox.square(
-              dimension: 36,
-              child: Icon(icon, size: 18, color: selected ? background : soft),
+    child: KeyRing(
+      radius: 18,
+      child: Material(
+        color: selected ? paper : raised,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: AnimatedDefaultTextStyle(
+            duration: timed(context, quick),
+            style: TextStyle(
+              fontFamily: sans,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? background : soft,
+            ),
+            // Icons at every width (polish 2), so the strand keeps its width;
+            // the tooltip and the screen reader keep the word.
+            child: Tooltip(
+              message: semantic,
+              child: SizedBox.square(
+                dimension: 36,
+                child: Icon(
+                  icon,
+                  size: 18,
+                  color: selected ? background : soft,
+                ),
+              ),
             ),
           ),
         ),

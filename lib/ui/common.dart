@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../design.dart';
 import '../scene/art.dart';
 import '../session.dart';
+import 'focus_ring.dart';
 import 'motion.dart';
 
 /// Rebuilds only when [select] returns a different value, so a session that
@@ -207,33 +208,36 @@ class PlayControl extends StatelessWidget {
       if (round) {
         return Tooltip(
           message: label,
-          child: Semantics(
-            button: true,
-            label: label,
-            // The note spreads in rings as the sound starts.
-            child: SoundRings(
-              on: v.playing,
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  customBorder: const CircleBorder(),
-                  onTap: action,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: 44,
-                      minHeight: 44,
-                    ),
-                    child: Center(
-                      widthFactor: 1,
-                      heightFactor: 1,
-                      child: Ink(
-                        width: diameter,
-                        height: diameter,
-                        decoration: const ShapeDecoration(
-                          color: paper,
-                          shape: CircleBorder(),
+          child: KeyRing(
+            circle: true,
+            child: Semantics(
+              button: true,
+              label: label,
+              // The note spreads in rings as the sound starts.
+              child: SoundRings(
+                on: v.playing,
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: action,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: 44,
+                        minHeight: 44,
+                      ),
+                      child: Center(
+                        widthFactor: 1,
+                        heightFactor: 1,
+                        child: Ink(
+                          width: diameter,
+                          height: diameter,
+                          decoration: const ShapeDecoration(
+                            color: paper,
+                            shape: CircleBorder(),
+                          ),
+                          child: Center(child: ExcludeSemantics(child: glyph)),
                         ),
-                        child: Center(child: ExcludeSemantics(child: glyph)),
                       ),
                     ),
                   ),
@@ -256,7 +260,7 @@ class PlayControl extends StatelessWidget {
           child: Text(label, key: ValueKey(label)),
         ),
       );
-      return button;
+      return KeyRing(radius: 27, child: button);
     },
   );
 }

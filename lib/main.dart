@@ -433,7 +433,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
           final barH = desktop
               ? 76.0
               : compactLandscape
-              ? 54.0
+              ? 50.0
               : 64.0;
           final showNav = phone && !keyboard;
           final navH = showNav ? 64.0 + systemBottom : 0.0;
@@ -572,7 +572,8 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
         onOpen: _openEntry,
         onOpenStage: _openStage,
         openDownloads: widget.content == null ? null : _openDownloads,
-        wide: columns,
+        // A phone on its side keeps the Library one list, rows first.
+        wide: columns && !shortLandscape,
         catalog: widget.content?.catalog,
         openPack: widget.content == null ? null : _openDownloads,
       ),
@@ -591,7 +592,10 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     final side = phone ? 16.0 : 32.0;
     final title = Semantics(
       header: true,
-      child: Text(tr(context, section.name), style: display(phone ? 30 : 34)),
+      child: Text(
+        tr(context, section.name),
+        style: display(phone ? 30 : (shortLandscape ? 24 : 34)),
+      ),
     );
     return SafeArea(
       bottom: false,
@@ -599,7 +603,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
         key: PageStorageKey(section),
         padding: EdgeInsets.fromLTRB(
           side,
-          phone ? 8 : (shortLandscape ? 8 : 28),
+          phone ? 8 : (shortLandscape ? 2 : 28),
           side,
           32,
         ),
@@ -617,7 +621,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                     TimerButton(session),
                   ],
                 ),
-                SizedBox(height: phone ? 12 : 24),
+                SizedBox(height: phone ? 12 : (shortLandscape ? 2 : 24)),
                 body,
               ],
             ),

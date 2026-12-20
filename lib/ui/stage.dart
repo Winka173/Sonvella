@@ -16,6 +16,7 @@ import '../scene/sleep_moon.dart';
 import '../session.dart';
 import '../strings.dart';
 import 'common.dart';
+import 'focus_ring.dart';
 import 'motion.dart';
 import 'library.dart';
 import 'sky.dart';
@@ -320,8 +321,9 @@ class _Details extends StatelessWidget {
                 textAlign: textAlign,
                 // A display title already reads at a distance: past 1.4x it
                 // broke mid-word ("Rain Obs / ervatory", Mac session T11).
-                textScaler: MediaQuery.textScalerOf(context)
-                    .clamp(maxScaleFactor: 1.4),
+                textScaler: MediaQuery.textScalerOf(
+                  context,
+                ).clamp(maxScaleFactor: 1.4),
                 style: display(large ? 40 : 32),
               ),
             ),
@@ -428,9 +430,12 @@ class _MixSection extends StatelessWidget {
     children: [
       SectionHead(
         tr(context, 'mix'),
-        trailing: TextButton(
-          onPressed: session.resetMix,
-          child: Text(tr(context, 'reset')),
+        trailing: KeyRing(
+          radius: 20,
+          child: TextButton(
+            onPressed: session.resetMix,
+            child: Text(tr(context, 'reset')),
+          ),
         ),
       ),
       SessionSelect(
@@ -903,8 +908,9 @@ class _Immersive extends StatelessWidget {
                               child: Text(
                                 playingTitle(context, session),
                                 textAlign: TextAlign.center,
-                                textScaler: MediaQuery.textScalerOf(context)
-                                    .clamp(maxScaleFactor: 1.4),
+                                textScaler: MediaQuery.textScalerOf(
+                                  context,
+                                ).clamp(maxScaleFactor: 1.4),
                                 style: display(30),
                               ),
                             ),
