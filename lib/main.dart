@@ -543,6 +543,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                         current: _section,
                         stage: _router.place.stage,
                         wide: desktop,
+                        showListen: desktop,
                         onSelect: _go,
                         onListen: _openStage,
                       ),
@@ -559,8 +560,12 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     final wide = width >= 900;
     // Library and Settings open a second column from tablet width (the rail
     // leaves 752 px at 840), so a tablet is not a stretched phone.
+    // A landscape phone (short, 600+ wide) takes two columns too, so the
+    // collection and the kept sounds sit side by side in the little height.
+    final shortLandscape = !phone && MediaQuery.sizeOf(context).height < 480;
     final columns =
-        width >= 720 && MediaQuery.textScalerOf(context).scale(16) < 25;
+        (width >= 720 || (shortLandscape && width >= 560)) &&
+        MediaQuery.textScalerOf(context).scale(16) < 25;
     final body = switch (section) {
       Section.library => LibraryView(
         session,
@@ -592,7 +597,12 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
       bottom: false,
       child: SingleChildScrollView(
         key: PageStorageKey(section),
-        padding: EdgeInsets.fromLTRB(side, phone ? 8 : 28, side, 32),
+        padding: EdgeInsets.fromLTRB(
+          side,
+          phone ? 8 : (shortLandscape ? 8 : 28),
+          side,
+          32,
+        ),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1120),
@@ -799,24 +809,28 @@ class _SideNav extends StatelessWidget {
     required this.current,
     required this.stage,
     required this.wide,
+    required this.showListen,
     required this.onSelect,
     required this.onListen,
   });
   final Section current;
-  final bool stage, wide;
+  final bool stage, wide, showListen;
   final ValueChanged<Section> onSelect;
   final VoidCallback onListen;
 
   @override
   Widget build(BuildContext context) {
+    // The same three destinations as the phone bar; the player bar opens
+    // the stage. The desktop sidebar keeps its Listen row.
     final items = [
-      _NavItem(
-        label: tr(context, 'listenNav'),
-        icon: Icons.graphic_eq_rounded,
-        selected: stage,
-        vertical: !wide,
-        onTap: onListen,
-      ),
+      if (showListen)
+        _NavItem(
+          label: tr(context, 'listenNav'),
+          icon: Icons.graphic_eq_rounded,
+          selected: stage,
+          vertical: !wide,
+          onTap: onListen,
+        ),
       for (final (section, key, icon) in _sections)
         _NavItem(
           label: tr(context, key),
