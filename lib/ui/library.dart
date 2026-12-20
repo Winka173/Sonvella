@@ -98,6 +98,8 @@ class _LibraryViewState extends State<LibraryView> {
                 '${tr(context, 'world')} ${tr(context, 'searchTags')} ${tr(context, 'collection')}',
               ListeningVisual.aria =>
                 '${tr(context, 'score')} ${tr(context, 'ariaCredits')} ${tr(context, 'soloPiano')}',
+              ListeningVisual.rain =>
+                '${tr(context, visual.title)} ${tr(context, visual.subtitle)} ${[for (final e in RainEdition.values) '${tr(context, e.title)} ${tr(context, e.detail)}'].join(' ')}',
               _ =>
                 '${tr(context, visual.title)} ${tr(context, visual.subtitle)}',
             }))

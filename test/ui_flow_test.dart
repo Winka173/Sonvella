@@ -388,6 +388,20 @@ void main() {
     expect(find.text('Hiện tất cả'), findsOneWidget);
   });
 
+  testWidgets('library search finds a rain variant by name', (tester) async {
+    final session = sampleSession();
+    await boot(
+      tester,
+      size: sizes['phone']!,
+      route: '/library',
+      session: session,
+    );
+    await tester.enterText(find.byType(TextField), 'gut');
+    await settle(tester);
+    expect(find.text('Rain'), findsWidgets);
+    expect(find.text('Show all'), findsNothing);
+  });
+
   testWidgets('downloads and storage', (tester) async {
     await boot(
       tester,
