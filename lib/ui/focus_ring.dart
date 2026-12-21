@@ -1,8 +1,51 @@
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 
 import '../design.dart';
 
 import 'package:material_ui/material_ui.dart';
+
+/// Whether the keyboard (Tab, arrows, Enter, Space) was the last thing the
+/// user used, rather than a touch. Flutter's own highlight mode is not used:
+/// on Android it ignores keys that arrive with the virtual keyboard's device
+/// id (adb, some remote and Bluetooth keyboards), so Tab moved the focus and
+/// no ring appeared.
+class KeyboardUse extends ChangeNotifier {
+  KeyboardUse._() {
+    HardwareKeyboard.instance.addHandler(_key);
+  }
+  static final instance = KeyboardUse._();
+
+  bool _active = false;
+  bool get active => _active;
+
+  static final _navigation = {
+    LogicalKeyboardKey.tab,
+    LogicalKeyboardKey.arrowUp,
+    LogicalKeyboardKey.arrowDown,
+    LogicalKeyboardKey.arrowLeft,
+    LogicalKeyboardKey.arrowRight,
+    LogicalKeyboardKey.enter,
+    LogicalKeyboardKey.numpadEnter,
+    LogicalKeyboardKey.space,
+  };
+
+  bool _key(KeyEvent event) {
+    if (event is KeyDownEvent && _navigation.contains(event.logicalKey)) {
+      _set(true);
+    }
+    return false;
+  }
+
+  /// A touch or a click: the ring goes away.
+  void pointer() => _set(false);
+
+  void _set(bool value) {
+    if (_active == value) return;
+    _active = value;
+    notifyListeners();
+  }
+}
 
 /// The same ring as the Handy apps and Sticky Wall (Mac session M3: Tab moved the focus on
 /// the wall with nothing to show where). Colours: the theme's primary
@@ -35,18 +78,16 @@ class _FocusRingState extends State<FocusRing> {
   void initState() {
     super.initState();
     FocusManager.instance.addListener(_changed);
-    FocusManager.instance.addHighlightModeListener(_mode);
+    KeyboardUse.instance.addListener(_changed);
   }
 
   @override
   void dispose() {
     FocusManager.instance.removeListener(_changed);
-    FocusManager.instance.removeHighlightModeListener(_mode);
+    KeyboardUse.instance.removeListener(_changed);
     _tick.dispose();
     super.dispose();
   }
-
-  void _mode(FocusHighlightMode _) => _changed();
 
   void _changed() {
     if (!mounted) return;
@@ -67,20 +108,24 @@ class _FocusRingState extends State<FocusRing> {
 
   @override
   Widget build(BuildContext context) {
-    return NotificationListener<ScrollNotification>(
-      onNotification: (_) {
-        // The focused row moves with its list.
-        _tick.value++;
-        return false;
-      },
-      child: CustomPaint(
-        foregroundPainter: _RingPainter(
-          repaint: _tick,
-          host: context,
-          line: paper,
-          halo: background,
+    return Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerDown: (_) => KeyboardUse.instance.pointer(),
+      child: NotificationListener<ScrollNotification>(
+        onNotification: (_) {
+          // The focused row moves with its list.
+          _tick.value++;
+          return false;
+        },
+        child: CustomPaint(
+          foregroundPainter: _RingPainter(
+            repaint: _tick,
+            host: context,
+            line: paper,
+            halo: background,
+          ),
+          child: widget.child,
         ),
-        child: widget.child,
       ),
     );
   }
@@ -89,9 +134,7 @@ class _FocusRingState extends State<FocusRing> {
 /// The rectangle the ring goes around, in global coordinates, or null
 /// when nothing should be ringed.
 Rect? focusRingRect(Size screen) {
-  if (FocusManager.instance.highlightMode != FocusHighlightMode.traditional) {
-    return null;
-  }
+  if (!KeyboardUse.instance.active) return null;
   final node = FocusManager.instance.primaryFocus;
   final context = node?.context;
   if (node == null || context == null || node is FocusScopeNode) return null;
@@ -181,24 +224,22 @@ class _KeyRingState extends State<KeyRing> {
   @override
   void initState() {
     super.initState();
-    FocusManager.instance.addHighlightModeListener(_modeChanged);
+    KeyboardUse.instance.addListener(_modeChanged);
   }
 
   @override
   void dispose() {
-    FocusManager.instance.removeHighlightModeListener(_modeChanged);
+    KeyboardUse.instance.removeListener(_modeChanged);
     super.dispose();
   }
 
-  void _modeChanged(FocusHighlightMode _) {
+  void _modeChanged() {
     if (_focused) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final showRing =
-        _focused &&
-        FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+    final showRing = _focused && KeyboardUse.instance.active;
     BoxDecoration ring(
       Color color, {
       double align = BorderSide.strokeAlignInside,
