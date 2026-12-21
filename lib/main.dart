@@ -53,11 +53,15 @@ Future<void> main() async {
     ]);
     widgets = PlayerWidgetBridge(session, en: locales[0], vi: locales[1]);
   }
-  try {
-    await initializeMediaTransport(session, artwork: widgets?.cover);
-  } catch (error) {
-    debugPrint('Sonvella system media controls unavailable: $error');
-  }
+  // Android binds the service asynchronously. Its connection can lag
+  // behind a cold start. The handler publishes current state on attach.
+  unawaited(
+    initializeMediaTransport(session, artwork: widgets?.cover).catchError((
+      Object error,
+    ) {
+      debugPrint('Sonvella system media controls unavailable: $error');
+    }),
+  );
   if (widgets != null) unawaited(widgets.start());
   ContentDelivery? content;
   try {
@@ -211,6 +215,25 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> with TickerProviderStateMixin {
   final _panel = GlobalKey<PlayerPanelState>();
   final _pages = GlobalKey<NavigatorState>();
+  final _headers = {
+    for (final section in Section.values)
+      section: FocusNode(canRequestFocus: false),
+  };
+
+  // The rail and the section navigator live in different focus scopes.
+  // Enter the current page explicitly even after rotation reparents the
+  // navigator. A pushed page retains its own traversal.
+  KeyEventResult _leaveRail(FocusNode node, KeyEvent event) {
+    if (!const SingleActivator(LogicalKeyboardKey.tab)
+            .accepts(event, HardwareKeyboard.instance) ||
+        _pages.currentState?.canPop() != false)
+      return KeyEventResult.ignored;
+    final first = _headers[_section]!.traversalDescendants.firstOrNull;
+    if (first == null) return KeyEventResult.ignored;
+    FocusTraversalPolicy.defaultTraversalRequestFocusCallback(first);
+    return KeyEventResult.handled;
+  }
+
   late final _player = AnimationController(
     vsync: this,
     value: widget.delegate.place.stage ? 1 : 0,
@@ -304,6 +327,9 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     FocusManager.instance.removeListener(_keepKeys);
     FocusManager.instance.removeEarlyKeyEventHandler(_playbackKey);
     session.onPlaybackRequested = null;
+    for (final header in _headers.values) {
+      header.dispose();
+    }
     _keys.dispose();
     _player.dispose();
     _fade.dispose();
@@ -574,6 +600,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                           showListen: desktop,
                           onSelect: _go,
                           onListen: _openStage,
+                          onLeaveRail: _leaveRail,
                         ),
                       ),
                       Expanded(child: content),
@@ -647,7 +674,11 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 Row(
                   children: [
                     Expanded(child: title),
-                    TimerButton(session),
+                    Focus(
+                      focusNode: _headers[section],
+                      canRequestFocus: false,
+                      child: TimerButton(session),
+                    ),
                   ],
                 ),
                 SizedBox(height: phone ? 12 : (shortLandscape ? 2 : 24)),
@@ -845,11 +876,13 @@ class _SideNav extends StatelessWidget {
     required this.showListen,
     required this.onSelect,
     required this.onListen,
+    required this.onLeaveRail,
   });
   final Section current;
   final bool stage, wide, showListen;
   final ValueChanged<Section> onSelect;
   final VoidCallback onListen;
+  final FocusOnKeyEventCallback onLeaveRail;
 
   @override
   Widget build(BuildContext context) {
@@ -877,33 +910,55 @@ class _SideNav extends StatelessWidget {
       right: false,
       child: SizedBox(
         width: wide ? 232 : 88,
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(wide ? 16 : 8, 24, wide ? 16 : 8, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(left: wide ? 8 : 0, bottom: 28),
-                child: Align(
-                  alignment: wide
-                      ? AlignmentDirectional.centerStart
-                      : Alignment.center,
-                  child: Brand(size: wide ? 26 : 30, name: wide),
+        child: CustomScrollView(
+          primary: false,
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  wide ? 16 : 8,
+                  24,
+                  wide ? 16 : 8,
+                  16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(left: wide ? 8 : 0, bottom: 28),
+                      child: Align(
+                        alignment: wide
+                            ? AlignmentDirectional.centerStart
+                            : Alignment.center,
+                        child: Brand(size: wide ? 26 : 30, name: wide),
+                      ),
+                    ),
+                    for (final item in items)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: item == items.last
+                            ? Focus(
+                                canRequestFocus: false,
+                                onKeyEvent: onLeaveRail,
+                                child: item,
+                              )
+                            : item,
+                      ),
+                    const Spacer(),
+                    if (wide)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: Text(
+                          tr(context, 'offline'),
+                          style: const TextStyle(fontSize: 12, color: faint),
+                        ),
+                      ),
+                  ],
                 ),
               ),
-              for (final item in items)
-                Padding(padding: const EdgeInsets.only(bottom: 4), child: item),
-              const Spacer(),
-              if (wide)
-                Padding(
-                  padding: const EdgeInsets.only(left: 8),
-                  child: Text(
-                    tr(context, 'offline'),
-                    style: const TextStyle(fontSize: 12, color: faint),
-                  ),
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

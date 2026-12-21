@@ -43,6 +43,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
   late Future<Map<String, dynamic>> _strings;
   Practice _mode = Practice.focus;
   DateTime? _started;
+  DateTime? _journeyPausedAt;
   Timer? _ticker;
   var _work = 25, _rest = 5, _longRest = 15, _length = 3, _journeyMinutes = 9;
   var _distractions = 0, _elapsed = 0, _lastApplied = -1;
@@ -238,6 +239,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       _lastApplied = -1;
     });
     if (_mode == Practice.focus) _save();
+    if (_mode == Practice.journey) widget.session.addListener(_trackPause);
     _startClock();
   }
 
@@ -247,19 +249,38 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     Practice.journey => _ownChosen ? _own!.duration : _journey.duration,
   };
 
+  // Playback can pause in either player or in the system media controls.
+  // Shift the origin on resume so time spent paused never advances a stage.
+  void _trackPause() {
+    final start = _started;
+    if (start == null) return;
+    final paused = _journeyPausedAt;
+    if (!widget.session.playing) {
+      _journeyPausedAt ??= DateTime.now().toUtc();
+    } else if (paused != null) {
+      _started = start.add(DateTime.now().toUtc().difference(paused));
+      _journeyPausedAt = null;
+    }
+  }
+
   void _tick() {
     final start = _started;
     if (start == null) return;
+    if (_mode == Practice.journey) {
+      if (widget.session.selectedLayer != null ||
+          widget.session.sleepFinished ||
+          (_lastApplied >= 0 && !widget.session.hasJourneyGains)) {
+        _finish();
+        return;
+      }
+      if (_journeyPausedAt != null) return;
+    }
     final elapsed = elapsedAt(start, DateTime.now());
     if (elapsed >= _duration) {
       _finish(completed: true);
       return;
     }
     if (_mode == Practice.journey) {
-      if (!widget.session.playing || widget.session.selectedLayer != null) {
-        _finish();
-        return;
-      }
       if (_lastApplied != elapsed) {
         final levels = _ownChosen ? _ownLevels : null;
         if (_ownChosen && levels == null) {
@@ -269,7 +290,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         final next = levels != null
             ? _own!.gains(elapsed, _initial, levels)
             : _journey.gains(elapsed, _initial);
-        if (!_sameLevels(widget.session.gains, next)) {
+        if (!widget.session.hasJourneyGains ||
+            !_sameLevels(widget.session.gains, next)) {
           widget.session.applyJourneyGains(next);
         }
         _lastApplied = elapsed;
@@ -309,7 +331,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       }
     }
     if (_mode == Practice.journey) {
+      widget.session.removeListener(_trackPause);
+      _journeyPausedAt = null;
       if (_ownedPlayback &&
+          widget.session.hasJourneyGains &&
           widget.session.playing &&
           widget.session.selectedLayer == null) {
         unawaited(widget.session.pause());
@@ -483,6 +508,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    widget.session.removeListener(_trackPause);
     WidgetsBinding.instance.removeObserver(this);
     _ticker?.cancel();
     super.dispose();

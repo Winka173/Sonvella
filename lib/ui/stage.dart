@@ -166,7 +166,11 @@ class _StageState extends State<Stage> {
       return Stack(
         fit: StackFit.expand,
         children: [
-          body,
+          // A scrolled slider can be physically above the fixed header.
+          FocusTraversalGroup(
+            policy: WidgetOrderTraversalPolicy(),
+            child: body,
+          ),
           _Immersive(session, visual: visual, host: widget.host),
           // The screen darkens with the sleep timer as the sound fades.
           SleepWatch(session, builder: (context, phase) => SleepDim(phase)),

@@ -873,7 +873,9 @@ class _MixRow extends StatelessWidget {
     final boundary = GlobalObjectKey(mix);
     Future<void> play() async {
       final loaded = await session.loadMix(mix);
-      if (loaded && context.mounted) onLoaded();
+      if (!loaded) return;
+      if (!session.playing) await session.start();
+      if (context.mounted) onLoaded();
     }
 
     Future<void> remove() async {
@@ -903,31 +905,10 @@ class _MixRow extends StatelessWidget {
     }
 
     Future<void> rename() async {
-      final field = TextEditingController(text: mix.name);
       final name = await showDialog<String>(
         context: context,
-        builder: (ctx) => AlertDialog(
-          title: Text(tr(ctx, 'renameMix')),
-          content: TextField(
-            controller: field,
-            autofocus: true,
-            maxLength: 40,
-            decoration: InputDecoration(labelText: tr(ctx, 'mixName')),
-            onSubmitted: (v) => Navigator.pop(ctx, v),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: Text(tr(ctx, 'cancel')),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, field.text),
-              child: Text(tr(ctx, 'save')),
-            ),
-          ],
-        ),
+        builder: (_) => _RenameMix(mix.name),
       );
-      field.dispose();
       if (name == null || name.trim().isEmpty || !context.mounted) return;
       if (!session.renameMix(mix, name)) {
         ScaffoldMessenger.maybeOf(
@@ -1077,6 +1058,72 @@ Future<void> openArrangeMixes(BuildContext context, ListeningSession session) =>
         builder: (_) => _ArrangeMixes(session),
       ),
     );
+
+class _RenameMix extends StatefulWidget {
+  const _RenameMix(this.name);
+  final String name;
+  @override
+  State<_RenameMix> createState() => _RenameMixState();
+}
+
+class _RenameMixState extends State<_RenameMix> {
+  late final _field = TextEditingController(text: widget.name);
+  final _inputKey = GlobalKey();
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext ctx) {
+    final media = MediaQuery.of(ctx);
+    final compact = media.size.height - media.viewInsets.bottom < 300;
+    final input = TextField(
+      key: _inputKey,
+      controller: _field,
+      autofocus: true,
+      maxLength: 40,
+      decoration: InputDecoration(
+        labelText: tr(ctx, 'mixName'),
+        counterText: compact ? '' : null,
+        isDense: compact,
+      ),
+      onSubmitted: (v) => Navigator.pop(ctx, v),
+    );
+    final actions = [
+      TextButton(
+        onPressed: () => Navigator.pop(ctx),
+        child: Text(tr(ctx, 'cancel')),
+      ),
+      TextButton(
+        onPressed: () => Navigator.pop(ctx, _field.text),
+        child: Text(tr(ctx, 'save')),
+      ),
+    ];
+    if (compact) {
+      return AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        content: SizedBox(
+          width: 520,
+          child: Row(
+            children: [
+              Expanded(child: input),
+              ...actions,
+            ],
+          ),
+        ),
+      );
+    }
+    return AlertDialog(
+      title: Text(tr(ctx, 'renameMix')),
+      content: input,
+      actions: actions,
+    );
+  }
+}
 
 class _ArrangeMixes extends StatefulWidget {
   const _ArrangeMixes(this.session);

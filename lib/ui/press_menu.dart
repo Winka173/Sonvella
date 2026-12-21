@@ -77,8 +77,11 @@ Future<void> showPressMenu(
     return;
   }
   final object = found;
-  final rect = object.localToGlobal(Offset.zero) & object.size;
   final navigator = Navigator.of(context);
+  // The section navigator starts beside the rail and ends above the player.
+  final overlay = navigator.overlay!.context.findRenderObject() as RenderBox;
+  final rect =
+      object.localToGlobal(Offset.zero, ancestor: overlay) & object.size;
   final time = MediaQuery.disableAnimationsOf(context)
       ? Duration.zero
       : const Duration(milliseconds: 260);
@@ -182,20 +185,34 @@ class _PressLayer extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final screen = MediaQuery.sizeOf(context);
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _menu(context, box.biggest));
+
+  bool _dividerAt(int i) =>
+      i > 0 && items[i].destructive && !items[i - 1].destructive;
+
+  Widget _menu(BuildContext context, Size screen) {
     final safe = MediaQuery.paddingOf(context);
-    final width = _menuWidth.clamp(0.0, screen.width - 2 * _edge);
-    final height = items.length * _rowHeight + 8;
     final top = safe.top + _edge, bottom = screen.height - safe.bottom - _edge;
+    if (screen.width <= 2 * _edge || bottom <= top) {
+      return const SizedBox.shrink();
+    }
+    final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    final width = (_menuWidth * scale.clamp(1.0, 2.0)).clamp(
+      0.0,
+      screen.width - 2 * _edge,
+    );
+    final dividers = items.asMap().keys.where(_dividerAt).length;
+    final height = items.length * _rowHeight + 8 + dividers;
     // Below the item if it fits, else above it, else over its lower part.
     final below = rect.bottom + _gap + height <= bottom;
     final above = rect.top - _gap - height >= top;
-    final y = below
+    final desiredY = below
         ? rect.bottom + _gap
         : above
         ? rect.top - _gap - height
-        : (bottom - height).clamp(top, bottom);
+        : bottom - height;
+    final y = desiredY.clamp(top, (bottom - height).clamp(top, bottom));
     // Hangs from the side the item's middle is nearer to.
     final right = rect.center.dx > screen.width / 2;
     final x = (right ? rect.right - width : rect.left).clamp(
@@ -275,6 +292,7 @@ class _PressLayer extends StatelessWidget {
               left: x,
               top: y,
               width: width,
+              height: height.clamp(0.0, bottom - top),
               child: FadeTransition(
                 opacity: fade,
                 child: ScaleTransition(
@@ -289,15 +307,13 @@ class _PressLayer extends StatelessWidget {
                       shadowColor: Colors.black,
                       borderRadius: BorderRadius.circular(16),
                       clipBehavior: Clip.antiAlias,
-                      child: Padding(
+                      child: SingleChildScrollView(
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             for (var i = 0; i < items.length; i++) ...[
-                              if (items[i].destructive &&
-                                  i > 0 &&
-                                  !items[i - 1].destructive)
+                              if (_dividerAt(i))
                                 Divider(
                                   height: 1,
                                   indent: 14,

@@ -25,6 +25,7 @@ import com.ryanheise.audioservice.AudioServicePlugin
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.StandardMethodCodec
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -49,7 +50,12 @@ object PlayerWidgets {
 
     fun install(context: Context, binaryMessenger: BinaryMessenger) {
         val app = context.applicationContext
-        val methods = MethodChannel(binaryMessenger, CHANNEL)
+        // Serial background delivery keeps cover writes, bitmap decoding,
+        // widget binder calls and preferences off AudioService's main looper.
+        val methods = MethodChannel(
+            binaryMessenger, CHANNEL, StandardMethodCodec.INSTANCE,
+            binaryMessenger.makeBackgroundTaskQueue(),
+        )
         methods.setMethodCallHandler { call, result ->
             when (call.method) {
                 "update" -> {
@@ -79,9 +85,12 @@ object PlayerWidgets {
     fun dispatch(context: Context, action: String) {
         if (!actionPattern.matches(action)) return
         val app = context.applicationContext
-        val queue = JSONArray(prefs(app).getString(PENDING, "[]"))
-        if (queue.length() < MAX_PENDING) queue.put(action)
-        prefs(app).edit().putString(PENDING, queue.toString()).commit()
+        // A tap on the main looper can arrive while the worker drains taps.
+        synchronized(this) {
+            val queue = JSONArray(prefs(app).getString(PENDING, "[]"))
+            if (queue.length() < MAX_PENDING) queue.put(action)
+            prefs(app).edit().putString(PENDING, queue.toString()).apply()
+        }
         val methods = channel
         if (engineAlive() && methods != null) {
             methods.invokeMethod("wake", null)
@@ -93,9 +102,10 @@ object PlayerWidgets {
         }
     }
 
+    @Synchronized
     private fun take(context: Context): List<String> {
         val queue = JSONArray(prefs(context).getString(PENDING, "[]"))
-        prefs(context).edit().remove(PENDING).commit()
+        prefs(context).edit().remove(PENDING).apply()
         return (0 until queue.length()).map { queue.getString(it) }
     }
 

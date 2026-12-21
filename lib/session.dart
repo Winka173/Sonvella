@@ -108,6 +108,7 @@ class ListeningSession extends ChangeNotifier {
   final DateTime Function() _now;
   List<double> _gains = [...defaultGains];
   List<double>? _journeyGains;
+  bool get hasJourneyGains => _journeyGains != null;
   List<double> get gains => List.unmodifiable(_journeyGains ?? _gains);
   final muted = <int>{};
   int? solo;
