@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -34,9 +36,21 @@ Future<T?> modal<T>(BuildContext context, Widget child) =>
             constraints: BoxConstraints(
               maxHeight: MediaQuery.sizeOf(ctx).height * .85,
             ),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 2, 24, 24),
-              child: child,
+            // Esc closes a sheet like Back does; the shell's own Esc handler
+            // sits outside the sheet's route and never sees the key.
+            child: CallbackShortcuts(
+              bindings: {
+                const SingleActivator(LogicalKeyboardKey.escape): () =>
+                    unawaited(Navigator.of(ctx).maybePop()),
+              },
+              child: Focus(
+                autofocus: true,
+                skipTraversal: true,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 2, 24, 24),
+                  child: child,
+                ),
+              ),
             ),
           ),
         ),

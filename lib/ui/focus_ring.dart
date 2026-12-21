@@ -138,6 +138,8 @@ Rect? focusRingRect(Size screen) {
   final node = FocusManager.instance.primaryFocus;
   final context = node?.context;
   if (node == null || context == null || node is FocusScopeNode) return null;
+  // A holder of shortcuts that Tab skips is not a control: no ring.
+  if (node.skipTraversal) return null;
   if (!context.mounted) return null;
   // A text field draws its own focused border.
   if (context.widget is EditableText ||

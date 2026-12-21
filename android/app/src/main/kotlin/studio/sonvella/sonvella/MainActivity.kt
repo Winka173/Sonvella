@@ -15,7 +15,23 @@ class MainActivity : AudioServiceActivity() {
         super.onResume()
         // Android outlines the whole Flutter view once a key is pressed; the
         // app draws its own ring around the focused control instead.
-        window.decorView.post { noFocusHighlight(window.decorView) }
+        window.decorView.post {
+            noFocusHighlight(window.decorView)
+            // With a hardware keyboard the first Tab otherwise only moves
+            // Android's own focus onto the Flutter view and Flutter never
+            // sees it: one Tab with no ring (MINH-sonvella-01).
+            findFlutterView(window.decorView)?.let { if (!it.hasFocus()) it.requestFocus() }
+        }
+    }
+
+    private fun findFlutterView(view: android.view.View): android.view.View? {
+        if (view is io.flutter.embedding.android.FlutterView) return view
+        if (view is android.view.ViewGroup) {
+            for (i in 0 until view.childCount) {
+                findFlutterView(view.getChildAt(i))?.let { return it }
+            }
+        }
+        return null
     }
 
     private fun noFocusHighlight(view: android.view.View) {

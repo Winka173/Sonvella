@@ -370,6 +370,12 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
         SingleActivator(k, control: !apple, meta: apple);
     return {
       const SingleActivator(LogicalKeyboardKey.escape): () {
+        // A sheet or dialog above the shell closes first, like Back.
+        final root = Navigator.of(context, rootNavigator: true);
+        if (root.canPop()) {
+          unawaited(root.maybePop());
+          return;
+        }
         final panel = _panel.currentState;
         if (panel == null) return;
         if (panel.immersive) {
@@ -458,8 +464,15 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 // unless the stage is open over them.
                 // Under an open stage the pages take no Tab (Mac M3: Tab
                 // went through the sections hidden behind the stage).
-                child: ExcludeFocus(
-                  excluding: stageOpen,
+                // Excluded as soon as the stage is half open, not only once
+                // it settles: a Tab pressed during the slide landed on a
+                // page control behind it and drew no ring (MINH-sonvella-01).
+                child: AnimatedBuilder(
+                  animation: _player,
+                  builder: (context, inner) => ExcludeFocus(
+                    excluding: stageOpen || _player.value > .5,
+                    child: inner!,
+                  ),
                   child: AnimatedBuilder(
                     animation: _player,
                     builder: (context, child) => ExcludeSemantics(
