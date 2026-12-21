@@ -257,6 +257,12 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
         focused?.findAncestorWidgetOfExactType<EditableText>() != null) {
       return KeyEventResult.ignored;
     }
+    // A focused button (Mute, Solo, Close...) takes Space itself, like
+    // Enter; Space plays or pauses only when nothing activatable has focus.
+    if (focused != null &&
+        Actions.maybeFind<ButtonActivateIntent>(focused) != null) {
+      return KeyEventResult.ignored;
+    }
     if (event is KeyDownEvent && !session.busy) {
       unawaited(session.togglePlayback());
     }

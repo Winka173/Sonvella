@@ -151,4 +151,33 @@ void main() {
       expect(bad, isEmpty, reason: stops.join('\n'));
     });
   }
+
+  testWidgets('Space toggles Mute on a focused control, like Enter', (
+    tester,
+  ) async {
+    final session = sampleSession();
+    await boot(
+      tester,
+      size: const Size(390, 844),
+      route: '/listen',
+      session: session,
+    );
+    final mute = find.byTooltip('Mute · Rain');
+    for (var i = 0; i < 40; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump(const Duration(milliseconds: 16));
+      final node = FocusManager.instance.primaryFocus;
+      if (node?.context == null) continue;
+      final here = find.descendant(
+        of: find.byElementPredicate((e) => identical(e, node!.context)),
+        matching: mute,
+      );
+      if (here.evaluate().isNotEmpty) break;
+    }
+    expect(session.muted, isEmpty);
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(session.muted, isNotEmpty);
+    await tester.pump(const Duration(seconds: 1));
+  });
 }
