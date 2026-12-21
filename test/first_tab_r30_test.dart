@@ -47,6 +47,30 @@ void main() {
       }
     },
   );
+  for (final route in ['/listen', '/']) {
+    testWidgets('first Tab in a landscape player lands on Close ($route)', (
+      t,
+    ) async {
+      const size = Size(800, 360);
+      await boot(t, size: size, route: route);
+      if (route == '/') {
+        await t.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await t.sendKeyEvent(LogicalKeyboardKey.keyL);
+        await t.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        await t.pumpAndSettle();
+      }
+      await t.sendKeyEvent(LogicalKeyboardKey.tab);
+      await t.pump();
+      final node = FocusManager.instance.primaryFocus!;
+      final close = t.getRect(find.byTooltip('Close player'));
+      expect(
+        node.rect.overlaps(close),
+        isTrue,
+        reason: '${node.rect} ${node.debugLabel} vs $close',
+      );
+    });
+  }
+
   testWidgets('Esc closes the Sleep timer sheet', (t) async {
     await boot(t, size: const Size(390, 844), route: '/listen');
     await t.tap(find.byTooltip('Sleep timer').hitTestable().first);

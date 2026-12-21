@@ -558,13 +558,23 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                 : Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _SideNav(
-                        current: _section,
-                        stage: _router.place.stage,
-                        wide: desktop,
-                        showListen: desktop,
-                        onSelect: _go,
-                        onListen: _openStage,
+                      // Like the phone's bottom bar: behind an open player
+                      // the rail takes no Tab, so the first ring lands on the
+                      // player (MIN-sonvella-01).
+                      AnimatedBuilder(
+                        animation: _player,
+                        builder: (context, child) => ExcludeFocus(
+                          excluding: stageOpen || _player.value > .5,
+                          child: child!,
+                        ),
+                        child: _SideNav(
+                          current: _section,
+                          stage: _router.place.stage,
+                          wide: desktop,
+                          showListen: desktop,
+                          onSelect: _go,
+                          onListen: _openStage,
+                        ),
                       ),
                       Expanded(child: content),
                     ],
