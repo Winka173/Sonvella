@@ -241,7 +241,12 @@ class PlayerWidgetBridge {
     if (_started) return;
     _started = true;
     channel.setMethodCallHandler((call) async {
-      if (call.method == 'wake') await drain();
+      if (call.method == 'wake') {
+        // Android may listen only since this tap: what was sent before went
+        // nowhere.
+        await push();
+        await drain();
+      }
       return null;
     });
     session.addListener(_schedule);
@@ -292,10 +297,13 @@ class PlayerWidgetBridge {
             'bytes': bytes,
           });
         }
+        _coverKey = key;
+      } on MissingPluginException {
+        // Nobody listens yet: tried again with the next push.
       } catch (error) {
         debugPrint('Sonvella widget cover failed: $error');
+        _coverKey = key;
       }
-      _coverKey = key;
     }
     state = state.withCover(key == null ? null : cover.value);
     final json = jsonEncode(state.toJson());
@@ -303,6 +311,8 @@ class PlayerWidgetBridge {
     try {
       await channel.invokeMethod<void>('update', {'state': json});
       _sent = json;
+    } on MissingPluginException {
+      // Sent again once the widgets listen.
     } catch (error) {
       debugPrint('Sonvella widget update failed: $error');
     }

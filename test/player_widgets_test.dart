@@ -58,6 +58,10 @@ class _Audio implements AudioBackend {
 /// The native side of the channel: records pushes, hands out queued taps.
 class _Native {
   _Native(this.channel) {
+    listen();
+  }
+
+  void listen() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (call) async {
           switch (call.method) {
@@ -343,6 +347,45 @@ void main() {
       await widgets.drain();
       expect(session.playing, isFalse);
       expect(session.sleepEnd, isNull);
+      widgets.dispose();
+    });
+
+    test('a saved mix keeps its name after a restart', () async {
+      final settings = _Settings();
+      final first = ListeningSession(_Audio(), settings, now: () => clock)
+        ..changeLocale('en')
+        ..changeGain(0, .33)
+        ..saveMix('Bravo');
+      await first.flush();
+      final again = ListeningSession(_Audio(), settings, now: () => clock);
+      await again.restore();
+      expect(again.playingMix?.name, 'Bravo');
+      expect(widgetStateOf(again, en).title, 'Bravo');
+      again.changeGain(0, .5);
+      expect(again.playingMix, isNull);
+      first.dispose();
+      again.dispose();
+    });
+
+    test('an engine the system started alone: the first tap plays', () async {
+      session.saveMix('Night');
+      await session.start();
+      await session.pause();
+      final widgets = bridge();
+      native.close();
+      await widgets.start();
+      expect(native.updates, isEmpty);
+
+      // The tap opens the channel and announces itself.
+      native.listen();
+      native.queue.add('toggle');
+      await native.wake();
+      await widgets.drain();
+      await widgets.push();
+      expect(session.wantsPlayback, isTrue);
+      expect(native.covers, isNotEmpty);
+      expect(native.updates.last['status'], isNot('paused'));
+      expect(native.updates.last['cover'], startsWith('/data/cover-'));
       widgets.dispose();
     });
 

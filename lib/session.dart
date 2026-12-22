@@ -276,6 +276,8 @@ class ListeningSession extends ChangeNotifier {
           ),
         );
       }
+      // A saved mix that sounded when the app closed keeps its name.
+      _loadedMix = mixes.where(_sounds).lastOrNull;
     } catch (_) {
       issue = 'restoreError';
     }
@@ -955,6 +957,8 @@ class ListeningSession extends ChangeNotifier {
       if (mixes.length >= 40) throw const FormatException();
       mixes.add(mix);
     }
+    // What sounds is this mix from now on, as it is after a restart.
+    _loadedMix = mix;
     _changed();
     unawaited(ReviewPrompt.instance.moment());
   }
@@ -974,9 +978,12 @@ class ListeningSession extends ChangeNotifier {
   /// Null as soon as something sounds different from what was saved.
   SavedMix? get playingMix {
     final mix = _loadedMix;
-    if (mix == null ||
-        !mixes.contains(mix) ||
-        _downloaded != null ||
+    return mix != null && mixes.contains(mix) && _sounds(mix) ? mix : null;
+  }
+
+  /// What is set now sounds exactly as [mix] was saved.
+  bool _sounds(SavedMix mix) {
+    if (_downloaded != null ||
         _selectedLayer != null ||
         _journeyGains != null ||
         muted.isNotEmpty ||
@@ -985,13 +992,13 @@ class ListeningSession extends ChangeNotifier {
         (mix.sheltered ?? _sheltered) != _sheltered ||
         !listEquals(mix.levels, _gains) ||
         mix.downloads.length != _layers.length) {
-      return null;
+      return false;
     }
     for (final (i, layer) in _layers.indexed) {
       final saved = mix.downloads[i];
-      if (saved.id != layer.id || saved.level != layer.level) return null;
+      if (saved.id != layer.id || saved.level != layer.level) return false;
     }
-    return mix;
+    return true;
   }
 
   /// Gives a saved mix a new name, keeping its sounds. The old name is

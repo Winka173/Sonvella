@@ -56,6 +56,14 @@ object PlayerWidgets {
 
     private var channel: MethodChannel? = null
 
+    /**
+     * The state came from this process. One saved before a restart of the
+     * phone may say "playing" while nothing plays, even though the system
+     * has started the audio engine again for its media controls.
+     */
+    @Volatile
+    private var current = false
+
     private val actionPattern =
         Regex("^(toggle|play|pause|sleep:(off|[0-9]{1,3})|pick:(entry:(world|[0-2])|mix:.{1,64}))$")
 
@@ -89,6 +97,7 @@ object PlayerWidgets {
         methods.setMethodCallHandler { call, result ->
             when (call.method) {
                 "update" -> {
+                    current = true
                     prefs(app).edit().putString(STATE, call.argument<String>("state")).apply()
                     refresh(app)
                     // Sound just started or stopped, so the media session exists.
@@ -127,12 +136,17 @@ object PlayerWidgets {
         if (!wake(app)) channel?.invokeMethod("wake", null)
     }
 
-    /** No app running: starts its engine without a window. False if it ran. */
+    /**
+     * No app running: starts its engine without a window. False if it ran:
+     * the system may have started it alone (for its media controls after a
+     * restart), without the widgets' channel.
+     */
     fun wake(context: Context): Boolean {
-        if (engineAlive() && channel != null) return false
+        val ran = engineAlive()
+        if (ran && channel != null) return false
         val app = context.applicationContext
         install(app, AudioServicePlugin.getFlutterEngine(app).dartExecutor.binaryMessenger)
-        return true
+        return !ran
     }
 
     fun running() = engineAlive()
@@ -397,15 +411,17 @@ object PlayerWidgets {
 
     // A state saying "playing" from a process that is gone is stale: the
     // sound stopped with it.
+    private fun live() = current && engineAlive()
+
     private fun statusOf(state: State) = when {
         state.status == "empty" -> "empty"
-        !engineAlive() && (state.status == "playing" || state.status == "loading") -> "paused"
+        !live() && (state.status == "playing" || state.status == "loading") -> "paused"
         else -> state.status
     }
 
     private fun timeLeft(state: State, status: String): Long? =
         (state.sleepEnd - System.currentTimeMillis())
-            .takeIf { engineAlive() && state.sleepEnd > 0 && it > 0 && status != "empty" }
+            .takeIf { live() && state.sleepEnd > 0 && it > 0 && status != "empty" }
 
     private fun moonOf(context: Context, state: State, status: String): Bitmap? {
         val left = timeLeft(state, status)
