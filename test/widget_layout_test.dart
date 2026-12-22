@@ -38,4 +38,24 @@ void main() {
     expect(words, contains('layout_height="0dp"'));
     expect(words, contains('layout_weight="1"'));
   });
+
+  // TUNG37-sonvella-01/02: "Sleeps in 1" for 15 minutes, "Obser/vatory". The
+  // sizes are measured in PlayerWidgets.kt; the layouts must match its sums.
+  test('every layout has what the measuring relies on', () {
+    for (final name in ['compact', 'medium', 'tall']) {
+      final xml = read('layout/widget_$name.xml');
+      expect(xml, contains('@+id/status"'), reason: name);
+      final title = tag(xml, 'title');
+      expect(title, contains('breakStrategy="simple"'), reason: name);
+      expect(title, contains('hyphenationFrequency="none"'), reason: name);
+      expect(title, contains('textSize="17sp"'), reason: name);
+      expect(tag(xml, 'timer'), contains('textSize="13sp"'), reason: name);
+    }
+    final kotlin = File(
+      'android/app/src/main/kotlin/studio/sonvella/sonvella/PlayerWidgets.kt',
+    ).readAsStringSync();
+    for (final id in ['title', 'detail', 'timer']) {
+      expect(kotlin, contains('setTextViewTextSize(R.id.$id,'), reason: id);
+    }
+  });
 }

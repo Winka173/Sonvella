@@ -96,6 +96,50 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  // TUNG37-sonvella-03: "Tập tru...", "Hành trì..." and the rail's "Nếp ng...".
+  for (final (size, scale) in [
+    (const Size(411, 914), 2.0),
+    (const Size(360, 800), 2.0),
+    (const Size(320, 640), 3.1),
+    (const Size(914, 411), 2.0),
+  ]) {
+    testWidgets('Vietnamese Rituals tabs are whole at $scale on $size', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await boot(
+        tester,
+        size: size,
+        route: '/rituals',
+        session: sampleSession()..changeLocale('vi'),
+      );
+      final tabs = find.byWidgetPredicate((w) => w is Segmented).first;
+      final outer = tester.getRect(tabs);
+      for (final label in ['Tập trung', 'Hít thở', 'Hành trình']) {
+        final text = find.descendant(of: tabs, matching: find.text(label));
+        final paragraph = tester.renderObject<RenderParagraph>(text);
+        expect(paragraph.didExceedMaxLines, isFalse, reason: label);
+        final shown = tester.getRect(text);
+        expect(shown.height, closeTo(paragraph.size.height, .5));
+        expect(outer.contains(shown.topLeft), isTrue, reason: label);
+        expect(outer.contains(shown.bottomRight), isTrue, reason: label);
+        await tester.tap(text);
+        await settle(tester);
+      }
+      for (final nav in find.text('Nếp nghe').evaluate()) {
+        final paragraph = nav.renderObject! as RenderParagraph;
+        // The page's own title may wrap between its words.
+        if (paragraph.text.style?.fontSize != 12) continue;
+        expect(
+          paragraph.size.width,
+          greaterThanOrEqualTo(paragraph.getMaxIntrinsicWidth(double.infinity)),
+        );
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('idle breathing has no cue and journey labels have a gap', (
     tester,
   ) async {

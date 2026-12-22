@@ -23,6 +23,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.text.StaticLayout
 import android.text.TextPaint
+import android.text.format.DateUtils
 import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
@@ -36,6 +37,8 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
+import java.text.BreakIterator
+import kotlin.math.ceil
 
 /**
  * The player widgets' side of `lib/player_widgets.dart`. The app sends the
@@ -201,14 +204,24 @@ object PlayerWidgets {
         val faces = if (medium) mediumFaces(context, state) else smallFaces(context, state)
         fun draw(face: Face) = build(context, state, status, moon, face)
         val views = if (Build.VERSION.SDK_INT >= 31) {
-            RemoteViews(faces.associate { SizeF(it.width, it.height) to draw(it) })
+            // The words are measured for the exact sizes the launcher shows; the
+            // faces stay for a size it has not reported. RemoteViews takes 16.
+            @Suppress("DEPRECATION")
+            val shown = manager.getAppWidgetOptions(id)
+                .getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES).orEmpty()
+            val sized = faces.associateBy { SizeF(it.width, it.height) }.toMutableMap()
+            for (size in shown.distinct().take(16 - sized.size)) {
+                val face = faces.lastOrNull { it.width <= size.width + 1 && it.height <= size.height + 1 } ?: continue
+                sized[size] = face.at(size.width)
+            }
+            RemoteViews(sized.mapValues { draw(it.value) })
         } else {
             val options: Bundle = manager.getAppWidgetOptions(id)
             fun fit(width: String, height: String): Face {
                 val w = options.getInt(width, 0)
                 val h = options.getInt(height, 0)
                 if (w == 0 || h == 0) return faces.first { it.width <= 110f || medium }
-                return faces.lastOrNull { it.width <= w && it.height <= h } ?: faces.first()
+                return faces.lastOrNull { it.width <= w && it.height <= h }?.at(w.toFloat()) ?: faces.first()
             }
             val upright = fit(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
             val sideways = fit(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
@@ -229,7 +242,81 @@ object PlayerWidgets {
         val labels: Boolean = false,
         val picks: Boolean = true,
         val sleep: Boolean = true,
-    )
+    ) {
+        /** The same face on a widget [width] dp wide. */
+        fun at(width: Float) = Face(width, height, layout, narrow, titleLines, detail, labels, picks, sleep)
+
+        /** The dp the words get. Paddings and fixed parts are those of the layouts. */
+        fun words(empty: Boolean): Float {
+            val pill = if (empty) 0f else 48f
+            return when (layout) {
+                R.layout.widget_tall -> width - 28f
+                R.layout.widget_medium -> width - 24f - 44f - 12f - 8f - pill
+                else -> width - 20f - 8f - pill - if (narrow) 0f else 56f
+            }
+        }
+    }
+
+    private fun paint(context: Context, sp: Float, serif: Boolean = false, tabular: Boolean = false) =
+        TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            val resources = context.resources
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, resources.displayMetrics)
+            if (serif) typeface = Typeface.SERIF
+            if (tabular) fontFeatureSettings = "tnum"
+            // The system's bold text setting widens every line.
+            if (Build.VERSION.SDK_INT >= 31 && resources.configuration.fontWeightAdjustment in 1..1000) {
+                typeface = Typeface.create(typeface ?: Typeface.DEFAULT, Typeface.BOLD)
+            }
+        }
+
+    private fun textWidth(context: Context, text: String, sp: Float, tabular: Boolean = false) =
+        ceil(paint(context, sp, tabular = tabular).measureText(text)) / context.resources.displayMetrics.density
+
+    /** The largest size from [sp] down to [least] at which [fits]; null when none does. */
+    private fun shrink(sp: Float, least: Float, fits: (Float) -> Boolean): Float? =
+        generateSequence(sp) { it - 0.5f }.takeWhile { it >= least }.firstOrNull(fits)
+
+    /**
+     * The size and lines for a name in [width] dp: whole if it can be, else
+     * ending in an ellipsis, and never broken inside a word.
+     */
+    private fun fitTitle(context: Context, text: String, width: Float, lines: Int): Pair<Float, Int> {
+        val px = (width * context.resources.displayMetrics.density).toInt().coerceAtLeast(1)
+        val words = BreakIterator.getLineInstance().apply { setText(text) }
+        fun layout(sp: Float) =
+            StaticLayout.Builder.obtain(text, 0, text.length, paint(context, sp, serif = true), px).build()
+        fun StaticLayout.wholeWords(count: Int) =
+            (0 until count).all { getLineEnd(it).let { end -> end >= text.length || words.isBoundary(end) } }
+        shrink(TITLE_SP, TITLE_LEAST_SP) { sp ->
+            layout(sp).let { it.lineCount <= lines && it.wholeWords(it.lineCount) }
+        }?.let { return it to lines }
+        // Too long: the last line ends in an ellipsis, the ones above it stay whole.
+        for (whole in if (lines > 1) listOf(lines, lines - 1) else emptyList()) {
+            shrink(TITLE_SP, TITLE_LEAST_SP) { sp ->
+                layout(sp).let { it.wholeWords(minOf(it.lineCount, whole)) }
+            }?.let { return it to lines }
+        }
+        return TITLE_SP to 1
+    }
+
+    /**
+     * The size of the countdown in [width] dp and whether "Sleeps in" stands
+     * before it. The time is never cut: it shrinks a little, then stands alone,
+     * then shrinks as far as it must.
+     */
+    private fun fitTimer(context: Context, prefix: String, left: Long, width: Float): Pair<Float, Boolean> {
+        val time = DateUtils.formatElapsedTime(left / 1000)
+        fun clock(sp: Float) = textWidth(context, time, sp, tabular = true)
+        shrink(DETAIL_SP, DETAIL_LEAST_SP) { sp -> textWidth(context, prefix, sp) + 4f + clock(sp) <= width }
+            ?.let { return it to true }
+        return (shrink(DETAIL_SP, 4f) { sp -> 4f + clock(sp) <= width } ?: 4f) to false
+    }
+
+    private const val TITLE_SP = 17f
+    private const val TITLE_LEAST_SP = 13f
+    private const val DETAIL_SP = 13f
+    private const val DETAIL_LEAST_SP = 9.5f
+    private const val CHIP_SP = 14f
 
     /**
      * The height in dp of one line of [text] as the widget draws it: the font
@@ -237,10 +324,7 @@ object PlayerWidgets {
      */
     private fun lineHeight(context: Context, text: String, sp: Float, serif: Boolean = false): Float {
         val metrics = context.resources.displayMetrics
-        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics)
-            if (serif) typeface = Typeface.SERIF
-        }
+        val paint = paint(context, sp, serif)
         val line = text.replace('\n', ' ').ifEmpty { "A" }
         val layout = StaticLayout.Builder.obtain(line, 0, line.length, paint, 1 shl 20)
             .apply { if (Build.VERSION.SDK_INT >= 28) setUseLineSpacingFromFallbacks(true) }
@@ -322,7 +406,12 @@ object PlayerWidgets {
         val layout = face.layout
         val labels = face.labels
         val views = RemoteViews(context.packageName, layout)
-        if (layout != R.layout.widget_medium) views.setInt(R.id.title, "setMaxLines", face.titleLines)
+        // A little less than the layout gives, for a launcher that rounds.
+        val words = face.words(status == "empty") - 1f
+        val name = if (status == "empty") state.label("empty") else state.title
+        val (titleSp, titleLines) = fitTitle(context, name, words, face.titleLines)
+        views.setInt(R.id.title, "setMaxLines", titleLines)
+        views.setTextViewTextSize(R.id.title, TypedValue.COMPLEX_UNIT_SP, titleSp)
         if (layout == R.layout.widget_compact) {
             views.setViewVisibility(R.id.moon, if (face.narrow) View.GONE else View.VISIBLE)
             views.setViewVisibility(R.id.status, if (face.detail) View.VISIBLE else View.GONE)
@@ -358,7 +447,19 @@ object PlayerWidgets {
             )
             views.setOnClickPendingIntent(R.id.pill, action(context, "toggle"))
         }
-        if (timing && status != "error" && status != "loading") {
+        val counting = timing && status != "error" && status != "loading"
+        val (timerSp, prefixed) =
+            if (counting) fitTimer(context, state.label("sleepIn"), timerLeft, words) else DETAIL_SP to true
+        views.setTextViewTextSize(R.id.detail, TypedValue.COMPLEX_UNIT_SP, timerSp)
+        views.setTextViewTextSize(R.id.timer, TypedValue.COMPLEX_UNIT_SP, timerSp)
+        views.setViewVisibility(R.id.detail, if (prefixed) View.VISIBLE else View.GONE)
+        // Without the words on screen, a screen reader still says what it counts.
+        val minutes = (timerLeft + 59_999) / 60_000
+        views.setContentDescription(
+            R.id.status,
+            if (prefixed) null else "${state.label("sleepIn")} ${state.label("min").replace("{n}", "$minutes")}",
+        )
+        if (counting) {
             views.setViewVisibility(R.id.timer, View.VISIBLE)
             views.setChronometer(R.id.timer, SystemClock.elapsedRealtime() + timerLeft, null, true)
             views.setChronometerCountDown(R.id.timer, true)
@@ -369,7 +470,6 @@ object PlayerWidgets {
 
         if (layout == R.layout.widget_medium) {
             views.setViewVisibility(R.id.quick_label, if (labels) View.VISIBLE else View.GONE)
-            views.setViewVisibility(R.id.sleep_label, if (labels) View.VISIBLE else View.GONE)
             views.setTextViewText(R.id.quick_label, state.label("quick"))
             views.setTextViewText(R.id.sleep_label, state.label("sleep"))
             val tiles = listOf(
@@ -395,9 +495,25 @@ object PlayerWidgets {
                     views.setOnClickPendingIntent(tile, action(context, "pick:" + pick.optString("id")))
                 }
             }
-            for ((view, minutes) in listOf(R.id.sleep15 to 15, R.id.sleep30 to 30, R.id.sleep60 to 60)) {
-                val text = state.label("min").replace("{n}", "$minutes")
-                views.setTextViewText(view, if (labels) text else "$minutes")
+            val chips = listOf(R.id.sleep15 to 15, R.id.sleep30 to 30, R.id.sleep60 to 60)
+            fun chipText(minutes: Int, unit: Boolean) =
+                if (unit) state.label("min").replace("{n}", "$minutes") else "$minutes"
+            fun chipsFit(label: Boolean, unit: Boolean, sp: Float): Boolean {
+                val beside = if (label) textWidth(context, state.label("sleep"), 12f) + 8f else 0f
+                val each = (face.width - 24f - 18f - beside) / 4 - 4f
+                return (chips.map { chipText(it.second, unit) } + state.label("sleepOff"))
+                    .all { textWidth(context, it, sp, tabular = true) <= each }
+            }
+            // "15 min" beside the label, then "15", then "15" without the label.
+            val unit = labels && chipsFit(label = true, unit = true, CHIP_SP)
+            val sleepLabel = labels && (unit || chipsFit(label = true, unit = false, CHIP_SP))
+            val chipSp = shrink(CHIP_SP, 9f) { chipsFit(sleepLabel, unit, it) } ?: 9f
+            views.setViewVisibility(R.id.sleep_label, if (sleepLabel) View.VISIBLE else View.GONE)
+            for (view in chips.map { it.first } + R.id.sleep_off) {
+                views.setTextViewTextSize(view, TypedValue.COMPLEX_UNIT_SP, chipSp)
+            }
+            for ((view, minutes) in chips) {
+                views.setTextViewText(view, chipText(minutes, unit))
                 views.setContentDescription(view, state.label("sleepSet").replace("{n}", "$minutes"))
                 views.setOnClickPendingIntent(view, action(context, "sleep:$minutes"))
             }

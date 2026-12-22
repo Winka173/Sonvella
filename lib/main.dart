@@ -862,7 +862,14 @@ class _NavItem extends StatelessWidget {
       // label is also the button's spoken name.
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.3,
-        child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        // Under the icon there is no room to spare, so a longer word (Vietnamese
+        // "Nếp nghe") shrinks a little instead of losing its end.
+        child: vertical
+            ? FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label, maxLines: 1, softWrap: false),
+              )
+            : Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
     );
     return Semantics(

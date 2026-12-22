@@ -539,80 +539,137 @@ class Segmented<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
   final bool enabled;
 
+  static const _label = TextStyle(
+    fontFamily: sans,
+    fontSize: 14,
+    fontWeight: FontWeight.w600,
+  );
+  static const _inset = 3.0, _pad = 8.0;
+
   @override
   Widget build(BuildContext context) {
     final index = options.indexWhere((o) => o.$1 == value);
-    return Container(
-      height: 44,
-      padding: const EdgeInsets.all(3),
-      decoration: const ShapeDecoration(color: raised, shape: StadiumBorder()),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final w = box.maxWidth / options.length;
-          return Stack(
-            children: [
-              AnimatedPositionedDirectional(
-                duration: timed(context, settle),
-                curve: ease,
-                start: w * (index < 0 ? 0 : index),
-                top: 0,
-                bottom: 0,
-                width: w,
-                child: const DecoratedBox(
-                  decoration: ShapeDecoration(
-                    color: paper,
-                    shape: StadiumBorder(),
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    );
+    final style = DefaultTextStyle.of(context).style.merge(_label);
+    var line = 0.0;
+    final needs = [
+      for (final option in options)
+        () {
+          painter
+            ..text = TextSpan(
+              text: option.$2,
+              style: MediaQuery.boldTextOf(context)
+                  ? style.copyWith(fontWeight: FontWeight.bold)
+                  : style,
+            )
+            ..layout();
+          line = math.max(line, painter.height);
+          return painter.width.ceilToDouble() + 2 * _pad;
+        }(),
+    ];
+    painter.dispose();
+    return LayoutBuilder(
+      builder: (context, box) {
+        final width = box.maxWidth - 2 * _inset;
+        final equal = width / options.length;
+        final spare = width - needs.fold(0.0, (a, b) => a + b);
+        // Equal shares while every label fits its share; with large text each
+        // takes what it needs; past that they stand one under another.
+        final stacked = spare < 0;
+        final row = stacked ? math.max(48.0, line + 8) : math.max(38.0, line);
+        final widths = [
+          for (final need in needs)
+            stacked
+                ? width
+                : needs.every((n) => n <= equal)
+                ? equal
+                : need + spare / options.length,
+        ];
+        final at = math.max(0, index);
+        final start = stacked
+            ? 0.0
+            : widths.take(at).fold(0.0, (a, b) => a + b);
+        final cells = [
+          for (final (i, option) in options.indexed)
+            SizedBox(
+              width: widths[i],
+              height: row,
+              child: _segment(context, option, i == index),
+            ),
+        ];
+        return Container(
+          padding: const EdgeInsets.all(_inset),
+          decoration: ShapeDecoration(
+            color: raised,
+            shape: stacked
+                ? RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(row / 2 + _inset),
+                  )
+                : const StadiumBorder(),
+          ),
+          child: SizedBox(
+            height: stacked ? row * options.length : row,
+            child: Stack(
+              children: [
+                AnimatedPositionedDirectional(
+                  duration: timed(context, settle),
+                  curve: ease,
+                  start: start,
+                  top: stacked ? row * at : 0,
+                  width: widths[at],
+                  height: row,
+                  child: const DecoratedBox(
+                    decoration: ShapeDecoration(
+                      color: paper,
+                      shape: StadiumBorder(),
+                    ),
                   ),
                 ),
-              ),
-              Row(
-                children: [
-                  for (final (i, option) in options.indexed)
-                    Expanded(
-                      child: Semantics(
-                        button: true,
-                        selected: i == index,
-                        excludeSemantics: true,
-                        label: option.$2,
-                        child: InkWell(
-                          customBorder: const StadiumBorder(),
-                          onTap: enabled
-                              ? () {
-                                  touch();
-                                  onChanged(option.$1);
-                                }
-                              : null,
-                          child: Center(
-                            child: AnimatedDefaultTextStyle(
-                              duration: timed(context, quick),
-                              style: TextStyle(
-                                fontFamily: sans,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: i == index
-                                    ? background
-                                    : enabled
-                                    ? paper
-                                    : faint,
-                              ),
-                              child: Text(
-                                option.$2,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ],
-          );
-        },
-      ),
+                if (stacked) Column(children: cells) else Row(children: cells),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
+
+  Widget _segment(BuildContext context, (T, String) option, bool selected) =>
+      Semantics(
+        button: true,
+        selected: selected,
+        excludeSemantics: true,
+        label: option.$2,
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: enabled
+              ? () {
+                  touch();
+                  onChanged(option.$1);
+                }
+              : null,
+          child: Center(
+            child: AnimatedDefaultTextStyle(
+              duration: timed(context, quick),
+              style: _label.copyWith(
+                color: selected
+                    ? background
+                    : enabled
+                    ? paper
+                    : faint,
+              ),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(option.$2, maxLines: 1, softWrap: false),
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 /// Opens a pushed page (Downloads, credits, legal text). On a tablet or a

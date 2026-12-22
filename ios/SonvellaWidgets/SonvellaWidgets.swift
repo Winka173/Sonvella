@@ -143,6 +143,7 @@ struct StatusLine: View {
     .monospacedDigit()
     .foregroundStyle(Palette.soft)
     .lineLimit(1)
+    .minimumScaleFactor(timer == nil ? 1 : 0.6)
   }
 }
 
@@ -371,6 +372,7 @@ struct RectangularPlayer: View {
         .font(.caption)
         .monospacedDigit()
         .lineLimit(1)
+        .minimumScaleFactor(timer == nil ? 1 : 0.6)
       }
       Spacer(minLength: 0)
       if !state.isEmpty {
@@ -449,6 +451,8 @@ struct SleepTimerLiveActivity: Widget {
       } compactTrailing: {
         Text(timerInterval: state.start...state.end, countsDown: true)
           .monospacedDigit()
+          .lineLimit(1)
+          .minimumScaleFactor(0.6)
           .frame(maxWidth: 44)
       } minimal: {
         Image(systemName: "moon.fill")
