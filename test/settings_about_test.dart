@@ -8,27 +8,22 @@ void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
 
-  for (final (locale, message) in const [
-    (
-      'en',
-      "Sound packs can't be downloaded right now. The included collection still plays offline.",
-    ),
-    (
-      'vi',
-      'Hiện không thể tải gói âm thanh. Bạn vẫn có thể nghe bộ sưu tập có sẵn khi không có mạng.',
-    ),
+  // LAN34-sonvella-03
+  for (final (locale, title) in [
+    ('en', 'Downloads & Storage'),
+    ('vi', 'Tải xuống và dung lượng'),
   ]) {
-    testWidgets('Settings explains pack downloads in $locale', (tester) async {
+    testWidgets('Settings without downloads has no row about them in $locale', (
+      tester,
+    ) async {
       await boot(
         tester,
         size: const Size(390, 844),
         route: '/settings',
         session: sampleSession()..changeLocale(locale),
       );
-      final copy = find.text(message);
-      expect(copy, findsOneWidget);
-      await tester.ensureVisible(copy);
-      expect(copy.hitTestable(), findsOneWidget);
+      expect(find.text(title), findsNothing);
+      expect(find.textContaining('Google Drive'), findsWidgets);
     });
   }
 

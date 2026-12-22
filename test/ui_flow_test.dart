@@ -80,16 +80,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('download status in Settings has no disabled action', (
-    tester,
-  ) async {
+  testWidgets('Settings has no disabled downloads action', (tester) async {
     await boot(tester, size: const Size(360, 800), route: '/settings');
-    expect(
-      find.text(
-        "Sound packs can't be downloaded right now. The included collection still plays offline.",
-      ),
-      findsOneWidget,
-    );
+    expect(find.text('Downloads & Storage'), findsNothing);
     expect(find.text('Manage downloads and subscription'), findsNothing);
   });
 

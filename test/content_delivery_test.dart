@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
@@ -11,6 +12,37 @@ import 'package:sonvella/downloaded_layers.dart';
 
 Uint8List encode(Map<String, dynamic> data) =>
     Uint8List.fromList(utf8.encode(jsonEncode(data)));
+
+/// Ten seconds of 48 kHz stereo PCM. The bundled recordings are not in git, so
+/// the check brings its own file and never depends on a local master.
+final windowWav = () {
+  const size = 1920044;
+  final data = ByteData(size);
+  void text(int at, String value) {
+    for (var i = 0; i < value.length; i++) {
+      data.setUint8(at + i, value.codeUnitAt(i));
+    }
+  }
+
+  text(0, 'RIFF');
+  data.setUint32(4, size - 8, Endian.little);
+  text(8, 'WAVEfmt ');
+  data
+    ..setUint32(16, 16, Endian.little)
+    ..setUint16(20, 1, Endian.little)
+    ..setUint16(22, 2, Endian.little)
+    ..setUint32(24, 48000, Endian.little)
+    ..setUint32(28, 192000, Endian.little)
+    ..setUint16(32, 4, Endian.little)
+    ..setUint16(34, 16, Endian.little);
+  text(36, 'data');
+  data.setUint32(40, size - 44, Endian.little);
+  for (var at = 44; at < size; at += 2) {
+    data.setInt16(at, (at * 37) % 2000 - 1000, Endian.little);
+  }
+  return data.buffer.asUint8List();
+}();
+final windowHash = sha256.convert(windowWav).toString();
 
 Map<String, dynamic> catalog() => {
   'schema': 2,
@@ -36,12 +68,7 @@ Map<String, dynamic> catalog() => {
     },
   ],
   'assets': [
-    asset(
-      'rain_window',
-      'window',
-      '593b56db15ed40010633c46bdbfa517b28c4becf7135adb3b637b7e309fd0551',
-      1920044,
-    ),
+    asset('rain_window', 'window', windowHash, 1920044),
     asset(
       'rain_terrace',
       'terrace',
@@ -205,7 +232,7 @@ void main() {
       store.installed.add('rain_window');
       expect(await delivery.local(rain), isNull);
       store.installed.add('rain_terrace');
-      store.data = File('assets/audio/rain_window.wav').readAsBytesSync();
+      store.data = Uint8List.fromList(windowWav);
       expect((await delivery.local(rain))?.bytes?.length, store.data!.length);
       expect(store.usedNetwork, false);
       store.data![100] ^= 1;
@@ -370,7 +397,7 @@ void main() {
     store
       ..premium = true
       ..installed.addAll(['rain_window', 'rain_terrace'])
-      ..data = File('assets/audio/rain_window.wav').readAsBytesSync();
+      ..data = Uint8List.fromList(windowWav);
     await shelf.refresh();
     expect(shelf.downloaded.map((a) => a.id), contains('rain_window'));
     final ready = await shelf.lookup('rain_window');

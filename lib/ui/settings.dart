@@ -44,22 +44,19 @@ class SettingsView extends StatelessWidget {
         padding: EdgeInsets.zero,
         child: SyncRow(controller: sync),
       ),
-      _Section(
-        title: tr(context, 'contentDownloads'),
-        note: tr(
-          context,
-          openDownloads == null ? 'packsUnavailable' : 'packsDetail',
+      // No downloads in this edition: no row about them either.
+      if (openDownloads != null)
+        _Section(
+          title: tr(context, 'contentDownloads'),
+          note: tr(context, 'packsDetail'),
+          wide: wide,
+          padding: EdgeInsets.zero,
+          child: _Link(
+            icon: Icons.download_for_offline_outlined,
+            label: tr(context, 'packsManage'),
+            onTap: openDownloads,
+          ),
         ),
-        wide: wide,
-        padding: EdgeInsets.zero,
-        child: openDownloads == null
-            ? null
-            : _Link(
-                icon: Icons.download_for_offline_outlined,
-                label: tr(context, 'packsManage'),
-                onTap: openDownloads,
-              ),
-      ),
       _WidgetPin(wide: wide),
       _Section(
         title: tr(context, 'about'),

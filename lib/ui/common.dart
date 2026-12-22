@@ -186,17 +186,17 @@ class PlayControl extends StatelessWidget {
             ? 'resume'
             : 'listen',
       );
-      final VoidCallback? toggle = v.busy
-          ? null
-          : entry == null
+      final toggle = entry == null
           ? session.togglePlayback
           : () => session.toggleEntry(entry!.layer);
-      final VoidCallback? action = toggle == null
-          ? null
-          : () {
-              touch(strong: true);
-              toggle();
-            };
+      // While the sound starts or stops the control waits but stays enabled:
+      // disabled, it dropped the keyboard focus (LAN34-sonvella-02).
+      void action() {
+        if (v.busy) return;
+        touch(strong: true);
+        toggle();
+      }
+
       final glyph = v.loading
           ? SizedBox.square(
               dimension: diameter * .38,
@@ -252,8 +252,7 @@ class PlayControl extends StatelessWidget {
         onPressed: action,
         style: FilledButton.styleFrom(
           minimumSize: Size(expand ? double.infinity : 148, 54),
-          disabledBackgroundColor: paper.withValues(alpha: .7),
-          disabledForegroundColor: background,
+          backgroundColor: v.busy ? paper.withValues(alpha: .7) : null,
         ),
         icon: glyph,
         label: AnimatedSwitcher(

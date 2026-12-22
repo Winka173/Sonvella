@@ -711,6 +711,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
                 liveRegion: true,
                 child: AnimatedSwitcher(
                   duration: timed(context, settle),
+                  layoutBuilder: (current, previous) => Stack(
+                    alignment: AlignmentDirectional.topStart,
+                    children: [...previous, ?current],
+                  ),
                   child: Text(
                     status,
                     key: ValueKey(status),

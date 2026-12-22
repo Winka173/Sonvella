@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show Drag;
 import 'package:material_ui/material_ui.dart';
 
 import '../content/downloads_page.dart';
@@ -88,8 +89,8 @@ class _StageState extends State<Stage> {
     return false;
   }
 
-  /// The sky with the moon. In the scene variant it is also the mixer: the
-  /// drag lands on the sky instead of moving the panel.
+  /// The sky with the moon. It takes no drag of its own, so a swipe on it
+  /// scrolls the page like a swipe anywhere else (LAN34-sonvella-01).
   Widget _sky(
     ListeningVisual visual, {
     required double moonDiameter,
@@ -103,12 +104,26 @@ class _StageState extends State<Stage> {
       artKey: widget.artKey,
       showMoon: widget.showArt,
     );
-    return GestureDetector(
-      onVerticalDragUpdate: (d) => widget.host.dragBy(d.delta.dy),
-      onVerticalDragEnd: (d) => widget.host.dragEnd(d.primaryVelocity ?? 0),
-      child: sky,
-    );
+    return sky;
   }
+
+  Drag? _skyDrag;
+
+  /// A sky beside the scrolling column scrolls it: up reaches the mixer, down
+  /// at the top closes the stage, as on the column itself.
+  Widget _scrollsBeside(Widget sky) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onVerticalDragStart: (d) {
+      final scroll = widget.host.scroll;
+      if (scroll.hasClients) {
+        _skyDrag = scroll.position.drag(d, () => _skyDrag = null);
+      }
+    },
+    onVerticalDragUpdate: (d) => _skyDrag?.update(d),
+    onVerticalDragEnd: (d) => _skyDrag?.end(d),
+    onVerticalDragCancel: () => _skyDrag?.cancel(),
+    child: sky,
+  );
 
   Widget _header(BuildContext context) => GestureDetector(
     behavior: HitTestBehavior.opaque,
@@ -165,7 +180,10 @@ class _StageState extends State<Stage> {
     builder: (context, v) {
       final visual = v.visual;
       final scaled = MediaQuery.textScalerOf(context).scale(16) > 22;
-      final body = widget.wide && !scaled
+      final screen = MediaQuery.sizeOf(context);
+      final body = screen.height < 480 && screen.width > screen.height
+          ? _short(context, visual)
+          : widget.wide && !scaled
           ? _wide(context, visual)
           : _narrow(context, visual);
       return Stack(
@@ -218,7 +236,7 @@ class _StageState extends State<Stage> {
               onNotification: _onScroll,
               child: SingleChildScrollView(
                 controller: widget.host.scroll,
-                physics: const ClampingScrollPhysics(),
+                physics: _physics,
                 padding: const EdgeInsets.only(bottom: 28),
                 child: _InReadingOrder(
                   child: Column(
@@ -245,59 +263,146 @@ class _StageState extends State<Stage> {
     );
   }
 
+  /// Always scrollable, so a pull down closes the stage on a short page too.
+  static const _physics = AlwaysScrollableScrollPhysics(
+    parent: ClampingScrollPhysics(),
+  );
+
+  /// A phone on its side: the moon and the transport stay on the left, the
+  /// name and the mixer scroll on the right. Pause never leaves the screen.
+  Widget _short(BuildContext context, ListeningVisual visual) => SafeArea(
+    child: Column(
+      children: [
+        _header(context),
+        Expanded(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: _onScroll,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    flex: 5,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: _scrollsBeside(
+                            LayoutBuilder(
+                              builder: (context, box) => _sky(
+                                visual,
+                                moonDiameter: math.min(
+                                  box.maxWidth * .62,
+                                  box.maxHeight * .8,
+                                ),
+                                moonY: .5,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        _Transport(session, visual: visual),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    flex: 6,
+                    child: SingleChildScrollView(
+                      controller: widget.host.scroll,
+                      physics: _physics,
+                      padding: const EdgeInsets.only(top: 4, bottom: 12),
+                      child: _InReadingOrder(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Details(
+                              session,
+                              visual: visual,
+                              centre: false,
+                              transport: false,
+                            ),
+                            const SizedBox(height: 24),
+                            _MixSection(session),
+                            const SizedBox(height: 28),
+                            _Others(session, visual: visual),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+
   Widget _wide(BuildContext context, ListeningVisual visual) => SafeArea(
     child: Column(
       children: [
         _header(context),
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, box) => _sky(
-                            visual,
-                            moonDiameter: math.min(
-                              math.min(box.maxWidth * .5, box.maxHeight * .64),
-                              420.0,
+          child: NotificationListener<ScrollNotification>(
+            onNotification: _onScroll,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: LayoutBuilder(
+                            builder: (context, box) => _scrollsBeside(
+                              _sky(
+                                visual,
+                                moonDiameter: math.min(
+                                  math.min(
+                                    box.maxWidth * .5,
+                                    box.maxHeight * .64,
+                                  ),
+                                  420.0,
+                                ),
+                                moonY: .48,
+                              ),
                             ),
-                            moonY: .48,
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-                        child: _Details(session, visual: visual, large: true),
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+                          child: _Details(session, visual: visual, large: true),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 32),
-                // The mixer column widens on a 1200 px window and up.
-                SizedBox(
-                  width: MediaQuery.sizeOf(context).width >= 1200 ? 440 : 400,
-                  child: SingleChildScrollView(
-                    controller: widget.host.scroll,
-                    padding: const EdgeInsets.only(bottom: 12, top: 8),
-                    child: _InReadingOrder(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          _MixSection(session),
-                          const SizedBox(height: 28),
-                          _Others(session, visual: visual),
-                        ],
+                  const SizedBox(width: 32),
+                  // The mixer column widens on a 1200 px window and up.
+                  SizedBox(
+                    width: MediaQuery.sizeOf(context).width >= 1200 ? 440 : 400,
+                    child: SingleChildScrollView(
+                      controller: widget.host.scroll,
+                      physics: _physics,
+                      padding: const EdgeInsets.only(bottom: 12, top: 8),
+                      child: _InReadingOrder(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _MixSection(session),
+                            const SizedBox(height: 28),
+                            _Others(session, visual: visual),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -319,19 +424,27 @@ class _InReadingOrder extends StatelessWidget {
 
 /// What is playing: kind, name, credit, progress for a recording, transport.
 class _Details extends StatelessWidget {
-  const _Details(this.session, {required this.visual, this.large = false});
+  const _Details(
+    this.session, {
+    required this.visual,
+    this.large = false,
+    this.centre = true,
+    this.transport = true,
+  });
   final ListeningSession session;
   final ListeningVisual visual;
-  final bool large;
+  final bool large, centre;
+
+  /// False where the stage keeps the transport in view elsewhere.
+  final bool transport;
 
   @override
   Widget build(BuildContext context) {
     // On the phone the title block sits centred under the moon; on the wide
     // stage it reads from the left edge of the sky column.
-    final centre = !large;
+    final centre = this.centre && !large;
     final align = centre ? CrossAxisAlignment.center : CrossAxisAlignment.start;
     final textAlign = centre ? TextAlign.center : TextAlign.start;
-    final download = session.downloadedTrack;
     final names = SessionSelect(
       session: session,
       select: (s) => (s.rain, s.downloadedTrack?.id, s.playingMix?.name),
@@ -387,43 +500,55 @@ class _Details extends StatelessWidget {
           const SizedBox(height: 10),
           TrackProgress(session, key: ValueKey(visual), accent: visual.accent),
         ],
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            // Phone: the pill takes the width. Wide: the heart sits beside it.
-            // A downloaded recording alone: the control resumes it, not rain.
-            if (large)
-              PlayControl(session, entry: download == null ? visual : null)
-            else
-              Expanded(
-                child: PlayControl(
-                  session,
-                  entry: download == null ? visual : null,
-                  expand: true,
-                ),
-              ),
-            const SizedBox(width: 4),
-            KeyRing(
-              circle: true,
-              child: FavoriteToggle(
-                session,
-                entry: visual,
-                download: download?.id,
-              ),
-            ),
-            if (visual.layer != null)
-              SessionSelect(
-                session: session,
-                select: (s) => s.busy || s.duration == Duration.zero,
-                builder: (context, off) => IconButton(
-                  tooltip: tr(context, 'restartTrack'),
-                  onPressed: off ? null : () => session.seek(Duration.zero),
-                  icon: const Icon(Icons.replay_rounded),
-                ),
-              ),
-          ],
-        ),
+        if (transport) ...[
+          const SizedBox(height: 16),
+          _Transport(session, visual: visual, expand: !large),
+        ],
         _Issue(session),
+      ],
+    );
+  }
+}
+
+/// Play or pause, the heart, and Start again for a recording.
+class _Transport extends StatelessWidget {
+  const _Transport(this.session, {required this.visual, this.expand = true});
+  final ListeningSession session;
+  final ListeningVisual visual;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final download = session.downloadedTrack;
+    return Row(
+      children: [
+        // Phone: the pill takes the width. Wide: the heart sits beside it.
+        // A downloaded recording alone: the control resumes it, not rain.
+        if (!expand)
+          PlayControl(session, entry: download == null ? visual : null)
+        else
+          Expanded(
+            child: PlayControl(
+              session,
+              entry: download == null ? visual : null,
+              expand: true,
+            ),
+          ),
+        const SizedBox(width: 4),
+        KeyRing(
+          circle: true,
+          child: FavoriteToggle(session, entry: visual, download: download?.id),
+        ),
+        if (visual.layer != null)
+          SessionSelect(
+            session: session,
+            select: (s) => s.busy || s.duration == Duration.zero,
+            builder: (context, off) => IconButton(
+              tooltip: tr(context, 'restartTrack'),
+              onPressed: off ? null : () => session.seek(Duration.zero),
+              icon: const Icon(Icons.replay_rounded),
+            ),
+          ),
       ],
     );
   }
