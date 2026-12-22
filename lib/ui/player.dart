@@ -51,6 +51,7 @@ class PlayerPanelState extends State<PlayerPanel> {
   final _barCoverKey = GlobalKey();
   final _hostKey = GlobalKey();
   final _immersive = ValueNotifier(false);
+  final _scroll = ScrollController();
   // Derived flags change a few times per transition, never per frame.
   final _atRest = ValueNotifier<double?>(0);
   final _stageActive = ValueNotifier(false);
@@ -83,6 +84,7 @@ class PlayerPanelState extends State<PlayerPanel> {
   void dispose() {
     _t.removeListener(_derive);
     _immersive.dispose();
+    _scroll.dispose();
     (_showArt as ChangeNotifier).dispose();
     (_showBarCover as ChangeNotifier).dispose();
     _atRest.dispose();
@@ -94,7 +96,14 @@ class PlayerPanelState extends State<PlayerPanel> {
     final v = _t.value;
     _atRest.value = v == 0 ? 0 : (v == 1 ? 1 : null);
     _stageActive.value = v > .5;
-    if (v == 0 && _immersive.value) _immersive.value = false;
+    if (v == 0) {
+      _immersive.value = false;
+      // Next time it opens on the title and the transport, not where the
+      // mixer was left (MINH33-sonvella-04).
+      for (final position in _scroll.positions) {
+        if (position.hasPixels && position.pixels != 0) position.jumpTo(0);
+      }
+    }
   }
 
   /// Opens the stage, optionally flying the artwork from [from] (a cover on
@@ -179,6 +188,7 @@ class PlayerPanelState extends State<PlayerPanel> {
         dragEnd: _dragEnd,
         immersive: _immersive,
         toggleImmersive: toggleImmersive,
+        scroll: _scroll,
       );
       final stage = ValueListenableBuilder<bool>(
         valueListenable: _stageActive,
@@ -376,6 +386,7 @@ class _Bar extends StatelessWidget {
       issue: s.issue,
       failed: s.playbackFailed,
       timerFinished: s.sleepFinished,
+      mix: s.playingMix?.name,
     ),
     builder: (context, v) {
       // The bar says what plays; the sleep countdown has one place, the

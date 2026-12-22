@@ -252,6 +252,31 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
   /// and the number keys keep working.
   final _keys = FocusNode(debugLabel: 'shell keys', skipTraversal: true);
 
+  /// While the player's controls are hidden nothing on screen shows a focus,
+  /// so Tab or Enter first brings the controls back, with the ring on Close
+  /// player (MINH33-sonvella-01).
+  KeyEventResult _revealControls(FocusNode node, KeyEvent event) {
+    final panel = _panel.currentState;
+    if (event is! KeyDownEvent ||
+        panel == null ||
+        !panel.immersive ||
+        !node.hasPrimaryFocus ||
+        !const [
+          LogicalKeyboardKey.tab,
+          LogicalKeyboardKey.enter,
+          LogicalKeyboardKey.numpadEnter,
+        ].contains(event.logicalKey)) {
+      return KeyEventResult.ignored;
+    }
+    panel.toggleImmersive();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !panel.immersive && _keys.hasPrimaryFocus) {
+        _keys.nextFocus();
+      }
+    });
+    return KeyEventResult.handled;
+  }
+
   void _keepKeys() {
     final focus = FocusManager.instance.primaryFocus;
     if (!mounted || focus == null || focus == _keys) return;
@@ -450,6 +475,7 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
     // M3: one Tab drew nothing, the whole window had the focus).
     child: Focus(
       focusNode: _keys,
+      onKeyEvent: _revealControls,
       autofocus: true,
       child: LayoutBuilder(
         builder: (context, box) {
@@ -603,7 +629,17 @@ class _ShellState extends State<Shell> with TickerProviderStateMixin {
                           onLeaveRail: _leaveRail,
                         ),
                       ),
-                      Expanded(child: content),
+                      // A route paints its barrier as "blocks the semantics
+                      // of everything painted before it", which reached out
+                      // of the navigator and silenced the rail. A container
+                      // keeps it inside (MINH33-sonvella-02).
+                      Expanded(
+                        child: Semantics(
+                          container: true,
+                          explicitChildNodes: true,
+                          child: content,
+                        ),
+                      ),
                     ],
                   ),
           );

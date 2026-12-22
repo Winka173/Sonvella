@@ -756,34 +756,31 @@ class _Kept extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 32),
-      SectionHead(tr(context, 'contentDownloads')),
-      Panel(
-        padding: EdgeInsets.zero,
-        child: ListTile(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 4,
-          ),
-          enabled: openDownloads != null,
-          leading: const Icon(Icons.download_for_offline_outlined),
-          title: Text(tr(context, 'packsTitle')),
-          subtitle: Text(
-            tr(
-              context,
-              openDownloads == null ? 'packsUnavailable' : 'packsDetail',
+      // Without a catalog there is nothing to open: Settings says why.
+      if (openDownloads != null) ...[
+        const SizedBox(height: 32),
+        SectionHead(tr(context, 'contentDownloads')),
+        Panel(
+          padding: EdgeInsets.zero,
+          child: ListTile(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
-            style: const TextStyle(color: soft, fontSize: 13),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 4,
+            ),
+            leading: const Icon(Icons.download_for_offline_outlined),
+            title: Text(tr(context, 'packsTitle')),
+            subtitle: Text(
+              tr(context, 'packsDetail'),
+              style: const TextStyle(color: soft, fontSize: 13),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: openDownloads,
           ),
-          trailing: openDownloads == null
-              ? null
-              : const Icon(Icons.chevron_right_rounded),
-          onTap: openDownloads,
         ),
-      ),
+      ],
       ..._packs(context),
     ],
   );

@@ -30,7 +30,12 @@ class StageHost {
     required this.dragEnd,
     required this.immersive,
     required this.toggleImmersive,
+    required this.scroll,
   });
+
+  /// The scrolling part of the stage. The panel returns it to the top once
+  /// the stage is closed, so it opens on the title and the transport.
+  final ScrollController scroll;
   final VoidCallback collapse;
   final ValueChanged<double> dragBy;
   final ValueChanged<double> dragEnd;
@@ -166,10 +171,19 @@ class _StageState extends State<Stage> {
       return Stack(
         fit: StackFit.expand,
         children: [
-          // A scrolled slider can be physically above the fixed header.
-          FocusTraversalGroup(
-            policy: WidgetOrderTraversalPolicy(),
-            child: body,
+          // Hidden controls take no key and are not read out: Enter worked on
+          // whatever Tab had reached behind the artwork (MINH33-sonvella-01).
+          ValueListenableBuilder<bool>(
+            valueListenable: widget.host.immersive,
+            builder: (context, hidden, child) => ExcludeFocus(
+              excluding: hidden,
+              child: ExcludeSemantics(excluding: hidden, child: child),
+            ),
+            // A scrolled slider can be physically above the fixed header.
+            child: FocusTraversalGroup(
+              policy: WidgetOrderTraversalPolicy(),
+              child: body,
+            ),
           ),
           _Immersive(session, visual: visual, host: widget.host),
           // The screen darkens with the sleep timer as the sound fades.
@@ -203,22 +217,25 @@ class _StageState extends State<Stage> {
             child: NotificationListener<ScrollNotification>(
               onNotification: _onScroll,
               child: SingleChildScrollView(
+                controller: widget.host.scroll,
                 physics: const ClampingScrollPhysics(),
                 padding: const EdgeInsets.only(bottom: 28),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    SizedBox(
-                      height: skyHeight,
-                      child: _sky(visual, moonDiameter: moon, moonY: .5),
-                    ),
-                    const SizedBox(height: 8),
-                    inset(_Details(session, visual: visual)),
-                    const SizedBox(height: 32),
-                    inset(_MixSection(session)),
-                    const SizedBox(height: 32),
-                    inset(_Others(session, visual: visual)),
-                  ],
+                child: _InReadingOrder(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        height: skyHeight,
+                        child: _sky(visual, moonDiameter: moon, moonY: .5),
+                      ),
+                      const SizedBox(height: 8),
+                      inset(_Details(session, visual: visual)),
+                      const SizedBox(height: 32),
+                      inset(_MixSection(session)),
+                      const SizedBox(height: 32),
+                      inset(_Others(session, visual: visual)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -266,14 +283,17 @@ class _StageState extends State<Stage> {
                 SizedBox(
                   width: MediaQuery.sizeOf(context).width >= 1200 ? 440 : 400,
                   child: SingleChildScrollView(
+                    controller: widget.host.scroll,
                     padding: const EdgeInsets.only(bottom: 12, top: 8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _MixSection(session),
-                        const SizedBox(height: 28),
-                        _Others(session, visual: visual),
-                      ],
+                    child: _InReadingOrder(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _MixSection(session),
+                          const SizedBox(height: 28),
+                          _Others(session, visual: visual),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -284,6 +304,17 @@ class _StageState extends State<Stage> {
       ],
     ),
   );
+}
+
+/// The scrolled part takes Tab from top to bottom. In the header's widget
+/// order the mixer strands came last, because their rows are built during
+/// layout: Tab reached Mute and Solo scrolled out of view.
+class _InReadingOrder extends StatelessWidget {
+  const _InReadingOrder({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) =>
+      FocusTraversalGroup(policy: ReadingOrderTraversalPolicy(), child: child);
 }
 
 /// What is playing: kind, name, credit, progress for a recording, transport.
@@ -303,7 +334,7 @@ class _Details extends StatelessWidget {
     final download = session.downloadedTrack;
     final names = SessionSelect(
       session: session,
-      select: (s) => (s.rain, s.downloadedTrack?.id),
+      select: (s) => (s.rain, s.downloadedTrack?.id, s.playingMix?.name),
       builder: (context, _) => Column(
         crossAxisAlignment: align,
         children: [
@@ -326,7 +357,8 @@ class _Details extends StatelessWidget {
               child: Text(
                 playingTitle(context, session),
                 key: ValueKey(
-                  '$visual${session.rain}${session.downloadedTrack?.id}',
+                  '$visual${session.rain}${session.downloadedTrack?.id}'
+                  '${session.playingMix?.name}',
                 ),
                 textAlign: textAlign,
                 // A display title already reads at a distance: past 1.4x it
@@ -890,8 +922,11 @@ class _Immersive extends StatelessWidget {
         duration: timed(context, travel),
         curve: ease,
         child: Semantics(
+          container: true,
           button: true,
           label: tr(context, 'showControls'),
+          onTap: host.toggleImmersive,
+          excludeSemantics: true,
           child: GestureDetector(
             onTap: host.toggleImmersive,
             child: Stack(
@@ -920,8 +955,10 @@ class _Immersive extends StatelessWidget {
                             left: 24,
                             right: 24,
                             top: box.maxHeight * .42 + moon / 2 + 48,
-                            child: ExcludeSemantics(
-                              child: Text(
+                            child: SessionSelect(
+                              session: session,
+                              select: (s) => s.playingMix?.name,
+                              builder: (context, _) => Text(
                                 playingTitle(context, session),
                                 textAlign: TextAlign.center,
                                 textScaler: MediaQuery.textScalerOf(context)

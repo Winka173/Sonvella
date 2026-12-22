@@ -14,7 +14,7 @@ import 'harness.dart';
 
 /// A store build without the platform channel: offer, entitlement, status.
 class AuditStore extends StoreContentProvider {
-  const AuditStore() : super('android', catalogUpdates: true);
+  AuditStore() : super('android', catalogUpdates: true);
   @override
   Future<Map<String, PackStatus>> status(
     List<String> ids, {
@@ -91,7 +91,7 @@ void main() {
         size: size,
         route: '/listen',
         session: session,
-        content: fakeDelivery(const AuditStore()),
+        content: fakeDelivery(AuditStore()),
       );
       await shot(tester, '$name-01-stage');
       await step(tester, '$name-02-stage-lower', () async {
@@ -207,7 +207,7 @@ void main() {
       size: sizes['phone']!,
       route: '/listen',
       session: session,
-      content: fakeDelivery(const AuditStore()),
+      content: fakeDelivery(AuditStore()),
     );
     await shot(tester, 'vi-01-stage');
     await step(tester, 'vi-02-library', () async {

@@ -4,6 +4,7 @@ Current checkpoints are store-hosted delivery under [Master V3](../SONVELLA_MAST
 
 ## Working files and evidence
 
+- Round 33 user test (22 December 2026): hidden player controls take no Tab, Enter or screen reader focus; the side rail is exposed to screen readers; Tab goes through the mixer from top to bottom; a finished journey leaves the sound to a running sleep timer; the player opens at its top and names the saved mix that plays. Widget tested only (`test/r33_minh_test.dart`); TalkBack, the widget preview and the journey with Back need a device.
 - Nature listening (4 December 2026): the Library offers rain, forest, sea and thunder with three presets using existing catalog packs. The 16 exact FLACs passed local hash and browser playback checks. Hear them at `build/qa/nature-audition/index.html` and compare the three mixes on a device with the full store catalog. [Evidence](CONTENT_TEST_REPORT.md) · [Research](COMPETITOR_RESEARCH.md)
 
 - UI audit fixes and yearly plan (29 November 2026, merged from `ui-audit-fixes`): every S item plus credits, desktop pushed pages and tablet columns ([audit](UI_AUDIT_2026-11-29.md), [contract §11](UX_REDESIGN.md)); Premium sold monthly or yearly (Play base plans `monthly`, `yearly`; Apple `sonvella_premium_yearly`, still to create in App Store Connect per `ios/MAC_AGENT_SUBMIT.md`). Host-rendered shots only; check the plan sheet with a Play licence tester and an Apple sandbox account; the Swift bridge change is uncompiled until the Mac build.

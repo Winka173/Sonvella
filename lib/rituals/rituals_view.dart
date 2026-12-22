@@ -22,6 +22,11 @@ const _tags = ['reading', 'writing', 'coding', 'study'];
 /// Tests set this to say whether Premium is open, without a store.
 bool? debugOwnJourneyPremium;
 
+/// Stands in for the clock in a test.
+@visibleForTesting
+DateTime Function()? debugRitualNow;
+DateTime _now() => (debugRitualNow ?? DateTime.now)();
+
 class RitualsView extends StatefulWidget {
   const RitualsView({
     super.key,
@@ -232,7 +237,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       }
     }
     setState(() {
-      _started = DateTime.now().toUtc();
+      _started = _now().toUtc();
       _starting = false;
       _distractions = 0;
       _elapsed = 0;
@@ -256,9 +261,9 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     if (start == null) return;
     final paused = _journeyPausedAt;
     if (!widget.session.playing) {
-      _journeyPausedAt ??= DateTime.now().toUtc();
+      _journeyPausedAt ??= _now().toUtc();
     } else if (paused != null) {
-      _started = start.add(DateTime.now().toUtc().difference(paused));
+      _started = start.add(_now().toUtc().difference(paused));
       _journeyPausedAt = null;
     }
   }
@@ -275,7 +280,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       }
       if (_journeyPausedAt != null) return;
     }
-    final elapsed = elapsedAt(start, DateTime.now());
+    final elapsed = elapsedAt(start, _now());
     if (elapsed >= _duration) {
       _finish(completed: true);
       return;
@@ -318,14 +323,14 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     if (start == null) return;
     _ticker?.cancel();
     if (_mode == Practice.focus) {
-      final worked = _plan.workCompleted(elapsedAt(start, DateTime.now()));
+      final worked = _plan.workCompleted(elapsedAt(start, _now()));
       if (worked > 0) {
         _history.insert(0, {
           'at': start.toIso8601String(),
           'seconds': worked,
           'count': _distractions,
           'tag': _tag,
-          'done': DateTime.now().toUtc().toIso8601String(),
+          'done': _now().toUtc().toIso8601String(),
         });
         if (_history.length > 40) _history.removeLast();
       }
@@ -333,7 +338,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     if (_mode == Practice.journey) {
       widget.session.removeListener(_trackPause);
       _journeyPausedAt = null;
+      // A sleep timer that still runs decides when the sound ends: the
+      // journey stopped it minutes early (MINH33-sonvella-03).
       if (_ownedPlayback &&
+          !(completed && widget.session.sleepEnd != null) &&
           widget.session.hasJourneyGains &&
           widget.session.playing &&
           widget.session.selectedLayer == null) {
@@ -888,7 +896,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
                         ),
                       );
                       if (clear == true && mounted) {
-                        _cleared = DateTime.now().toUtc().toIso8601String();
+                        _cleared = _now().toUtc().toIso8601String();
                         setState(_history.clear);
                         _save();
                       }

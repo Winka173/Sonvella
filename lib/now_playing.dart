@@ -25,7 +25,12 @@ NowPlaying nowPlaying(ListeningSession session, Strings strings) {
     2 => ('goldberg_aria', 'ariaTitle', 'ariaCredits'),
     _ => ('rain-observatory', 'world', session.rain.title),
   };
-  return (id: id, title: strings[title], detail: strings[detail], art: art);
+  return (
+    id: id,
+    title: session.playingMix?.name ?? strings[title],
+    detail: strings[detail],
+    art: art,
+  );
 }
 
 /// Whole minutes left on the sleep timer, rounded up; null when none runs.

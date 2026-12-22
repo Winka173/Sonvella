@@ -924,8 +924,40 @@ class ListeningSession extends ChangeNotifier {
     unawaited(ReviewPrompt.instance.moment());
   }
 
-  Future<bool> loadMix(SavedMix mix) =>
-      _changeRain(mix.rain ?? _rain, mix: mix);
+  Future<bool> loadMix(SavedMix mix) async {
+    final loaded = await _changeRain(mix.rain ?? _rain, mix: mix);
+    if (loaded && mixes.contains(mix)) {
+      _loadedMix = mix;
+      _notify();
+    }
+    return loaded;
+  }
+
+  SavedMix? _loadedMix;
+
+  /// The saved mix that is playing, so the player can call it by its name.
+  /// Null as soon as something sounds different from what was saved.
+  SavedMix? get playingMix {
+    final mix = _loadedMix;
+    if (mix == null ||
+        !mixes.contains(mix) ||
+        _downloaded != null ||
+        _selectedLayer != null ||
+        _journeyGains != null ||
+        muted.isNotEmpty ||
+        solo != null ||
+        (mix.rain ?? _rain) != _rain ||
+        (mix.sheltered ?? _sheltered) != _sheltered ||
+        !listEquals(mix.levels, _gains) ||
+        mix.downloads.length != _layers.length) {
+      return null;
+    }
+    for (final (i, layer) in _layers.indexed) {
+      final saved = mix.downloads[i];
+      if (saved.id != layer.id || saved.level != layer.level) return null;
+    }
+    return mix;
+  }
 
   /// Gives a saved mix a new name, keeping its sounds. The old name is
   /// deleted with a time stamp, so other devices drop it too. False when
@@ -938,6 +970,7 @@ class ListeningSession extends ChangeNotifier {
     if (i < 0) return false;
     final at = _now().millisecondsSinceEpoch;
     mixes[i] = SavedMix.parse({...mix.toJson(), 'name': name, 'at': at});
+    if (_loadedMix == mix) _loadedMix = mixes[i];
     _deletedMixes.remove(name);
     _deletedMixes[mix.name] = at;
     while (_deletedMixes.length > _maxDeletedMixes) {

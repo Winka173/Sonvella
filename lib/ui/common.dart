@@ -90,6 +90,7 @@ ListeningVisual playingVisual(ListeningSession session) =>
 
 String playingTitle(BuildContext context, ListeningSession session) =>
     session.downloadedTrack?.title ??
+    session.playingMix?.name ??
     entryTitle(context, playingVisual(session), session);
 
 String playingDetail(BuildContext context, ListeningSession session) =>
