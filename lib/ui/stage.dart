@@ -554,14 +554,19 @@ class _Transport extends StatelessWidget {
   }
 }
 
-/// A transport or storage problem, in place, with its one recovery.
+/// A transport or storage problem, in place, with its one recovery; or that
+/// the sound waits for a call to end.
 class _Issue extends StatelessWidget {
   const _Issue(this.session);
   final ListeningSession session;
   @override
   Widget build(BuildContext context) => SessionSelect(
     session: session,
-    select: (s) => (issue: s.issue, busy: s.busy),
+    select: (s) => (
+      issue: s.issue ?? (s.waitingToResume ? 'playWaiting' : null),
+      waiting: s.issue == null,
+      busy: s.busy,
+    ),
     builder: (context, v) => AnimatedSize(
       duration: timed(context, settle),
       curve: ease,
@@ -573,10 +578,12 @@ class _Issue extends StatelessWidget {
                 liveRegion: true,
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.error_outline_rounded,
+                    Icon(
+                      v.waiting
+                          ? Icons.hourglass_empty_rounded
+                          : Icons.error_outline_rounded,
                       size: 18,
-                      color: negative,
+                      color: v.waiting ? soft : negative,
                     ),
                     const SizedBox(width: 10),
                     Expanded(child: Text(tr(context, v.issue!))),

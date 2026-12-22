@@ -129,6 +129,7 @@
   "save": "Zapisz",
   "saved": "Miks zapisany",
   "mixInvalid": "Nazwa musi mieć 1–64 znaki. W bibliotece możesz przechowywać do 40 miksów.",
+  "playWaiting": "Zagra po zakończeniu rozmowy lub innej aplikacji",
   "playError": "Nie udało się odtworzyć",
   "soundLoadError": "Nie udało się wczytać tego dźwięku.",
   "audioOutputError": "Nie udało się włączyć dźwięku. Sprawdź urządzenie wyjściowe i spróbuj ponownie.",

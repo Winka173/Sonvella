@@ -18,6 +18,12 @@ class OutputDeviceFailure implements Exception {
   String toString() => 'Audio output failed: $cause';
 }
 
+/// A call or another app holds the sound, so it cannot start yet. The backend
+/// calls `interruptionEnded` as soon as it can, unless it is paused first.
+class AudioHeld implements Exception {
+  const AudioHeld();
+}
+
 class DownloadedTrack {
   const DownloadedTrack(
     this.id,
@@ -63,6 +69,7 @@ abstract interface class AudioBackend {
   /// [interrupted] runs when the sound must stop: `temporary` for a call or a
   /// recording, otherwise for good (another player, headphones unplugged).
   /// [interruptionEnded] runs when a temporary loss is over.
+  /// Throws [AudioHeld] when the sound has to wait for a call to end.
   Future<void> resume(
     void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,

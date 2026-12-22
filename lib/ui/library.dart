@@ -1191,7 +1191,8 @@ Future<void> listenToDownload(
   DownloadsScope scope, {
   VoidCallback? onStarted,
 }) async {
-  if (session.downloadedTrack?.id == asset.id && session.playing) {
+  if (session.downloadedTrack?.id == asset.id &&
+      (session.playing || session.playPending)) {
     await session.pause();
     return;
   }
@@ -1260,7 +1261,8 @@ class DownloadRow extends StatelessWidget {
         session: session,
         select: (s) => (
           current: s.downloadedTrack?.id == asset.id,
-          playing: s.downloadedTrack?.id == asset.id && s.playing,
+          playing:
+              s.downloadedTrack?.id == asset.id && (s.playing || s.playPending),
           busy: s.busy,
         ),
         builder: (context, v) {

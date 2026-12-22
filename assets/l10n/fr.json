@@ -129,6 +129,7 @@
   "save": "Enregistrer",
   "saved": "Mix enregistré",
   "mixInvalid": "Utilise un nom de 1 à 64 caractères. Ta bibliothèque peut contenir jusqu’à 40 mix.",
+  "playWaiting": "Reprend à la fin de l’appel ou de l’autre appli",
   "playError": "Lecture impossible",
   "soundLoadError": "Ce son n’a pas pu être chargé.",
   "audioOutputError": "Impossible de démarrer l’audio. Vérifie le périphérique de sortie et réessaie.",

@@ -129,6 +129,7 @@
   "save": "Salvar",
   "saved": "Mixagem salva",
   "mixInvalid": "Use um nome de 1 a 64 caracteres. Você pode guardar até 40 mixagens na biblioteca.",
+  "playWaiting": "Toca quando a chamada ou o outro app terminar",
   "playError": "Não foi possível reproduzir",
   "soundLoadError": "Não foi possível carregar este som.",
   "audioOutputError": "Não foi possível iniciar o áudio. Confira o dispositivo de saída e tente de novo.",

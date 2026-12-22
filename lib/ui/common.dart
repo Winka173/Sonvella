@@ -169,7 +169,8 @@ class PlayControl extends StatelessWidget {
           (s.downloadedTrack == null && s.selectedLayer == entry!.layer);
       return (
         current: current,
-        playing: current && s.playing,
+        playing: current && (s.playing || s.playPending),
+        sounding: current && s.playing,
         loading: current && s.busy,
         busy: s.busy,
         heard: s.heard,
@@ -216,7 +217,7 @@ class PlayControl extends StatelessWidget {
               label: label,
               // The note spreads in rings as the sound starts.
               child: SoundRings(
-                on: v.playing,
+                on: v.sounding,
                 child: Material(
                   type: MaterialType.transparency,
                   child: InkWell(

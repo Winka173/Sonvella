@@ -228,7 +228,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       _initial = List.of(widget.session.gains);
       await widget.session.listenTo(null);
       if (!mounted) return;
-      if (!widget.session.playing || widget.session.selectedLayer != null) {
+      if (!(widget.session.playing || widget.session.playPending) ||
+          widget.session.selectedLayer != null) {
         setState(() {
           _starting = false;
           _message = 'unavailable';
@@ -244,7 +245,10 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       _lastApplied = -1;
     });
     if (_mode == Practice.focus) _save();
-    if (_mode == Practice.journey) widget.session.addListener(_trackPause);
+    if (_mode == Practice.journey) {
+      widget.session.addListener(_trackPause);
+      _trackPause(); // A call may still hold the sound.
+    }
     _startClock();
   }
 

@@ -129,6 +129,7 @@
   "save": "Simpan",
   "saved": "Paduan disimpan",
   "mixInvalid": "Gunakan nama sepanjang 1–64 karakter. Perpustakaan dapat menyimpan hingga 40 paduan.",
+  "playWaiting": "Diputar setelah panggilan atau aplikasi lain selesai",
   "playError": "Tidak bisa memutar",
   "soundLoadError": "Suara ini tidak dapat dimuat.",
   "audioOutputError": "Audio tidak dapat dimulai. Periksa perangkat keluaran dan coba lagi.",

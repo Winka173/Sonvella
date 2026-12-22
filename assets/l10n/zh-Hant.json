@@ -129,6 +129,7 @@
   "save": "儲存",
   "saved": "混音已儲存",
   "mixInvalid": "名稱請使用 1 至 64 個字元。音訊庫最多可儲存 40 組混音。",
+  "playWaiting": "通話或其他應用程式結束後播放",
   "playError": "無法播放",
   "soundLoadError": "無法載入這個聲音。",
   "audioOutputError": "無法開始播放。請檢查音訊輸出裝置後再試一次。",

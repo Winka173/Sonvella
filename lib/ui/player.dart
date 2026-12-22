@@ -385,6 +385,7 @@ class _Bar extends StatelessWidget {
       art: sceneArt(playingVisual(s), s),
       issue: s.issue,
       failed: s.playbackFailed,
+      waiting: s.waitingToResume,
       timerFinished: s.sleepFinished,
       mix: s.playingMix?.name,
     ),
@@ -395,6 +396,8 @@ class _Bar extends StatelessWidget {
           ? tr(context, 'playError')
           : v.issue != null
           ? tr(context, v.issue!)
+          : v.waiting
+          ? tr(context, 'playWaiting')
           : v.timerFinished
           ? tr(context, 'timerFinished')
           : playingDetail(context, session);

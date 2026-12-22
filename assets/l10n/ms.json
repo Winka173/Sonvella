@@ -129,6 +129,7 @@
   "save": "Simpan",
   "saved": "Adunan disimpan",
   "mixInvalid": "Gunakan nama 1–64 aksara. Pustaka anda boleh menyimpan sehingga 40 adunan.",
+  "playWaiting": "Dimainkan selepas panggilan atau apl lain tamat",
   "playError": "Tidak dapat dimainkan",
   "soundLoadError": "Bunyi ini tidak dapat dimuatkan.",
   "audioOutputError": "Audio tidak dapat dimulakan. Semak peranti output dan cuba lagi.",

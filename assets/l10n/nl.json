@@ -129,6 +129,7 @@
   "save": "Opslaan",
   "saved": "Mix opgeslagen",
   "mixInvalid": "Gebruik een naam van 1–64 tekens. Je bibliotheek biedt plaats aan maximaal 40 mixen.",
+  "playWaiting": "Speelt zodra het gesprek of de andere app klaar is",
   "playError": "Afspelen mislukt",
   "soundLoadError": "Dit geluid kon niet worden geladen.",
   "audioOutputError": "De audio start niet. Controleer je uitvoerapparaat en probeer het opnieuw.",

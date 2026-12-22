@@ -29,6 +29,9 @@ class FakeAudio implements AudioBackend {
 
   /// Every pause the session asked for: true kept the audio focus.
   final pauses = <bool>[];
+
+  /// A call has the sound: Play is turned down.
+  bool held = false;
   @override
   Future<void> resume(
     void Function({bool temporary}) interrupted, [
@@ -36,6 +39,7 @@ class FakeAudio implements AudioBackend {
   ]) async {
     this.interrupted = interrupted;
     this.interruptionEnded = interruptionEnded;
+    if (held) throw const AudioHeld();
   }
 
   @override

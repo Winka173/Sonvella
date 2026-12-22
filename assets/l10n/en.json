@@ -129,6 +129,7 @@
   "save": "Save",
   "saved": "Mix saved",
   "mixInvalid": "Use a name of 1–64 characters. Your library holds up to 40 mixes.",
+  "playWaiting": "Plays when the call or other app ends",
   "playError": "Could not play",
   "soundLoadError": "This sound could not be loaded.",
   "audioOutputError": "Audio could not start. Check your output device and try again.",

@@ -83,6 +83,8 @@ android {
 }
 
 dependencies {
+    // audio_service's own version; MediaKeys.java extends its callback.
+    implementation("androidx.media:media:1.7.0")
     implementation("com.google.android.play:asset-delivery:2.3.0")
     implementation("com.android.billingclient:billing:9.1.0")
 }

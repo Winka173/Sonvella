@@ -129,6 +129,7 @@
   "save": "Salva",
   "saved": "Mix salvato",
   "mixInvalid": "Usa un nome da 1 a 64 caratteri. La libreria può contenere fino a 40 mix.",
+  "playWaiting": "Riparte al termine della chiamata o dell’altra app",
   "playError": "Riproduzione non riuscita",
   "soundLoadError": "Impossibile caricare questo suono.",
   "audioOutputError": "Impossibile avviare l’audio. Controlla il dispositivo di uscita e riprova.",

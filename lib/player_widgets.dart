@@ -128,7 +128,8 @@ Strings _stringsFor(ListeningSession session, Strings en, Strings vi) {
 PlayerWidgetState widgetStateOf(ListeningSession session, Strings strings) {
   final now = nowPlaying(session, strings);
   final failed = session.playbackFailed;
-  final engaged = session.wantsPlayback || session.playing;
+  final engaged =
+      session.wantsPlayback || session.playing || session.playPending;
   final status = failed
       ? 'error'
       : session.wantsPlayback && !session.playing
@@ -142,7 +143,9 @@ PlayerWidgetState widgetStateOf(ListeningSession session, Strings strings) {
   return PlayerWidgetState(
     status: status,
     title: now.title,
-    detail: now.detail,
+    detail: session.waitingToResume
+        ? strings.values['playWaiting'] ?? now.detail
+        : now.detail,
     coverKey: status == 'empty' ? null : coverKeyOf(now.art),
     sleepEnd: end?.millisecondsSinceEpoch,
     sleepLength: end == null ? null : session.sleepLength?.inMilliseconds,

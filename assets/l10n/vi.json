@@ -129,6 +129,7 @@
   "save": "Lưu",
   "saved": "Đã lưu bản phối",
   "mixInvalid": "Tên bản phối cần có từ 1 đến 64 ký tự. Thư viện lưu được tối đa 40 bản.",
+  "playWaiting": "Sẽ phát khi cuộc gọi hoặc ứng dụng kia xong",
   "playError": "Không phát được",
   "soundLoadError": "Không tải được âm thanh này.",
   "audioOutputError": "Chưa phát được âm thanh. Kiểm tra thiết bị phát rồi thử lại.",

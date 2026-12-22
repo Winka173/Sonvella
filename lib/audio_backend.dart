@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 
 import 'audio_transport.dart';
@@ -23,13 +24,17 @@ class Interruptions {
   bool get waiting => _waiting;
   bool _waiting = false;
 
+  /// Play was pressed during the loss: iOS then needs no shouldResume.
+  bool _asked = false;
+
   void handle(AudioInterruptionEvent event) {
     if (event.begin) {
+      if (!_waiting) _asked = false;
       _waiting = ios || event.type != AudioInterruptionType.unknown;
       lost(temporary: _waiting);
     } else if (_waiting) {
       _waiting = false;
-      if (event.type == AudioInterruptionType.unknown) {
+      if (event.type == AudioInterruptionType.unknown && !_asked) {
         lost();
       } else {
         back();
@@ -44,6 +49,101 @@ class Interruptions {
   }
 }
 
+/// Asks the system for the sound, and waits when a call has it.
+///
+/// Android turns a request down for the whole call and does not queue it. A
+/// request made before the call hears its end, so that one is kept; without
+/// one, ask again every [retry]. iOS refuses with an error and may never
+/// report the end, so it is asked again too.
+class AudioFocus {
+  AudioFocus({
+    required this.ios,
+    required this.interruptions,
+    required this.setActive,
+    required this.inCall,
+    this.retry = const Duration(seconds: 2),
+  });
+  final bool ios;
+  final Interruptions interruptions;
+  final Future<bool> Function(bool active) setActive;
+
+  /// The phone rings or a call is on (Android only).
+  final Future<bool> Function() inCall;
+  final Duration retry;
+  Timer? _timer;
+  Future<void> _asking = Future.value();
+
+  Future<void> take() async {
+    await _settle();
+    if (interruptions.waiting && !ios) {
+      if (await inCall() && interruptions.waiting) {
+        interruptions._asked = true;
+        throw const AudioHeld();
+      }
+      if (interruptions.waiting) {
+        // The kept request would answer "granted" without asking the
+        // system, so ask again from the start.
+        interruptions._waiting = false;
+        await setActive(false);
+      }
+    }
+    if (await _ask()) {
+      interruptions._waiting = false;
+      return;
+    }
+    interruptions._asked = true;
+    _again();
+    throw const AudioHeld();
+  }
+
+  Future<void> release() async {
+    await _settle();
+    interruptions._waiting = false;
+    await setActive(false);
+  }
+
+  Future<void> _settle() {
+    _timer?.cancel();
+    _timer = null;
+    return _asking;
+  }
+
+  Future<bool> _ask() async {
+    var granted = false;
+    try {
+      granted = await setActive(true);
+    } on PlatformException catch (error) {
+      // cannotInterruptOthers and insufficientPriority: a call is on.
+      if (!interruptions.waiting &&
+          !const {'560557684', '561017449'}.contains(error.code)) {
+        rethrow;
+      }
+    }
+    // Android remembers a refused request and would call it granted.
+    if (!granted && !ios) await setActive(false);
+    return granted;
+  }
+
+  void _again() {
+    late final Timer timer;
+    timer = _timer = Timer(retry, () {
+      _asking = () async {
+        var granted = false;
+        try {
+          granted = await _ask();
+        } catch (error) {
+          debugPrint('Sonvella audio focus: $error');
+        }
+        if (_timer != timer) return;
+        if (!granted) return _again();
+        _timer = null;
+        interruptions._waiting = false;
+        interruptions.back();
+      }();
+    });
+  }
+}
+
 class WorldAudio implements DownloadedAudioBackend {
   final _engine = SoLoud.instance;
   final _sources = <AudioSource>[];
@@ -51,7 +151,7 @@ class WorldAudio implements DownloadedAudioBackend {
   final _farBuses = <Bus>[];
   final _events = <StreamSubscription<dynamic>>[];
   AudioSession? _session;
-  Interruptions? _interruptions;
+  AudioFocus? _focus;
   bool _audible = false;
   bool _sheltered = false;
   RainEdition _rain = RainEdition.rainfall;
@@ -81,7 +181,7 @@ class WorldAudio implements DownloadedAudioBackend {
     if (_mobile && _session == null) {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.music());
-      final interruptions = _interruptions = Interruptions(
+      final interruptions = Interruptions(
         ios: defaultTargetPlatform == TargetPlatform.iOS,
         lost: interrupted,
         back: () => interruptionEnded?.call(),
@@ -92,17 +192,18 @@ class WorldAudio implements DownloadedAudioBackend {
           (_) => interruptions.unplugged(),
         ),
       );
+      _focus = AudioFocus(
+        ios: interruptions.ios,
+        interruptions: interruptions,
+        setActive: session.setActive,
+        inCall: () async => const [
+          AndroidAudioHardwareMode.ringtone,
+          AndroidAudioHardwareMode.inCall,
+        ].contains(await AndroidAudioManager().getMode()),
+      );
       _session = session;
     }
-    if (_interruptions?.waiting ?? false) {
-      // Play pressed during a call: the kept request would answer "granted"
-      // without asking the system, so ask again from the start.
-      _interruptions!._waiting = false;
-      await _session?.setActive(false);
-    }
-    if (_session != null && !await _session!.setActive(true)) {
-      throw StateError('Operating system denied audio focus');
-    }
+    await _focus?.take();
     try {
       if (!_engine.isInitialized) {
         await _engine.init(
@@ -359,8 +460,7 @@ class WorldAudio implements DownloadedAudioBackend {
       if (_mobile) await _engine.stopAudioDevice(force: true);
     }
     if (keepFocus) return;
-    _interruptions?._waiting = false;
-    await _session?.setActive(false);
+    await _focus?.release();
   }
 
   @override
@@ -370,9 +470,9 @@ class WorldAudio implements DownloadedAudioBackend {
       await subscription.cancel();
     }
     _events.clear();
-    await _session?.setActive(false);
+    await _focus?.release();
     _session = null;
-    _interruptions = null;
+    _focus = null;
     for (final bus in _farBuses) {
       bus.dispose();
     }

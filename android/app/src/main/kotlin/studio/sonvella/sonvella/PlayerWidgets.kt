@@ -14,11 +14,17 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
+import android.text.StaticLayout
+import android.text.TextPaint
 import android.util.SizeF
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import com.ryanheise.audioservice.AudioServicePlugin
@@ -61,6 +67,8 @@ object PlayerWidgets {
                 "update" -> {
                     prefs(app).edit().putString(STATE, call.argument<String>("state")).apply()
                     refresh(app)
+                    // Sound just started or stopped, so the media session exists.
+                    Handler(Looper.getMainLooper()).post { MediaKeys.install() }
                     result.success(null)
                 }
                 "cover" -> result.success(
@@ -91,16 +99,19 @@ object PlayerWidgets {
             if (queue.length() < MAX_PENDING) queue.put(action)
             prefs(app).edit().putString(PENDING, queue.toString()).apply()
         }
-        val methods = channel
-        if (engineAlive() && methods != null) {
-            methods.invokeMethod("wake", null)
-        } else {
-            // No app running: start its engine without a window, as a media
-            // button would. Its main() reads the queue once the session is ready.
-            val engine = AudioServicePlugin.getFlutterEngine(app)
-            install(app, engine.dartExecutor.binaryMessenger)
-        }
+        // A new engine's main() reads the queue once the session is ready.
+        if (!wake(app)) channel?.invokeMethod("wake", null)
     }
+
+    /** No app running: starts its engine without a window. False if it ran. */
+    fun wake(context: Context): Boolean {
+        if (engineAlive() && channel != null) return false
+        val app = context.applicationContext
+        install(app, AudioServicePlugin.getFlutterEngine(app).dartExecutor.binaryMessenger)
+        return true
+    }
+
+    fun running() = engineAlive()
 
     @Synchronized
     private fun take(context: Context): List<String> {
@@ -185,81 +196,142 @@ object PlayerWidgets {
 
     fun render(context: Context, manager: AppWidgetManager, id: Int, medium: Boolean) {
         val state = readState(context)
+        val status = statusOf(state)
+        val moon = moonOf(context, state, status)
+        val faces = if (medium) mediumFaces(context, state) else smallFaces(context, state)
+        fun draw(face: Face) = build(context, state, status, moon, face)
         val views = if (Build.VERSION.SDK_INT >= 31) {
-            if (medium) {
-                RemoteViews(
-                    mapOf(
-                        SizeF(250f, 110f) to build(context, state, R.layout.widget_medium, labels = false),
-                        SizeF(250f, 200f) to build(context, state, R.layout.widget_medium, labels = true),
-                    ),
-                )
-            } else {
-                RemoteViews(
-                    mapOf(
-                        SizeF(110f, 40f) to build(context, state, R.layout.widget_compact, labels = false, narrow = true),
-                        SizeF(110f, 84f) to build(context, state, R.layout.widget_compact, labels = false, narrow = true, titleLines = 2),
-                        SizeF(200f, 40f) to build(context, state, R.layout.widget_compact, labels = false),
-                        SizeF(110f, 100f) to build(context, state, R.layout.widget_tall, labels = false),
-                        SizeF(200f, 100f) to build(context, state, R.layout.widget_tall, labels = false),
-                    ),
-                )
-            }
+            RemoteViews(faces.associate { SizeF(it.width, it.height) to draw(it) })
         } else {
             val options: Bundle = manager.getAppWidgetOptions(id)
-            val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110)
-            val layout = when {
-                medium -> R.layout.widget_medium
-                height < 100 -> R.layout.widget_compact
-                else -> R.layout.widget_tall
+            fun fit(width: String, height: String): Face {
+                val w = options.getInt(width, 0)
+                val h = options.getInt(height, 0)
+                if (w == 0 || h == 0) return faces.first { it.width <= 110f || medium }
+                return faces.lastOrNull { it.width <= w && it.height <= h } ?: faces.first()
             }
-            val narrow = layout == R.layout.widget_compact &&
-                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 200) < 200
-            build(
-                context,
-                state,
-                layout,
-                labels = medium && height >= 200,
-                narrow = narrow,
-                titleLines = if (narrow && height >= 84) 2 else 1,
-            )
+            val upright = fit(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+            val sideways = fit(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+            RemoteViews(draw(sideways), draw(upright))
         }
         manager.updateAppWidget(id, views)
     }
 
-    /** [narrow] leaves the picture out, so the name of the sound can be read. */
+    /** What fits from [width] x [height] dp up. The button never gives way. */
+    private class Face(
+        val width: Float,
+        val height: Float,
+        val layout: Int,
+        /** Leaves the picture out, so the name of the sound can be read. */
+        val narrow: Boolean = false,
+        val titleLines: Int = 1,
+        val detail: Boolean = true,
+        val labels: Boolean = false,
+        val picks: Boolean = true,
+        val sleep: Boolean = true,
+    )
+
+    /**
+     * The height in dp of one line of [text] as the widget draws it: the font
+     * size setting and tall scripts (Thai, Urdu) count.
+     */
+    private fun lineHeight(context: Context, text: String, sp: Float, serif: Boolean = false): Float {
+        val metrics = context.resources.displayMetrics
+        val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, metrics)
+            if (serif) typeface = Typeface.SERIF
+        }
+        val line = text.replace('\n', ' ').ifEmpty { "A" }
+        val layout = StaticLayout.Builder.obtain(line, 0, line.length, paint, 1 shl 20)
+            .apply { if (Build.VERSION.SDK_INT >= 28) setUseLineSpacingFromFallbacks(true) }
+            .build()
+        return layout.height / metrics.density
+    }
+
+    private fun titleHeight(context: Context, state: State) =
+        lineHeight(context, if (state.status == "empty") state.label("empty") else state.title, 17f, serif = true)
+
+    private fun detailHeight(context: Context, state: State) =
+        listOf(state.detail, state.label("emptyHint"), state.label("sleepIn"))
+            .maxOf { lineHeight(context, it, 13f) }
+
+    /** Smallest first. Paddings and fixed parts are those of the layouts. */
+    private fun smallFaces(context: Context, state: State): List<Face> {
+        val title = titleHeight(context, state)
+        val detail = detailHeight(context, state)
+        val compact = R.layout.widget_compact
+        val tall = R.layout.widget_tall
+        val tallOne = 28f + 56f + 4f + title + detail
+        val both = maxOf(49f, title + detail)
+        val twoLines = maxOf(84f, 20f + 2 * title + detail)
+        return listOf(110f, 200f).flatMap { width ->
+            val narrow = width < 200f
+            listOfNotNull(
+                Face(width, 40f, compact, narrow, detail = false),
+                Face(width, both, compact, narrow),
+                Face(width, twoLines, compact, narrow, titleLines = 2).takeIf { twoLines < tallOne },
+                Face(width, tallOne, tall),
+                Face(width, tallOne + title, tall, titleLines = 2),
+            )
+        }
+    }
+
+    private fun mediumFaces(context: Context, state: State): List<Face> {
+        val layout = R.layout.widget_medium
+        val row = 24f + maxOf(48f, titleHeight(context, state) + detailHeight(context, state))
+        val sleep = 8f + 40f
+        val picks = 6f + 44f
+        val labels = 8f + lineHeight(context, state.label("quick"), 12f)
+        return listOf(
+            Face(250f, 40f, layout, picks = false, sleep = false),
+            Face(250f, row + sleep, layout, picks = false),
+            Face(250f, row + sleep + picks, layout),
+            Face(250f, maxOf(200f, row + sleep + picks + labels), layout, labels = true),
+        )
+    }
+
+    // A state saying "playing" from a process that is gone is stale: the
+    // sound stopped with it.
+    private fun statusOf(state: State) = when {
+        state.status == "empty" -> "empty"
+        !engineAlive() && (state.status == "playing" || state.status == "loading") -> "paused"
+        else -> state.status
+    }
+
+    private fun timeLeft(state: State, status: String): Long? =
+        (state.sleepEnd - System.currentTimeMillis())
+            .takeIf { engineAlive() && state.sleepEnd > 0 && it > 0 && status != "empty" }
+
+    private fun moonOf(context: Context, state: State, status: String): Bitmap? {
+        val left = timeLeft(state, status)
+        return moonBitmap(
+            context,
+            state.cover.takeIf { status != "empty" && it.isNotEmpty() },
+            if (left != null && state.sleepLength > 0) left.toFloat() / state.sleepLength else null,
+            (context.resources.displayMetrics.density * 72).toInt(),
+        )
+    }
+
     private fun build(
         context: Context,
         state: State,
-        layout: Int,
-        labels: Boolean,
-        narrow: Boolean = false,
-        titleLines: Int = 1,
+        status: String,
+        moon: Bitmap?,
+        face: Face,
     ): RemoteViews {
+        val layout = face.layout
+        val labels = face.labels
         val views = RemoteViews(context.packageName, layout)
+        if (layout != R.layout.widget_medium) views.setInt(R.id.title, "setMaxLines", face.titleLines)
         if (layout == R.layout.widget_compact) {
-            views.setViewVisibility(R.id.moon, if (narrow) View.GONE else View.VISIBLE)
-            views.setInt(R.id.title, "setMaxLines", titleLines)
+            views.setViewVisibility(R.id.moon, if (face.narrow) View.GONE else View.VISIBLE)
+            views.setViewVisibility(R.id.status, if (face.detail) View.VISIBLE else View.GONE)
         }
         val open = openApp(context)
         views.setOnClickPendingIntent(R.id.body, open)
-        // A state saying "playing" from a process that is gone is stale: the
-        // sound stopped with it.
-        val alive = engineAlive()
-        val status = when {
-            state.status == "empty" -> "empty"
-            !alive && (state.status == "playing" || state.status == "loading") -> "paused"
-            else -> state.status
-        }
-        val timerLeft = state.sleepEnd - System.currentTimeMillis()
-        val timing = alive && state.sleepEnd > 0 && timerLeft > 0 && status != "empty"
+        val timerLeft = timeLeft(state, status) ?: 0L
+        val timing = timerLeft > 0
 
-        val moonSize = (context.resources.displayMetrics.density * 72).toInt()
-        val moon = moonBitmap(
-            context,
-            state.cover.takeIf { status != "empty" && it.isNotEmpty() },
-            if (timing && state.sleepLength > 0) timerLeft.toFloat() / state.sleepLength else null,
-            moonSize,
-        )
         if (moon != null) views.setImageViewBitmap(R.id.moon, moon) else views.setImageViewResource(R.id.moon, R.drawable.widget_moon)
 
         if (status == "empty") {
@@ -306,7 +378,8 @@ object PlayerWidgets {
                 Triple(R.id.pick2, R.id.pick2_title, R.id.pick2_detail),
             )
             // Before the app has sent its mixes there is nothing true to offer.
-            val hasPicks = (state.picks?.length() ?: 0) > 0
+            val hasPicks = face.picks && (state.picks?.length() ?: 0) > 0
+            views.setViewVisibility(R.id.sleep_row, if (face.sleep) View.VISIBLE else View.GONE)
             views.setViewVisibility(R.id.picks, if (hasPicks) View.VISIBLE else View.GONE)
             if (!hasPicks) views.setViewVisibility(R.id.quick_label, View.GONE)
             tiles.forEachIndexed { index, (tile, title, detail) ->

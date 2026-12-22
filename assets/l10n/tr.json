@@ -129,6 +129,7 @@
   "save": "Kaydet",
   "saved": "Miks kaydedildi",
   "mixInvalid": "1–64 karakterlik bir ad kullan. Kitaplığında en fazla 40 miks saklayabilirsin.",
+  "playWaiting": "Arama veya diğer uygulama bitince çalar",
   "playError": "Çalınamadı",
   "soundLoadError": "Bu ses yüklenemedi.",
   "audioOutputError": "Ses başlatılamadı. Ses çıkış cihazını kontrol edip tekrar dene.",

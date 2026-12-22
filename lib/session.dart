@@ -187,6 +187,11 @@ class ListeningSession extends ChangeNotifier {
   bool _resumeAfterInterruption = false;
   bool get waitingToResume => _resumeAfterInterruption;
 
+  /// Play was pressed while a call held the sound. The controls then offer
+  /// Pause: the sound is already asked for and starts when the call ends.
+  bool get playPending => _resumeAfterInterruption && _playHeld;
+  bool _playHeld = false;
+
   /// The backend stopped the sound but still holds the audio focus.
   bool _focusKept = false;
 
@@ -427,11 +432,13 @@ class ListeningSession extends ChangeNotifier {
     _changed();
   }
 
-  Future<void> togglePlayback() => _wantAudio || playing ? pause() : start();
+  Future<void> togglePlayback() =>
+      _wantAudio || playing || playPending ? pause() : start();
   Future<void> start() {
     if (!_wantAudio && !playing) onPlaybackRequested?.call();
     sleepFinished = false;
     _resumeAfterInterruption = false;
+    _playHeld = false;
     if (playbackFailed) issue = null;
     return _request(true);
   }
@@ -442,7 +449,9 @@ class ListeningSession extends ChangeNotifier {
   }
 
   Future<void> toggleEntry(int? layer) =>
-      playing && _selectedLayer == layer ? pause() : listenTo(layer);
+      (playing || playPending) && _selectedLayer == layer
+      ? pause()
+      : listenTo(layer);
 
   Future<void> listenTo(int? layer) async {
     if (_downloaded != null && !await _changeRain(_rain)) return;
@@ -473,7 +482,7 @@ class ListeningSession extends ChangeNotifier {
     _transport = changed.then((_) {});
     if (!await changed) return false;
     if (!playing) await start();
-    return playing;
+    return playing || playPending;
   }
 
   Future<void> closeDownloadPreview() async {
@@ -571,6 +580,14 @@ class ListeningSession extends ChangeNotifier {
           _focusKept = false;
           await audio.pause();
         }
+      } on AudioHeld {
+        // Not a failure: the backend calls [_interruptionEnded] when the
+        // sound is free. Pause pressed in the meantime leaves the queue.
+        playing = false;
+        _resumeAfterInterruption = _playHeld = _wantAudio;
+        _focusKept = _wantAudio;
+        _wantAudio = false;
+        if (!_focusKept) await audio.pause();
       } catch (error) {
         debugPrint('Sonvella audio transport failed: $error');
         _wantAudio = false;
@@ -1080,6 +1097,7 @@ class ListeningSession extends ChangeNotifier {
     checkSleep();
     if (!_resumeAfterInterruption || _disposed) return;
     _resumeAfterInterruption = false;
+    _playHeld = false;
     unawaited(_request(true));
   }
 

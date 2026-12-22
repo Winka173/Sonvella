@@ -65,11 +65,11 @@
         </LinearLayout>
         <ImageView
             android:id="@+id/pill"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/widget_pill"
             android:contentDescription="@string/widget_play"
-            android:padding="12dp"
+            android:padding="14dp"
             android:src="@drawable/widget_play" />
     </LinearLayout>
     <TextView

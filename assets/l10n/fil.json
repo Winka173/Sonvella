@@ -129,6 +129,7 @@
   "save": "I-save",
   "saved": "Na-save ang halo",
   "mixInvalid": "Gumamit ng pangalang may 1–64 na karakter. Hanggang 40 halo ang maaaring itago sa aklatan.",
+  "playWaiting": "Tutugtog pagkatapos ng tawag o ng ibang app",
   "playError": "Hindi nag-play",
   "soundLoadError": "Hindi na-load ang tunog na ito.",
   "audioOutputError": "Hindi masimulan ang audio. Tingnan ang device na paglalabasan ng tunog at subukan ulit.",

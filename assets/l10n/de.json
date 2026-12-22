@@ -129,6 +129,7 @@
   "save": "Speichern",
   "saved": "Mix gespeichert",
   "mixInvalid": "Der Name muss 1–64 Zeichen lang sein. In deiner Bibliothek ist Platz für bis zu 40 Mixe.",
+  "playWaiting": "Startet, wenn der Anruf oder die andere App endet",
   "playError": "Wiedergabe fehlgeschlagen",
   "soundLoadError": "Dieser Klang konnte nicht geladen werden.",
   "audioOutputError": "Audio konnte nicht gestartet werden. Prüfe dein Ausgabegerät und versuche es erneut.",
