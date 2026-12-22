@@ -24,10 +24,14 @@ import 'package:shared_preferences_platform_interface/in_memory_shared_preferenc
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 class FakeAudio implements AudioBackend {
-  void Function()? interrupted, interruptionEnded;
+  void Function({bool temporary})? interrupted;
+  void Function()? interruptionEnded;
+
+  /// Every pause the session asked for: true kept the audio focus.
+  final pauses = <bool>[];
   @override
   Future<void> resume(
-    void Function() interrupted, [
+    void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,
   ]) async {
     this.interrupted = interrupted;
@@ -35,7 +39,7 @@ class FakeAudio implements AudioBackend {
   }
 
   @override
-  Future<void> pause() async {}
+  Future<void> pause({bool keepFocus = false}) async => pauses.add(keepFocus);
   @override
   void setLayer(int index, double gain) {}
   double? master;

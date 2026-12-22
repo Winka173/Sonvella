@@ -183,8 +183,12 @@ class ListeningSession extends ChangeNotifier {
 
   /// A call or another app took the sound; it comes back by itself when
   /// they let go, but only if it was playing, and never after headphones
-  /// were pulled out.
+  /// were pulled out, another player started or the person pressed Pause.
   bool _resumeAfterInterruption = false;
+  bool get waitingToResume => _resumeAfterInterruption;
+
+  /// The backend stopped the sound but still holds the audio focus.
+  bool _focusKept = false;
 
   Duration get remaining {
     final time = sleepEnd?.difference(_now()) ?? Duration.zero;
@@ -427,11 +431,15 @@ class ListeningSession extends ChangeNotifier {
   Future<void> start() {
     if (!_wantAudio && !playing) onPlaybackRequested?.call();
     sleepFinished = false;
+    _resumeAfterInterruption = false;
     if (playbackFailed) issue = null;
     return _request(true);
   }
 
-  Future<void> pause() => _request(false);
+  Future<void> pause() {
+    _resumeAfterInterruption = false;
+    return _request(false);
+  }
 
   Future<void> toggleEntry(int? layer) =>
       playing && _selectedLayer == layer ? pause() : listenTo(layer);
@@ -540,6 +548,7 @@ class ListeningSession extends ChangeNotifier {
             }
             await audio.resume(_interrupted, _interruptionEnded);
             playing = true;
+            _focusKept = false;
             if (_wantAudio) {
               _applyLayers();
               _applyMaster();
@@ -551,14 +560,23 @@ class ListeningSession extends ChangeNotifier {
               }
             }
           } else {
-            await audio.pause();
+            final keep = _resumeAfterInterruption;
+            await audio.pause(keepFocus: keep);
+            _focusKept = keep;
             playing = false;
           }
+        }
+        // Paused for good while a call held the sound: let the focus go.
+        if (!_disposed && _focusKept && !_resumeAfterInterruption) {
+          _focusKept = false;
+          await audio.pause();
         }
       } catch (error) {
         debugPrint('Sonvella audio transport failed: $error');
         _wantAudio = false;
         playing = false;
+        _resumeAfterInterruption = false;
+        _focusKept = false;
         issue = switch (error) {
           SoundLoadFailure() => 'soundLoadError',
           OutputDeviceFailure() => 'audioOutputError',
@@ -1037,7 +1055,6 @@ class ListeningSession extends ChangeNotifier {
       _clock?.cancel();
       sleepEnd = null;
       sleepLength = null;
-      _resumeAfterInterruption = false;
       sleepFinished = true;
       final close = closeWhenDone;
       unawaited(
@@ -1050,15 +1067,20 @@ class ListeningSession extends ChangeNotifier {
     _notify();
   }
 
-  void _interrupted() {
-    _resumeAfterInterruption = playing || _wantAudio;
-    unawaited(pause());
+  void _interrupted({bool temporary = false}) {
+    // A second loss (the call is answered) keeps the first one's answer.
+    _resumeAfterInterruption =
+        temporary && (_resumeAfterInterruption || _wantAudio);
+    unawaited(_request(false));
   }
 
   void _interruptionEnded() {
+    // The clock may have slept with the app: a timer that ran out in the
+    // meantime ends the wait here.
+    checkSleep();
     if (!_resumeAfterInterruption || _disposed) return;
     _resumeAfterInterruption = false;
-    if (!playing && !_wantAudio) unawaited(start());
+    unawaited(_request(true));
   }
 
   @override

@@ -60,13 +60,18 @@ abstract interface class DownloadedAudioBackend implements AudioBackend {
 }
 
 abstract interface class AudioBackend {
-  /// [interruptionEnded] runs when a call or another app lets go of the
-  /// sound and playback may continue (not after headphones were unplugged).
+  /// [interrupted] runs when the sound must stop: `temporary` for a call or a
+  /// recording, otherwise for good (another player, headphones unplugged).
+  /// [interruptionEnded] runs when a temporary loss is over.
   Future<void> resume(
-    void Function() interrupted, [
+    void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,
   ]);
-  Future<void> pause();
+
+  /// [keepFocus] stops the sound but stays in line for the audio focus: once
+  /// it is given up, the system never says that a call has ended. Pausing
+  /// again without it lets the focus go.
+  Future<void> pause({bool keepFocus = false});
   void setLayer(int index, double gain);
   void setMaster(double gain);
   void setSheltered(bool sheltered);

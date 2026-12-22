@@ -11,7 +11,7 @@ class _Levels extends FakeAudio {
   bool audible = false;
   @override
   Future<void> resume(
-    void Function() interrupted, [
+    void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,
   ]) async {
     audible = true;
@@ -19,7 +19,7 @@ class _Levels extends FakeAudio {
   }
 
   @override
-  Future<void> pause() async {
+  Future<void> pause({bool keepFocus = false}) async {
     audible = false;
     log.add('pause');
   }

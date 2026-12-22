@@ -196,8 +196,11 @@ object PlayerWidgets {
             } else {
                 RemoteViews(
                     mapOf(
-                        SizeF(110f, 40f) to build(context, state, R.layout.widget_compact, labels = false),
+                        SizeF(110f, 40f) to build(context, state, R.layout.widget_compact, labels = false, narrow = true),
+                        SizeF(110f, 84f) to build(context, state, R.layout.widget_compact, labels = false, narrow = true, titleLines = 2),
+                        SizeF(200f, 40f) to build(context, state, R.layout.widget_compact, labels = false),
                         SizeF(110f, 100f) to build(context, state, R.layout.widget_tall, labels = false),
+                        SizeF(200f, 100f) to build(context, state, R.layout.widget_tall, labels = false),
                     ),
                 )
             }
@@ -209,13 +212,34 @@ object PlayerWidgets {
                 height < 100 -> R.layout.widget_compact
                 else -> R.layout.widget_tall
             }
-            build(context, state, layout, labels = medium && height >= 200)
+            val narrow = layout == R.layout.widget_compact &&
+                options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 200) < 200
+            build(
+                context,
+                state,
+                layout,
+                labels = medium && height >= 200,
+                narrow = narrow,
+                titleLines = if (narrow && height >= 84) 2 else 1,
+            )
         }
         manager.updateAppWidget(id, views)
     }
 
-    private fun build(context: Context, state: State, layout: Int, labels: Boolean): RemoteViews {
+    /** [narrow] leaves the picture out, so the name of the sound can be read. */
+    private fun build(
+        context: Context,
+        state: State,
+        layout: Int,
+        labels: Boolean,
+        narrow: Boolean = false,
+        titleLines: Int = 1,
+    ): RemoteViews {
         val views = RemoteViews(context.packageName, layout)
+        if (layout == R.layout.widget_compact) {
+            views.setViewVisibility(R.id.moon, if (narrow) View.GONE else View.VISIBLE)
+            views.setInt(R.id.title, "setMaxLines", titleLines)
+        }
         val open = openApp(context)
         views.setOnClickPendingIntent(R.id.body, open)
         // A state saying "playing" from a process that is gone is stale: the

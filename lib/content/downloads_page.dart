@@ -316,7 +316,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
 
   Future<void> _play(DownloadAsset asset) => _run(() async {
     final session = widget.session;
-    if (session.downloadedTrack?.id == asset.id && session.playing) {
+    if (session.downloadedTrack?.id == asset.id &&
+        (session.playing || session.waitingToResume)) {
       await session.pause();
       return;
     }

@@ -4,4 +4,4 @@
      a media-session action without an icon throws, which left playback with no
      notification, lock-screen controls or session state. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/audio_service_*" />
+    tools:keep="@drawable/audio_service_*,@drawable/ic_stat_sonvella" />

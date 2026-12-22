@@ -27,21 +27,23 @@ class _MemorySettings implements SettingsStore {
 class _Audio implements AudioBackend {
   final ready = Completer<void>();
   final starting = Completer<void>();
-  void Function()? interrupt;
+  void Function({bool temporary})? interrupt;
+  void Function()? interruptionEnded;
   Duration playhead = Duration.zero;
 
   @override
   Future<void> resume(
-    void Function() interrupted, [
+    void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,
   ]) async {
     interrupt = interrupted;
+    this.interruptionEnded = interruptionEnded;
     if (!starting.isCompleted) starting.complete();
     await ready.future;
   }
 
   @override
-  Future<void> pause() async {}
+  Future<void> pause({bool keepFocus = false}) async {}
   @override
   Future<void> close() async {}
   @override
@@ -114,8 +116,38 @@ void main() {
         handler.playbackState.value.updatePosition,
         const Duration(seconds: 12),
       );
+      // A call: Android keeps the foreground service, or the app may be
+      // frozen and may not start the sound again from the background.
+      audio.interrupt!(temporary: true);
+      await pumpEventQueue();
+      expect(session.playing, isFalse);
+      expect(handler.playbackState.value.playing, isTrue);
+      expect(
+        handler.playbackState.value.processingState,
+        AudioProcessingState.buffering,
+      );
+      expect(handler.playbackState.value.speed, 0);
+      audio.interruptionEnded!();
+      await pumpEventQueue();
+      expect(session.playing, isTrue);
+      expect(
+        handler.playbackState.value.processingState,
+        AudioProcessingState.ready,
+      );
+      expect(handler.playbackState.value.speed, 1);
+
+      // Another player: nothing is held.
       audio.interrupt!();
+      await pumpEventQueue();
+      expect(handler.playbackState.value.playing, isFalse);
+      await handler.play();
+
+      // Pause on the lock screen during a call lets go for good.
+      audio.interrupt!(temporary: true);
+      await pumpEventQueue();
       await handler.pause();
+      audio.interruptionEnded!();
+      await pumpEventQueue();
       expect(handler.playbackState.value.playing, false);
       expect(handler.playbackState.value.controls, contains(MediaControl.play));
 

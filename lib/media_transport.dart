@@ -89,6 +89,8 @@ Future<void> initializeMediaTransport(
     config: const AudioServiceConfig(
       androidNotificationChannelId: 'studio.sonvella.sonvella.playback',
       androidNotificationChannelName: 'Sonvella playback',
+      // The launcher icon is opaque, so the system drew it as a plain disc.
+      androidNotificationIcon: 'drawable/ic_stat_sonvella',
       // Release the foreground service's wake lock while paused.
       androidStopForegroundOnPause: true,
     ),
@@ -175,9 +177,19 @@ class SonvellaMediaTransport extends BaseAudioHandler {
     if (session.wantsPlayback) _engaged = true;
     if (session.sleepFinished || session.playbackFailed) _engaged = false;
     final active = _engaged;
-    final playing = active && (session.wantsPlayback || session.playing);
+    // During a call Android must see the player as buffering, not paused:
+    // paused, it loses its foreground service, may be frozen, and is not
+    // allowed to start again from the background when the call ends.
+    final waiting =
+        active &&
+        session.waitingToResume &&
+        defaultTargetPlatform == TargetPlatform.android;
+    final playing =
+        active && (session.wantsPlayback || session.playing || waiting);
     final processing = !active
         ? AudioProcessingState.idle
+        : waiting
+        ? AudioProcessingState.buffering
         : playing && !session.playing
         ? AudioProcessingState.loading
         : AudioProcessingState.ready;
@@ -215,6 +227,7 @@ class SonvellaMediaTransport extends BaseAudioHandler {
               ? const {MediaAction.seek}
               : const {},
           updatePosition: position,
+          speed: waiting ? 0 : 1,
           repeatMode: item?.duration != null
               ? AudioServiceRepeatMode.one
               : AudioServiceRepeatMode.none,

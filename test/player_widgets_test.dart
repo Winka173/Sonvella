@@ -28,7 +28,7 @@ class _Audio implements AudioBackend {
 
   @override
   Future<void> resume(
-    void Function() interrupted, [
+    void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,
   ]) async {
     if (fail) throw StateError('no output');
@@ -36,7 +36,7 @@ class _Audio implements AudioBackend {
   }
 
   @override
-  Future<void> pause() async {}
+  Future<void> pause({bool keepFocus = false}) async {}
   @override
   Future<void> close() async {}
   @override

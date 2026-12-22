@@ -67,7 +67,7 @@ void main() {
       await session.start();
       expect(session.playing, isTrue);
 
-      audio.interrupted!();
+      audio.interrupted!(temporary: true);
       await pumpEventQueue();
       expect(session.playing, isFalse);
       audio.interruptionEnded!();

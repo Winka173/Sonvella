@@ -7,6 +7,43 @@ import 'package:flutter_soloud/flutter_soloud.dart';
 import 'audio_transport.dart';
 import 'rain_edition.dart';
 
+/// Turns the platform's reports into "wait" or "stop".
+///
+/// Android says at the start whether the loss is for a while (a call, a
+/// recording) or for good (another player), and gives the focus back only to
+/// an app that kept its request. iOS says so at the end, with shouldResume.
+/// A platform that never reports the end leaves the sound paused.
+class Interruptions {
+  Interruptions({required this.ios, required this.lost, required this.back});
+  final bool ios;
+  final void Function({bool temporary}) lost;
+  final void Function() back;
+
+  /// A temporary loss began and has not ended.
+  bool get waiting => _waiting;
+  bool _waiting = false;
+
+  void handle(AudioInterruptionEvent event) {
+    if (event.begin) {
+      _waiting = ios || event.type != AudioInterruptionType.unknown;
+      lost(temporary: _waiting);
+    } else if (_waiting) {
+      _waiting = false;
+      if (event.type == AudioInterruptionType.unknown) {
+        lost();
+      } else {
+        back();
+      }
+    }
+  }
+
+  /// Headphones came off: never start again out loud.
+  void unplugged() {
+    _waiting = false;
+    lost();
+  }
+}
+
 class WorldAudio implements DownloadedAudioBackend {
   final _engine = SoLoud.instance;
   final _sources = <AudioSource>[];
@@ -14,10 +51,7 @@ class WorldAudio implements DownloadedAudioBackend {
   final _farBuses = <Bus>[];
   final _events = <StreamSubscription<dynamic>>[];
   AudioSession? _session;
-
-  /// A transient interruption began and nothing since has ruled out going
-  /// back to the sound.
-  bool _mayResume = false;
+  Interruptions? _interruptions;
   bool _audible = false;
   bool _sheltered = false;
   RainEdition _rain = RainEdition.rainfall;
@@ -41,32 +75,30 @@ class WorldAudio implements DownloadedAudioBackend {
 
   @override
   Future<void> resume(
-    void Function() interrupted, [
+    void Function({bool temporary}) interrupted, [
     void Function()? interruptionEnded,
   ]) async {
     if (_mobile && _session == null) {
       final session = await AudioSession.instance;
       await session.configure(const AudioSessionConfiguration.music());
-      _events.add(
-        session.interruptionEventStream.listen((event) {
-          if (event.begin) {
-            _mayResume = true;
-            interrupted();
-          } else if (_mayResume && event.type == AudioInterruptionType.pause) {
-            _mayResume = false;
-            interruptionEnded?.call();
-          } else {
-            _mayResume = false;
-          }
-        }),
+      final interruptions = _interruptions = Interruptions(
+        ios: defaultTargetPlatform == TargetPlatform.iOS,
+        lost: interrupted,
+        back: () => interruptionEnded?.call(),
       );
+      _events.add(session.interruptionEventStream.listen(interruptions.handle));
       _events.add(
-        session.becomingNoisyEventStream.listen((_) {
-          _mayResume = false;
-          interrupted();
-        }),
+        session.becomingNoisyEventStream.listen(
+          (_) => interruptions.unplugged(),
+        ),
       );
       _session = session;
+    }
+    if (_interruptions?.waiting ?? false) {
+      // Play pressed during a call: the kept request would answer "granted"
+      // without asking the system, so ask again from the start.
+      _interruptions!._waiting = false;
+      await _session?.setActive(false);
     }
     if (_session != null && !await _session!.setActive(true)) {
       throw StateError('Operating system denied audio focus');
@@ -316,7 +348,7 @@ class WorldAudio implements DownloadedAudioBackend {
   }
 
   @override
-  Future<void> pause() async {
+  Future<void> pause({bool keepFocus = false}) async {
     if (_audible) {
       _audible = false;
       _engine.fadeGlobalVolume(0, _ramp);
@@ -326,6 +358,8 @@ class WorldAudio implements DownloadedAudioBackend {
       }
       if (_mobile) await _engine.stopAudioDevice(force: true);
     }
+    if (keepFocus) return;
+    _interruptions?._waiting = false;
     await _session?.setActive(false);
   }
 
@@ -338,6 +372,7 @@ class WorldAudio implements DownloadedAudioBackend {
     _events.clear();
     await _session?.setActive(false);
     _session = null;
+    _interruptions = null;
     for (final bus in _farBuses) {
       bus.dispose();
     }

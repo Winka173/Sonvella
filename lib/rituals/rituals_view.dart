@@ -343,7 +343,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       if (_ownedPlayback &&
           !(completed && widget.session.sleepEnd != null) &&
           widget.session.hasJourneyGains &&
-          widget.session.playing &&
+          (widget.session.playing || widget.session.waitingToResume) &&
           widget.session.selectedLayer == null) {
         unawaited(widget.session.pause());
       }
