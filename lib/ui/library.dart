@@ -7,6 +7,7 @@ import '../content/delivery.dart';
 import '../content/downloads_page.dart';
 import '../content/nature_listening.dart';
 import '../content/shelf.dart';
+import '../controls.dart' show mixNameLimit, nearLimitCounter;
 import '../design.dart';
 import '../downloaded_layers.dart';
 import '../rain_edition.dart';
@@ -1081,7 +1082,8 @@ class _RenameMixState extends State<_RenameMix> {
       key: _inputKey,
       controller: _field,
       autofocus: true,
-      maxLength: 40,
+      maxLength: mixNameLimit,
+      buildCounter: compact ? null : nearLimitCounter,
       decoration: InputDecoration(
         labelText: tr(ctx, 'mixName'),
         counterText: compact ? '' : null,

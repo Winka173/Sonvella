@@ -57,6 +57,9 @@ Future<T?> modal<T>(BuildContext context, Widget child) =>
       ),
     );
 
+/// The longest name of a mix, saved or renamed (SavedMix in session.dart).
+const mixNameLimit = 64;
+
 /// A text field's length counter, shown only within a quarter of its limit:
 /// "0/64" at rest is noise for a short name.
 Widget? nearLimitCounter(
@@ -391,8 +394,11 @@ class _SaveSheetState extends State<SaveSheet> {
       TextField(
         controller: field,
         autofocus: true,
-        maxLength: 64,
+        maxLength: mixNameLimit,
         buildCounter: nearLimitCounter,
+        onChanged: (_) {
+          if (bad) setState(() => bad = false);
+        },
         decoration: InputDecoration(
           labelText: tr(context, 'mixName'),
           errorText: bad ? tr(context, 'mixInvalid') : null,

@@ -47,6 +47,22 @@ Future<Rect> tab(WidgetTester t) async {
 void main() {
   setUpAll(loadFonts);
   setUp(resetForTest);
+  testWidgets('Rename keeps a name as long as Save allows', (t) async {
+    final s = sampleSession();
+    final long = 'Rain on the old tin roof '.padRight(mixNameLimit, 'x');
+    s.renameMix(s.mixes.first, long);
+    await boot(t, size: portrait, route: '/library', session: s);
+    await hold(t, s);
+    await tap(t, find.text('Rename'));
+    final field = t.widget<TextField>(find.byType(TextField).last);
+    expect(field.controller!.text, long);
+    // One Backspace, as the keyboard sends it.
+    await t.enterText(
+      find.byType(TextField).last,
+      long.substring(0, long.length - 1),
+    );
+    expect(field.controller!.text, long.substring(0, long.length - 1));
+  });
   for (final factor in [1.0, 2.0]) {
     testWidgets('mix Rename clears keyboard on rotation at $factor', (t) async {
       scale(t, factor);

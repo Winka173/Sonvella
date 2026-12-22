@@ -242,6 +242,8 @@ ThemeData makeTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
+      // An error is read whole, at any text size.
+      errorMaxLines: 6,
       fillColor: surface,
       border: OutlineInputBorder(
         borderSide: const BorderSide(color: line),

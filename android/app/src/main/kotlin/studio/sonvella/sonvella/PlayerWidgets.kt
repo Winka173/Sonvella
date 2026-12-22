@@ -4,9 +4,11 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.BroadcastReceiver
+import android.content.ComponentCallbacks
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.BitmapShader
@@ -57,8 +59,27 @@ object PlayerWidgets {
     private val actionPattern =
         Regex("^(toggle|play|pause|sleep:(off|[0-9]{1,3})|pick:(entry:(world|[0-2])|mix:.{1,64}))$")
 
+    private var fontScale = 0f
+
+    /** What fits a widget depends on the text size: draw them again with it. */
+    private fun followTextSize(app: Context) {
+        if (fontScale != 0f) return
+        fontScale = app.resources.configuration.fontScale
+        app.registerComponentCallbacks(object : ComponentCallbacks {
+            override fun onConfigurationChanged(newConfig: Configuration) {
+                if (newConfig.fontScale == fontScale) return
+                fontScale = newConfig.fontScale
+                Thread { refresh(app) }.start()
+            }
+
+            @Deprecated("Nothing is held here")
+            override fun onLowMemory() = Unit
+        })
+    }
+
     fun install(context: Context, binaryMessenger: BinaryMessenger) {
         val app = context.applicationContext
+        followTextSize(app)
         // Serial background delivery keeps cover writes, bitmap decoding,
         // widget binder calls and preferences off AudioService's main looper.
         val methods = MethodChannel(
