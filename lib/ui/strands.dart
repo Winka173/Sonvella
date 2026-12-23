@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:material_ui/material_ui.dart';
 
 import '../content/shelf.dart';
@@ -391,6 +392,23 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
   );
   bool _dragging = false;
 
+  /// Where a finger came down and the level it found. The slider jumps to a
+  /// finger that rests; when that finger then scrolls the page, the level it
+  /// found comes back.
+  (Offset, double)? _down;
+
+  void _moved(PointerMoveEvent event) {
+    final (at, level) = _down ?? (Offset.zero, 0.0);
+    if (_down == null) return;
+    final by = event.position - at;
+    if (by.dx.abs() > kTouchSlop) {
+      _down = null; // The strand is being dragged.
+    } else if (by.dy.abs() > kTouchSlop) {
+      _down = null;
+      if (widget.value != level) widget.onChanged(level);
+    }
+  }
+
   void _change(double v) {
     // A tick in the hand at silence and at full.
     final old = widget.value;
@@ -472,13 +490,18 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
           ),
           child: Semantics(
             label: widget.label,
-            child: Slider(
-              padding: const EdgeInsets.symmetric(horizontal: 7),
-              value: widget.value.clamp(0.0, 1.0),
-              semanticFormatterCallback: (v) => '${(v * 100).round()}%',
-              onChangeStart: (_) => _dragging = true,
-              onChangeEnd: (_) => _release(),
-              onChanged: _change,
+            child: Listener(
+              onPointerDown: (e) => _down = (e.position, widget.value),
+              onPointerMove: _moved,
+              onPointerUp: (_) => _down = null,
+              child: Slider(
+                padding: const EdgeInsets.symmetric(horizontal: 7),
+                value: widget.value.clamp(0.0, 1.0),
+                semanticFormatterCallback: (v) => '${(v * 100).round()}%',
+                onChangeStart: (_) => _dragging = true,
+                onChangeEnd: (_) => _release(),
+                onChanged: _change,
+              ),
             ),
           ),
         ),

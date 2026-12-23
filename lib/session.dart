@@ -121,6 +121,11 @@ class ListeningSession extends ChangeNotifier {
   bool get sheltered => _sheltered;
   RainEdition _rain = RainEdition.rainfall;
   RainEdition get rain => _rain;
+
+  /// The mix's own rain while another recording is only listened to from the
+  /// Library; "Back to your mix" brings it back. Null otherwise, and as soon
+  /// as the listener tunes or saves what sounds now.
+  RainEdition? _mixRain;
   double master = defaultMaster;
   bool favorite = false;
   final _favoriteLayers = <int>{};
@@ -290,6 +295,7 @@ class ListeningSession extends ChangeNotifier {
       favorite = data['favorite'] == true;
       _sheltered = data['sheltered'] != false;
       _rain = RainEdition.fromAsset(data['rain']) ?? RainEdition.rainfall;
+      _mixRain = RainEdition.fromAsset(data['mixRain']);
       final favoriteLayers = data['favoriteLayers'];
       if (favoriteLayers is List) {
         _favoriteLayers.addAll(
@@ -448,6 +454,7 @@ class ListeningSession extends ChangeNotifier {
     'lastDownload': ?(_downloaded?.id ?? _lastDownload),
     'sheltered': _sheltered,
     'rain': _rain.asset,
+    'mixRain': ?_mixRain?.asset,
     'locale': locale,
     'sleepFade': sleepFadeSeconds,
     if (closeWhenDone) 'closeWhenDone': true,
@@ -520,9 +527,22 @@ class ListeningSession extends ChangeNotifier {
 
   Future<void> listenTo(int? layer) async {
     settle();
-    if (_downloaded != null && !await _changeRain(_rain)) return;
+    final rain = layer == 0 ? _rain : _mixRain ?? _rain;
+    if ((_downloaded != null || rain != _rain) && !await _changeRain(rain)) {
+      return;
+    }
     _selectEntry(layer);
     if (!playing) await start();
+  }
+
+  /// Plays a rain recording by itself from the Library: the mix keeps its own
+  /// rain for when the listener goes back to it.
+  Future<bool> listenToRain(RainEdition edition) async {
+    final own = _mixRain ?? _rain;
+    if (!await _changeRain(edition)) return false;
+    _mixRain = edition == own ? null : own;
+    await listenTo(0);
+    return true;
   }
 
   Future<bool> playDownload(DownloadedTrack track) async {
@@ -569,8 +589,17 @@ class ListeningSession extends ChangeNotifier {
   /// played alone.
   void selectMix() {
     settle();
-    if (_downloaded != null && !busy) unawaited(_changeRain(_rain));
+    final rain = _mixRain ?? _rain;
+    if ((_downloaded != null || rain != _rain) && !busy) {
+      unawaited(_changeRain(rain));
+    }
     _selectEntry(null);
+  }
+
+  /// A level was touched: what sounds now is the mix from here on.
+  void _tuneMix() {
+    _mixRain = null;
+    selectMix();
   }
 
   void _selectEntry(int? layer) {
@@ -707,7 +736,14 @@ class ListeningSession extends ChangeNotifier {
     _changed();
   }
 
-  Future<bool> chooseRain(RainEdition edition) => _changeRain(edition);
+  Future<bool> chooseRain(RainEdition edition) async {
+    if (!await _changeRain(edition)) return false;
+    if (_mixRain != null) {
+      _mixRain = null;
+      _changed();
+    }
+    return true;
+  }
 
   Future<bool> _changeRain(RainEdition edition, {SavedMix? mix}) async {
     if (busy) return false;
@@ -720,6 +756,7 @@ class ListeningSession extends ChangeNotifier {
       try {
         await audio.useRain(edition);
         _rain = edition;
+        if (mix != null || edition == _mixRain) _mixRain = null;
         _downloaded = null;
         if (mix != null) {
           _sheltered = mix.sheltered ?? _sheltered;
@@ -884,7 +921,8 @@ class ListeningSession extends ChangeNotifier {
     if (!canAddDownloadLayer) return LayerResult.full;
     final layer = DownloadLayer(id, downloadLayerLevel, title: found.title);
     _layers.add(layer);
-    if (_downloaded != null) await _changeRain(_rain);
+    final rain = _mixRain ?? _rain;
+    if (_downloaded != null || rain != _rain) await _changeRain(rain);
     _selectEntry(null);
     await refreshDownloadLayers();
     _changed();
@@ -895,7 +933,7 @@ class ListeningSession extends ChangeNotifier {
     if (!value.isFinite) return;
     final i = _layers.indexWhere((layer) => layer.id == id);
     if (i < 0) return;
-    selectMix();
+    _tuneMix();
     _layers[i].level = value.clamp(0.0, 1.0);
     _applyDownload(_layers[i]);
     _changed();
@@ -958,13 +996,14 @@ class ListeningSession extends ChangeNotifier {
 
   void changeGain(int index, double value) {
     if (!value.isFinite) return;
-    selectMix();
+    _tuneMix();
     _gains[index] = value.clamp(0.0, 1.0);
     _apply(index);
     _changed();
   }
 
   void updateGains(List<double> levels) {
+    _mixRain = null;
     _selectedLayer = null;
     _journeyGains = null;
     _gains = _levels(levels);
@@ -980,14 +1019,14 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void toggleMute(int index) {
-    selectMix();
+    _tuneMix();
     if (!muted.remove(index)) muted.add(index);
     _apply(index);
     _changed();
   }
 
   void toggleSolo(int index) {
-    selectMix();
+    _tuneMix();
     solo = solo == index ? null : index;
     _applyLayers();
     _notify();
@@ -1027,6 +1066,7 @@ class ListeningSession extends ChangeNotifier {
     }
     // What sounds is this mix from now on, as it is after a restart.
     _loadedMix = mix;
+    _mixRain = null;
     _changed();
     unawaited(ReviewPrompt.instance.moment());
   }

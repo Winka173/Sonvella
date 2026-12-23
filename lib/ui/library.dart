@@ -465,8 +465,7 @@ class _NatureListeningState extends State<_NatureListening> {
   Future<void> _playRain(RainEdition edition) async {
     final session = widget.session;
     if (session.busy || _opening) return;
-    if (await session.chooseRain(edition)) {
-      await session.listenTo(0);
+    if (await session.listenToRain(edition)) {
       if (mounted && session.playing) widget.onOpenStage();
     }
   }
