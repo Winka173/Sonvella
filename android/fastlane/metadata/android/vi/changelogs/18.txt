@@ -1,0 +1,5 @@
+• Âm thanh đang tạm dừng trở lại đúng chỗ, đúng tên sau khi đóng ứng dụng.
+• Tiếng phát lại sau cuộc gọi; tiện ích luôn hiện đúng thứ đang phát.
+• Cuộn màn hình không còn làm đổi âm lượng.
+• Tiện ích và màn hình khóa dùng ngôn ngữ của bạn.
+• Dễ dùng hơn khi xoay ngang, chữ lớn và dùng bàn phím.

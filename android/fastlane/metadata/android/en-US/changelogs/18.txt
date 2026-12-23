@@ -1,0 +1,5 @@
+• A paused sound comes back after the app was closed, with its place and its name.
+• Sound returns after a call, and widgets always show what is really playing.
+• Scrolling never changes a level by accident.
+• Widgets and the lock screen speak your language.
+• Better on a phone on its side, with large text, and with a keyboard.
