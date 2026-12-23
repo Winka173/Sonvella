@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 import 'design.dart';
 import 'scene/art.dart';
 import 'session.dart';
@@ -31,6 +33,56 @@ NowPlaying nowPlaying(ListeningSession session, Strings strings) {
     detail: strings[detail],
     art: art,
   );
+}
+
+/// The app's text for what the system shows outside its window (widgets,
+/// media notification, lock screen): it runs without one, so it keeps the
+/// strings of the app's language itself. Notifies when they changed.
+class SystemStrings extends ChangeNotifier with WidgetsBindingObserver {
+  SystemStrings(this.session, {Future<Strings> Function(Locale)? load})
+    : _load = load ?? Strings.delegate.load;
+
+  final ListeningSession session;
+  final Future<Strings> Function(Locale) _load;
+  String? _code;
+  bool _disposed = false;
+
+  Strings get current => _current;
+  late Strings _current;
+
+  /// The language reads from right to left.
+  bool get rtl => _rtl;
+  bool _rtl = false;
+
+  Future<void> start() async {
+    await _refresh();
+    session.addListener(_refresh);
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeLocales(List<Locale>? locales) => _refresh();
+
+  Future<void> _refresh() async {
+    final locale = shownLocale(session.locale);
+    final code = languageFile(locale);
+    if (code == _code) return;
+    _code = code;
+    final strings = await _load(locale);
+    // Another language may have been picked while this one loaded.
+    if (_disposed || code != _code) return;
+    _current = strings;
+    _rtl = const {'ar', 'ur'}.contains(code);
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    session.removeListener(_refresh);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 }
 
 /// Whole minutes left on the sleep timer, rounded up; null when none runs.

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/hi.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella प्लेयर</string>
+    <string name="widget_medium_label">Sonvella प्लेयर और मिक्स</string>
+    <string name="widget_small_description">होम स्क्रीन से चलाएँ, रोकें और स्लीप टाइमर सेट करें</string>
+    <string name="widget_medium_description">मिक्स चलाएँ और स्लीप टाइमर सेट करें</string>
+    <string name="widget_preview_title">वर्षा वेधशाला</string>
+    <string name="widget_preview_detail">खुले में बारिश</string>
+    <string name="widget_preview_mix1">बारिश</string>
+    <string name="widget_preview_mix2">मैदान की हवा</string>
+    <string name="widget_preview_mix3">आरिया</string>
+    <string name="widget_preview_saved">सेव किया गया मिक्स</string>
+    <string name="widget_quick">तुरंत शुरू करें</string>
+    <string name="widget_sleep">स्लीप टाइमर</string>
+    <string name="widget_sleep_off">बंद</string>
+    <string name="widget_play">चलाएँ</string>
+    <string name="widget_pause">रोकें</string>
+    <string name="widget_open">Sonvella खोलें</string>
+    <string name="widget_empty">कुछ नहीं चल रहा</string>
+    <string name="widget_empty_hint">खोलने के लिए टैप करें</string>
+    <string name="widget_sleep_in">बंद होने में</string>
+    <string name="widget_sleep_set">स्लीप टाइमर {n} मिनट पर सेट करें</string>
+    <string name="widget_min">{n} मि</string>
+    <string name="widget_start">{name} शुरू करें</string>
+    <string name="widget_loading">तैयार हो रहा है…</string>
+    <string name="widget_error">शुरू नहीं हो सका · खोलने के लिए टैप करें</string>
+</resources>

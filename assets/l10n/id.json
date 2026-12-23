@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Tampilkan kontrol pemutaran?",
   "playbackNotificationBody": "Sonvella dapat menampilkan pemutar kecil di notifikasi dan layar kunci. Gunakan untuk menjeda atau menghentikan suara tanpa membuka aplikasi. Suara tetap diputar apa pun pilihan Anda.",
   "playbackNotificationContinue": "Lanjutkan",
-  "playbackNotificationLater": "Nanti saja"
+  "playbackNotificationLater": "Nanti saja",
+  "widgetPlayer": "Pemutar Sonvella",
+  "widgetMixes": "Pemutar Sonvella dan paduan",
+  "widgetMixesDetail": "Putar paduan dan setel pengatur waktu tidur",
+  "widgetWaiting": "Lanjut otomatis",
+  "widgetStop": "Berhenti"
 }

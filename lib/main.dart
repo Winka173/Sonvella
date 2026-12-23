@@ -11,6 +11,7 @@ import 'content/shelf.dart';
 import 'controls.dart';
 import 'design.dart';
 import 'media_transport.dart';
+import 'now_playing.dart';
 import 'player_widgets.dart';
 import 'rituals/rituals_view.dart';
 import 'scene/art.dart';
@@ -46,19 +47,19 @@ Future<void> main() async {
   // Home-screen and lock-screen widgets (Android, iOS). Their taps may have
   // started this engine without a window; the bridge runs them once ready.
   PlayerWidgetBridge? widgets;
+  final strings = SystemStrings(session);
   if (PlayerWidgetBridge.supported) {
-    final locales = await Future.wait([
-      Strings.delegate.load(const Locale('en')),
-      Strings.delegate.load(const Locale('vi')),
-    ]);
-    widgets = PlayerWidgetBridge(session, en: locales[0], vi: locales[1]);
+    await strings.start();
+    widgets = PlayerWidgetBridge(session, strings: strings);
   }
   // Android binds the service asynchronously. Its connection can lag
   // behind a cold start. The handler publishes current state on attach.
   unawaited(
-    initializeMediaTransport(session, artwork: widgets?.cover).catchError((
-      Object error,
-    ) {
+    initializeMediaTransport(
+      session,
+      strings,
+      artwork: widgets?.cover,
+    ).catchError((Object error) {
       debugPrint('Sonvella system media controls unavailable: $error');
     }),
   );

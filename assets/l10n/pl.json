@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Wyświetlić sterowanie odtwarzaniem?",
   "playbackNotificationBody": "Sonvella może wyświetlać mały odtwarzacz w powiadomieniach i na ekranie blokady. Możesz wstrzymać lub zatrzymać dźwięk bez otwierania aplikacji. Dźwięk będzie odtwarzany niezależnie od wyboru.",
   "playbackNotificationContinue": "Kontynuuj",
-  "playbackNotificationLater": "Nie teraz"
+  "playbackNotificationLater": "Nie teraz",
+  "widgetPlayer": "Odtwarzacz Sonvella",
+  "widgetMixes": "Odtwarzacz Sonvella i miksy",
+  "widgetMixesDetail": "Włącz miks i ustaw wyłącznik czasowy",
+  "widgetWaiting": "Wznowi się samo",
+  "widgetStop": "Zatrzymaj"
 }

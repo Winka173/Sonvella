@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Paparkan kawalan main balik?",
   "playbackNotificationBody": "Sonvella boleh memaparkan pemain kecil dalam pemberitahuan dan pada skrin kunci. Gunakannya untuk menjeda atau menghentikan bunyi tanpa membuka aplikasi. Bunyi tetap dimainkan dengan kedua-dua pilihan.",
   "playbackNotificationContinue": "Teruskan",
-  "playbackNotificationLater": "Bukan sekarang"
+  "playbackNotificationLater": "Bukan sekarang",
+  "widgetPlayer": "Pemain Sonvella",
+  "widgetMixes": "Pemain Sonvella dan adunan",
+  "widgetMixesDetail": "Mainkan adunan dan tetapkan pemasa tidur",
+  "widgetWaiting": "Sambung sendiri",
+  "widgetStop": "Berhenti"
 }

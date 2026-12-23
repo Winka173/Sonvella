@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Mostrare i comandi di riproduzione?",
   "playbackNotificationBody": "Sonvella può mostrare un piccolo lettore nelle notifiche e sulla schermata di blocco. Usalo per mettere in pausa o interrompere il suono senza aprire l’app. Il suono continuerà con entrambe le opzioni.",
   "playbackNotificationContinue": "Continua",
-  "playbackNotificationLater": "Non ora"
+  "playbackNotificationLater": "Non ora",
+  "widgetPlayer": "Lettore Sonvella",
+  "widgetMixes": "Lettore Sonvella e mix",
+  "widgetMixesDetail": "Avvia un mix e imposta il timer",
+  "widgetWaiting": "Riprende da solo",
+  "widgetStop": "Interrompi"
 }

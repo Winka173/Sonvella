@@ -8,6 +8,7 @@ import 'audio_transport.dart';
 import 'downloaded_layers.dart';
 import 'rain_edition.dart';
 import 'review_prompt.dart';
+import 'strings.dart';
 import 'sync/sync_merge.dart';
 
 abstract interface class SettingsStore {
@@ -261,7 +262,7 @@ class ListeningSession extends ChangeNotifier {
       final fade = data['sleepFade'];
       sleepFadeSeconds = fade is int && sleepFades.contains(fade) ? fade : 20;
       closeWhenDone = data['closeWhenDone'] == true;
-      locale = ['en', 'vi'].contains(data['locale'])
+      locale = sonvellaLanguages.contains(data['locale'])
           ? data['locale'] as String
           : null;
       mixes.addAll(parsed);
@@ -276,8 +277,12 @@ class ListeningSession extends ChangeNotifier {
           ),
         );
       }
-      // A saved mix that sounded when the app closed keeps its name.
-      _loadedMix = mixes.where(_sounds).lastOrNull;
+      // A saved mix that sounded when the app closed keeps its name, also
+      // when another one was saved with the same levels.
+      final same = mixes.where(_sounds);
+      _loadedMix =
+          same.where((mix) => mix.name == data['lastMix']).firstOrNull ??
+          same.lastOrNull;
     } catch (_) {
       issue = 'restoreError';
     }
@@ -386,6 +391,7 @@ class ListeningSession extends ChangeNotifier {
     'favoriteLayers': _favoriteLayers.toList(),
     'heard': heard,
     'lastLayer': _selectedLayer,
+    'lastMix': ?playingMix?.name,
     'sheltered': _sheltered,
     'rain': _rain.asset,
     'locale': locale,

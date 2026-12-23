@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "عرض أدوات التحكم في التشغيل؟",
   "playbackNotificationBody": "يمكن لـ Sonvella عرض مشغّل صغير في الإشعارات وعلى شاشة القفل. يمكنك إيقاف الصوت مؤقتًا أو إيقافه دون فتح التطبيق. سيستمر تشغيل الصوت أيًا كان اختيارك.",
   "playbackNotificationContinue": "متابعة",
-  "playbackNotificationLater": "ليس الآن"
+  "playbackNotificationLater": "ليس الآن",
+  "widgetPlayer": "مشغّل Sonvella",
+  "widgetMixes": "مشغّل Sonvella والمزيجات",
+  "widgetMixesDetail": "ابدأ مزيجًا واضبط مؤقت النوم",
+  "widgetWaiting": "يُستأنف تلقائيًا",
+  "widgetStop": "إيقاف"
 }

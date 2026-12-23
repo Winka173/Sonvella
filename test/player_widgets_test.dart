@@ -7,6 +7,7 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/audio_transport.dart';
+import 'package:sonvella/now_playing.dart';
 import 'package:sonvella/player_widgets.dart';
 import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/scene/art.dart';
@@ -235,6 +236,17 @@ void main() {
     late _Native native;
     late int renders;
 
+    late SystemStrings strings;
+
+    setUp(() async {
+      strings = SystemStrings(
+        session,
+        load: (locale) async => _load(languageFile(locale)),
+      );
+      await strings.start();
+    });
+    tearDown(() => strings.dispose());
+
     PlayerWidgetBridge bridge() {
       renders = 0;
       final channel = MethodChannel('test/widgets-${DateTime.now().hashCode}');
@@ -242,8 +254,7 @@ void main() {
       addTearDown(native.close);
       return PlayerWidgetBridge(
         session,
-        en: en,
-        vi: vi,
+        strings: strings,
         channel: channel,
         renderCover: (ArtChoice art) async {
           renders++;
@@ -367,6 +378,46 @@ void main() {
       again.dispose();
     });
 
+    test(
+      'of mixes with the same levels the one played keeps its name',
+      () async {
+        final settings = _Settings();
+        final first = ListeningSession(_Audio(), settings, now: () => clock)
+          ..changeGain(0, .33)
+          ..saveMix('One')
+          ..saveMix('Two')
+          ..saveMix('Three');
+        await first.loadMix(first.mixes.first);
+        await first.flush();
+        final again = ListeningSession(_Audio(), settings, now: () => clock);
+        await again.restore();
+        expect(again.playingMix?.name, 'One');
+        first.dispose();
+        again.dispose();
+      },
+    );
+
+    test('follows every language of the app at once, right to left too', () {
+      fakeAsync((async) {
+        final widgets = bridge();
+        unawaited(widgets.start());
+        async.flushMicrotasks();
+        for (final code in sonvellaLanguages.skip(1)) {
+          session.changeLocale(code);
+          async.elapse(const Duration(milliseconds: 400));
+          final sent = native.updates.last;
+          final words = _load(code);
+          expect((sent['labels'] as Map)['quick'], words['widgetQuick']);
+          expect(
+            (sent['picks'] as List).first,
+            containsPair('title', words['world']),
+          );
+          expect(sent['rtl'], code == 'ar' || code == 'ur', reason: code);
+        }
+        widgets.dispose();
+      });
+    });
+
     test('an engine the system started alone: the first tap plays', () async {
       session.saveMix('Night');
       await session.start();
@@ -396,11 +447,15 @@ void main() {
       await widgets.handle('sleep:-5');
       await widgets.handle('sleep:1000');
       expect(session.sleepEnd, isNull);
+      await widgets.handle('sleep:15');
+      expect(session.sleepEnd, isNull, reason: 'nothing plays');
+      await session.start();
       await widgets.handle('sleep:720');
       expect(session.sleepLength, const Duration(minutes: 720));
       await widgets.handle('sleep:off');
       expect(session.sleepEnd, isNull);
 
+      await session.pause();
       await widgets.handle('pick:mix:Gone');
       expect(session.wantsPlayback, isFalse, reason: 'stale mix does nothing');
 

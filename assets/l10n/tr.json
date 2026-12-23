@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Oynatma denetimleri gösterilsin mi?",
   "playbackNotificationBody": "Sonvella, bildirimlerde ve kilit ekranında küçük bir oynatıcı gösterebilir. Uygulamayı açmadan sesi duraklatmak veya durdurmak için kullanabilirsiniz. Hangi seçeneği seçerseniz seçin ses çalmaya devam eder.",
   "playbackNotificationContinue": "Devam et",
-  "playbackNotificationLater": "Şimdi değil"
+  "playbackNotificationLater": "Şimdi değil",
+  "widgetPlayer": "Sonvella oynatıcı",
+  "widgetMixes": "Sonvella oynatıcı ve miksler",
+  "widgetMixesDetail": "Bir miks başlat ve uyku zamanlayıcısını ayarla",
+  "widgetWaiting": "Kendiliğinden sürer",
+  "widgetStop": "Durdur"
 }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/bn.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella প্লেয়ার</string>
+    <string name="widget_medium_label">Sonvella প্লেয়ার ও মিশ্রণ</string>
+    <string name="widget_small_description">হোম স্ক্রিন থেকেই চালান, বিরতি দিন ও ঘুমের টাইমার সামলান</string>
+    <string name="widget_medium_description">একটি মিশ্রণ চালান ও ঘুমের টাইমার দিন</string>
+    <string name="widget_preview_title">বৃষ্টির মানমন্দির</string>
+    <string name="widget_preview_detail">খোলা জায়গায় বৃষ্টি</string>
+    <string name="widget_preview_mix1">বৃষ্টি</string>
+    <string name="widget_preview_mix2">মাঠের বাতাস</string>
+    <string name="widget_preview_mix3">আরিয়া</string>
+    <string name="widget_preview_saved">সংরক্ষিত মিশ্রণ</string>
+    <string name="widget_quick">দ্রুত চালু করুন</string>
+    <string name="widget_sleep">ঘুমের টাইমার</string>
+    <string name="widget_sleep_off">বন্ধ</string>
+    <string name="widget_play">চালান</string>
+    <string name="widget_pause">বিরতি</string>
+    <string name="widget_open">Sonvella খুলুন</string>
+    <string name="widget_empty">কিছু চলছে না</string>
+    <string name="widget_empty_hint">খুলতে ট্যাপ করুন</string>
+    <string name="widget_sleep_in">বন্ধ হবে</string>
+    <string name="widget_sleep_set">ঘুমের টাইমার {n} মিনিটে সেট করুন</string>
+    <string name="widget_min">{n} মি</string>
+    <string name="widget_start">{name} চালু করুন</string>
+    <string name="widget_loading">প্রস্তুত হচ্ছে…</string>
+    <string name="widget_error">চালু করা যায়নি · খুলতে ট্যাপ করুন</string>
+</resources>

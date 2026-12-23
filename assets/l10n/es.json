@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "¿Mostrar los controles de reproducción?",
   "playbackNotificationBody": "Sonvella puede mostrar un pequeño reproductor en las notificaciones y en la pantalla de bloqueo. Puedes pausar o detener el sonido sin abrir la aplicación. El sonido seguirá reproduciéndose elijas lo que elijas.",
   "playbackNotificationContinue": "Continuar",
-  "playbackNotificationLater": "Ahora no"
+  "playbackNotificationLater": "Ahora no",
+  "widgetPlayer": "Reproductor de Sonvella",
+  "widgetMixes": "Reproductor de Sonvella y mezclas",
+  "widgetMixesDetail": "Inicia una mezcla y pon el temporizador",
+  "widgetWaiting": "Seguirá sola",
+  "widgetStop": "Detener"
 }

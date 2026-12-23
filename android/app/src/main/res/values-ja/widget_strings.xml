@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/ja.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella プレーヤー</string>
+    <string name="widget_medium_label">Sonvella プレーヤーとミックス</string>
+    <string name="widget_small_description">ホーム画面で再生、一時停止、スリープタイマーの操作ができます</string>
+    <string name="widget_medium_description">ミックスの再生とスリープタイマーの設定</string>
+    <string name="widget_preview_title">雨の観測所</string>
+    <string name="widget_preview_detail">屋外の雨</string>
+    <string name="widget_preview_mix1">雨</string>
+    <string name="widget_preview_mix2">野原を渡る風</string>
+    <string name="widget_preview_mix3">アリア</string>
+    <string name="widget_preview_saved">保存済みのミックス</string>
+    <string name="widget_quick">クイックスタート</string>
+    <string name="widget_sleep">スリープタイマー</string>
+    <string name="widget_sleep_off">オフ</string>
+    <string name="widget_play">再生</string>
+    <string name="widget_pause">一時停止</string>
+    <string name="widget_open">Sonvellaを開く</string>
+    <string name="widget_empty">再生していません</string>
+    <string name="widget_empty_hint">タップして開く</string>
+    <string name="widget_sleep_in">停止まで</string>
+    <string name="widget_sleep_set">スリープタイマーを{n}分に設定</string>
+    <string name="widget_min">{n}分</string>
+    <string name="widget_start">{name}を開始</string>
+    <string name="widget_loading">準備中…</string>
+    <string name="widget_error">再生できませんでした · タップして開く</string>
+</resources>

@@ -43,6 +43,7 @@ class PlayerWidgetState {
     this.sleepEnd,
     this.sleepLength,
     this.sleepLeft,
+    this.rtl = false,
   });
 
   /// `empty`, `paused`, `loading`, `playing` or `error`.
@@ -65,6 +66,9 @@ class PlayerWidgetState {
   /// Whole minutes left (rounded up), so the state changes once a minute.
   final int? sleepLeft;
 
+  /// The labels read from right to left, whatever the phone's language does.
+  final bool rtl;
+
   bool get playing => status == 'playing' || status == 'loading';
 
   PlayerWidgetState withCover(String? path) => PlayerWidgetState(
@@ -78,6 +82,7 @@ class PlayerWidgetState {
     sleepEnd: sleepEnd,
     sleepLength: sleepLength,
     sleepLeft: sleepLeft,
+    rtl: rtl,
   );
 
   Map<String, Object?> toJson() => {
@@ -91,6 +96,7 @@ class PlayerWidgetState {
     'sleepEnd': sleepEnd ?? 0,
     'sleepLength': sleepLength ?? 0,
     'sleepLeft': sleepLeft ?? 0,
+    'rtl': rtl,
     'picks': [
       for (final pick in picks)
         {'id': pick.id, 'title': pick.title, 'detail': pick.detail},
@@ -101,6 +107,7 @@ class PlayerWidgetState {
 
 /// Label keys the widgets read, from `assets/l10n/*.json`.
 const widgetLabelKeys = {
+  'player': 'widgetPlayer',
   'play': 'widgetPlay',
   'pause': 'pause',
   'open': 'widgetOpen',
@@ -118,14 +125,12 @@ const widgetLabelKeys = {
   'left': 'widgetLeft',
 };
 
-Strings _stringsFor(ListeningSession session, Strings en, Strings vi) {
-  final locale =
-      session.locale ?? ui.PlatformDispatcher.instance.locale.languageCode;
-  return locale == 'vi' ? vi : en;
-}
-
 /// Maps the session to what the widgets draw.
-PlayerWidgetState widgetStateOf(ListeningSession session, Strings strings) {
+PlayerWidgetState widgetStateOf(
+  ListeningSession session,
+  Strings strings, {
+  bool rtl = false,
+}) {
   final now = nowPlaying(session, strings);
   final failed = session.playbackFailed;
   final engaged =
@@ -144,12 +149,13 @@ PlayerWidgetState widgetStateOf(ListeningSession session, Strings strings) {
     status: status,
     title: now.title,
     detail: session.waitingToResume
-        ? strings.values['playWaiting'] ?? now.detail
+        ? strings.values['widgetWaiting'] ?? now.detail
         : now.detail,
     coverKey: status == 'empty' ? null : coverKeyOf(now.art),
     sleepEnd: end?.millisecondsSinceEpoch,
     sleepLength: end == null ? null : session.sleepLength?.inMilliseconds,
     sleepLeft: sleepMinutesLeft(session),
+    rtl: rtl,
     picks: quickStarts(session, strings),
     labels: {
       for (final entry in widgetLabelKeys.entries)
@@ -206,16 +212,14 @@ final _sleepAction = RegExp(r'^sleep:(off|[0-9]{1,3})$');
 class PlayerWidgetBridge {
   PlayerWidgetBridge(
     this.session, {
-    required this.en,
-    required this.vi,
+    required this.strings,
     this.channel = playerWidgetChannel,
     CoverRenderer? renderCover,
     this.throttle = const Duration(milliseconds: 400),
   }) : _renderCover = renderCover ?? renderSquareCover;
 
   final ListeningSession session;
-  final Strings en;
-  final Strings vi;
+  final SystemStrings strings;
   final Duration throttle;
   final MethodChannel channel;
   final CoverRenderer _renderCover;
@@ -250,6 +254,7 @@ class PlayerWidgetBridge {
       return null;
     });
     session.addListener(_schedule);
+    strings.addListener(_schedule);
     await push();
     await drain();
   }
@@ -257,6 +262,7 @@ class PlayerWidgetBridge {
   void dispose() {
     _timer?.cancel();
     session.removeListener(_schedule);
+    strings.removeListener(_schedule);
     if (_started) channel.setMethodCallHandler(null);
     cover.dispose();
   }
@@ -284,8 +290,8 @@ class PlayerWidgetBridge {
   }
 
   Future<void> _pushOnce() async {
-    final strings = _stringsFor(session, en, vi);
-    var state = widgetStateOf(session, strings);
+    final strings = this.strings.current;
+    var state = widgetStateOf(session, strings, rtl: this.strings.rtl);
     final key = state.coverKey;
     if (key != null && key != _coverKey) {
       final art = nowPlaying(session, strings).art;
@@ -350,7 +356,11 @@ class PlayerWidgetBridge {
           final minutes = int.tryParse(value);
           if (value == 'off') {
             session.setSleep(null);
-          } else if (minutes != null && minutes >= 1 && minutes <= 720) {
+          } else if (minutes != null &&
+              minutes >= 1 &&
+              minutes <= 720 &&
+              // As in the timer sheet: nothing plays, nothing to stop.
+              (session.playing || session.wantsPlayback)) {
             session.setSleep(Duration(minutes: minutes));
           }
         } else if (action.startsWith('pick:mix:')) {

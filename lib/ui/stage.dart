@@ -586,12 +586,17 @@ class _Issue extends StatelessWidget {
                       color: v.waiting ? soft : negative,
                     ),
                     const SizedBox(width: 10),
-                    Expanded(child: Text(tr(context, v.issue!))),
-                    if (session.playbackFailed)
-                      TextButton(
-                        onPressed: v.busy ? null : session.start,
-                        child: Text(tr(context, 'retry')),
-                      ),
+                    Expanded(
+                      child: session.playbackFailed
+                          ? Beside(
+                              Text(tr(context, v.issue!)),
+                              TextButton(
+                                onPressed: v.busy ? null : session.start,
+                                child: Text(tr(context, 'retry')),
+                              ),
+                            )
+                          : Text(tr(context, v.issue!)),
+                    ),
                   ],
                 ),
               ),
@@ -632,26 +637,22 @@ class _MixSection extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Panel(
                     padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            tr(context, 'playingAlone').replaceAll(
-                              '{name}',
-                              entryTitle(
-                                context,
-                                ListeningVisual.forLayer(layer),
-                                session,
-                              ),
-                            ),
-                            style: const TextStyle(fontSize: 14, color: soft),
+                    child: Beside(
+                      Text(
+                        tr(context, 'playingAlone').replaceAll(
+                          '{name}',
+                          entryTitle(
+                            context,
+                            ListeningVisual.forLayer(layer),
+                            session,
                           ),
                         ),
-                        TextButton(
-                          onPressed: session.selectMix,
-                          child: Text(tr(context, 'returnToMix')),
-                        ),
-                      ],
+                        style: const TextStyle(fontSize: 14, color: soft),
+                      ),
+                      TextButton(
+                        onPressed: session.selectMix,
+                        child: Text(tr(context, 'returnToMix')),
+                      ),
                     ),
                   ),
                 ),

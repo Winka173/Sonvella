@@ -185,6 +185,7 @@ struct PinTop: ViewModifier {
 struct PlayerWidgetView: View {
   let entry: PlayerEntry
   @Environment(\.widgetFamily) private var family
+  @Environment(\.layoutDirection) private var systemDirection
 
   var body: some View {
     let state = entry.state
@@ -198,6 +199,7 @@ struct PlayerWidgetView: View {
       default: SmallPlayer(state: state, timer: timer)
       }
     }
+    .environment(\.layoutDirection, state.rtl.map { $0 ? .rightToLeft : .leftToRight } ?? systemDirection)
     .modifier(PinTop(active: ![.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(family)))
     .containerBackground(for: .widget) {
       switch family {
@@ -281,7 +283,8 @@ struct MediumPlayer: View {
           SleepChip(
             text: state.label("min").replacingOccurrences(of: "{n}", with: "\(minutes)"),
             spoken: state.label("sleepSet").replacingOccurrences(of: "{n}", with: "\(minutes)"),
-            minutes: minutes, active: true)
+            minutes: minutes, active: state.playing)
+          .disabled(!state.playing)
         }
         SleepChip(
           text: state.label("sleepOff"),

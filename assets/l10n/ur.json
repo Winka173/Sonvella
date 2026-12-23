@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "پلے بیک کے کنٹرول دکھائیں؟",
   "playbackNotificationBody": "Sonvella اطلاعات اور لاک اسکرین پر ایک چھوٹا پلیئر دکھا سکتا ہے۔ اس سے آپ ایپ کھولے بغیر آواز روک سکتے ہیں یا عارضی طور پر بند کر سکتے ہیں۔ آپ جو بھی چنیں، آواز چلتی رہے گی۔",
   "playbackNotificationContinue": "جاری رکھیں",
-  "playbackNotificationLater": "ابھی نہیں"
+  "playbackNotificationLater": "ابھی نہیں",
+  "widgetPlayer": "Sonvella پلیئر",
+  "widgetMixes": "Sonvella پلیئر اور مکس",
+  "widgetMixesDetail": "مکس چلائیں اور نیند کا ٹائمر سیٹ کریں",
+  "widgetWaiting": "خود دوبارہ چلے گا",
+  "widgetStop": "روکیں"
 }

@@ -1,5 +1,6 @@
 package studio.sonvella.sonvella
 
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
@@ -38,6 +39,7 @@ import io.flutter.plugin.common.StandardMethodCodec
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.lang.ref.WeakReference
 import java.security.MessageDigest
 import java.text.BreakIterator
 import kotlin.math.ceil
@@ -54,15 +56,22 @@ object PlayerWidgets {
     private const val PENDING = "pending"
     private const val MAX_PENDING = 8
 
+    /** As in `initializeMediaTransport` (lib/media_transport.dart). */
+    private const val PLAYBACK_CHANNEL = "studio.sonvella.sonvella.playback"
+
     private var channel: MethodChannel? = null
 
+    /** The engine [channel] speaks to. Another may have replaced it since. */
+    private var installedOn = WeakReference<BinaryMessenger>(null)
+
     /**
-     * The state came from this process. One saved before a restart of the
-     * phone may say "playing" while nothing plays, even though the system
-     * has started the audio engine again for its media controls.
+     * The engine the state came from. One saved before a restart of the
+     * phone, or by an engine that is gone, may say "playing" while nothing
+     * plays, even though the system has started the audio engine again for
+     * its media controls.
      */
     @Volatile
-    private var current = false
+    private var stateFrom = WeakReference<BinaryMessenger>(null)
 
     private val actionPattern =
         Regex("^(toggle|play|pause|sleep:(off|[0-9]{1,3})|pick:(entry:(world|[0-2])|mix:.{1,64}))$")
@@ -97,8 +106,9 @@ object PlayerWidgets {
         methods.setMethodCallHandler { call, result ->
             when (call.method) {
                 "update" -> {
-                    current = true
+                    stateFrom = WeakReference(binaryMessenger)
                     prefs(app).edit().putString(STATE, call.argument<String>("state")).apply()
+                    nameNotifications(app)
                     refresh(app)
                     // Sound just started or stopped, so the media session exists.
                     Handler(Looper.getMainLooper()).post { MediaKeys.install() }
@@ -114,13 +124,34 @@ object PlayerWidgets {
             }
         }
         channel = methods
+        installedOn = WeakReference(binaryMessenger)
+    }
+
+    /**
+     * audio_service names the notification channel once, when it makes it;
+     * Android's settings show it, so it follows the app's language.
+     */
+    private fun nameNotifications(app: Context) {
+        val name = readState(app).label("player")
+        if (Build.VERSION.SDK_INT < 26 || name.isEmpty()) return
+        val manager = app.getSystemService(NotificationManager::class.java) ?: return
+        val playback = manager.getNotificationChannel(PLAYBACK_CHANNEL) ?: return
+        if (playback.name?.toString() == name) return
+        playback.name = name
+        manager.createNotificationChannel(playback)
     }
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private fun engineAlive() =
-        FlutterEngineCache.getInstance().get(AudioServicePlugin.getFlutterEngineId()) != null
+    private fun messenger(): BinaryMessenger? =
+        FlutterEngineCache.getInstance().get(AudioServicePlugin.getFlutterEngineId())
+            ?.dartExecutor?.binaryMessenger
+
+    private fun engineAlive() = messenger() != null
+
+    /** The widgets speak to the engine that runs now. */
+    fun attached() = messenger().let { it != null && it === installedOn.get() }
 
     /** A widget tap: queued for the app, which runs it in order. */
     fun dispatch(context: Context, action: String) {
@@ -139,11 +170,11 @@ object PlayerWidgets {
     /**
      * No app running: starts its engine without a window. False if it ran:
      * the system may have started it alone (for its media controls after a
-     * restart), without the widgets' channel.
+     * restart), or in place of the one the widgets spoke to.
      */
     fun wake(context: Context): Boolean {
         val ran = engineAlive()
-        if (ran && channel != null) return false
+        if (attached()) return false
         val app = context.applicationContext
         install(app, AudioServicePlugin.getFlutterEngine(app).dartExecutor.binaryMessenger)
         return !ran
@@ -196,8 +227,16 @@ object PlayerWidgets {
         val sleepEnd = json?.optLong("sleepEnd", 0) ?: 0
         val sleepLength = json?.optLong("sleepLength", 0) ?: 0
         val picks = json?.optJSONArray("picks")
+
+        /** The app's language may read the other way than the phone's. */
+        val direction = when {
+            json == null || !json.has("rtl") -> View.LAYOUT_DIRECTION_LOCALE
+            json.optBoolean("rtl") -> View.LAYOUT_DIRECTION_RTL
+            else -> View.LAYOUT_DIRECTION_LTR
+        }
         private val labels = json?.optJSONObject("labels")
         private val fallback = mapOf(
+            "player" to R.string.widget_small_label,
             "play" to R.string.widget_play,
             "pause" to R.string.widget_pause,
             "open" to R.string.widget_open,
@@ -411,7 +450,7 @@ object PlayerWidgets {
 
     // A state saying "playing" from a process that is gone is stale: the
     // sound stopped with it.
-    private fun live() = current && engineAlive()
+    private fun live() = messenger().let { it != null && it === stateFrom.get() }
 
     private fun statusOf(state: State) = when {
         state.status == "empty" -> "empty"
@@ -443,6 +482,7 @@ object PlayerWidgets {
         val layout = face.layout
         val labels = face.labels
         val views = RemoteViews(context.packageName, layout)
+        views.setInt(android.R.id.background, "setLayoutDirection", state.direction)
         // A little less than the layout gives, for a launcher that rounds.
         val words = face.words(status == "empty") - 1f
         val name = if (status == "empty") state.label("empty") else state.title
@@ -549,7 +589,11 @@ object PlayerWidgets {
             for (view in chips.map { it.first } + R.id.sleep_off) {
                 views.setTextViewTextSize(view, TypedValue.COMPLEX_UNIT_SP, chipSp)
             }
+            // As in the app: a timer needs something that plays.
+            val playing = status == "playing" || status == "loading"
             for ((view, minutes) in chips) {
+                views.setBoolean(view, "setEnabled", playing)
+                views.setTextColor(view, context.getColor(if (playing) R.color.widget_ink else R.color.widget_soft))
                 views.setTextViewText(view, chipText(minutes, unit))
                 views.setContentDescription(view, state.label("sleepSet").replace("{n}", "$minutes"))
                 views.setOnClickPendingIntent(view, action(context, "sleep:$minutes"))

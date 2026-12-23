@@ -5,14 +5,14 @@
     <string name="widget_medium_label">Trình phát Sonvella và bản phối</string>
     <string name="widget_small_description">Phát, tạm dừng và hẹn giờ ngủ</string>
     <string name="widget_medium_description">Phát một bản phối và hẹn giờ ngủ</string>
-    <string name="widget_preview_title">Đài quan sát mưa</string>
+    <string name="widget_preview_title">Đài thiên văn trong mưa</string>
     <string name="widget_preview_detail">Mưa ngoài trời</string>
     <string name="widget_preview_mix1">Mưa đêm</string>
-    <string name="widget_preview_mix2">Gió đồng</string>
+    <string name="widget_preview_mix2">Gió ngoài trời</string>
     <string name="widget_preview_mix3">Aria</string>
     <string name="widget_preview_saved">Bản phối đã lưu</string>
     <string name="widget_quick">Nghe nhanh</string>
-    <string name="widget_sleep">Hẹn giờ ngủ</string>
+    <string name="widget_sleep">Hẹn giờ tắt</string>
     <string name="widget_sleep_off">Tắt</string>
     <string name="widget_play">Phát</string>
     <string name="widget_pause">Tạm dừng</string>

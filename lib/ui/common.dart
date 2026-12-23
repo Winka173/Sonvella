@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design.dart';
@@ -342,18 +343,127 @@ class SectionHead extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(title, style: display(size)),
-          ),
-        ),
-        ?trailing,
-      ],
+    child: Beside(
+      Semantics(header: true, child: Text(title, style: display(size))),
+      trailing,
     ),
   );
+}
+
+/// Words with a control at their end, or under them when the control would
+/// leave a word too little room to stay whole (large text, long languages).
+class Beside extends MultiChildRenderObjectWidget {
+  Beside(Widget words, Widget? control, {super.key})
+    : super(children: [words, ?control]);
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderBeside(Directionality.of(context));
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderBeside renderObject) =>
+      renderObject.direction = Directionality.of(context);
+}
+
+class _BesideData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderBeside extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, _BesideData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, _BesideData> {
+  _RenderBeside(this._direction);
+
+  TextDirection _direction;
+  set direction(TextDirection value) {
+    if (value == _direction) return;
+    _direction = value;
+    markNeedsLayout();
+  }
+
+  RenderBox get _words => firstChild!;
+  RenderBox? get _control => childAfter(_words);
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _BesideData) child.parentData = _BesideData();
+  }
+
+  double _sum(double Function(RenderBox) of) =>
+      of(_words) + (_control == null ? 0 : of(_control!));
+
+  @override
+  double computeMinIntrinsicWidth(double height) => math.max(
+    _words.getMinIntrinsicWidth(height),
+    _control?.getMinIntrinsicWidth(height) ?? 0,
+  );
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      _sum((child) => child.getMaxIntrinsicWidth(height));
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      computeMaxIntrinsicHeight(width);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      getDryLayout(BoxConstraints(maxWidth: width)).height;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) =>
+      _place(constraints, ChildLayoutHelper.dryLayoutChild, (_, _) {});
+
+  @override
+  void performLayout() => size = _place(
+    constraints,
+    ChildLayoutHelper.layoutChild,
+    (child, at) => (child.parentData! as _BesideData).offset = at,
+  );
+
+  Size _place(
+    BoxConstraints constraints,
+    ChildLayouter layout,
+    void Function(RenderBox child, Offset at) put,
+  ) {
+    final words = _words, control = _control;
+    final width = constraints.hasBoundedWidth
+        ? constraints.maxWidth
+        : computeMaxIntrinsicWidth(double.infinity);
+    final end = control == null
+        ? Size.zero
+        : layout(control, BoxConstraints(maxWidth: width));
+    final under =
+        control != null &&
+        words.getMinIntrinsicWidth(double.infinity) > width - end.width;
+    final room = under ? width : width - end.width;
+    final start = layout(words, BoxConstraints.tightFor(width: room));
+    final height = under
+        ? start.height + end.height
+        : math.max(start.height, end.height);
+    final ltr = _direction == TextDirection.ltr;
+    put(
+      words,
+      Offset(ltr ? 0 : width - room, under ? 0 : (height - start.height) / 2),
+    );
+    if (control != null) {
+      put(
+        control,
+        Offset(
+          ltr ? width - end.width : 0,
+          under ? start.height : (height - end.height) / 2,
+        ),
+      );
+    }
+    return constraints.constrain(Size(width, height));
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      defaultHitTestChildren(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) =>
+      defaultPaint(context, offset);
 }
 
 /// A surface panel: elevation by lightness, no border, no shadow.

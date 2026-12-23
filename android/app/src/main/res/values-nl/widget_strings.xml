@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/nl.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella-speler</string>
+    <string name="widget_medium_label">Sonvella-speler en mixen</string>
+    <string name="widget_small_description">Bedien afspelen, pauzeren en de slaaptimer vanaf je startscherm</string>
+    <string name="widget_medium_description">Start een mix en stel de slaaptimer in</string>
+    <string name="widget_preview_title">Regenobservatorium</string>
+    <string name="widget_preview_detail">Regen buiten</string>
+    <string name="widget_preview_mix1">Regen</string>
+    <string name="widget_preview_mix2">Wind over het veld</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Opgeslagen mix</string>
+    <string name="widget_quick">Snel starten</string>
+    <string name="widget_sleep">Slaaptimer</string>
+    <string name="widget_sleep_off">Uit</string>
+    <string name="widget_play">Afspelen</string>
+    <string name="widget_pause">Pauzeren</string>
+    <string name="widget_open">Sonvella openen</string>
+    <string name="widget_empty">Er speelt niets</string>
+    <string name="widget_empty_hint">Tik om te openen</string>
+    <string name="widget_sleep_in">Stopt over</string>
+    <string name="widget_sleep_set">Slaaptimer instellen op {n} min</string>
+    <string name="widget_min">{n} min</string>
+    <string name="widget_start">{name} starten</string>
+    <string name="widget_loading">Wordt voorbereid…</string>
+    <string name="widget_error">Starten lukt niet · tik om te openen</string>
+</resources>

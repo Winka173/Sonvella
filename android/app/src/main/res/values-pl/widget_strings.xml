@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/pl.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Odtwarzacz Sonvella</string>
+    <string name="widget_medium_label">Odtwarzacz Sonvella i miksy</string>
+    <string name="widget_small_description">Odtwarzaj, wstrzymuj i ustawiaj wyłącznik czasowy z ekranu głównego</string>
+    <string name="widget_medium_description">Włącz miks i ustaw wyłącznik czasowy</string>
+    <string name="widget_preview_title">Obserwatorium deszczu</string>
+    <string name="widget_preview_detail">Deszcz na zewnątrz</string>
+    <string name="widget_preview_mix1">Deszcz</string>
+    <string name="widget_preview_mix2">Wiatr nad polem</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Zapisany miks</string>
+    <string name="widget_quick">Szybki start</string>
+    <string name="widget_sleep">Wyłącznik czasowy</string>
+    <string name="widget_sleep_off">Wyłączony</string>
+    <string name="widget_play">Odtwórz</string>
+    <string name="widget_pause">Wstrzymaj</string>
+    <string name="widget_open">Otwórz Sonvella</string>
+    <string name="widget_empty">Nic nie jest odtwarzane</string>
+    <string name="widget_empty_hint">Dotknij, aby otworzyć</string>
+    <string name="widget_sleep_in">Koniec odtwarzania za</string>
+    <string name="widget_sleep_set">Ustaw wyłącznik czasowy na {n} min</string>
+    <string name="widget_min">{n} min</string>
+    <string name="widget_start">Rozpocznij {name}</string>
+    <string name="widget_loading">Przygotowywanie…</string>
+    <string name="widget_error">Nie udało się uruchomić · dotknij, aby otworzyć</string>
+</resources>

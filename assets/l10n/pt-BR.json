@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Mostrar controles de reprodução?",
   "playbackNotificationBody": "O Sonvella pode mostrar um pequeno player nas notificações e na tela de bloqueio. Use-o para pausar ou parar o som sem abrir o app. O som continuará tocando seja qual for a sua escolha.",
   "playbackNotificationContinue": "Continuar",
-  "playbackNotificationLater": "Agora não"
+  "playbackNotificationLater": "Agora não",
+  "widgetPlayer": "Player do Sonvella",
+  "widgetMixes": "Player do Sonvella e mixagens",
+  "widgetMixesDetail": "Inicie uma mixagem e ajuste o timer de sono",
+  "widgetWaiting": "Volta sozinho",
+  "widgetStop": "Parar"
 }

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sonvella/audio_transport.dart';
 import 'package:sonvella/media_transport.dart';
+import 'package:sonvella/now_playing.dart';
 import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/session.dart';
 import 'package:sonvella/strings.dart';
@@ -76,16 +77,22 @@ void main() {
         'world': 'Rain Observatory',
         'rainField': 'Outdoor rain',
         'widgetLeft': '{n} min left',
+        'pause': 'Pause',
+        'widgetPlay': 'Play',
+        'widgetStop': 'Stop',
       });
       final audio = _Audio();
       final settings = _MemorySettings();
       var now = DateTime(2026, 12, 5, 22);
       final session = ListeningSession(audio, settings, now: () => now)
         ..changeLocale('en');
-      final handler = SonvellaMediaTransport(session, en: labels, vi: labels)
+      final strings = SystemStrings(session, load: (_) async => labels);
+      await strings.start();
+      final handler = SonvellaMediaTransport(session, strings: strings)
         ..attach();
       addTearDown(() {
         handler.detach();
+        strings.dispose();
         session.dispose();
       });
 

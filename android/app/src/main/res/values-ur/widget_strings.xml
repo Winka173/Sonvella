@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/ur.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella پلیئر</string>
+    <string name="widget_medium_label">Sonvella پلیئر اور مکس</string>
+    <string name="widget_small_description">ہوم اسکرین سے چلائیں، روکیں اور نیند کا ٹائمر سیٹ کریں</string>
+    <string name="widget_medium_description">مکس چلائیں اور نیند کا ٹائمر سیٹ کریں</string>
+    <string name="widget_preview_title">بارش کی رصدگاہ</string>
+    <string name="widget_preview_detail">کھلی فضا کی بارش</string>
+    <string name="widget_preview_mix1">بارش</string>
+    <string name="widget_preview_mix2">میدان کی ہوا</string>
+    <string name="widget_preview_mix3">آریا</string>
+    <string name="widget_preview_saved">محفوظ مکس</string>
+    <string name="widget_quick">فوری آغاز</string>
+    <string name="widget_sleep">نیند کا ٹائمر</string>
+    <string name="widget_sleep_off">بند</string>
+    <string name="widget_play">چلائیں</string>
+    <string name="widget_pause">وقفہ دیں</string>
+    <string name="widget_open">Sonvella کھولیں</string>
+    <string name="widget_empty">کچھ نہیں چل رہا</string>
+    <string name="widget_empty_hint">کھولنے کے لیے ٹیپ کریں</string>
+    <string name="widget_sleep_in">آواز بند ہونے میں</string>
+    <string name="widget_sleep_set">نیند کا ٹائمر {n} منٹ پر سیٹ کریں</string>
+    <string name="widget_min">{n} منٹ</string>
+    <string name="widget_start">{name} شروع کریں</string>
+    <string name="widget_loading">تیار ہو رہا ہے…</string>
+    <string name="widget_error">شروع نہیں ہو سکا · کھولنے کے لیے ٹیپ کریں</string>
+</resources>

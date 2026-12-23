@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/es.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Reproductor de Sonvella</string>
+    <string name="widget_medium_label">Reproductor de Sonvella y mezclas</string>
+    <string name="widget_small_description">Controla la reproducción, la pausa y el temporizador desde la pantalla de inicio</string>
+    <string name="widget_medium_description">Inicia una mezcla y pon el temporizador</string>
+    <string name="widget_preview_title">Observatorio de lluvia</string>
+    <string name="widget_preview_detail">Lluvia al aire libre</string>
+    <string name="widget_preview_mix1">Lluvia</string>
+    <string name="widget_preview_mix2">Viento en el campo</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Mezcla guardada</string>
+    <string name="widget_quick">Inicio rápido</string>
+    <string name="widget_sleep">Temporizador de sueño</string>
+    <string name="widget_sleep_off">Desactivado</string>
+    <string name="widget_play">Reproducir</string>
+    <string name="widget_pause">Pausar</string>
+    <string name="widget_open">Abrir Sonvella</string>
+    <string name="widget_empty">No hay nada en reproducción</string>
+    <string name="widget_empty_hint">Toca para abrir</string>
+    <string name="widget_sleep_in">Se detiene en</string>
+    <string name="widget_sleep_set">Ajustar el temporizador a {n} min</string>
+    <string name="widget_min">{n} min</string>
+    <string name="widget_start">Iniciar {name}</string>
+    <string name="widget_loading">Preparando…</string>
+    <string name="widget_error">No se pudo iniciar · toca para abrir</string>
+</resources>

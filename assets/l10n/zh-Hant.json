@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "要顯示播放控制項嗎？",
   "playbackNotificationBody": "Sonvella 可以在通知和鎖定畫面上顯示小型播放器，讓你無需開啟應用程式就能暫停或停止聲音。無論選擇哪個選項，聲音都會繼續播放。",
   "playbackNotificationContinue": "繼續",
-  "playbackNotificationLater": "暫時不要"
+  "playbackNotificationLater": "暫時不要",
+  "widgetPlayer": "Sonvella 播放器",
+  "widgetMixes": "Sonvella 播放器與混音",
+  "widgetMixesDetail": "播放混音並設定睡眠定時器",
+  "widgetWaiting": "會自動繼續播放",
+  "widgetStop": "停止"
 }

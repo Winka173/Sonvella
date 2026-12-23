@@ -88,7 +88,7 @@ void main() {
     final barTitle = find
         .descendant(
           of: find.byType(PlayerPanel),
-          matching: find.text('Rain Observatory'),
+          matching: find.text('Reading at the desk'),
         )
         .last;
     final title = tester.renderObject<RenderParagraph>(barTitle);

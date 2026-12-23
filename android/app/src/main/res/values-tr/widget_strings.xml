@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/tr.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella oynatıcı</string>
+    <string name="widget_medium_label">Sonvella oynatıcı ve miksler</string>
+    <string name="widget_small_description">Ana ekrandan oynat, duraklat ve uyku zamanlayıcısını ayarla</string>
+    <string name="widget_medium_description">Bir miks başlat ve uyku zamanlayıcısını ayarla</string>
+    <string name="widget_preview_title">Yağmur Gözlemevi</string>
+    <string name="widget_preview_detail">Açık havada yağmur</string>
+    <string name="widget_preview_mix1">Yağmur</string>
+    <string name="widget_preview_mix2">Kır rüzgârı</string>
+    <string name="widget_preview_mix3">Arya</string>
+    <string name="widget_preview_saved">Kayıtlı miks</string>
+    <string name="widget_quick">Hızlı başlat</string>
+    <string name="widget_sleep">Uyku zamanlayıcısı</string>
+    <string name="widget_sleep_off">Kapalı</string>
+    <string name="widget_play">Oynat</string>
+    <string name="widget_pause">Duraklat</string>
+    <string name="widget_open">Sonvella’yı aç</string>
+    <string name="widget_empty">Oynatılan ses yok</string>
+    <string name="widget_empty_hint">Açmak için dokun</string>
+    <string name="widget_sleep_in">Durmasına kalan</string>
+    <string name="widget_sleep_set">Uyku zamanlayıcısını {n} dk olarak ayarla</string>
+    <string name="widget_min">{n} dk</string>
+    <string name="widget_start">{name} başlat</string>
+    <string name="widget_loading">Hazırlanıyor…</string>
+    <string name="widget_error">Başlatılamadı · açmak için dokun</string>
+</resources>

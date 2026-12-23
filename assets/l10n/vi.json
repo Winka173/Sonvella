@@ -363,5 +363,10 @@
   "playbackNotificationTitle": "Hiện nút điều khiển phát?",
   "playbackNotificationBody": "Sonvella có thể hiển thị trình phát nhỏ trong thông báo và trên màn hình khóa. Bạn có thể tạm dừng hoặc tắt âm thanh mà không cần mở ứng dụng. Âm thanh vẫn phát dù bạn chọn gì.",
   "playbackNotificationContinue": "Tiếp tục",
-  "playbackNotificationLater": "Để sau"
+  "playbackNotificationLater": "Để sau",
+  "widgetPlayer": "Trình phát Sonvella",
+  "widgetMixes": "Trình phát Sonvella và bản phối",
+  "widgetMixesDetail": "Phát một bản phối và hẹn giờ ngủ",
+  "widgetWaiting": "Sẽ tự phát lại",
+  "widgetStop": "Dừng"
 }

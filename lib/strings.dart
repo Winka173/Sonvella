@@ -47,6 +47,15 @@ Locale localeOf(String code) => switch (code) {
   _ => Locale(code),
 };
 
+/// The language the app shows: the listener's choice, else the phone's as
+/// [MaterialApp] resolves it.
+Locale shownLocale(String? chosen) => chosen != null
+    ? localeOf(chosen)
+    : basicLocaleListResolution(
+        WidgetsBinding.instance.platformDispatcher.locales,
+        [for (final code in sonvellaLanguages) localeOf(code)],
+      );
+
 /// Each language in its own name, for the language list.
 const languageNames = {
   'en': 'English',

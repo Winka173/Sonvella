@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "प्लेबैक नियंत्रण दिखाएँ?",
   "playbackNotificationBody": "Sonvella सूचनाओं और लॉक स्क्रीन पर एक छोटा प्लेयर दिखा सकता है। इसकी मदद से आप ऐप खोले बिना आवाज़ रोक सकते हैं या कुछ देर के लिए रोक सकते हैं। आप जो भी चुनें, आवाज़ चलती रहेगी।",
   "playbackNotificationContinue": "जारी रखें",
-  "playbackNotificationLater": "अभी नहीं"
+  "playbackNotificationLater": "अभी नहीं",
+  "widgetPlayer": "Sonvella प्लेयर",
+  "widgetMixes": "Sonvella प्लेयर और मिक्स",
+  "widgetMixesDetail": "मिक्स चलाएँ और स्लीप टाइमर सेट करें",
+  "widgetWaiting": "अपने आप चलेगा",
+  "widgetStop": "बंद करें"
 }

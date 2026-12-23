@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/ar.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">مشغّل Sonvella</string>
+    <string name="widget_medium_label">مشغّل Sonvella والمزيجات</string>
+    <string name="widget_small_description">تحكّم في التشغيل والإيقاف المؤقت ومؤقت النوم من شاشتك الرئيسية</string>
+    <string name="widget_medium_description">ابدأ مزيجًا واضبط مؤقت النوم</string>
+    <string name="widget_preview_title">مرصد المطر</string>
+    <string name="widget_preview_detail">مطر في الهواء الطلق</string>
+    <string name="widget_preview_mix1">مطر</string>
+    <string name="widget_preview_mix2">رياح الحقول</string>
+    <string name="widget_preview_mix3">آريا</string>
+    <string name="widget_preview_saved">مزيج محفوظ</string>
+    <string name="widget_quick">بدء سريع</string>
+    <string name="widget_sleep">مؤقت النوم</string>
+    <string name="widget_sleep_off">متوقف</string>
+    <string name="widget_play">تشغيل</string>
+    <string name="widget_pause">إيقاف مؤقت</string>
+    <string name="widget_open">فتح Sonvella</string>
+    <string name="widget_empty">لا شيء قيد التشغيل</string>
+    <string name="widget_empty_hint">اضغط للفتح</string>
+    <string name="widget_sleep_in">إيقاف التشغيل بعد</string>
+    <string name="widget_sleep_set">ضبط مؤقت النوم على {n} دقيقة</string>
+    <string name="widget_min">{n} د</string>
+    <string name="widget_start">بدء {name}</string>
+    <string name="widget_loading">جارٍ التجهيز…</string>
+    <string name="widget_error">تعذّر التشغيل · اضغط للفتح</string>
+</resources>

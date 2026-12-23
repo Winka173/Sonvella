@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/th.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">เครื่องเล่น Sonvella</string>
+    <string name="widget_medium_label">เครื่องเล่น Sonvella และมิกซ์</string>
+    <string name="widget_small_description">เล่น หยุดชั่วคราว และตั้งเวลานอนจากหน้าจอหลัก</string>
+    <string name="widget_medium_description">เล่นมิกซ์และตั้งเวลานอน</string>
+    <string name="widget_preview_title">หอดูฝน</string>
+    <string name="widget_preview_detail">ฝนกลางแจ้ง</string>
+    <string name="widget_preview_mix1">ฝน</string>
+    <string name="widget_preview_mix2">ลมกลางทุ่ง</string>
+    <string name="widget_preview_mix3">อาเรีย</string>
+    <string name="widget_preview_saved">มิกซ์ที่บันทึกไว้</string>
+    <string name="widget_quick">เริ่มด่วน</string>
+    <string name="widget_sleep">ตั้งเวลานอน</string>
+    <string name="widget_sleep_off">ปิด</string>
+    <string name="widget_play">เล่น</string>
+    <string name="widget_pause">หยุดชั่วคราว</string>
+    <string name="widget_open">เปิด Sonvella</string>
+    <string name="widget_empty">ไม่มีเสียงกำลังเล่น</string>
+    <string name="widget_empty_hint">แตะเพื่อเปิด</string>
+    <string name="widget_sleep_in">หยุดเล่นในอีก</string>
+    <string name="widget_sleep_set">ตั้งเวลานอนเป็น {n} นาที</string>
+    <string name="widget_min">{n} นาที</string>
+    <string name="widget_start">เริ่ม {name}</string>
+    <string name="widget_loading">กำลังเตรียม…</string>
+    <string name="widget_error">เริ่มไม่ได้ · แตะเพื่อเปิด</string>
+</resources>

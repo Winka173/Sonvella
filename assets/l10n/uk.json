@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Показувати керування відтворенням?",
   "playbackNotificationBody": "Sonvella може показувати мініпрогравач у сповіщеннях і на екрані блокування. Ви можете призупинити або зупинити звук, не відкриваючи застосунок. Звук відтворюватиметься за будь-якого вибору.",
   "playbackNotificationContinue": "Продовжити",
-  "playbackNotificationLater": "Не зараз"
+  "playbackNotificationLater": "Не зараз",
+  "widgetPlayer": "Плеєр Sonvella",
+  "widgetMixes": "Плеєр Sonvella й мікси",
+  "widgetMixesDetail": "Увімкніть мікс і задайте таймер сну",
+  "widgetWaiting": "Відновиться само",
+  "widgetStop": "Зупинити"
 }

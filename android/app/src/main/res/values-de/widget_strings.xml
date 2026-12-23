@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/de.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella-Player</string>
+    <string name="widget_medium_label">Sonvella-Player und Mixe</string>
+    <string name="widget_small_description">Wiedergabe, Pause und Einschlaftimer direkt auf dem Startbildschirm</string>
+    <string name="widget_medium_description">Mix starten und Einschlaftimer stellen</string>
+    <string name="widget_preview_title">Regenobservatorium</string>
+    <string name="widget_preview_detail">Regen im Freien</string>
+    <string name="widget_preview_mix1">Regen</string>
+    <string name="widget_preview_mix2">Wind über Feldern</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Gespeicherter Mix</string>
+    <string name="widget_quick">Schnellstart</string>
+    <string name="widget_sleep">Einschlaftimer</string>
+    <string name="widget_sleep_off">Aus</string>
+    <string name="widget_play">Abspielen</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_open">Sonvella öffnen</string>
+    <string name="widget_empty">Keine Wiedergabe</string>
+    <string name="widget_empty_hint">Zum Öffnen tippen</string>
+    <string name="widget_sleep_in">Stoppt in</string>
+    <string name="widget_sleep_set">Einschlaftimer auf {n} Min. stellen</string>
+    <string name="widget_min">{n} Min.</string>
+    <string name="widget_start">{name} starten</string>
+    <string name="widget_loading">Wird vorbereitet…</string>
+    <string name="widget_error">Start nicht möglich · zum Öffnen tippen</string>
+</resources>

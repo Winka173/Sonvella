@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/fil.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Player ng Sonvella</string>
+    <string name="widget_medium_label">Player ng Sonvella at mga halo</string>
+    <string name="widget_small_description">Magpatugtog, mag-pause at magtakda ng timer sa pagtulog mula sa home screen</string>
+    <string name="widget_medium_description">Magsimula ng halo at magtakda ng timer sa pagtulog</string>
+    <string name="widget_preview_title">Obserbatoryo ng ulan</string>
+    <string name="widget_preview_detail">Ulan sa labas</string>
+    <string name="widget_preview_mix1">Ulan</string>
+    <string name="widget_preview_mix2">Hangin sa kaparangan</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Naka-save na halo</string>
+    <string name="widget_quick">Mabilis na pagsisimula</string>
+    <string name="widget_sleep">Timer sa pagtulog</string>
+    <string name="widget_sleep_off">Naka-off</string>
+    <string name="widget_play">I-play</string>
+    <string name="widget_pause">I-pause</string>
+    <string name="widget_open">Buksan ang Sonvella</string>
+    <string name="widget_empty">Walang tumutugtog</string>
+    <string name="widget_empty_hint">I-tap para buksan</string>
+    <string name="widget_sleep_in">Hihinto pagkalipas ng</string>
+    <string name="widget_sleep_set">Itakda sa {n} min ang timer sa pagtulog</string>
+    <string name="widget_min">{n} min</string>
+    <string name="widget_start">Simulan ang {name}</string>
+    <string name="widget_loading">Inihahanda…</string>
+    <string name="widget_error">Hindi masimulan · i-tap para buksan</string>
+</resources>

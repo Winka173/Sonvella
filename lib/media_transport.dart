@@ -63,10 +63,11 @@ Future<void> requestPlaybackNotifications(BuildContext context) async {
   }
 }
 
-/// [artwork] is the current picture's file (written by the widget bridge),
+/// [strings] must have started. [artwork] is the current picture's file (written by the widget bridge),
 /// shown on the notification, the lock screen and Now Playing.
 Future<void> initializeMediaTransport(
-  ListeningSession session, {
+  ListeningSession session,
+  SystemStrings strings, {
   ValueListenable<String?>? artwork,
 }) async {
   if (kIsWeb ||
@@ -74,21 +75,17 @@ Future<void> initializeMediaTransport(
           defaultTargetPlatform != TargetPlatform.iOS)) {
     return;
   }
-  final locales = await Future.wait([
-    Strings.delegate.load(const Locale('en')),
-    Strings.delegate.load(const Locale('vi')),
-  ]);
   final handler = await AudioService.init(
     builder: () => SonvellaMediaTransport(
       session,
-      en: locales[0],
-      vi: locales[1],
+      strings: strings,
       // Android System UI cannot read the home widget's private PNG path.
       artwork: defaultTargetPlatform == TargetPlatform.iOS ? artwork : null,
     ),
-    config: const AudioServiceConfig(
+    config: AudioServiceConfig(
       androidNotificationChannelId: 'studio.sonvella.sonvella.playback',
-      androidNotificationChannelName: 'Sonvella playback',
+      // PlayerWidgets.kt renames it when the language changes.
+      androidNotificationChannelName: strings.current['widgetPlayer'],
       // The launcher icon is opaque, so the system drew it as a plain disc.
       androidNotificationIcon: 'drawable/ic_stat_sonvella',
       // Release the foreground service's wake lock while paused.
@@ -99,32 +96,52 @@ Future<void> initializeMediaTransport(
 }
 
 class SonvellaMediaTransport extends BaseAudioHandler {
-  SonvellaMediaTransport(
-    this.session, {
-    required this.en,
-    required this.vi,
-    this.artwork,
-  });
+  SonvellaMediaTransport(this.session, {required this.strings, this.artwork});
 
   final ListeningSession session;
-  final Strings en;
-  final Strings vi;
+  final SystemStrings strings;
   final ValueListenable<String?>? artwork;
   bool _engaged = false;
   Timer? _positionTimer;
+  Timer? _resend;
 
   void attach() {
     session.addListener(_sync);
+    strings.addListener(_translate);
     artwork?.addListener(_sync);
     _sync();
   }
 
   void detach() {
     session.removeListener(_sync);
+    strings.removeListener(_translate);
+    _resend?.cancel();
+    _resend = null;
     artwork?.removeListener(_sync);
     _positionTimer?.cancel();
     _positionTimer = null;
   }
+
+  void _translate() => _sync(relabel: true);
+
+  /// audio_service hands each item to a thread of its own, so of two sent
+  /// together (a rain recording, then playing it alone) the older one could
+  /// stay on the lock screen. The last one is sent once more when it is quiet.
+  void _publish(MediaItem? item) {
+    mediaItem.add(item);
+    if (_resend != null) {
+      _resend!.cancel();
+      _resend = Timer(resendAfter, () {
+        _resend = null;
+        mediaItem.add(mediaItem.value);
+      });
+    } else {
+      _resend = Timer(resendAfter, () => _resend = null);
+    }
+  }
+
+  @visibleForTesting
+  static const resendAfter = Duration(milliseconds: 400);
 
   @override
   Future<void> play() => session.start();
@@ -152,9 +169,7 @@ class SonvellaMediaTransport extends BaseAudioHandler {
   Future<void> onTaskRemoved() => stop();
 
   MediaItem _metadata() {
-    final locale =
-        session.locale ?? PlatformDispatcher.instance.locale.languageCode;
-    final strings = locale == 'vi' ? vi : en;
+    final strings = this.strings.current;
     final now = nowPlaying(session, strings);
     // Beds have no end, so the sleep timer is the time that matters: the
     // lock screen and Now Playing show it beside the detail, once a minute.
@@ -173,7 +188,13 @@ class SonvellaMediaTransport extends BaseAudioHandler {
     );
   }
 
-  void _sync({bool forcePosition = false}) {
+  MediaControl _control(MediaControl of, String label) => MediaControl(
+    androidIcon: of.androidIcon,
+    label: label,
+    action: of.action,
+  );
+
+  void _sync({bool forcePosition = false, bool relabel = false}) {
     if (session.wantsPlayback) _engaged = true;
     if (session.sleepFinished || session.playbackFailed) _engaged = false;
     final active = _engaged;
@@ -202,11 +223,13 @@ class SonvellaMediaTransport extends BaseAudioHandler {
         oldItem?.artist != item?.artist ||
         oldItem?.duration != item?.duration ||
         oldItem?.artUri != item?.artUri;
-    if (changedItem) mediaItem.add(item);
+    if (changedItem) _publish(item);
+    final labels = strings.current;
 
     final position = session.position;
     if (changedItem ||
         forcePosition ||
+        relabel ||
         oldState.processingState != processing ||
         oldState.playing != playing ||
         (item?.duration != null &&
@@ -218,8 +241,10 @@ class SonvellaMediaTransport extends BaseAudioHandler {
           playing: playing,
           controls: active
               ? [
-                  playing ? MediaControl.pause : MediaControl.play,
-                  MediaControl.stop,
+                  playing
+                      ? _control(MediaControl.pause, labels['pause'])
+                      : _control(MediaControl.play, labels['widgetPlay']),
+                  _control(MediaControl.stop, labels['widgetStop']),
                 ]
               : const [],
           androidCompactActionIndices: active ? const [0, 1] : null,

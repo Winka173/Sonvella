@@ -7,7 +7,8 @@
     <application
         android:enableOnBackInvokedCallback="true"
         android:label="Sonvella"
-        android:name="${applicationName}"
+        android:name=".SonvellaApp"
+        android:supportsRtl="true"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher">
         <activity

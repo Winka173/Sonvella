@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "แสดงตัวควบคุมการเล่นไหม?",
   "playbackNotificationBody": "Sonvella สามารถแสดงเครื่องเล่นขนาดเล็กในการแจ้งเตือนและบนหน้าจอล็อก คุณจึงพักหรือหยุดเสียงได้โดยไม่ต้องเปิดแอป เสียงจะยังเล่นต่อไม่ว่าคุณจะเลือกแบบใด",
   "playbackNotificationContinue": "ดำเนินการต่อ",
-  "playbackNotificationLater": "ไว้ทีหลัง"
+  "playbackNotificationLater": "ไว้ทีหลัง",
+  "widgetPlayer": "เครื่องเล่น Sonvella",
+  "widgetMixes": "เครื่องเล่น Sonvella และมิกซ์",
+  "widgetMixesDetail": "เล่นมิกซ์และตั้งเวลานอน",
+  "widgetWaiting": "จะเล่นต่อเอง",
+  "widgetStop": "หยุด"
 }

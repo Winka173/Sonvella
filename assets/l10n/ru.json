@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Показывать управление воспроизведением?",
   "playbackNotificationBody": "Sonvella может показывать мини-плеер в уведомлениях и на экране блокировки. С его помощью можно приостановить или остановить звук, не открывая приложение. Звук продолжит воспроизводиться при любом выборе.",
   "playbackNotificationContinue": "Продолжить",
-  "playbackNotificationLater": "Не сейчас"
+  "playbackNotificationLater": "Не сейчас",
+  "widgetPlayer": "Плеер Sonvella",
+  "widgetMixes": "Плеер Sonvella и миксы",
+  "widgetMixesDetail": "Включите микс и задайте таймер сна",
+  "widgetWaiting": "Продолжится само",
+  "widgetStop": "Остановить"
 }

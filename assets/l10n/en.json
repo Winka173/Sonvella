@@ -363,5 +363,10 @@
   "playbackNotificationTitle": "Show playback controls?",
   "playbackNotificationBody": "Sonvella can show a small player in your notifications and on the lock screen. Use it to pause or stop the sound without opening the app. The sound plays either way.",
   "playbackNotificationContinue": "Continue",
-  "playbackNotificationLater": "Not now"
+  "playbackNotificationLater": "Not now",
+  "widgetPlayer": "Sonvella player",
+  "widgetMixes": "Sonvella player and mixes",
+  "widgetMixesDetail": "Start a mix and set the sleep timer",
+  "widgetWaiting": "Resumes by itself",
+  "widgetStop": "Stop"
 }

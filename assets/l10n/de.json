@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Wiedergabesteuerung anzeigen?",
   "playbackNotificationBody": "Sonvella kann einen kleinen Player in den Benachrichtigungen und auf dem Sperrbildschirm anzeigen. Damit kannst du den Ton pausieren oder stoppen, ohne die App zu öffnen. Der Ton läuft bei beiden Optionen weiter.",
   "playbackNotificationContinue": "Weiter",
-  "playbackNotificationLater": "Jetzt nicht"
+  "playbackNotificationLater": "Jetzt nicht",
+  "widgetPlayer": "Sonvella-Player",
+  "widgetMixes": "Sonvella-Player und Mixe",
+  "widgetMixesDetail": "Mix starten und Einschlaftimer stellen",
+  "widgetWaiting": "Läuft gleich weiter",
+  "widgetStop": "Stopp"
 }

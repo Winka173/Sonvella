@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/it.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Lettore Sonvella</string>
+    <string name="widget_medium_label">Lettore Sonvella e mix</string>
+    <string name="widget_small_description">Riproduzione, pausa e timer dalla schermata Home</string>
+    <string name="widget_medium_description">Avvia un mix e imposta il timer</string>
+    <string name="widget_preview_title">Osservatorio della pioggia</string>
+    <string name="widget_preview_detail">Pioggia all’aperto</string>
+    <string name="widget_preview_mix1">Pioggia</string>
+    <string name="widget_preview_mix2">Vento nei campi</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Mix salvato</string>
+    <string name="widget_quick">Avvio rapido</string>
+    <string name="widget_sleep">Timer di spegnimento</string>
+    <string name="widget_sleep_off">Disattivato</string>
+    <string name="widget_play">Riproduci</string>
+    <string name="widget_pause">Pausa</string>
+    <string name="widget_open">Apri Sonvella</string>
+    <string name="widget_empty">Nessuna riproduzione</string>
+    <string name="widget_empty_hint">Tocca per aprire</string>
+    <string name="widget_sleep_in">Si ferma tra</string>
+    <string name="widget_sleep_set">Imposta il timer su {n} min</string>
+    <string name="widget_min">{n} min</string>
+    <string name="widget_start">Avvia {name}</string>
+    <string name="widget_loading">Preparazione…</string>
+    <string name="widget_error">Avvio non riuscito · tocca per aprire</string>
+</resources>

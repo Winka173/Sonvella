@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/fr.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Lecteur Sonvella</string>
+    <string name="widget_medium_label">Lecteur Sonvella et mix</string>
+    <string name="widget_small_description">Lecture, pause et minuterie de sommeil depuis l’écran d’accueil</string>
+    <string name="widget_medium_description">Lance un mix et règle la minuterie de sommeil</string>
+    <string name="widget_preview_title">Observatoire de la pluie</string>
+    <string name="widget_preview_detail">Pluie en plein air</string>
+    <string name="widget_preview_mix1">Pluie</string>
+    <string name="widget_preview_mix2">Vent dans les champs</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Mix enregistré</string>
+    <string name="widget_quick">Démarrage rapide</string>
+    <string name="widget_sleep">Minuterie de sommeil</string>
+    <string name="widget_sleep_off">Désactivé</string>
+    <string name="widget_play">Lire</string>
+    <string name="widget_pause">Mettre en pause</string>
+    <string name="widget_open">Ouvrir Sonvella</string>
+    <string name="widget_empty">Aucune lecture en cours</string>
+    <string name="widget_empty_hint">Toucher pour ouvrir</string>
+    <string name="widget_sleep_in">Arrêt dans</string>
+    <string name="widget_sleep_set">Régler la minuterie sur {n} min</string>
+    <string name="widget_min">{n} min</string>
+    <string name="widget_start">Lancer {name}</string>
+    <string name="widget_loading">Préparation…</string>
+    <string name="widget_error">Démarrage impossible · toucher pour ouvrir</string>
+</resources>

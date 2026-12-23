@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/ru.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Плеер Sonvella</string>
+    <string name="widget_medium_label">Плеер Sonvella и миксы</string>
+    <string name="widget_small_description">Воспроизведение, пауза и таймер сна на главном экране</string>
+    <string name="widget_medium_description">Включите микс и задайте таймер сна</string>
+    <string name="widget_preview_title">Обсерватория дождя</string>
+    <string name="widget_preview_detail">Дождь на улице</string>
+    <string name="widget_preview_mix1">Дождь</string>
+    <string name="widget_preview_mix2">Ветер в поле</string>
+    <string name="widget_preview_mix3">Ария</string>
+    <string name="widget_preview_saved">Сохранённый микс</string>
+    <string name="widget_quick">Быстрый запуск</string>
+    <string name="widget_sleep">Таймер сна</string>
+    <string name="widget_sleep_off">Выкл.</string>
+    <string name="widget_play">Воспроизвести</string>
+    <string name="widget_pause">Пауза</string>
+    <string name="widget_open">Открыть Sonvella</string>
+    <string name="widget_empty">Ничего не играет</string>
+    <string name="widget_empty_hint">Коснитесь, чтобы открыть</string>
+    <string name="widget_sleep_in">Остановка через</string>
+    <string name="widget_sleep_set">Поставить таймер сна на {n} мин</string>
+    <string name="widget_min">{n} мин</string>
+    <string name="widget_start">Запустить {name}</string>
+    <string name="widget_loading">Подготовка…</string>
+    <string name="widget_error">Не удалось запустить · коснитесь, чтобы открыть</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/zh-Hant.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella 播放器</string>
+    <string name="widget_medium_label">Sonvella 播放器與混音</string>
+    <string name="widget_small_description">在主畫面播放、暫停或設定睡眠定時器</string>
+    <string name="widget_medium_description">播放混音並設定睡眠定時器</string>
+    <string name="widget_preview_title">雨聲觀測站</string>
+    <string name="widget_preview_detail">戶外雨聲</string>
+    <string name="widget_preview_mix1">雨</string>
+    <string name="widget_preview_mix2">原野的風</string>
+    <string name="widget_preview_mix3">詠嘆調</string>
+    <string name="widget_preview_saved">已儲存的混音</string>
+    <string name="widget_quick">快速開始</string>
+    <string name="widget_sleep">睡眠定時器</string>
+    <string name="widget_sleep_off">關閉</string>
+    <string name="widget_play">播放</string>
+    <string name="widget_pause">暫停</string>
+    <string name="widget_open">開啟 Sonvella</string>
+    <string name="widget_empty">目前沒有播放內容</string>
+    <string name="widget_empty_hint">輕觸即可開啟</string>
+    <string name="widget_sleep_in">距離停止播放</string>
+    <string name="widget_sleep_set">將睡眠定時器設為 {n} 分鐘</string>
+    <string name="widget_min">{n} 分鐘</string>
+    <string name="widget_start">開始播放 {name}</string>
+    <string name="widget_loading">準備中…</string>
+    <string name="widget_error">無法開始播放 · 輕觸即可開啟</string>
+</resources>

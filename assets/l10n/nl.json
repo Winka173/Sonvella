@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Afspeelbediening tonen?",
   "playbackNotificationBody": "Sonvella kan een kleine speler in je meldingen en op je vergrendelscherm tonen. Daarmee kun je het geluid pauzeren of stoppen zonder de app te openen. Het geluid blijft bij beide keuzes spelen.",
   "playbackNotificationContinue": "Doorgaan",
-  "playbackNotificationLater": "Niet nu"
+  "playbackNotificationLater": "Niet nu",
+  "widgetPlayer": "Sonvella-speler",
+  "widgetMixes": "Sonvella-speler en mixen",
+  "widgetMixesDetail": "Start een mix en stel de slaaptimer in",
+  "widgetWaiting": "Gaat vanzelf verder",
+  "widgetStop": "Stoppen"
 }

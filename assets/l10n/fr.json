@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "Afficher les commandes de lecture ?",
   "playbackNotificationBody": "Sonvella peut afficher un petit lecteur dans vos notifications et sur l’écran de verrouillage. Vous pouvez ainsi mettre le son en pause ou l’arrêter sans ouvrir l’application. Le son continuera quel que soit votre choix.",
   "playbackNotificationContinue": "Continuer",
-  "playbackNotificationLater": "Pas maintenant"
+  "playbackNotificationLater": "Pas maintenant",
+  "widgetPlayer": "Lecteur Sonvella",
+  "widgetMixes": "Lecteur Sonvella et mix",
+  "widgetMixesDetail": "Lance un mix et règle la minuterie de sommeil",
+  "widgetWaiting": "Reprise automatique",
+  "widgetStop": "Arrêter"
 }

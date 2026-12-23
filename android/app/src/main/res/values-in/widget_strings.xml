@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/id.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Pemutar Sonvella</string>
+    <string name="widget_medium_label">Pemutar Sonvella dan paduan</string>
+    <string name="widget_small_description">Putar, jeda, dan setel pengatur waktu tidur dari layar utama</string>
+    <string name="widget_medium_description">Putar paduan dan setel pengatur waktu tidur</string>
+    <string name="widget_preview_title">Observatorium hujan</string>
+    <string name="widget_preview_detail">Hujan di ruang terbuka</string>
+    <string name="widget_preview_mix1">Hujan</string>
+    <string name="widget_preview_mix2">Angin di padang</string>
+    <string name="widget_preview_mix3">Aria</string>
+    <string name="widget_preview_saved">Paduan tersimpan</string>
+    <string name="widget_quick">Mulai cepat</string>
+    <string name="widget_sleep">Pengatur waktu tidur</string>
+    <string name="widget_sleep_off">Nonaktif</string>
+    <string name="widget_play">Putar</string>
+    <string name="widget_pause">Jeda</string>
+    <string name="widget_open">Buka Sonvella</string>
+    <string name="widget_empty">Tidak ada yang diputar</string>
+    <string name="widget_empty_hint">Ketuk untuk membuka</string>
+    <string name="widget_sleep_in">Berhenti dalam</string>
+    <string name="widget_sleep_set">Setel pengatur waktu tidur ke {n} mnt</string>
+    <string name="widget_min">{n} mnt</string>
+    <string name="widget_start">Mulai {name}</string>
+    <string name="widget_loading">Menyiapkan…</string>
+    <string name="widget_error">Tidak dapat memulai · ketuk untuk membuka</string>
+</resources>

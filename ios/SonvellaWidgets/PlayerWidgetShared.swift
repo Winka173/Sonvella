@@ -106,6 +106,8 @@ struct PlayerWidgetState: Codable {
   var sleepLeft: Int
   var picks: [QuickStartPick]
   var labels: [String: String]
+  /// The app's language reads from right to left; nil before the app ran.
+  var rtl: Bool?
 
   static let empty = PlayerWidgetState(
     status: "empty", title: "", detail: "", cover: "", sleepEnd: 0, sleepLength: 0,
@@ -153,6 +155,7 @@ struct PlayerWidgetState: Codable {
     sleepLeft = try values.decodeIfPresent(Int.self, forKey: .sleepLeft) ?? 0
     picks = try values.decodeIfPresent([QuickStartPick].self, forKey: .picks) ?? []
     labels = try values.decodeIfPresent([String: String].self, forKey: .labels) ?? [:]
+    rtl = try values.decodeIfPresent(Bool.self, forKey: .rtl)
   }
 
   var playing: Bool { status == "playing" || status == "loading" }

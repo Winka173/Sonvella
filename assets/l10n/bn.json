@@ -361,5 +361,10 @@
   "playbackNotificationTitle": "প্লেব্যাক নিয়ন্ত্রণ দেখাবেন?",
   "playbackNotificationBody": "Sonvella বিজ্ঞপ্তিতে ও লক স্ক্রিনে একটি ছোট প্লেয়ার দেখাতে পারে। অ্যাপ না খুলেই এটি দিয়ে শব্দ থামাতে বা বিরতি দিতে পারবেন। যে বিকল্পই বেছে নিন, শব্দ বাজবে।",
   "playbackNotificationContinue": "চালিয়ে যান",
-  "playbackNotificationLater": "এখন নয়"
+  "playbackNotificationLater": "এখন নয়",
+  "widgetPlayer": "Sonvella প্লেয়ার",
+  "widgetMixes": "Sonvella প্লেয়ার ও মিশ্রণ",
+  "widgetMixesDetail": "একটি মিশ্রণ চালান ও ঘুমের টাইমার দিন",
+  "widgetWaiting": "নিজেই আবার চলবে",
+  "widgetStop": "থামান"
 }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From assets/l10n/ko.json (test/system_language_test.dart keeps them alike). -->
+<resources>
+    <string name="widget_small_label">Sonvella 플레이어</string>
+    <string name="widget_medium_label">Sonvella 플레이어와 믹스</string>
+    <string name="widget_small_description">홈 화면에서 재생, 일시 정지, 수면 타이머 제어</string>
+    <string name="widget_medium_description">믹스를 재생하고 수면 타이머를 설정하세요</string>
+    <string name="widget_preview_title">비의 관측소</string>
+    <string name="widget_preview_detail">야외의 비</string>
+    <string name="widget_preview_mix1">비</string>
+    <string name="widget_preview_mix2">들판에 부는 바람</string>
+    <string name="widget_preview_mix3">아리아</string>
+    <string name="widget_preview_saved">저장한 믹스</string>
+    <string name="widget_quick">빠른 시작</string>
+    <string name="widget_sleep">수면 타이머</string>
+    <string name="widget_sleep_off">꺼짐</string>
+    <string name="widget_play">재생</string>
+    <string name="widget_pause">일시 정지</string>
+    <string name="widget_open">Sonvella 열기</string>
+    <string name="widget_empty">재생 중인 소리 없음</string>
+    <string name="widget_empty_hint">탭하여 열기</string>
+    <string name="widget_sleep_in">재생 종료까지</string>
+    <string name="widget_sleep_set">수면 타이머를 {n}분으로 설정</string>
+    <string name="widget_min">{n}분</string>
+    <string name="widget_start">{name} 시작</string>
+    <string name="widget_loading">준비 중…</string>
+    <string name="widget_error">시작할 수 없음 · 탭하여 열기</string>
+</resources>
