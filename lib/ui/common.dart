@@ -543,61 +543,90 @@ class _EntryRowState extends State<EntryRow> {
                 },
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-            child: Row(
-              children: [
-                Cover(v.art, key: coverKey, size: widget.coverSize),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      // A long word that had to be drawn smaller takes the line
-                      // under it along: the title stays the larger of the two.
-                      final title = entryTitle(context, visual, session);
-                      const style = TextStyle(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w600,
-                      );
-                      final scaler = WholeWords.scalerFor(
-                        context,
-                        title,
-                        style,
-                        box.maxWidth,
-                      );
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 2,
+            child: Builder(
+              builder: (context) {
+                final words = LayoutBuilder(
+                  builder: (context, box) {
+                    // A long word that had to be drawn smaller takes the line
+                    // under it along: the title stays the larger of the two.
+                    final title = entryTitle(context, visual, session);
+                    const style = TextStyle(
+                      fontSize: 15.5,
+                      fontWeight: FontWeight.w600,
+                    );
+                    final scaler = WholeWords.scalerFor(
+                      context,
+                      title,
+                      style,
+                      box.maxWidth,
+                    );
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textScaler: scaler,
+                          style: style,
+                        ),
+                        const SizedBox(height: 2),
+                        AnimatedSwitcher(
+                          duration: timed(context, quick),
+                          child: Text(
+                            v.current
+                                ? tr(context, 'nowPlaying')
+                                : entryDetail(context, visual, session),
+                            key: ValueKey(v.current),
+                            maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             textScaler: scaler,
-                            style: style,
-                          ),
-                          const SizedBox(height: 2),
-                          AnimatedSwitcher(
-                            duration: timed(context, quick),
-                            child: Text(
-                              v.current
-                                  ? tr(context, 'nowPlaying')
-                                  : entryDetail(context, visual, session),
-                              key: ValueKey(v.current),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              textScaler: scaler,
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: v.current ? visual.accent : soft,
-                              ),
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: v.current ? visual.accent : soft,
                             ),
                           ),
-                        ],
-                      );
-                    },
+                        ),
+                      ],
+                    );
+                  },
+                );
+                final cover = Cover(
+                  v.art,
+                  key: coverKey,
+                  size: widget.coverSize,
+                );
+                final controls = [
+                  FavoriteToggle(session, entry: visual),
+                  PlayControl(
+                    session,
+                    entry: visual,
+                    round: true,
+                    diameter: 40,
                   ),
-                ),
-                FavoriteToggle(session, entry: visual),
-                PlayControl(session, entry: visual, round: true, diameter: 40),
-              ],
+                ];
+                // Large text needs the row's whole width: beside the picture
+                // and the buttons a long name had to be drawn small again.
+                if (MediaQuery.sizeOf(context).width < 600 &&
+                    MediaQuery.textScalerOf(context).scale(16) > 22) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(children: [cover, const Spacer(), ...controls]),
+                      const SizedBox(height: 6),
+                      words,
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    cover,
+                    const SizedBox(width: 14),
+                    Expanded(child: words),
+                    ...controls,
+                  ],
+                );
+              },
             ),
           ),
         ),

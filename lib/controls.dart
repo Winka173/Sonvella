@@ -43,9 +43,7 @@ Future<T?> modal<T>(BuildContext context, Widget child) =>
                 const SingleActivator(LogicalKeyboardKey.escape): () =>
                     unawaited(Navigator.of(ctx).maybePop()),
               },
-              child: Focus(
-                autofocus: true,
-                skipTraversal: true,
+              child: _SheetFocus(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(24, 2, 24, 24),
                   child: child,
@@ -355,6 +353,38 @@ class TimerButton extends StatelessWidget {
       );
     },
   );
+}
+
+/// Takes the keyboard for a sheet (so Esc closes it), unless a field in the
+/// sheet asks for it: that one gets it, and the phone's keyboard opens.
+class _SheetFocus extends StatefulWidget {
+  const _SheetFocus({required this.child});
+  final Widget child;
+  @override
+  State<_SheetFocus> createState() => _SheetFocusState();
+}
+
+class _SheetFocusState extends State<_SheetFocus> {
+  final _node = FocusNode(debugLabel: 'sheet', skipTraversal: true);
+
+  @override
+  void initState() {
+    super.initState();
+    // A field's own autofocus is settled only after the frame has ended.
+    WidgetsBinding.instance.endOfFrame.then((_) {
+      if (mounted && !_node.hasFocus) _node.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      Focus(focusNode: _node, child: widget.child);
 }
 
 class SaveSheet extends StatefulWidget {

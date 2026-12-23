@@ -334,6 +334,12 @@ class ListeningSession extends ChangeNotifier {
       final layer = data['lastLayer'];
       if (first && layer is int && layer >= 0 && layer < layerFiles.length) {
         _selectedLayer = layer;
+        // Kept with its entry: a merge with another device may bring one of
+        // the two without the other.
+        if (data['lastAt'] case [final int of, final int at]
+            when of == layer && at > 0) {
+          _resumeAt = Duration(milliseconds: at);
+        }
       }
       final last = data['lastDownload'];
       if (first && last is String && downloadIdPattern.hasMatch(last)) {
@@ -450,6 +456,9 @@ class ListeningSession extends ChangeNotifier {
     'favoriteLayers': _favoriteLayers.toList(),
     'heard': heard,
     'lastLayer': _selectedLayer,
+    if (_selectedLayer case final layer?
+        when _downloaded == null && !playing && position > Duration.zero)
+      'lastAt': [layer, position.inMilliseconds],
     'lastMix': ?playingMix?.name,
     'lastDownload': ?(_downloaded?.id ?? _lastDownload),
     'sheltered': _sheltered,
@@ -606,6 +615,7 @@ class ListeningSession extends ChangeNotifier {
     if (_selectedLayer != layer) {
       if (layer != null) {
         _journeyGains = null;
+        _resumeAt = null;
         audio.seek(layer, Duration.zero);
       }
       _selectedLayer = layer;
@@ -620,8 +630,12 @@ class ListeningSession extends ChangeNotifier {
   /// another entry keeps the mix and only changes what the stage shows
   /// (owner, 30/11: the rain stayed silent after opening another entry).
   int? get _soloLayer => _downloaded == null ? null : 0;
-  Duration get position =>
-      _auditionLayer == null ? Duration.zero : audio.position(_auditionLayer!);
+  Duration get position => _auditionLayer == null
+      ? Duration.zero
+      : _resumeAt ?? audio.position(_auditionLayer!);
+
+  /// Where the entry stood when the app was closed, until Resume takes it up.
+  Duration? _resumeAt;
   Duration get duration =>
       _auditionLayer == null ? Duration.zero : audio.duration(_auditionLayer!);
 
@@ -629,6 +643,7 @@ class ListeningSession extends ChangeNotifier {
     final layer = _auditionLayer;
     final end = duration;
     if (layer != null && !busy && value >= Duration.zero && value < end) {
+      _resumeAt = null;
       audio.seek(layer, value);
       _notify();
     }
@@ -656,6 +671,14 @@ class ListeningSession extends ChangeNotifier {
             await audio.resume(_interrupted, _interruptionEnded);
             playing = true;
             _focusKept = false;
+            if (_resumeAt case final at?) {
+              final layer = _selectedLayer;
+              _resumeAt = null;
+              if (layer != null && download == null) {
+                final end = audio.duration(layer);
+                if (at < end) audio.seek(layer, at);
+              }
+            }
             if (_wantAudio) {
               _applyLayers();
               _applyMaster();
@@ -671,6 +694,8 @@ class ListeningSession extends ChangeNotifier {
             await audio.pause(keepFocus: keep);
             _focusKept = keep;
             playing = false;
+            // Its place is kept for the next start of the app.
+            _changed();
           }
         }
         // Paused for good while a call held the sound: let the focus go.
