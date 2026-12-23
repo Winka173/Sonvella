@@ -248,11 +248,15 @@ class PlayerWidgetBridge {
       if (call.method == 'wake') {
         // Android may listen only since this tap: what was sent before went
         // nowhere.
+        await session.settled;
         await push();
         await drain();
       }
       return null;
     });
+    // The widgets go on naming what was heard last until it is back.
+    await session.settled;
+    if (!_started) return;
     session.addListener(_schedule);
     strings.addListener(_schedule);
     await push();
@@ -264,6 +268,7 @@ class PlayerWidgetBridge {
     session.removeListener(_schedule);
     strings.removeListener(_schedule);
     if (_started) channel.setMethodCallHandler(null);
+    _started = false;
     cover.dispose();
   }
 

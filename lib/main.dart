@@ -70,6 +70,8 @@ Future<void> main() async {
   } catch (error) {
     debugPrint('Sonvella content configuration: $error');
   }
+  // No store packs on this device: nothing to wait for.
+  if (content == null) session.settle();
   final sync = DriveSyncController(
     // Drive brought mixes or settings from another device. The session merges
     // them with what is on screen (levels stay put while sound plays), so a

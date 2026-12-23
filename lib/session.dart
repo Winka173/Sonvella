@@ -131,8 +131,46 @@ class ListeningSession extends ChangeNotifier {
   DownloadResolver? _downloads;
   set downloads(DownloadResolver? value) {
     _downloads = value;
+    if (value != null && _returning != null) unawaited(_bringBack(value));
     if (value != null && _layers.isNotEmpty) unawaited(refreshDownloadLayers());
   }
+
+  /// The recording that was heard alone when the app closed. It comes back
+  /// once the store packs are known; until then nothing else takes its place.
+  String? _lastDownload;
+  Completer<void>? _returning;
+
+  /// Done once what was heard last is back, or cannot be.
+  Future<void> get settled => _returning?.future ?? Future.value();
+
+  Future<void> _bringBack(DownloadResolver resolver) async {
+    final id = _lastDownload;
+    if (id == null) return settle();
+    DownloadedTrack? track;
+    try {
+      track = (await resolver.lookup(id)).track;
+    } catch (error) {
+      debugPrint('Sonvella last recording: $error');
+    }
+    // Something else was chosen in the meantime.
+    if (_lastDownload != id || _disposed) return;
+    if (track != null && _downloaded == null && !playing) _downloaded = track;
+    settle();
+  }
+
+  /// Stops waiting for the last recording: it is back, this device has no
+  /// store packs, or the person chose something else.
+  void settle() {
+    final waiting = _returning;
+    _lastDownload = null;
+    if (waiting == null) return;
+    _returning = null;
+    _returnTimer?.cancel();
+    waiting.complete();
+    _notify();
+  }
+
+  Timer? _returnTimer;
 
   final _layers = <DownloadLayer>[];
 
@@ -204,6 +242,8 @@ class ListeningSession extends ChangeNotifier {
   /// Reads the saved state, or applies [value] (merged sync data) instead.
   Future<void> restore([String? value]) async {
     try {
+      // Drive's newer settings say nothing about what plays here.
+      final first = value == null;
       value ??= await preferences.read();
       if (value == null) return;
       _persisted = value;
@@ -283,6 +323,13 @@ class ListeningSession extends ChangeNotifier {
       _loadedMix =
           same.where((mix) => mix.name == data['lastMix']).firstOrNull ??
           same.lastOrNull;
+      final last = data['lastDownload'];
+      if (first && last is String && downloadIdPattern.hasMatch(last)) {
+        _lastDownload = last;
+        _returning = Completer<void>();
+        // A store that does not answer must not hold Play back.
+        _returnTimer = Timer(const Duration(seconds: 8), settle);
+      }
     } catch (_) {
       issue = 'restoreError';
     }
@@ -392,6 +439,7 @@ class ListeningSession extends ChangeNotifier {
     'heard': heard,
     'lastLayer': _selectedLayer,
     'lastMix': ?playingMix?.name,
+    'lastDownload': ?(_downloaded?.id ?? _lastDownload),
     'sheltered': _sheltered,
     'rain': _rain.asset,
     'locale': locale,
@@ -443,6 +491,9 @@ class ListeningSession extends ChangeNotifier {
   Future<void> togglePlayback() =>
       _wantAudio || playing || playPending ? pause() : start();
   Future<void> start() {
+    if (_returning case final waiting?) {
+      return waiting.future.then((_) => start());
+    }
     if (!_wantAudio && !playing) onPlaybackRequested?.call();
     sleepFinished = false;
     _resumeAfterInterruption = false;
@@ -462,6 +513,7 @@ class ListeningSession extends ChangeNotifier {
       : listenTo(layer);
 
   Future<void> listenTo(int? layer) async {
+    settle();
     if (_downloaded != null && !await _changeRain(_rain)) return;
     _selectEntry(layer);
     if (!playing) await start();
@@ -470,6 +522,7 @@ class ListeningSession extends ChangeNotifier {
   Future<bool> playDownload(DownloadedTrack track) async {
     final backend = audio;
     if (busy || _disposed || backend is! DownloadedAudioBackend) return false;
+    settle();
     busy = true;
     _notify();
     final changed = _transport.then((_) async {
@@ -478,6 +531,7 @@ class ListeningSession extends ChangeNotifier {
         await backend.useDownloadedTrack(track);
         _downloaded = track;
         if (playing) _applyLayers();
+        _changed();
         return true;
       } catch (error) {
         debugPrint('Sonvella downloaded audio failed: $error');
@@ -508,6 +562,7 @@ class ListeningSession extends ChangeNotifier {
   /// Back to the whole mix: leaves a single entry or a downloaded recording
   /// played alone.
   void selectMix() {
+    settle();
     if (_downloaded != null && !busy) unawaited(_changeRain(_rain));
     _selectEntry(null);
   }
@@ -650,6 +705,7 @@ class ListeningSession extends ChangeNotifier {
 
   Future<bool> _changeRain(RainEdition edition, {SavedMix? mix}) async {
     if (busy) return false;
+    settle();
     if (edition == _rain && mix == null && _downloaded == null) return true;
     busy = true;
     _notify();
@@ -1119,6 +1175,7 @@ class ListeningSession extends ChangeNotifier {
     _disposed = true;
     _writeTimer?.cancel();
     _clock?.cancel();
+    _returnTimer?.cancel();
     unawaited(_transport.then((_) => audio.close()));
     super.dispose();
   }

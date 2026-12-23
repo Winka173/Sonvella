@@ -164,7 +164,12 @@ object PlayerWidgets {
             prefs(app).edit().putString(PENDING, queue.toString()).apply()
         }
         // A new engine's main() reads the queue once the session is ready.
-        if (!wake(app)) channel?.invokeMethod("wake", null)
+        if (wake(app)) return
+        channel?.invokeMethod("wake", null)
+        // An app the system just thawed may miss the first call.
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (prefs(app).contains(PENDING)) channel?.invokeMethod("wake", null)
+        }, 2_000)
     }
 
     /**
@@ -522,7 +527,9 @@ object PlayerWidgets {
                 R.id.pill,
                 if (playing) state.label("pause") else "${state.label("play")} ${state.title}",
             )
-            views.setOnClickPendingIntent(R.id.pill, action(context, "toggle"))
+            // What the button says, not "the other one": two taps that wait for
+            // a sleeping app would start the sound and stop it at once.
+            views.setOnClickPendingIntent(R.id.pill, action(context, if (playing) "pause" else "play"))
         }
         val counting = timing && status != "error" && status != "loading"
         val (timerSp, prefixed) =
