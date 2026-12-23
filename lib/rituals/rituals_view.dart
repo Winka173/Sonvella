@@ -12,6 +12,7 @@ import '../scene/art.dart';
 import '../scene/scene_view.dart';
 import '../ui/common.dart';
 import '../ui/motion.dart';
+import '../ui/whole_words.dart';
 import '../session.dart';
 import 'timeline.dart';
 import '../strings.dart';
@@ -250,6 +251,37 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       _trackPause(); // A call may still hold the sound.
     }
     _startClock();
+    unawaited(_showStop());
+  }
+
+  /// The stop button, for [_showStop].
+  final _actions = GlobalKey();
+
+  /// Started, the page grows: the time left and the picture push the button
+  /// that stops it under the player bar. It is brought back into view.
+  Future<void> _showStop() async {
+    await Future<void>.delayed(
+      timed(context, settle) + const Duration(milliseconds: 40),
+    );
+    final button = _actions.currentContext;
+    if (!mounted || _started == null || button == null || !button.mounted) {
+      return;
+    }
+    final box = button.findRenderObject();
+    final position = Scrollable.maybeOf(button)?.position;
+    if (box is! RenderBox || !box.hasSize || position == null) return;
+    // What the player bar and the sections cover at the bottom.
+    final under =
+        box.localToGlobal(Offset(0, box.size.height)).dy -
+        (MediaQuery.sizeOf(context).height - 190);
+    if (under <= 0) return;
+    final to = math.min(position.pixels + under, position.maxScrollExtent);
+    final glide = timed(context, settle);
+    if (glide == Duration.zero) {
+      position.jumpTo(to);
+    } else {
+      await position.animateTo(to, duration: glide, curve: ease);
+    }
   }
 
   int get _duration => switch (_mode) {
@@ -740,6 +772,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           : const <Widget>[];
 
       final actions = Wrap(
+        key: _actions,
         spacing: 10,
         runSpacing: 10,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -751,7 +784,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
                 ? () => _finish()
                 : _start,
             icon: Icon(running ? Icons.stop_rounded : Icons.play_arrow_rounded),
-            label: Text(
+            label: WholeWords(
               t(
                 running
                     ? (_mode == Practice.journey ? 'endJourney' : 'stop')
@@ -816,31 +849,35 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  WholeWords(
                     t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
                     style: display(26),
                   ),
                   const SizedBox(height: 6),
-                  Text(
+                  WholeWords(
                     t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
                     style: const TextStyle(fontSize: 15, color: soft),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: 16),
-            SizedBox.square(
-              dimension: moon,
-              child: ClipOval(
-                child: ScenePicture(
-                  art: ArtShelf.instance.resolve(slot),
-                  drift: running,
-                  cacheWidth:
-                      (moon * MediaQuery.devicePixelRatioOf(context) * 2)
-                          .round(),
+            // Large text needs the picture's place for its words.
+            if (widget.wide ||
+                MediaQuery.textScalerOf(context).scale(16) <= 22) ...[
+              const SizedBox(width: 16),
+              SizedBox.square(
+                dimension: moon,
+                child: ClipOval(
+                  child: ScenePicture(
+                    art: ArtShelf.instance.resolve(slot),
+                    drift: running,
+                    cacheWidth:
+                        (moon * MediaQuery.devicePixelRatioOf(context) * 2)
+                            .round(),
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
         ),
         const SizedBox(height: 20),

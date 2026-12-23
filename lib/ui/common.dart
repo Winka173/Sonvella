@@ -8,6 +8,7 @@ import '../scene/art.dart';
 import '../session.dart';
 import 'focus_ring.dart';
 import 'motion.dart';
+import 'whole_words.dart';
 
 /// Rebuilds only when [select] returns a different value, so a session that
 /// notifies every second (sleep timer) or on every fader event repaints just
@@ -550,7 +551,7 @@ class _EntryRowState extends State<EntryRow> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      WholeWords(
                         entryTitle(context, visual, session),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
