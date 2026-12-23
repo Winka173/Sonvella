@@ -380,6 +380,9 @@ class Strand extends StatefulWidget {
   State<Strand> createState() => _StrandState();
 }
 
+/// What the finger on a strand turned out to do.
+enum _Touch { unsure, drag, scroll }
+
 class _StrandState extends State<Strand> with TickerProviderStateMixin {
   late final _level = AnimationController(vsync: this, value: widget.value);
 
@@ -392,24 +395,51 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
   );
   bool _dragging = false;
 
-  /// Where a finger came down and the level it found. The slider jumps to a
-  /// finger that rests; when that finger then scrolls the page, the level it
-  /// found comes back.
-  (Offset, double)? _down;
+  /// A finger on the strand sets nothing until it is plain what it does: a
+  /// drag sideways or a tap sets the level, a scroll of the page leaves it.
+  /// The slider itself jumps to a finger after a tenth of a second.
+  _Touch? _touch;
+  var _from = Offset.zero;
+  double? _wanted;
+
+  void _pressed(PointerDownEvent event) {
+    _touch = _Touch.unsure;
+    _from = event.position;
+    _wanted = null;
+  }
 
   void _moved(PointerMoveEvent event) {
-    final (at, level) = _down ?? (Offset.zero, 0.0);
-    if (_down == null) return;
-    final by = event.position - at;
-    if (by.dx.abs() > kTouchSlop) {
-      _down = null; // The strand is being dragged.
-    } else if (by.dy.abs() > kTouchSlop) {
-      _down = null;
-      if (widget.value != level) widget.onChanged(level);
+    if (_touch != _Touch.unsure) return;
+    final by = event.position - _from;
+    final slop =
+        MediaQuery.maybeGestureSettingsOf(context)?.touchSlop ?? kTouchSlop;
+    if (by.dy.abs() > slop && by.dy.abs() >= by.dx.abs()) {
+      _touch = _Touch.scroll;
+    } else if (by.dx.abs() > slop) {
+      _touch = _Touch.drag;
+      _apply();
     }
   }
 
+  void _lifted(PointerUpEvent event) {
+    if (_touch == _Touch.unsure) _apply();
+    _touch = null;
+  }
+
+  void _apply() {
+    if (_wanted case final v?) _set(v);
+    _wanted = null;
+  }
+
   void _change(double v) {
+    if (_touch == _Touch.unsure || _touch == _Touch.scroll) {
+      _wanted = v;
+    } else {
+      _set(v);
+    }
+  }
+
+  void _set(double v) {
     // A tick in the hand at silence and at full.
     final old = widget.value;
     if ((v <= 0 && old > 0) || (v >= 1 && old < 1)) touch();
@@ -491,9 +521,10 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
           child: Semantics(
             label: widget.label,
             child: Listener(
-              onPointerDown: (e) => _down = (e.position, widget.value),
+              onPointerDown: _pressed,
               onPointerMove: _moved,
-              onPointerUp: (_) => _down = null,
+              onPointerUp: _lifted,
+              onPointerCancel: (_) => _touch = null,
               child: Slider(
                 padding: const EdgeInsets.symmetric(horizontal: 7),
                 value: widget.value.clamp(0.0, 1.0),
