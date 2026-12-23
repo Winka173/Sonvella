@@ -548,35 +548,51 @@ class _EntryRowState extends State<EntryRow> {
                 Cover(v.art, key: coverKey, size: widget.coverSize),
                 const SizedBox(width: 14),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      WholeWords(
-                        entryTitle(context, visual, session),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      AnimatedSwitcher(
-                        duration: timed(context, quick),
-                        child: Text(
-                          v.current
-                              ? tr(context, 'nowPlaying')
-                              : entryDetail(context, visual, session),
-                          key: ValueKey(v.current),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: v.current ? visual.accent : soft,
+                  child: LayoutBuilder(
+                    builder: (context, box) {
+                      // A long word that had to be drawn smaller takes the line
+                      // under it along: the title stays the larger of the two.
+                      final title = entryTitle(context, visual, session);
+                      const style = TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w600,
+                      );
+                      final scaler = WholeWords.scalerFor(
+                        context,
+                        title,
+                        style,
+                        box.maxWidth,
+                      );
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textScaler: scaler,
+                            style: style,
                           ),
-                        ),
-                      ),
-                    ],
+                          const SizedBox(height: 2),
+                          AnimatedSwitcher(
+                            duration: timed(context, quick),
+                            child: Text(
+                              v.current
+                                  ? tr(context, 'nowPlaying')
+                                  : entryDetail(context, visual, session),
+                              key: ValueKey(v.current),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textScaler: scaler,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: v.current ? visual.accent : soft,
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 FavoriteToggle(session, entry: visual),

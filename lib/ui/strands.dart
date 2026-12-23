@@ -380,6 +380,11 @@ class Strand extends StatefulWidget {
   State<Strand> createState() => _StrandState();
 }
 
+/// The level a [Strand] is drawn at now.
+@visibleForTesting
+double drawnStrandLevel(State<Strand> state) =>
+    (state as _StrandState)._level.value;
+
 class _StrandState extends State<Strand> with TickerProviderStateMixin {
   late final _level = AnimationController(vsync: this, value: widget.value);
 
@@ -419,7 +424,12 @@ class _StrandState extends State<Strand> with TickerProviderStateMixin {
   @override
   void didUpdateWidget(Strand oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.value == _level.value) return;
+    if (widget.value == _level.value) {
+      // Back at the level still drawn: an ease towards the one before it,
+      // held while the player was out of sight, would run on.
+      _level.stop();
+      return;
+    }
     if (_dragging || !motionOf(context)) {
       _level.value = widget.value;
     } else {
