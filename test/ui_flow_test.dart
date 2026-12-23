@@ -56,7 +56,7 @@ void main() {
     });
   }
 
-  testWidgets('breathing patterns wrap at 2x and remain selectable', (
+  testWidgets('breathing patterns stack at 2x and remain selectable', (
     tester,
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -65,8 +65,8 @@ void main() {
     await tester.tap(find.text('Breathe').last);
     await settle(tester);
 
-    final slow = find.widgetWithText(ChoiceChip, 'Gentle · 4 in, 6 out');
-    final box = find.widgetWithText(ChoiceChip, 'Box · 4–4–4–4');
+    final slow = find.text('Gentle · 4 in, 6 out');
+    final box = find.text('Box · 4–4–4–4');
     expect(slow, findsOneWidget);
     expect(box, findsOneWidget);
     expect(
@@ -76,7 +76,14 @@ void main() {
     await tester.ensureVisible(box);
     await tester.tap(box);
     await settle(tester);
-    expect(tester.widget<ChoiceChip>(box).selected, isTrue);
+    expect(
+      tester
+          .widget<Segmented<bool>>(
+            find.ancestor(of: box, matching: find.byType(Segmented<bool>)),
+          )
+          .value,
+      isTrue,
+    );
     expect(tester.takeException(), isNull);
   });
 
