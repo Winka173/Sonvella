@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'controls.dart';
 import 'design.dart';
 import 'session.dart';
+import 'ui/sure_slider.dart';
 
 /// Refresh only the time readout while the decoder plays the selected recording.
 class TrackProgress extends StatefulWidget {
@@ -83,7 +84,7 @@ class _TrackProgressState extends State<TrackProgress> {
       children: [
         Semantics(
           label: tr(context, 'seek'),
-          child: Slider(
+          child: SureSlider(
             padding: const EdgeInsets.symmetric(horizontal: 7),
             value: time,
             max: max,

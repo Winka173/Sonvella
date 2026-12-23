@@ -11,6 +11,7 @@ import '../session.dart';
 import 'common.dart';
 import 'motion.dart';
 import 'stage.dart';
+import 'sure_slider.dart';
 
 /// Critically damped: the panel settles without bouncing past its rest.
 final _spring = SpringDescription.withDampingRatio(
@@ -497,7 +498,7 @@ class _MasterLevel extends StatelessWidget {
           Expanded(
             child: Semantics(
               label: tr(context, 'master'),
-              child: Slider(
+              child: SureSlider(
                 value: master,
                 onChanged: session.changeMaster,
                 semanticFormatterCallback: (v) => '${(v * 100).round()}%',

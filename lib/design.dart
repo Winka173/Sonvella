@@ -304,28 +304,3 @@ class _Mark extends CustomPainter {
   @override
   bool shouldRepaint(_Mark oldDelegate) => false;
 }
-
-class LevelSlider extends StatelessWidget {
-  const LevelSlider({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.onChanged,
-    this.color = mint,
-  });
-  final String label;
-  final double value;
-  final ValueChanged<double> onChanged;
-  final Color color;
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: label,
-    child: Slider(
-      value: value,
-      onChanged: onChanged,
-      activeColor: color,
-      thumbColor: color,
-      semanticFormatterCallback: (v) => '${(v * 100).round()}%',
-    ),
-  );
-}

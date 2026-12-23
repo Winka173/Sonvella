@@ -89,8 +89,35 @@ class _FocusRingState extends State<FocusRing> {
     super.dispose();
   }
 
+  /// Tab from a fixed header into a list that was scrolled down stops on the
+  /// list's first control without scrolling back to it: the framework only
+  /// looks past the far edge. With keys in use the control in focus is
+  /// always brought into view.
+  FocusNode? _seen;
+
+  void _show() {
+    final node = FocusManager.instance.primaryFocus;
+    if (node == _seen) return;
+    _seen = node;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = node?.context;
+      if (!mounted ||
+          node != FocusManager.instance.primaryFocus ||
+          context == null ||
+          !context.mounted ||
+          focusRingRect(MediaQuery.sizeOf(this.context)) == null) {
+        return;
+      }
+      Scrollable.ensureVisible(
+        context,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtStart,
+      );
+    });
+  }
+
   void _changed() {
     if (!mounted) return;
+    _show();
     final start = _follow == 0;
     _follow = 24;
     if (start) _next();
