@@ -1127,7 +1127,13 @@ class _PlanBar extends StatelessWidget {
       children: [
         SizedBox(
           height: 14,
-          child: CustomPaint(painter: _PlanPainter(plan, elapsed)),
+          child: CustomPaint(
+            painter: _PlanPainter(
+              plan,
+              elapsed,
+              mirrored: Directionality.of(context) == TextDirection.rtl,
+            ),
+          ),
         ),
         const SizedBox(height: 6),
         Row(
@@ -1145,12 +1151,20 @@ class _PlanBar extends StatelessWidget {
 const _tick = TextStyle(fontSize: 12, color: soft, fontFeatures: figures);
 
 class _PlanPainter extends CustomPainter {
-  _PlanPainter(this.plan, this.elapsed);
+  _PlanPainter(this.plan, this.elapsed, {this.mirrored = false});
   final FocusPlan plan;
   final int? elapsed;
 
+  /// Runs from the right, as its labels do.
+  final bool mirrored;
+
   @override
   void paint(Canvas canvas, Size size) {
+    if (mirrored) {
+      canvas
+        ..translate(size.width, 0)
+        ..scale(-1, 1);
+    }
     final parts = <(int, bool)>[
       for (var round = 1; round <= 4; round++) ...[
         (plan.work, true),
@@ -1191,6 +1205,7 @@ class _PlanPainter extends CustomPainter {
   @override
   bool shouldRepaint(_PlanPainter old) =>
       old.elapsed != elapsed ||
+      old.mirrored != mirrored ||
       old.plan.work != plan.work ||
       old.plan.rest != plan.rest ||
       old.plan.longRest != plan.longRest;
@@ -1243,8 +1258,8 @@ class _StageBar extends StatelessWidget {
                 ],
               ),
               if (progress != null)
-                Positioned(
-                  left: (box.maxWidth * progress!.clamp(0.0, 1.0)) - 1,
+                PositionedDirectional(
+                  start: (box.maxWidth * progress!.clamp(0.0, 1.0)) - 1,
                   top: 0,
                   bottom: 0,
                   width: 2,

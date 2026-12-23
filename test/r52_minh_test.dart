@@ -13,7 +13,9 @@ class _Piece extends LayerAudio {
   @override
   Duration position(int index) => at;
   @override
-  Duration duration(int index) => const Duration(minutes: 5);
+  Duration duration(int index) =>
+      loaded ? const Duration(minutes: 5) : Duration.zero;
+  bool loaded = true;
   @override
   void seek(int index, Duration position) => at = position;
 }
@@ -61,10 +63,16 @@ void main() {
       await session.pause();
       await session.flush();
 
-      final fresh = _Piece();
+      final fresh = _Piece()..loaded = false;
       final again = ListeningSession(fresh, kept);
       await again.restore();
       expect(again.position, const Duration(minutes: 3, seconds: 32));
+      // LAN53-sonvella-02: the length is there too, and the bar can be moved.
+      expect(again.duration, const Duration(minutes: 5));
+      again.seek(const Duration(minutes: 1));
+      expect(again.position, const Duration(minutes: 1));
+      again.seek(const Duration(minutes: 3, seconds: 32));
+      fresh.loaded = true;
       await again.start();
       expect(fresh.at, const Duration(minutes: 3, seconds: 32));
       // Another piece starts at its beginning.

@@ -336,9 +336,10 @@ class ListeningSession extends ChangeNotifier {
         _selectedLayer = layer;
         // Kept with its entry: a merge with another device may bring one of
         // the two without the other.
-        if (data['lastAt'] case [final int of, final int at]
-            when of == layer && at > 0) {
+        if (data['lastAt'] case [final int of, final int at, final int length]
+            when of == layer && at > 0 && at < length) {
           _resumeAt = Duration(milliseconds: at);
+          _resumeLength = Duration(milliseconds: length);
         }
       }
       final last = data['lastDownload'];
@@ -458,7 +459,7 @@ class ListeningSession extends ChangeNotifier {
     'lastLayer': _selectedLayer,
     if (_selectedLayer case final layer?
         when _downloaded == null && !playing && position > Duration.zero)
-      'lastAt': [layer, position.inMilliseconds],
+      'lastAt': [layer, position.inMilliseconds, duration.inMilliseconds],
     'lastMix': ?playingMix?.name,
     'lastDownload': ?(_downloaded?.id ?? _lastDownload),
     'sheltered': _sheltered,
@@ -636,13 +637,27 @@ class ListeningSession extends ChangeNotifier {
 
   /// Where the entry stood when the app was closed, until Resume takes it up.
   Duration? _resumeAt;
-  Duration get duration =>
-      _auditionLayer == null ? Duration.zero : audio.duration(_auditionLayer!);
+
+  /// Its length then: the sound itself is loaded only by Resume.
+  Duration _resumeLength = Duration.zero;
+  Duration get duration {
+    final layer = _auditionLayer;
+    if (layer == null) return Duration.zero;
+    final loaded = audio.duration(layer);
+    return loaded == Duration.zero && _resumeAt != null
+        ? _resumeLength
+        : loaded;
+  }
 
   void seek(Duration value) {
     final layer = _auditionLayer;
     final end = duration;
     if (layer != null && !busy && value >= Duration.zero && value < end) {
+      if (_resumeAt != null && audio.duration(layer) == Duration.zero) {
+        // Not loaded yet: Resume starts there.
+        _resumeAt = value;
+        return _changed();
+      }
       _resumeAt = null;
       audio.seek(layer, value);
       _notify();
