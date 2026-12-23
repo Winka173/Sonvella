@@ -283,8 +283,7 @@ class _LibraryViewState extends State<LibraryView> {
                 const SizedBox(width: 12),
                 Expanded(
                   flex: 3,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
+                  child: _FadedRow(
                     child: Row(
                       children: [
                         for (final key in [
@@ -1369,4 +1368,62 @@ class DownloadRow extends StatelessWidget {
       );
     },
   );
+}
+
+/// A row that scrolls sideways and fades on the side where more of it waits,
+/// so a chip past the end is never missed because the row happens to end
+/// neatly between two chips.
+class _FadedRow extends StatefulWidget {
+  const _FadedRow({required this.child});
+  final Widget child;
+
+  @override
+  State<_FadedRow> createState() => _FadedRowState();
+}
+
+class _FadedRowState extends State<_FadedRow> {
+  bool _before = false, _after = false;
+
+  bool _read(ScrollMetrics m) {
+    final before = m.extentBefore > 1, after = m.extentAfter > 1;
+    if (before != _before || after != _after) {
+      setState(() {
+        _before = before;
+        _after = after;
+      });
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const clear = Color(0x00000000), full = Color(0xFF000000);
+    return NotificationListener<ScrollMetricsNotification>(
+      onNotification: (n) => _read(n.metrics),
+      child: NotificationListener<ScrollUpdateNotification>(
+        onNotification: (n) => _read(n.metrics),
+        child: ShaderMask(
+          blendMode: BlendMode.dstIn,
+          shaderCallback: (rect) {
+            final edge = (48 / rect.width).clamp(0.0, .5);
+            return LinearGradient(
+              begin: AlignmentDirectional.centerStart,
+              end: AlignmentDirectional.centerEnd,
+              colors: [
+                _before ? clear : full,
+                full,
+                full,
+                _after ? clear : full,
+              ],
+              stops: [0, edge, 1 - edge, 1],
+            ).createShader(rect, textDirection: Directionality.of(context));
+          },
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: widget.child,
+          ),
+        ),
+      ),
+    );
+  }
 }
