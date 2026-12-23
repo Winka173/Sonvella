@@ -1,7 +1,6 @@
-import 'dart:async';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/downloaded_layers.dart';
+import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/session.dart';
 
 import 'download_layers_test.dart' show LayerAudio, Resolver, track;
@@ -20,6 +19,37 @@ void main() {
     session.dispose();
     return store;
   }
+
+  test(
+    'a nature recording heard last keeps its name; then the mix does',
+    () async {
+      final store = MemoryStore();
+      final session = ListeningSession(LayerAudio(), store);
+      session.saveMix('Class');
+      expect(await session.chooseRain(RainEdition.terrace), isTrue);
+      await session.listenTo(0);
+      await session.pause();
+      await session.flush();
+      session.dispose();
+
+      final again = ListeningSession(LayerAudio(), store);
+      await again.restore();
+      expect(again.rain, RainEdition.terrace);
+      expect(again.selectedLayer, 0);
+      expect(again.playingMix, isNull);
+      await again.start();
+      expect(again.selectedLayer, 0);
+      await again.loadMix(again.mixes.single);
+      await again.flush();
+      again.dispose();
+
+      final mix = ListeningSession(LayerAudio(), store);
+      await mix.restore();
+      expect(mix.selectedLayer, isNull);
+      expect(mix.playingMix?.name, 'Class');
+      mix.dispose();
+    },
+  );
 
   test('the last recording comes back and Play waits for it', () async {
     final resolver = Resolver()

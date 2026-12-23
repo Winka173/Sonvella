@@ -323,6 +323,12 @@ class ListeningSession extends ChangeNotifier {
       _loadedMix =
           same.where((mix) => mix.name == data['lastMix']).firstOrNull ??
           same.lastOrNull;
+      // The entry opened last keeps its name on the stage and the widgets,
+      // unless a saved mix was sounding.
+      final layer = data['lastLayer'];
+      if (first && layer is int && layer >= 0 && layer < layerFiles.length) {
+        _selectedLayer = layer;
+      }
       final last = data['lastDownload'];
       if (first && last is String && downloadIdPattern.hasMatch(last)) {
         _lastDownload = last;
