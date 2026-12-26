@@ -67,7 +67,7 @@ final class MediaKeys extends AudioService.MediaSessionCallback {
             if (!PlayerWidgets.INSTANCE.running()) {
                 KeyEvent key = keyOf(intent);
                 if (key != null && key.getKeyCode() == KeyEvent.KEYCODE_MEDIA_PAUSE) return;
-                // With the widgets' channel, which also installs the callback.
+                // Its first widget update also installs the callback.
                 PlayerWidgets.INSTANCE.wake(context);
             }
             super.onReceive(context, intent);

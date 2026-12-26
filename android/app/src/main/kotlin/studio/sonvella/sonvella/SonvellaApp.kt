@@ -8,9 +8,12 @@ import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import com.ryanheise.audioservice.AudioService
+import io.flutter.embedding.engine.plugins.FlutterPlugin.FlutterPluginBinding
+import studio.sonvella.engine.EngineHookPlugin
 
 /**
- * Keeps audio_service from rebuilding itself without end (MINH41-01).
+ * Gives every engine the app's channels before its `main()` runs
+ * ([SonvellaChannels]), and keeps audio_service from rebuilding itself without end (MINH41-01).
  *
  * The plugin's engine binds its own service from here, and lets go when the
  * engine is destroyed, which the service does as it is destroyed. When some
@@ -24,7 +27,13 @@ import com.ryanheise.audioservice.AudioService
  * service by then. Whatever starts it, a service that keeps being let go is
  * held for a minute, so it cannot be rebuilt more often than that.
  */
-class SonvellaApp : Application() {
+class SonvellaApp : Application(), EngineHookPlugin.Host {
+    override fun onEngineAttached(binding: FlutterPluginBinding) =
+        SonvellaChannels.attach(this, binding.binaryMessenger)
+
+    override fun onEngineDetached(binding: FlutterPluginBinding) =
+        SonvellaChannels.detach(binding.binaryMessenger)
+
     override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean {
         if (service.component?.className == AudioService::class.java.name) {
             synchronized(own) { own.add(conn) }

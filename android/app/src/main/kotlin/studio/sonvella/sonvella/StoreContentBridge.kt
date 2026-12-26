@@ -1,5 +1,9 @@
 package studio.sonvella.sonvella
 
+import android.app.Activity
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.os.StatFs
 import com.google.android.play.core.assetpacks.AssetPackManagerFactory
 import com.google.android.play.core.assetpacks.AssetPackState
@@ -13,10 +17,16 @@ import java.io.FileNotFoundException
 import java.io.InputStream
 import java.util.concurrent.Executors
 
-internal class StoreContentBridge(private val activity: MainActivity, messenger: BinaryMessenger) {
-    private val subscriptions = PlaySubscriptions(activity)
+/** Lives as long as its engine. [window] is null while the app only plays. */
+internal class StoreContentBridge(
+    private val app: Context,
+    messenger: BinaryMessenger,
+    private val window: () -> Activity?,
+) {
+    private val main = Handler(Looper.getMainLooper())
+    private val subscriptions = PlaySubscriptions(app, window)
     private val channel = MethodChannel(messenger, "studio.sonvella/store-content")
-    private val manager = AssetPackManagerFactory.getInstance(activity.applicationContext)
+    private val manager = AssetPackManagerFactory.getInstance(app)
     private val io = Executors.newSingleThreadExecutor()
     private val states = mutableMapOf<String, AssetPackState>()
     private val listener = AssetPackStateUpdateListener { states[it.name()] = it }
@@ -41,7 +51,7 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
             when (call.method) {
                 "catalog" -> readInBackground(result) {
                     try {
-                        val bytes = activity.assets.open("sonvella/catalog.json").use { it.bounded(maxCatalog) }
+                        val bytes = app.assets.open("sonvella/catalog.json").use { it.bounded(maxCatalog) }
                         mapOf("platform" to "android", "bytes" to bytes)
                     } catch (_: FileNotFoundException) {
                         null
@@ -74,7 +84,7 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
                     states.putAll(manager.cancel(packs(call.arguments<List<String>>())).packStates())
                     result.success(null)
                 }
-                "confirm" -> manager.showConfirmationDialog(activity)
+                "confirm" -> manager.showConfirmationDialog(requireNotNull(window()))
                     .addOnSuccessListener { result.success(null) }
                     .addOnFailureListener { failure(result, it) }
                 "remove" -> {
@@ -120,7 +130,7 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
                     if (call.method == "offer") subscriptions.offer(product, result)
                     else subscriptions.purchase(product, basePlan, result)
                 }
-                "disk" -> result.success(StatFs(activity.filesDir.absolutePath).availableBytes)
+                "disk" -> result.success(StatFs(app.filesDir.absolutePath).availableBytes)
                 else -> result.notImplemented()
             }
         } catch (error: Exception) {
@@ -161,9 +171,9 @@ internal class StoreContentBridge(private val activity: MainActivity, messenger:
         io.execute {
             try {
                 val value = action()
-                activity.runOnUiThread { result.success(value) }
+                main.post { result.success(value) }
             } catch (error: Exception) {
-                activity.runOnUiThread { failure(result, error) }
+                main.post { failure(result, error) }
             }
         }
     }
