@@ -8536,6 +8536,30 @@
     "sourceUrl": "https://lpc.opengameart.org/content/rain-gutter-loop"
   },
   {
+    "id": "scene.anchored-boat.art",
+    "title": "Boat at anchor",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.attic-rain.art",
+    "title": "Attic in the rain",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.closed-library.art",
+    "title": "Closed library",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
     "id": "scene.journey.approach.art",
     "title": "The approach",
     "author": "Sonvella / Codex",
@@ -8554,6 +8578,30 @@
   {
     "id": "scene.journey.dome.art",
     "title": "Under the dome",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.neon-alley.art",
+    "title": "Neon alley",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.night-train.art",
+    "title": "Night train",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.piano-window.art",
+    "title": "Piano by a window",
     "author": "Sonvella / Codex",
     "license": "LicenseRef-Sonvella-Original",
     "attribution": null,
@@ -8632,8 +8680,40 @@
     "sourceUrl": null
   },
   {
+    "id": "scene.starship-cabin.art",
+    "title": "Starship cabin",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.storm-tent.art",
+    "title": "Tent in a storm",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.tavern-fire.art",
+    "title": "Tavern fire",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
     "id": "scene.wind.art",
     "title": "Field wind",
+    "author": "Sonvella / Codex",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "scene.winter-hearth.art",
+    "title": "Cabin hearth",
     "author": "Sonvella / Codex",
     "license": "LicenseRef-Sonvella-Original",
     "attribution": null,

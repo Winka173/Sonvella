@@ -42,3 +42,7 @@ Codex used built-in OpenAI image generation to paint one owner-commissioned orig
 
 - **Tested** for the Windows staging package using Python 3.11.5, Pillow 10.0.1 and libwebp 1.3.2. The preparation script center-fits the generated paintings to lossless 1600×900 RGB PNG masters and encodes the matching opaque WebPs at quality 88. Verification checks every file and matches all 50 slots against both the brief and the release plan.
 - Codex inspected the covers in wide and center-square grids, including the repeated themes. The review grid followed the brief order. Publisher art and rights review are pending, the covers ship in 0.2.1 (`assets/art/pack_*.webp`, prompts in [pack-covers.md](pack-covers.md)).
+
+## Sound scene pictures (28 December 2026)
+
+Ten owner-commissioned originals, one for each sound scene (`assets/art/scene_*.webp`), painted by Codex with its built-in image generation after the shared style in [the art brief](../../docs/ART_BRIEF.md), with shipped pack covers as style references. Codex chose the ten finals; its usage limit ended the run before the export, so the masters were cropped to the middle 88 percent, scaled to 1600x900 and encoded by script. Prompts and hashes are in `assets/registry/art.json`. Checked as a 3:4 card and as a round moon. Publisher art and rights review is pending.
