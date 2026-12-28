@@ -345,7 +345,7 @@ def verify_plan(folder, development):
     catalog = json.loads(base.read_bytes())
     if catalog["mode"] != ("development" if development else "store"):
         raise ValueError("Asset-pack plan mode does not match the build")
-    if (folder / "mode.txt").read_text().strip() != catalog["mode"]:
+    if (folder / "mode.txt").read_text(encoding="utf-8").strip() != catalog["mode"]:
         raise ValueError("Gradle pack mode does not match the validated catalog")
     plan = {"version": catalog["version"], "minAppVersion": catalog["minAppVersion"],
             "appleCatalogUpdates": catalog.get("appleCatalogUpdates"), "packs": [
@@ -355,7 +355,7 @@ def verify_plan(folder, development):
     expected, _ = catalog_for(plan, development)
     if catalog != expected or base.read_bytes() != (folder / "apple/base/store-catalog.json").read_bytes():
         raise ValueError("Generated catalog differs from the validated source registry")
-    if (folder / "android/packs.txt").read_text().splitlines() != [pack["android"] for pack in catalog["packs"]]:
+    if (folder / "android/packs.txt").read_text(encoding="utf-8").splitlines() != [pack["android"] for pack in catalog["packs"]]:
         raise ValueError("The module list does not match the approved catalog")
     if catalog.get("appleCatalogUpdates"):
         catalog_pack = folder / "apple/packs/sonvella-catalog/sonvella/catalog.json"

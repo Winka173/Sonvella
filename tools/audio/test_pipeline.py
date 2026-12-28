@@ -14,7 +14,7 @@ from validate import ROOT, collect, validate_entry
 class ProductionChecks(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.assets = json.loads((ROOT / "assets/registry/audio.json").read_text())["assets"]
+        cls.assets = json.loads((ROOT / "assets/registry/audio.json").read_text(encoding="utf-8"))["assets"]
 
     def test_audio_assets_match_source_and_frames(self):
         self.assertGreater(len(self.assets), 0)
