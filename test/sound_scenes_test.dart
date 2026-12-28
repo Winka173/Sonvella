@@ -119,6 +119,8 @@ void main() {
       await session.playDownload(await NoiseColor.brown.load());
       expect(session.playing, isTrue);
       expect(audio.alone?.id, 'noise-brown');
+      // Forty seconds long, but nobody is told: it has no position bar.
+      expect(session.duration, Duration.zero);
       expect(audio.alone!.bytes!.sublist(0, 4), utf8.encode('fLaC'));
       await session.flush();
 

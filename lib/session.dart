@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_transport.dart';
+import 'content/noise.dart';
 import 'content/sound_scenes.dart';
 import 'downloaded_layers.dart';
 import 'rain_edition.dart';
@@ -657,7 +658,10 @@ class ListeningSession extends ChangeNotifier {
   Duration _resumeLength = Duration.zero;
   Duration get duration {
     final layer = _auditionLayer;
-    if (layer == null) return Duration.zero;
+    // Noise has no beginning to go back to: no position bar anywhere.
+    if (layer == null || NoiseColor.byId(_downloaded?.id) != null) {
+      return Duration.zero;
+    }
     final loaded = audio.duration(layer);
     return loaded == Duration.zero && _resumeAt != null
         ? _resumeLength

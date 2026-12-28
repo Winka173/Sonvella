@@ -519,7 +519,8 @@ class _Details extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         names,
-        if (visual.layer != null) ...[
+        if (visual.layer != null &&
+            NoiseColor.byId(session.downloadedTrack?.id) == null) ...[
           const SizedBox(height: 10),
           TrackProgress(session, key: ValueKey(visual), accent: visual.accent),
         ],
@@ -558,7 +559,7 @@ class _Transport extends StatelessWidget {
           circle: true,
           child: FavoriteToggle(session, entry: visual, download: own),
         ),
-        if (visual.layer != null)
+        if (visual.layer != null && NoiseColor.byId(own) == null)
           SessionSelect(
             session: session,
             select: (s) => s.busy || s.duration == Duration.zero,
