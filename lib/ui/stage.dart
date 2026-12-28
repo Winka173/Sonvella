@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart' show Drag;
 import 'package:material_ui/material_ui.dart';
 
 import '../content/downloads_page.dart';
+import '../content/noise.dart';
 import '../content/shelf.dart';
 import '../controls.dart';
 import '../design.dart';
@@ -16,6 +17,7 @@ import '../rain_edition.dart';
 import '../scene/sleep_moon.dart';
 import '../session.dart';
 import '../strings.dart';
+import 'bed_clock.dart';
 import 'common.dart';
 import 'focus_ring.dart';
 import 'motion.dart';
@@ -160,6 +162,18 @@ class _StageState extends State<Stage> {
             ),
           ),
           KeyRing(circle: true, child: TimerButton(session)),
+          // Where the header has no room (320 px, large text) the clock is
+          // opened from the timer's sheet.
+          if (MediaQuery.sizeOf(context).width >= 360 &&
+              MediaQuery.textScalerOf(context).scale(16) <= 22)
+            KeyRing(
+              circle: true,
+              child: IconButton(
+                tooltip: tr(context, 'bedClock'),
+                onPressed: () => openBedClock(context, session),
+                icon: const Icon(Icons.nightlight_outlined),
+              ),
+            ),
           KeyRing(
             circle: true,
             child: IconButton(
@@ -176,7 +190,11 @@ class _StageState extends State<Stage> {
   @override
   Widget build(BuildContext context) => SessionSelect(
     session: session,
-    select: (s) => (visual: playingVisual(s), download: s.downloadedTrack?.id),
+    select: (s) => (
+      visual: playingVisual(s),
+      download: s.downloadedTrack?.id,
+      scene: s.playingScene?.id,
+    ),
     builder: (context, v) {
       final visual = v.visual;
       final scaled = MediaQuery.textScalerOf(context).scale(16) > 22;
@@ -447,7 +465,12 @@ class _Details extends StatelessWidget {
     final textAlign = centre ? TextAlign.center : TextAlign.start;
     final names = SessionSelect(
       session: session,
-      select: (s) => (s.rain, s.downloadedTrack?.id, s.playingMix?.name),
+      select: (s) => (
+        s.rain,
+        s.downloadedTrack?.id,
+        s.playingMix?.name,
+        s.playingScene?.id,
+      ),
       builder: (context, _) => Column(
         crossAxisAlignment: align,
         children: [
@@ -471,7 +494,7 @@ class _Details extends StatelessWidget {
                 playingTitle(context, session),
                 key: ValueKey(
                   '$visual${session.rain}${session.downloadedTrack?.id}'
-                  '${session.playingMix?.name}',
+                  '${session.playingMix?.name}${session.playingScene?.id}',
                 ),
                 textAlign: textAlign,
                 // A display title already reads at a distance: past 1.4x it
@@ -519,25 +542,21 @@ class _Transport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final download = session.downloadedTrack;
+    // A recording alone or a scene is no bundled entry: the control resumes
+    // it as it is.
+    final own = playingFavorite(session);
+    final entry = own == null ? visual : null;
     return Row(
       children: [
         // Phone: the pill takes the width. Wide: the heart sits beside it.
-        // A downloaded recording alone: the control resumes it, not rain.
         if (!expand)
-          PlayControl(session, entry: download == null ? visual : null)
+          PlayControl(session, entry: entry)
         else
-          Expanded(
-            child: PlayControl(
-              session,
-              entry: download == null ? visual : null,
-              expand: true,
-            ),
-          ),
+          Expanded(child: PlayControl(session, entry: entry, expand: true)),
         const SizedBox(width: 4),
         KeyRing(
           circle: true,
-          child: FavoriteToggle(session, entry: visual, download: download?.id),
+          child: FavoriteToggle(session, entry: visual, download: own),
         ),
         if (visual.layer != null)
           SessionSelect(
@@ -705,7 +724,9 @@ class _AloneDownload extends StatelessWidget {
     final track = session.downloadedTrack;
     if (track == null) return const SizedBox(width: double.infinity);
     final inMix = session.downloadLayers.any((layer) => layer.id == track.id);
-    final canAdd = DownloadsScope.maybeOf(context) != null;
+    final canAdd =
+        DownloadsScope.maybeOf(context) != null ||
+        NoiseColor.byId(track.id) != null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Panel(
@@ -716,7 +737,10 @@ class _AloneDownload extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 6, right: 8),
               child: Text(
-                tr(context, 'playingAlone').replaceAll('{name}', track.title),
+                tr(context, 'playingAlone').replaceAll(
+                  '{name}',
+                  trackTitle(context, track.id, track.title),
+                ),
                 style: const TextStyle(fontSize: 14, color: soft),
               ),
             ),
@@ -1028,7 +1052,7 @@ class _Others extends StatelessWidget {
     children: [
       SectionHead(tr(context, 'alsoHere')),
       for (final other in ListeningVisual.values)
-        if (other != visual || session.downloadedTrack != null)
+        if (other != visual || playingFavorite(session) != null)
           EntryRow(
             session,
             other,
@@ -1090,7 +1114,8 @@ class _Immersive extends StatelessWidget {
                             top: box.maxHeight * .42 + moon / 2 + 48,
                             child: SessionSelect(
                               session: session,
-                              select: (s) => s.playingMix?.name,
+                              select: (s) =>
+                                  (s.playingMix?.name, s.playingScene?.id),
                               builder: (context, _) => Text(
                                 playingTitle(context, session),
                                 textAlign: TextAlign.center,

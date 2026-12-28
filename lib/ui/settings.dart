@@ -13,6 +13,7 @@ import '../strings.dart';
 import '../sync/sync_page.dart';
 import 'common.dart';
 import 'credits.dart';
+import 'welcome.dart';
 
 /// The release shown in Settings; `test/ui_flow_test.dart` keeps it equal to
 /// pubspec's version name.
@@ -84,6 +85,11 @@ class SettingsView extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            _Link(
+              icon: Icons.play_circle_outline_rounded,
+              label: tr(context, 'welcomeAgain'),
+              onTap: () => openWelcome(context),
             ),
             _Link(
               icon: Icons.mail_outline,

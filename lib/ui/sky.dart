@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design.dart';
+import '../content/noise.dart';
 import '../session.dart';
 import '../scene/art.dart';
 import '../scene/scene_view.dart';
@@ -22,8 +23,12 @@ typedef SkyLevels = ({
 
 SkyLevels skyLevelsOf(ListeningSession s) {
   final g = s.gains;
+  // Noise is no weather: its sky stays clear.
+  final clear = NoiseColor.byId(s.downloadedTrack?.id) != null;
   double audible(int i) =>
-      s.muted.contains(i) || (s.solo != null && s.solo != i) ? 0 : g[i];
+      clear || s.muted.contains(i) || (s.solo != null && s.solo != i)
+      ? 0
+      : g[i];
   return (
     rain: audible(0),
     wind: audible(1),

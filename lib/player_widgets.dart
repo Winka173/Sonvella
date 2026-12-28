@@ -375,8 +375,7 @@ class PlayerWidgetBridge {
             await session.start();
           }
         } else if (action == 'pick:entry:world') {
-          session.selectMix();
-          if (!session.playing) await session.start();
+          await session.listenTo(null);
         } else if (RegExp(r'^pick:entry:[0-2]$').hasMatch(action)) {
           await session.listenTo(int.parse(action.substring(11)));
         }

@@ -226,8 +226,9 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     }
     if (_mode == Practice.journey) {
       _ownedPlayback = !widget.session.playing;
-      _initial = List.of(widget.session.gains);
+      // A sound scene ends here: the journey starts from the mix below it.
       await widget.session.listenTo(null);
+      _initial = List.of(widget.session.gains);
       if (!mounted) return;
       if (!(widget.session.playing || widget.session.playPending) ||
           widget.session.selectedLayer != null) {

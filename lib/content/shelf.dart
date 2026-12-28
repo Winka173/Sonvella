@@ -7,7 +7,8 @@ import 'delivery.dart';
 
 /// The downloaded recordings this device can play: pack states for the
 /// Library and the mixer, and the lookup the session uses at play time.
-class DownloadShelf extends ChangeNotifier implements DownloadResolver {
+class DownloadShelf extends ChangeNotifier
+    implements DownloadResolver, SiblingResolver {
   DownloadShelf(this.delivery);
   final ContentDelivery delivery;
   Map<String, PackStatus> _status = const {};
@@ -32,6 +33,24 @@ class DownloadShelf extends ChangeNotifier implements DownloadResolver {
 
   /// Recordings whose packs are installed, in catalog order.
   Iterable<DownloadAsset> get downloaded => catalog.assets.where(ready);
+
+  PackStatus status(ContentPack pack) =>
+      _status[pack.nativeId] ?? const PackStatus(PackState.missing);
+
+  /// The rest of [id]'s collection, from the one after it. Short effects are
+  /// left out: nobody falls asleep to a door.
+  @override
+  List<String> after(String id) {
+    final from = asset(id);
+    if (from == null || !ready(from)) return const [];
+    final pack = [
+      for (final item in catalog.assets)
+        if (item.pack == from.pack && (item == from || item.role != 'event'))
+          item.id,
+    ];
+    final at = pack.indexOf(id);
+    return [...pack.skip(at + 1), ...pack.take(at)];
+  }
 
   Future<void> refresh() async {
     try {

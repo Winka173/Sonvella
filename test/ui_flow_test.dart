@@ -113,6 +113,8 @@ void main() {
       route: '/library',
       content: fakeDelivery(null, true),
     );
+    await tester.ensureVisible(find.text('Listen to nature'));
+    await tester.pump();
     await tester.tap(find.text('Listen to nature'));
     await settle(tester);
     expect(
@@ -122,6 +124,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Thunder'));
+    await tester.pump();
     await tester.tap(find.widgetWithText(ChoiceChip, 'Thunder'));
     await settle(tester);
     expect(find.text('First distant rumbles'), findsOneWidget);
@@ -180,6 +184,8 @@ void main() {
     await settle(tester);
     expect(find.text('Collection'), findsOneWidget);
     // Opening a row plays it and brings the stage back.
+    await tester.ensureVisible(find.text('Field wind').first);
+    await tester.pump();
     await tester.tap(find.text('Field wind').first);
     await settle(tester);
     expect(session.selectedLayer, 1);
@@ -214,7 +220,7 @@ void main() {
       expect(backHandling.last, isTrue);
       expect(await tester.binding.handlePopRoute(), isTrue);
       await settle(tester);
-      expect(find.text('Collection').hitTestable(), findsOneWidget);
+      expect(find.text('White noise').hitTestable(), findsOneWidget);
       expect(exits, 0);
       expect(backHandling.last, isFalse);
 

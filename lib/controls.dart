@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'design.dart';
+import 'ui/bed_clock.dart';
 import 'ui/common.dart';
 import 'session.dart';
 
@@ -232,8 +233,23 @@ class _SleepSheetState extends State<SleepSheet> {
           ],
         ),
       ),
+      const SizedBox(height: 8),
+      ListTile(
+        key: const ValueKey('open-bed-clock'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(tr(context, 'bedClock')),
+        subtitle: Text(
+          tr(context, 'bedClockDetail'),
+          style: const TextStyle(fontSize: 13, color: soft),
+        ),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () {
+          final root = Navigator.of(context, rootNavigator: true).context;
+          Navigator.pop(context);
+          unawaited(openBedClock(root, widget.session));
+        },
+      ),
       if (_mobile) ...[
-        const SizedBox(height: 8),
         ListenableBuilder(
           listenable: widget.session,
           builder: (context, _) => SwitchListTile(

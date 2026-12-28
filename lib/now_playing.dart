@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'content/noise.dart';
 import 'design.dart';
 import 'scene/art.dart';
 import 'session.dart';
@@ -13,11 +14,27 @@ NowPlaying nowPlaying(ListeningSession session, Strings strings) {
   final visual = ListeningVisual.forLayer(session.selectedLayer);
   final art = sceneArt(visual, session);
   final download = session.downloadedTrack;
+  if (NoiseColor.byId(download?.id) case final noise?) {
+    return (
+      id: noise.id,
+      title: strings[noise.titleKey],
+      detail: strings[noise.detailKey],
+      art: art,
+    );
+  }
   if (download != null) {
     return (
       id: download.id,
       title: download.title,
       detail: download.author,
+      art: art,
+    );
+  }
+  if (session.playingScene case final scene?) {
+    return (
+      id: scene.entryId,
+      title: session.playingMix?.name ?? strings[scene.titleKey],
+      detail: strings[scene.detailKey],
       art: art,
     );
   }

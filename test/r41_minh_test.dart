@@ -94,6 +94,7 @@ void main() {
       expect(handler.mediaItem.value?.title, words['world'], reason: code);
       expect(handler.playbackState.value.controls.map((c) => c.label), [
         words['pause'],
+        words['nextSound'],
         words['widgetStop'],
       ], reason: code);
     }

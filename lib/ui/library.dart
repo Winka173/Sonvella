@@ -6,6 +6,7 @@ import '../content/catalog.dart';
 import '../content/delivery.dart';
 import '../content/downloads_page.dart';
 import '../content/nature_listening.dart';
+import '../content/noise.dart';
 import '../content/shelf.dart';
 import '../controls.dart' show mixNameLimit, nearLimitCounter;
 import '../design.dart';
@@ -17,6 +18,7 @@ import '../strings.dart';
 import 'common.dart';
 import 'motion.dart';
 import 'press_menu.dart';
+import 'shelves.dart';
 
 String fold(String text) {
   var result = text.toLowerCase().trim();
@@ -108,6 +110,41 @@ class _LibraryViewState extends State<LibraryView> {
     ];
   }
 
+  /// Scenes and noise as rows: the kept ones under Favourites, the matching
+  /// ones in a search. At rest they have shelves of their own.
+  List<Widget> _shelved(BuildContext context) {
+    final q = fold(_search.text);
+    final kept = _type == 'favorites';
+    if (!kept && (q.isEmpty || !const {'all', 'sounds'}.contains(_type))) {
+      return const [];
+    }
+    final words = q.split(RegExp(r'\s+'));
+    bool shows(String id, String title, String detail) =>
+        (!kept || widget.session.isFavoriteDownload(id)) &&
+        words.every(
+          fold('${tr(context, title)} ${tr(context, detail)}').contains,
+        );
+    return [
+      for (final scene in scenesFor(DownloadsScope.maybeOf(context)?.shelf))
+        if (shows(scene.entryId, scene.titleKey, scene.detailKey))
+          SoundRow.scene(
+            context,
+            widget.session,
+            scene,
+            key: ValueKey('row-${scene.id}'),
+            onOpenStage: widget.onOpenStage,
+          ),
+      for (final noise in NoiseColor.values)
+        if (shows(noise.id, noise.titleKey, noise.detailKey))
+          SoundRow.noise(
+            context,
+            widget.session,
+            noise,
+            key: ValueKey('row-${noise.id}'),
+          ),
+    ];
+  }
+
   /// Favourite downloaded recordings, under Favourites, matching the search.
   List<Widget> _favoriteDownloads(BuildContext context) {
     final scope = DownloadsScope.maybeOf(context);
@@ -130,6 +167,17 @@ class _LibraryViewState extends State<LibraryView> {
               onOpenStage: widget.onOpenStage,
             ),
     ];
+  }
+
+  String _recent(BuildContext context) {
+    final scene = widget.session.playingScene;
+    return scene != null
+        ? tr(context, scene.titleKey)
+        : entryTitle(
+            context,
+            ListeningVisual.forLayer(widget.session.selectedLayer),
+            widget.session,
+          );
   }
 
   /// Search reaches the downloadable library too: a downloaded recording
@@ -244,12 +292,12 @@ class _LibraryViewState extends State<LibraryView> {
       favorites: [for (final v in ListeningVisual.values) s.isFavorite(v.layer)]
           .join(),
       heard: s.heard,
-      last: s.selectedLayer,
+      last: (s.selectedLayer, s.playingScene?.id),
       downloads: s.favoriteDownloads.join(','),
     ),
     builder: (context, v) {
       final items = _matches(context);
-      final saved = _favoriteDownloads(context);
+      final saved = [..._shelved(context), ..._favoriteDownloads(context)];
       // A phone on its side: the filters scroll in one line and the nature
       // card sits after the sounds, so rows show above the mini player.
       final compact = MediaQuery.sizeOf(context).height < 500;
@@ -346,6 +394,10 @@ class _LibraryViewState extends State<LibraryView> {
           ],
           SizedBox(height: compact ? 4 : 20),
           if (showNature && !compact) ...[
+            NoiseShelf(widget.session),
+            const SizedBox(height: 28),
+            SceneShelf(widget.session, onOpenStage: widget.onOpenStage),
+            const SizedBox(height: 20),
             _NatureListening(widget.session, onOpenStage: widget.onOpenStage),
             const SizedBox(height: 24),
           ],
@@ -417,6 +469,10 @@ class _LibraryViewState extends State<LibraryView> {
             ),
           ),
           if (showNature && compact) ...[
+            const SizedBox(height: 20),
+            NoiseShelf(widget.session),
+            const SizedBox(height: 20),
+            SceneShelf(widget.session, onOpenStage: widget.onOpenStage),
             const SizedBox(height: 8),
             _NatureListening(widget.session, onOpenStage: widget.onOpenStage),
           ],
@@ -426,7 +482,7 @@ class _LibraryViewState extends State<LibraryView> {
               children: [
                 Expanded(
                   child: Text(
-                    '${tr(context, 'recent')} · ${entryTitle(context, ListeningVisual.forLayer(v.last), widget.session)}',
+                    '${tr(context, 'recent')} · ${_recent(context)}',
                     // Two lines so "Recently played" is not cut beside
                     // "Clear history" at the largest text (Mac T11).
                     maxLines: 2,

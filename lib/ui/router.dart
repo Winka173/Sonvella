@@ -69,6 +69,9 @@ class PlaceDelegate extends RouterDelegate<Place>
     notifyListeners();
   }
 
+  /// The page itself changed (the welcome gave way to the shell).
+  void refresh() => notifyListeners();
+
   void section(Section section) => go(Place(section));
   void stage(bool open) =>
       go(Place(open ? _place.section : _last, stage: open));

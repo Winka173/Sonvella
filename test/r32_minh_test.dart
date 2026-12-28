@@ -307,6 +307,9 @@ void main() {
       });
       await settle(t);
       expect(configured.isCompleted, isTrue);
+      // A new listener meets the welcome film first; Skip opens the app.
+      await t.tap(find.byKey(const ValueKey('welcome-skip')));
+      await settle(t);
       expect(find.byType(app.Shell), findsOneWidget);
       await t.tap(find.text('Settings').hitTestable().last);
       await settle(t);

@@ -389,6 +389,7 @@ class _Bar extends StatelessWidget {
       waiting: s.waitingToResume,
       timerFinished: s.sleepFinished,
       mix: s.playingMix?.name,
+      scene: s.playingScene?.id,
     ),
     builder: (context, v) {
       // The bar says what plays; the sleep countdown has one place, the

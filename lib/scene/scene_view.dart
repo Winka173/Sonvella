@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design.dart';
 import '../rain_edition.dart';
+import '../content/noise.dart';
 import '../session.dart';
 import 'art.dart';
 
@@ -189,7 +190,10 @@ typedef SceneLevels = ({
 
 SceneLevels sceneLevelsOf(ListeningSession s, ListeningVisual visual) {
   final layer = visual.layer;
-  double shown(int i) => layer == null || layer == i ? s.heardLevel(i) : 0;
+  // Noise plays on the rain's strand and is no rain.
+  final noise = NoiseColor.byId(s.downloadedTrack?.id) != null;
+  double shown(int i) =>
+      !noise && (layer == null || layer == i) ? s.heardLevel(i) : 0;
   return (
     rain: s.rain,
     rainLevel: shown(0),

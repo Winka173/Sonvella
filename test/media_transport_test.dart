@@ -80,6 +80,7 @@ void main() {
         'pause': 'Pause',
         'widgetPlay': 'Play',
         'widgetStop': 'Stop',
+        'nextSound': 'Next sound',
       });
       final audio = _Audio();
       final settings = _MemorySettings();

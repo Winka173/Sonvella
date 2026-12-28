@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'audio_backend.dart';
 import 'content/delivery.dart';
 import 'content/downloads_page.dart';
+import 'content/noise.dart';
 import 'content/shelf.dart';
 import 'controls.dart';
 import 'design.dart';
@@ -23,6 +24,7 @@ import 'ui/library.dart';
 import 'ui/player.dart';
 import 'ui/router.dart';
 import 'ui/settings.dart';
+import 'ui/welcome.dart';
 import 'ui/focus_ring.dart';
 
 Future<void> main() async {
@@ -70,8 +72,8 @@ Future<void> main() async {
   } catch (error) {
     debugPrint('Sonvella content configuration: $error');
   }
-  // No store packs on this device: nothing to wait for.
-  if (content == null) session.settle();
+  // The film plays once, for a new listener only: not after an update.
+  final welcome = !session.returning && !await welcomeSeen();
   final sync = DriveSyncController(
     // Drive brought mixes or settings from another device. The session merges
     // them with what is on screen (levels stay put while sound plays), so a
@@ -81,7 +83,9 @@ Future<void> main() async {
     },
   );
   unawaited(sync.start());
-  runApp(Sonvella(session: session, content: content, sync: sync));
+  runApp(
+    Sonvella(session: session, content: content, sync: sync, welcome: welcome),
+  );
 }
 
 class Sonvella extends StatefulWidget {
@@ -91,9 +95,13 @@ class Sonvella extends StatefulWidget {
     required this.sync,
     this.content,
     this.initialRoute,
+    this.welcome = false,
   });
   final ListeningSession session;
   final ContentDelivery? content;
+
+  /// Shows the welcome film before the Library.
+  final bool welcome;
   final DriveSyncController sync;
 
   /// Starts somewhere other than the platform's route (tests, deep links).
@@ -108,14 +116,24 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
   late final _shelf = widget.content == null
       ? null
       : DownloadShelf(widget.content!);
+  late bool _welcome = widget.welcome;
   late final _delegate = PlaceDelegate(
-    (delegate) => Shell(
-      widget.session,
-      delegate: delegate,
-      content: widget.content,
-      shelf: _shelf,
-      sync: widget.sync,
-    ),
+    (delegate) => _welcome
+        ? WelcomePage(
+            packs: widget.content != null,
+            onDone: () {
+              _welcome = false;
+              unawaited(markWelcomeSeen());
+              delegate.refresh();
+            },
+          )
+        : Shell(
+            widget.session,
+            delegate: delegate,
+            content: widget.content,
+            shelf: _shelf,
+            sync: widget.sync,
+          ),
   );
   late final _provider = PlatformRouteInformationProvider(
     initialRouteInformation: RouteInformation(
@@ -131,11 +149,10 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
     super.initState();
     _locale = widget.session.locale;
     final shelf = _shelf;
-    if (shelf != null) {
-      // Downloaded layers in the restored mix are checked against the store.
-      widget.session.downloads = shelf;
-      unawaited(shelf.refresh());
-    }
+    // Downloaded layers in the restored mix are checked against the store;
+    // the noise in the app needs none.
+    widget.session.downloads = BuiltInSounds(shelf);
+    if (shelf != null) unawaited(shelf.refresh());
     WidgetsBinding.instance.addObserver(this);
     widget.session.addListener(_syncLocale);
   }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../content/shelf.dart';
 import '../design.dart';
 import '../downloaded_layers.dart';
+import '../content/noise.dart';
 import '../session.dart';
 import 'common.dart';
 import 'focus_ring.dart';
@@ -129,13 +130,16 @@ class _StrandMixerState extends State<StrandMixer>
     int? solo,
   ) {
     final session = widget.session;
-    final title = session.downloadTitle(layer);
+    final title = layerTitle(context, session, layer);
     final scope = DownloadsScope.maybeOf(context);
     final pack = scope?.shelf.asset(layer.id)?.pack;
     return _StrandRow(
       title: title,
       detail: tr(context, switch (layer.availability) {
-        DownloadAvailability.ready => 'downloadedRecording',
+        DownloadAvailability.ready =>
+          NoiseColor.byId(layer.id) == null
+              ? 'downloadedRecording'
+              : 'noiseKind',
         DownloadAvailability.pending => 'layerChecking',
         DownloadAvailability.missing => 'layerMissingShort',
         DownloadAvailability.locked => 'layerLockedShort',

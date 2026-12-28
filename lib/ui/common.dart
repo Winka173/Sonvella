@@ -3,7 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../content/noise.dart';
+import '../content/sound_scenes.dart';
 import '../design.dart';
+import '../downloaded_layers.dart';
 import '../scene/art.dart';
 import '../session.dart';
 import 'focus_ring.dart';
@@ -90,19 +93,62 @@ ListeningVisual playingVisual(ListeningSession session) =>
     ? ListeningVisual.rain
     : ListeningVisual.forLayer(session.selectedLayer);
 
-String playingTitle(BuildContext context, ListeningSession session) =>
-    session.downloadedTrack?.title ??
-    session.playingMix?.name ??
-    entryTitle(context, playingVisual(session), session);
+String playingTitle(BuildContext context, ListeningSession session) {
+  if (session.downloadedTrack case final track?) {
+    return trackTitle(context, track.id, track.title);
+  }
+  final scene = session.playingScene;
+  return session.playingMix?.name ??
+      (scene != null
+          ? tr(context, scene.titleKey)
+          : entryTitle(context, playingVisual(session), session));
+}
 
-String playingDetail(BuildContext context, ListeningSession session) =>
-    session.downloadedTrack?.author ??
-    entryDetail(context, playingVisual(session), session);
+String playingDetail(BuildContext context, ListeningSession session) {
+  if (session.downloadedTrack case final track?) {
+    final noise = NoiseColor.byId(track.id);
+    return noise == null ? track.author : tr(context, noise.detailKey);
+  }
+  final scene = session.playingScene;
+  return scene != null
+      ? tr(context, scene.detailKey)
+      : entryDetail(context, playingVisual(session), session);
+}
 
-String playingKind(BuildContext context, ListeningSession session) =>
-    session.downloadedTrack != null
-    ? tr(context, 'downloadedRecording')
-    : entryKind(context, playingVisual(session));
+String playingKind(BuildContext context, ListeningSession session) {
+  if (session.downloadedTrack case final track?) {
+    return tr(
+      context,
+      NoiseColor.byId(track.id) == null ? 'downloadedRecording' : 'noiseKind',
+    );
+  }
+  return session.playingScene != null
+      ? tr(context, 'sceneKind')
+      : entryKind(context, playingVisual(session));
+}
+
+/// The favourite's id for what plays: a recording's or a scene's own, null
+/// for a bundled entry.
+String? playingFavorite(ListeningSession session) =>
+    session.downloadedTrack?.id ?? session.playingScene?.entryId;
+
+/// A recording's title, in the listener's language when it is the app's own
+/// noise.
+String trackTitle(BuildContext context, String id, String title) {
+  final noise = NoiseColor.byId(id);
+  return noise == null ? title : tr(context, noise.titleKey);
+}
+
+/// A mixer strand's name: plain words where the app has them, otherwise the
+/// archive's title.
+String layerTitle(
+  BuildContext context,
+  ListeningSession session,
+  DownloadLayer layer,
+) {
+  final key = NoiseColor.byId(layer.id)?.titleKey ?? sceneSoundKey(layer.id);
+  return key == null ? session.downloadTitle(layer) : tr(context, key);
+}
 
 String entryKind(BuildContext context, ListeningVisual visual) =>
     tr(context, switch (visual) {
@@ -168,7 +214,9 @@ class PlayControl extends StatelessWidget {
       // A downloaded recording playing alone is no bundled entry's turn.
       final current =
           entry == null ||
-          (s.downloadedTrack == null && s.selectedLayer == entry!.layer);
+          (s.downloadedTrack == null &&
+              s.selectedLayer == entry!.layer &&
+              (entry!.layer != null || s.playingScene == null));
       return (
         current: current,
         playing: current && (s.playing || s.playPending),
@@ -517,11 +565,13 @@ class _EntryRowState extends State<EntryRow> {
         current:
             s.downloadedTrack == null &&
             s.selectedLayer == visual.layer &&
+            (visual.layer != null || s.playingScene == null) &&
             s.playing,
         busy: s.busy,
         rain: s.rain,
-        // A row keeps its own picture while a download plays alone.
-        art: s.downloadedTrack == null
+        // A row keeps its own picture while a download plays alone or a
+        // scene has taken the world's place.
+        art: s.downloadedTrack == null && s.playingScene == null
             ? sceneArt(visual, s)
             : ArtShelf.instance.resolve(slotFor(visual, s.rain)),
       ),

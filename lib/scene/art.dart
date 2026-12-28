@@ -163,5 +163,11 @@ ArtChoice sceneArt(ListeningVisual visual, ListeningSession session) {
       (visual == ListeningVisual.world || visual == ListeningVisual.rain)) {
     return ArtShelf.instance.resolveCatalog(download.art, slot);
   }
+  if (session.playingScene case final scene?) return sceneCover(scene.art);
   return ArtShelf.instance.resolve(slot);
 }
+
+/// A sound scene's painting, or the world's while it has none.
+ArtChoice sceneCover(String path) => ArtShelf.instance.has(path)
+    ? (path: path, crop: 0)
+    : ArtShelf.instance.resolve(ArtSlot.world);

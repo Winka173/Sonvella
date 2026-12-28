@@ -88,6 +88,12 @@ abstract interface class DownloadResolver {
   String? title(String id);
 }
 
+/// Knows which recordings follow one in its collection, for "next" on the
+/// lock screen: the others that can play here, in order, wrapping round.
+abstract interface class SiblingResolver {
+  List<String> after(String id);
+}
+
 /// One downloaded recording in the current mix.
 class DownloadLayer {
   DownloadLayer(

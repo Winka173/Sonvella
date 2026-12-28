@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'audio_transport.dart';
+import 'content/sound_scenes.dart';
 import 'downloaded_layers.dart';
 import 'rain_edition.dart';
 import 'review_prompt.dart';
@@ -244,6 +245,9 @@ class ListeningSession extends ChangeNotifier {
     return time.isNegative ? Duration.zero : time;
   }
 
+  /// This device already held Sonvella's data when the app opened.
+  bool get returning => _persisted != null;
+
   /// Reads the saved state, or applies [value] (merged sync data) instead.
   Future<void> restore([String? value]) async {
     try {
@@ -342,6 +346,11 @@ class ListeningSession extends ChangeNotifier {
           _resumeLength = Duration(milliseconds: length);
         }
       }
+      _scene = SoundScene.byId(data['lastScene']);
+      final from = data['sceneFrom'];
+      _beforeScene = _scene == null || from == null
+          ? null
+          : SavedMix.parse(from);
       final last = data['lastDownload'];
       if (first && last is String && downloadIdPattern.hasMatch(last)) {
         _lastDownload = last;
@@ -462,6 +471,8 @@ class ListeningSession extends ChangeNotifier {
       'lastAt': [layer, position.inMilliseconds, duration.inMilliseconds],
     'lastMix': ?playingMix?.name,
     'lastDownload': ?(_downloaded?.id ?? _lastDownload),
+    'lastScene': ?_scene?.id,
+    if (_scene != null) 'sceneFrom': ?_beforeScene?.toJson(),
     'sheltered': _sheltered,
     'rain': _rain.asset,
     'mixRain': ?_mixRain?.asset,
@@ -531,12 +542,15 @@ class ListeningSession extends ChangeNotifier {
   }
 
   Future<void> toggleEntry(int? layer) =>
-      (playing || playPending) && _selectedLayer == layer
+      (playing || playPending) &&
+          _selectedLayer == layer &&
+          !(layer == null && playingScene != null)
       ? pause()
       : listenTo(layer);
 
   Future<void> listenTo(int? layer) async {
     settle();
+    if (!await _leaveScene()) return;
     final rain = layer == 0 ? _rain : _mixRain ?? _rain;
     if ((_downloaded != null || rain != _rain) && !await _changeRain(rain)) {
       return;
@@ -548,6 +562,7 @@ class ListeningSession extends ChangeNotifier {
   /// Plays a rain recording by itself from the Library: the mix keeps its own
   /// rain for when the listener goes back to it.
   Future<bool> listenToRain(RainEdition edition) async {
+    if (!await _leaveScene()) return false;
     final own = _mixRain ?? _rain;
     if (!await _changeRain(edition)) return false;
     _mixRain = edition == own ? null : own;
@@ -785,7 +800,11 @@ class ListeningSession extends ChangeNotifier {
     return true;
   }
 
-  Future<bool> _changeRain(RainEdition edition, {SavedMix? mix}) async {
+  Future<bool> _changeRain(
+    RainEdition edition, {
+    SavedMix? mix,
+    SoundScene? scene,
+  }) async {
     if (busy) return false;
     settle();
     if (edition == _rain && mix == null && _downloaded == null) return true;
@@ -795,6 +814,15 @@ class ListeningSession extends ChangeNotifier {
       if (_disposed) return false;
       try {
         await audio.useRain(edition);
+        if (scene != null && _scene == null) {
+          _beforeScene = SavedMix(
+            'before',
+            _gains,
+            rain: _mixRain ?? _rain,
+            sheltered: _sheltered,
+            downloads: [for (final layer in _layers) layer.saved],
+          );
+        }
         _rain = edition;
         if (mix != null || edition == _mixRain) _mixRain = null;
         _downloaded = null;
@@ -806,6 +834,9 @@ class ListeningSession extends ChangeNotifier {
           _journeyGains = null;
           _gains = List.of(mix.levels);
           _useLayers(mix.downloads);
+          _scene = scene;
+          _loadedMix = null;
+          if (scene == null) _beforeScene = null;
         }
         _applyLayers();
         issue = null;
@@ -1043,6 +1074,7 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void updateGains(List<double> levels) {
+    _scene = _beforeScene = null;
     _mixRain = null;
     _selectedLayer = null;
     _journeyGains = null;
@@ -1073,6 +1105,12 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void resetMix() {
+    // A scene goes back to how it was made, with every sound it lost.
+    if (_scene case final scene?) {
+      changeMaster(defaultMaster);
+      unawaited(_changeRain(scene.rain ?? _rain, mix: scene.mix, scene: scene));
+      return;
+    }
     muted.clear();
     solo = null;
     changeMaster(defaultMaster);
@@ -1118,6 +1156,102 @@ class ListeningSession extends ChangeNotifier {
       _notify();
     }
     return loaded;
+  }
+
+  SoundScene? _scene;
+
+  /// The listener's own mix from before the scene. Leaving the scene for
+  /// anything in the Library brings it back.
+  SavedMix? _beforeScene;
+
+  /// The scene that sounds. Its levels may be moved and sounds taken out of
+  /// it; it is over once another mix, entry or journey takes its place.
+  SoundScene? get playingScene =>
+      _downloaded != null || _selectedLayer != null || _journeyGains != null
+      ? null
+      : _scene;
+
+  /// Plays nothing yet: like [loadMix], the caller starts the sound.
+  Future<bool> openScene(SoundScene scene) =>
+      _changeRain(scene.rain ?? _rain, mix: scene.mix, scene: scene);
+
+  Future<bool> _leaveScene() async {
+    if (_scene == null) return true;
+    final mix =
+        _beforeScene ??
+        SavedMix(
+          'before',
+          defaultGains,
+          rain: RainEdition.rainfall,
+          sheltered: true,
+        );
+    return _changeRain(mix.rain ?? _rain, mix: mix);
+  }
+
+  /// Whether every sound of [scene] can play on this device right now.
+  Future<bool> sceneReady(SoundScene scene) async {
+    for (final sound in scene.downloads) {
+      final found = await _downloads?.lookup(sound.id);
+      if (found?.track == null) return false;
+    }
+    return true;
+  }
+
+  Future<void> _skips = Future.value();
+
+  /// "Next" on the lock screen, the notification and a headset: the next of
+  /// the same kind (noise, recording of the collection, saved mix, scene),
+  /// otherwise the next rain recording. It never needs the app's window.
+  Future<void> playNext() => _skips = _skips
+      .then((_) async {
+        await settled;
+        await _transport;
+        if (_disposed) return;
+        await _next();
+        if (!_disposed && !playing && !playPending) await start();
+      })
+      .catchError((Object error) {
+        debugPrint('Sonvella next sound: $error');
+      });
+
+  Future<void> _next() async {
+    if (_downloaded case final current?) {
+      final finder = _downloads;
+      if (finder is SiblingResolver) {
+        for (final id in (finder! as SiblingResolver).after(current.id)) {
+          final track = (await finder.lookup(id)).track;
+          if (track == null) continue;
+          await playDownload(track);
+          return;
+        }
+      }
+      return seek(Duration.zero);
+    }
+    if (_journeyGains == null) {
+      if (playingMix case final mix? when mixes.length > 1) {
+        await loadMix(mixes[(mixes.indexOf(mix) + 1) % mixes.length]);
+        return;
+      }
+      if (playingScene != null || heardLevel(0) == 0) {
+        final at = _scene == null ? -1 : soundScenes.indexOf(_scene!);
+        for (var i = 1; i <= soundScenes.length; i++) {
+          final scene = soundScenes[(at + i) % soundScenes.length];
+          if (!await sceneReady(scene)) continue;
+          await openScene(scene);
+          return;
+        }
+      }
+    }
+    final own = _mixRain ?? _rain;
+    final next =
+        RainEdition.values[(_rain.index + 1) % RainEdition.values.length];
+    if (_journeyGains == null) {
+      await listenToRain(next);
+    } else if (await _changeRain(next)) {
+      // A journey keeps its own levels; only the recording changes.
+      _mixRain = next == own ? null : own;
+      _changed();
+    }
   }
 
   SavedMix? _loadedMix;

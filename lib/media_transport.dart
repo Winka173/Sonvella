@@ -150,6 +150,9 @@ class SonvellaMediaTransport extends BaseAudioHandler {
   Future<void> pause() => session.pause();
 
   @override
+  Future<void> skipToNext() => session.playNext();
+
+  @override
   Future<void> seek(Duration position) async {
     session.seek(position);
     _sync(forcePosition: true);
@@ -244,10 +247,11 @@ class SonvellaMediaTransport extends BaseAudioHandler {
                   playing
                       ? _control(MediaControl.pause, labels['pause'])
                       : _control(MediaControl.play, labels['widgetPlay']),
+                  _control(MediaControl.skipToNext, labels['nextSound']),
                   _control(MediaControl.stop, labels['widgetStop']),
                 ]
               : const [],
-          androidCompactActionIndices: active ? const [0, 1] : null,
+          androidCompactActionIndices: active ? const [0, 1, 2] : null,
           systemActions: item?.duration != null
               ? const {MediaAction.seek}
               : const {},
