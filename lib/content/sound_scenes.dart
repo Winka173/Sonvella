@@ -6,6 +6,9 @@ import '../session.dart';
 /// already has. The built-in rain, wind and piano play from the first
 /// second; [downloads] come from the noise in the app or from store packs.
 ///
+/// Levels follow each file's measured loudness (`assets/registry/audio.json`);
+/// the wind recording is about 7 dB quieter than the rest.
+///
 /// To add a scene: a row here, `assets/art/scene_<id>.webp`, and its
 /// `scene<Key>` and `scene<Key>Detail` texts. Up to four downloads a scene,
 /// from as few packs as possible: a listener waits for each one.
@@ -60,7 +63,7 @@ const soundScenes = [
     'Attic',
     rain: RainEdition.roof,
     rainLevel: .72,
-    wind: .16,
+    wind: .36,
   ),
   SoundScene(
     'piano_window',
@@ -72,9 +75,9 @@ const soundScenes = [
   SoundScene(
     'winter_hearth',
     'Hearth',
-    wind: .4,
+    wind: .8,
     sheltered: true,
-    downloads: [MixDownload('hearth_fire', .95)],
+    downloads: [MixDownload('hearth_fire', 1)],
   ),
   SoundScene(
     'night_train',
@@ -87,17 +90,17 @@ const soundScenes = [
     'closed_library',
     'Library',
     premium: true,
-    wind: .26,
-    piano: .12,
+    wind: .55,
+    piano: .22,
     sheltered: true,
-    downloads: [MixDownload('fs-686442', .62)],
+    downloads: [MixDownload('fs-686442', .7)],
   ),
   SoundScene(
     'tavern_fire',
     'Tavern',
     premium: true,
     rain: RainEdition.terrace,
-    rainLevel: .22,
+    rainLevel: .5,
     sheltered: true,
     downloads: [MixDownload('fs-695295', .4), MixDownload('hearth_pagdev', .7)],
   ),
@@ -109,7 +112,7 @@ const soundScenes = [
       MixDownload('fs-715175', .62),
       MixDownload('oga-space-flight-sound-effects-spaceflight12', .26),
       // The hum of the first two sits below what a phone speaker plays.
-      MixDownload('noise-brown', .3),
+      MixDownload('noise-brown', .5),
     ],
   ),
   SoundScene(
@@ -124,14 +127,14 @@ const soundScenes = [
     'anchored_boat',
     'Boat',
     premium: true,
-    wind: .22,
+    wind: .5,
     downloads: [MixDownload('anchored_cabin', .74)],
   ),
   SoundScene(
     'storm_tent',
     'Tent',
     premium: true,
-    wind: .24,
+    wind: .5,
     downloads: [MixDownload('rain_on_tent', .66), MixDownload('fs-107518', .5)],
   ),
 ];

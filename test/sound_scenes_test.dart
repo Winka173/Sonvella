@@ -159,8 +159,8 @@ void main() {
       await session.openScene(scene('winter_hearth'));
       await session.start();
       expect(session.playingScene, scene('winter_hearth'));
-      expect(session.gains, [0, .4, 0]);
-      expect(audio.gains['hearth_fire'], .95);
+      expect(session.gains, [0, .8, 0]);
+      expect(audio.gains['hearth_fire'], 1);
       var now = nowPlaying(session, words);
       expect(now.title, 'Cabin in the snow');
       expect(now.art.path, scene('winter_hearth').art);
@@ -171,7 +171,7 @@ void main() {
       expect(session.playingScene, isNotNull);
       session.resetMix();
       await session.refreshDownloadLayers();
-      expect(session.gains, [0, .4, 0]);
+      expect(session.gains, [0, .8, 0]);
       expect(session.downloadLayers.single.id, 'hearth_fire');
 
       // After a restart it is still the scene, with the mix from before it.
