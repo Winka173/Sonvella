@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import '../controls.dart';
 import '../design.dart';
 import '../scene/art.dart';
+import '../scene/places.dart';
+import '../scene/stage_scene.dart';
 import '../session.dart';
 import 'common.dart';
 import 'motion.dart';
@@ -267,7 +269,11 @@ class PlayerPanelState extends State<PlayerPanel> {
                   ),
                 ),
               ),
+              // Under the stage: its title settles onto the arriving picture.
+              if (flying) _flight(t, inset, top0),
               Positioned(
+                // Kept by key: the flight comes and goes before it.
+                key: const ValueKey('stage'),
                 left: 0,
                 top: 0,
                 width: w,
@@ -278,13 +284,13 @@ class PlayerPanelState extends State<PlayerPanel> {
                 ),
               ),
               Positioned(
+                key: const ValueKey('bar'),
                 left: inset,
                 right: inset,
                 top: top,
                 height: widget.barHeight,
                 child: Opacity(opacity: barOpacity, child: bar),
               ),
-              if (flying) _flight(t, inset, top0),
             ],
           );
         },
@@ -292,6 +298,8 @@ class PlayerPanelState extends State<PlayerPanel> {
     },
   );
 
+  /// The window opens: the cover leaves the bar (or the tapped picture) and
+  /// grows until it is the stage's painting, edge to edge.
   Widget _flight(double t, double inset, double top0) {
     final pad = (widget.barHeight - _Bar.cover) / 2;
     final barCover = Rect.fromLTWH(
@@ -303,20 +311,35 @@ class PlayerPanelState extends State<PlayerPanel> {
     final from = _from ?? barCover;
     final to = _artRect();
     if (to.isEmpty) return const SizedBox.shrink();
-    final rect = Rect.lerp(from, to, Curves.easeInOut.transform(t))!;
+    final e = Curves.easeInOutCubic.transform(t);
+    final rect = Rect.lerp(from, to, e)!;
     final art = sceneArt(playingVisual(widget.session), widget.session);
+    final staging = stagingOf(art, tall: to.height >= to.width * 1.05);
+    final corner = widget.wide ? 20.0 : 0.0;
     return Positioned.fromRect(
       rect: rect,
       child: IgnorePointer(
         child: RepaintBoundary(
-          // The moon flies from the bar's cover to the sky, circle to circle.
-          child: ClipOval(
-            child: Image.asset(
-              art.path,
-              fit: BoxFit.cover,
-              alignment: Alignment(art.crop, 0),
-              gaplessPlayback: true,
-              filterQuality: FilterQuality.low,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(
+              lerpDouble(
+                _from == null ? _Bar.cover / 2 : 16,
+                corner,
+                Curves.easeIn.transform(e),
+              )!,
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.asset(
+                  staging.path,
+                  fit: BoxFit.cover,
+                  alignment: Alignment(staging.crop, 0),
+                  gaplessPlayback: true,
+                  filterQuality: FilterQuality.low,
+                ),
+                Opacity(opacity: e, child: const StageShade()),
+              ],
             ),
           ),
         ),

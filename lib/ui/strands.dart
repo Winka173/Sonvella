@@ -62,7 +62,6 @@ class _StrandMixerState extends State<StrandMixer>
         m0: s.muted.contains(0),
         m1: s.muted.contains(1),
         m2: s.muted.contains(2),
-        solo: s.solo,
         master: s.master,
         downloads: Object.hashAll([
           for (final l in s.downloadLayers) (l.id, l.level, l.availability),
@@ -83,7 +82,7 @@ class _StrandMixerState extends State<StrandMixer>
                 color: layerColors[i],
                 drift: _drift,
                 offset: i / 3,
-                silent: muted[i] || (v.solo != null && v.solo != i),
+                silent: muted[i],
                 onChanged: (value) => session.changeGain(i, value),
                 toggles: [
                   _Toggle(
@@ -94,18 +93,10 @@ class _StrandMixerState extends State<StrandMixer>
                     onTap: () => session.toggleMute(i),
                     icon: Icons.volume_off_rounded,
                   ),
-                  _Toggle(
-                    label: tr(context, 'solo'),
-                    semantic:
-                        '${tr(context, 'solo')} · ${tr(context, StrandMixer.names[i])}',
-                    selected: v.solo == i,
-                    onTap: () => session.toggleSolo(i),
-                    icon: Icons.headphones_rounded,
-                  ),
                 ],
               ),
             for (final (i, layer) in session.downloadLayers.indexed)
-              _download(context, layer, i, v.solo),
+              _download(context, layer, i),
             _StrandRow(
               title: tr(context, 'master'),
               value: v.master,
@@ -123,12 +114,7 @@ class _StrandMixerState extends State<StrandMixer>
 
   /// A downloaded recording's strand. One that cannot sound here keeps its
   /// level and says why, with the way to fix it.
-  Widget _download(
-    BuildContext context,
-    DownloadLayer layer,
-    int index,
-    int? solo,
-  ) {
+  Widget _download(BuildContext context, DownloadLayer layer, int index) {
     final session = widget.session;
     final title = layerTitle(context, session, layer);
     final scope = DownloadsScope.maybeOf(context);
@@ -149,7 +135,7 @@ class _StrandMixerState extends State<StrandMixer>
       color: downloadColor,
       drift: _drift,
       offset: (index + 3) / 7,
-      silent: !layer.ready || solo != null,
+      silent: !layer.ready,
       onChanged: (value) => session.changeDownloadGain(layer.id, value),
       toggles: [
         if ((layer.availability == DownloadAvailability.missing ||

@@ -10,7 +10,7 @@ import 'package:sonvella/content/catalog.dart';
 import 'package:sonvella/design.dart' show artPath, ariaArtPath;
 import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/scene/art.dart';
-import 'package:sonvella/scene/scene_view.dart';
+import 'package:sonvella/scene/living.dart';
 import 'package:sonvella/scene/sleep_moon.dart';
 import 'package:sonvella/session.dart';
 
@@ -322,35 +322,17 @@ void main() {
       await settle(tester);
     }
 
-    AnimationController drift(WidgetTester tester) =>
-        tester
-                .widget<MatrixTransition>(
-                  find
-                      .descendant(
-                        of: find.byType(ScenePicture),
-                        matching: find.byType(MatrixTransition),
-                      )
-                      .first,
-                )
-                .animation
-            as AnimationController;
+    bool moving(WidgetTester tester) =>
+        tester.state<LivingSceneState>(find.byType(LivingScene).first).moving;
 
-    double overlayOpacity(WidgetTester tester) => tester
-        .widget<AnimatedOpacity>(
-          find
-              .descendant(
-                of: find.byType(SceneOverlay),
-                matching: find.byType(AnimatedOpacity),
-              )
-              .first,
-        )
-        .opacity;
+    LivingScene scene(WidgetTester tester) =>
+        tester.widget<LivingScene>(find.byType(LivingScene).first);
 
     Duration fade(WidgetTester tester) => tester
         .widget<AnimatedSwitcher>(
           find
               .descendant(
-                of: find.byType(ScenePicture),
+                of: find.byType(LivingScene),
                 matching: find.byType(AnimatedSwitcher),
               )
               .first,
@@ -363,19 +345,20 @@ void main() {
       unawaited(s.listenTo(0));
       await settle(tester);
       await sleepHalfway(tester, s, clock);
-      expect(drift(tester).isAnimating, isTrue);
-      expect(overlayOpacity(tester), 1);
+      expect(moving(tester), isTrue);
+      expect(scene(tester).mood.value.rain, greaterThan(0));
       expect(fade(tester), crossfade);
-      final shade = tester.widget<MoonShade>(find.byType(MoonShade).first);
-      expect(shade.phase.value.lit, closeTo(.54, .01));
+      // The painted lamps burn down with the timer.
+      expect(scene(tester).lamp!.value.lit, closeTo(.54, .01));
       final dim = tester.widget<SleepDim>(find.byType(SleepDim));
       expect(dim.phase.value.dim, closeTo(.1, .01));
-      // The overlay is off at zero.
+      // No weather at zero.
       s.changeGain(0, 0);
       s.changeGain(1, 0);
       s.changeGain(2, 0);
       await settle(tester);
-      expect(overlayOpacity(tester), 0);
+      expect(scene(tester).mood.value.rain, 0);
+      expect(scene(tester).mood.value.wind, 0);
       await close(tester, s);
     });
 
@@ -385,12 +368,9 @@ void main() {
       unawaited(s.listenTo(0));
       await settle(tester);
       await sleepHalfway(tester, s, clock);
-      expect(drift(tester).isAnimating, isFalse);
-      expect(drift(tester).value, 0);
-      expect(overlayOpacity(tester), 0);
+      expect(moving(tester), isFalse);
       expect(fade(tester), const Duration(milliseconds: 1));
-      final shade = tester.widget<MoonShade>(find.byType(MoonShade).first);
-      expect(shade.phase.value, fullMoon);
+      expect(scene(tester).lamp!.value, fullMoon);
       final dim = tester.widget<SleepDim>(find.byType(SleepDim));
       expect(dim.phase.value, fullMoon);
       await close(tester, s);
@@ -401,7 +381,7 @@ void main() {
       final s = await open(tester, clock);
       unawaited(s.listenTo(0));
       await settle(tester);
-      expect(drift(tester).isAnimating, isTrue);
+      expect(moving(tester), isTrue);
       for (final state in [
         AppLifecycleState.inactive,
         AppLifecycleState.hidden,
@@ -409,8 +389,7 @@ void main() {
         tester.binding.handleAppLifecycleStateChanged(state);
       }
       await tester.pump();
-      expect(drift(tester).isAnimating, isFalse);
-      expect(overlayOpacity(tester), 0);
+      expect(moving(tester), isFalse);
       for (final state in [
         AppLifecycleState.inactive,
         AppLifecycleState.resumed,
@@ -418,7 +397,7 @@ void main() {
         tester.binding.handleAppLifecycleStateChanged(state);
       }
       await settle(tester);
-      expect(drift(tester).isAnimating, isTrue);
+      expect(moving(tester), isTrue);
       await close(tester, s);
     });
 

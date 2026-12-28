@@ -77,6 +77,8 @@ app.*.map.json
 *.[Ss][Vv][Gg]
 # App images ship in git like the Handy apps (owner, 2026-11-28); evidence and captures stay local.
 !/assets/art/*.webp
+!/assets/art/maps/*.webp
+!/assets/art/tall/*.webp
 !/assets/art/*.png
 !/content/artwork_sources/*.png
 !/android/app/src/main/res/**/*.png

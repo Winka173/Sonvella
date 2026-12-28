@@ -35,10 +35,7 @@ void main() {
             'Sleep timer',
             'Hide controls',
             'Remove from favorites',
-            for (final layer in ['Rain', 'Wind', 'Piano']) ...[
-              'Mute · $layer',
-              'Solo · $layer',
-            ],
+            for (final layer in ['Rain', 'Wind', 'Piano']) ...['Mute · $layer'],
           ])
             label: find.byTooltip(label),
         };

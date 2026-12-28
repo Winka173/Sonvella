@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../downloaded_layers.dart';
 import '../rain_edition.dart';
 import '../session.dart';
@@ -50,6 +52,23 @@ enum NatureMix {
   final String detailKey;
   final List<MixDownload> downloads;
   final RainEdition? rain;
+
+  /// Its painting, tall only: a row's cover and the stage while it plays.
+  String get art =>
+      'assets/art/tall/nature_${switch (this) {
+        beforeStorm => 'before_storm',
+        forestStream => 'forest_stream',
+        rockyShore => 'rocky_shore',
+      }}.webp';
+
+  /// The mix whose recordings are on the strands now, if any.
+  static NatureMix? playingIn(ListeningSession session) {
+    final ids = [for (final layer in session.downloadLayers) layer.id];
+    if (ids.isEmpty) return null;
+    return values
+        .where((mix) => listEquals([for (final d in mix.downloads) d.id], ids))
+        .firstOrNull;
+  }
 
   SavedMix withName(String name) => SavedMix(
     name,

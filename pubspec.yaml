@@ -44,6 +44,8 @@ flutter:
     # Every painting in the folder ships; per-sound pictures that are not
     # delivered yet fall back to the two paintings (lib/scene/art.dart).
     - assets/art/
+    # Maps that say where a painting is open air, water or leaves.
+    - assets/art/maps/
     - assets/registry/sound_credits.json
     - assets/registry/native_notices.txt
     - assets/l10n/
@@ -51,6 +53,8 @@ flutter:
     - docs/TERMS_OF_SERVICE.md
     - assets/fonts/BeVietnamPro_OFL.txt
     - assets/fonts/Spectral_OFL.txt
+  shaders:
+    - shaders/living.frag
   fonts:
     - family: Be Vietnam Pro
       fonts:

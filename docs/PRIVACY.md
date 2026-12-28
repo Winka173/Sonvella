@@ -5,7 +5,7 @@ Sonvella plays bundled audio without a user account. The listening interface inc
 | Data | Purpose | Location and control |
 |---|---|---|
 | Language, mixer levels, favorite, recent listening flag and named mixes | Restore listening and navigation preferences | Local preferences on native platforms and origin storage in the browser. Clear recent playback in Library. Delete individual mixes from Library. |
-| Focus activity, start time, elapsed work and distraction count | Resume a timer and show recent focus activity | Local preferences. Clear focus history in Rituals. Ending a focus session writes a new recent record. |
+| Focus activity, start time and elapsed work | Resume a timer and show recent focus activity | Local preferences. Clear focus history in Rituals. Ending a focus session writes a new recent record. |
 | Starter cache | Reload playback without a network connection | Browser Cache Storage at the app origin. Clear site data to remove it. Storage quotas or the browser may evict it. |
 | Mix code | Let listeners exchange layer levels explicitly | Version, scene ID and the three layer gains. Copying it writes to the clipboard. Pasting a code validates and applies those settings on the device. |
 

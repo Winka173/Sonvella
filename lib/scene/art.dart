@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../content/nature_listening.dart';
 import '../design.dart';
 import '../rain_edition.dart';
 import '../session.dart';
@@ -164,6 +165,12 @@ ArtChoice sceneArt(ListeningVisual visual, ListeningSession session) {
     return ArtShelf.instance.resolveCatalog(download.art, slot);
   }
   if (session.playingScene case final scene?) return sceneCover(scene.art);
+  if (visual == ListeningVisual.world) {
+    if (NatureMix.playingIn(session) case final mix?
+        when ArtShelf.instance.has(mix.art)) {
+      return (path: mix.art, crop: 0);
+    }
+  }
   return ArtShelf.instance.resolve(slot);
 }
 

@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'design.dart';
 import 'ui/bed_clock.dart';
 import 'ui/common.dart';
+import 'scene/stage_scene.dart';
 import 'session.dart';
 
 String countdown(Duration duration) {
@@ -359,7 +360,9 @@ class TimerButton extends StatelessWidget {
                 message: tr(context, 'timer'),
                 child: TextButton.icon(
                   onPressed: open,
-                  icon: const Icon(Icons.timer_rounded, size: 18),
+                  icon: PaintedMoon.painted
+                      ? TimerMoon(session, size: 24)
+                      : const Icon(Icons.timer_rounded, size: 18),
                   label: Text(
                     left,
                     style: const TextStyle(fontFeatures: figures),

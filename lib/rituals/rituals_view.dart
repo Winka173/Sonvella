@@ -9,11 +9,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../content/shelf.dart';
 import '../design.dart';
 import '../scene/art.dart';
-import '../scene/scene_view.dart';
+import '../scene/living.dart';
+import '../scene/places.dart';
+import '../scene/sleep_moon.dart';
 import '../ui/common.dart';
 import '../ui/motion.dart';
 import '../ui/whole_words.dart';
 import '../session.dart';
+import 'figures.dart';
 import 'timeline.dart';
 import '../strings.dart';
 
@@ -52,7 +55,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
   DateTime? _journeyPausedAt;
   Timer? _ticker;
   var _work = 25, _rest = 5, _longRest = 15, _length = 3, _journeyMinutes = 9;
-  var _distractions = 0, _elapsed = 0, _lastApplied = -1;
+  var _elapsed = 0, _lastApplied = -1;
   var _box = false, _ready = false, _starting = false, _ownedPlayback = false;
   var _storageError = false;
   var _tag = 'reading';
@@ -137,7 +140,6 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         final work = readInt('work', 1, 120);
         final rest = readInt('rest', 1, 60);
         final longRest = readInt('longRest', 1, 60);
-        final count = readInt('distractions', 0, 1000000);
         final tag = saved['tag'];
         final history = saved['history'];
         if (!_tags.contains(tag) || history is! List || history.length > 40) {
@@ -149,7 +151,6 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
               !_tags.contains(row['tag']) ||
               row['seconds'] is! int ||
               (row['seconds'] as int) < 0 ||
-              row['count'] is! int ||
               row['at'] is! String ||
               DateTime.tryParse(row['at'] as String) == null) {
             throw const FormatException();
@@ -163,7 +164,6 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         _rest = rest;
         _longRest = longRest;
         _tag = tag as String;
-        _distractions = count;
         _history.addAll(rows);
         _own = OwnJourney.parse(saved['own']);
         _useOwn = saved['useOwn'] == true && _own != null;
@@ -187,7 +187,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
       'rest': _rest,
       'longRest': _longRest,
       'tag': _tag,
-      'distractions': _distractions,
+      // Read by versions up to 0.2.12, which counted distractions.
+      'distractions': 0,
       'start': _mode == Practice.focus ? _started?.toIso8601String() : null,
       'history': _history,
       'cleared': ?_cleared,
@@ -218,11 +219,18 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     });
     if (_mode == Practice.journey && _ownChosen) {
       if (_ownLevels == null) {
-        setState(() => _message = 'ownMissingMix');
+        setState(() {
+          _starting = false;
+          _message = 'ownMissingMix';
+        });
         return;
       }
-      if (!await _premium()) return;
+      final open = await _premium();
       if (!mounted) return;
+      if (!open) {
+        setState(() => _starting = false);
+        return;
+      }
     }
     if (_mode == Practice.journey) {
       _ownedPlayback = !widget.session.playing;
@@ -242,7 +250,6 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
     setState(() {
       _started = _now().toUtc();
       _starting = false;
-      _distractions = 0;
       _elapsed = 0;
       _lastApplied = -1;
     });
@@ -365,7 +372,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         _history.insert(0, {
           'at': start.toIso8601String(),
           'seconds': worked,
-          'count': _distractions,
+          // Versions up to 0.2.12 refuse a synced row without it.
+          'count': 0,
           'tag': _tag,
           'done': _now().toUtc().toIso8601String(),
         });
@@ -697,7 +705,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
         ],
       };
 
-      final figure = switch (_mode) {
+      // The plan as data: when each part runs. Breathing needs none.
+      final axis = switch (_mode) {
         Practice.focus => _PeriodGlow(
           period: running ? focus.round * 2 + (focus.onBreak ? 1 : 0) : 0,
           child: _PlanBar(
@@ -707,14 +716,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
             end: number(_plan.duration ~/ 60, 'minutes'),
           ),
         ),
-        Practice.breathe => Center(
-          child: _BreathOrb(
-            running: running,
-            box: _box,
-            elapsed: _elapsed,
-            cue: running ? t(cue) : null,
-          ),
-        ),
+        Practice.breathe => null,
         Practice.journey when _ownChosen => _StageBar(
           names: [for (final s in _own!.steps) s.mix],
           times: [
@@ -730,47 +732,72 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           times: [
             for (var i = 0; i < 3; i++) clock(i * _journey.duration ~/ 3),
           ],
+          arts: [
+            for (final slot in ArtSlot.journeyStages)
+              ArtShelf.instance.resolve(slot),
+          ],
           stage: running ? _journey.stage(_elapsed) : null,
           progress: running ? _elapsed / _journey.duration : null,
         ),
       };
 
-      final live = running
-          ? <Widget>[
-              Semantics(
-                liveRegion: true,
-                child: AnimatedSwitcher(
-                  duration: timed(context, settle),
-                  layoutBuilder: (current, previous) => Stack(
-                    alignment: AlignmentDirectional.topStart,
-                    children: [...previous, ?current],
-                  ),
-                  child: Text(
-                    status,
-                    key: ValueKey(status),
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+      final heading = running
+          ? Column(
+              key: const ValueKey('running'),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Semantics(
+                  liveRegion: true,
+                  child: AnimatedSwitcher(
+                    duration: timed(context, settle),
+                    layoutBuilder: (current, previous) => Stack(
+                      alignment: AlignmentDirectional.topStart,
+                      children: [...previous, ?current],
+                    ),
+                    child: Text(
+                      status,
+                      key: ValueKey(status),
+                      style: _mode == Practice.breathe
+                          ? display(30)
+                          : const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                            ),
                     ),
                   ),
                 ),
-              ),
-              Text(
-                clock(
-                  _mode == Practice.focus
-                      ? focus.remaining
-                      : _duration - _elapsed,
+                Text(
+                  clock(
+                    _mode == Practice.focus
+                        ? focus.remaining
+                        : _duration - _elapsed,
+                  ),
+                  style: TextStyle(
+                    fontSize: _mode == Practice.breathe ? 22 : 46,
+                    fontWeight: FontWeight.w300,
+                    height: 1.15,
+                    fontFeatures: figures,
+                  ),
                 ),
-                style: const TextStyle(
-                  fontSize: 46,
-                  fontWeight: FontWeight.w300,
-                  height: 1.15,
-                  fontFeatures: figures,
+              ],
+            )
+          : Column(
+              key: ValueKey(_mode),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                WholeWords(
+                  t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
+                  style: display(28),
                 ),
-              ),
-              const SizedBox(height: 16),
-            ]
-          : const <Widget>[];
+                const SizedBox(height: 6),
+                WholeWords(
+                  t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
+                  style: const TextStyle(fontSize: 15, color: paper),
+                ),
+              ],
+            );
 
       final actions = Wrap(
         key: _actions,
@@ -793,19 +820,6 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
               ),
             ),
           ),
-          if (running && _mode == Practice.focus) ...[
-            OutlinedButton(
-              onPressed: () {
-                setState(() => _distractions++);
-                _save();
-              },
-              child: Text(t('distraction')),
-            ),
-            Text(
-              number(_distractions, 'count'),
-              style: const TextStyle(color: soft, fontFeatures: figures),
-            ),
-          ],
         ],
       );
 
@@ -832,7 +846,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
 
       // The answer first: what this practice is, how long is left, start or
       // stop. Adjusting comes after, and redraws the plan above it live.
-      // Each practice has its own picture; a running journey shows its stage.
+      // Each practice has its own place; a running journey shows its stage.
       final slot = switch (_mode) {
         Practice.focus => ArtSlot.ritualFocus,
         Practice.breathe => ArtSlot.ritualBreathe,
@@ -841,71 +855,96 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
               ? ArtSlot.journeyStages[_journey.stage(_elapsed)]
               : ArtSlot.ritualJourney,
       };
-      final moon = MediaQuery.sizeOf(context).width < 360 ? 72.0 : 96.0;
-      List<Widget> practiceBody({required bool withFigure}) => [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  WholeWords(
-                    t(['focusTitle', 'calmTitle', 'journeyTitle'][_mode.index]),
-                    style: display(26),
-                  ),
-                  const SizedBox(height: 6),
-                  WholeWords(
-                    t(['focusIntro', 'calmIntro', 'journeyIntro'][_mode.index]),
-                    style: const TextStyle(fontSize: 15, color: soft),
-                  ),
-                ],
-              ),
-            ),
-            // Large text needs the picture's place for its words.
-            if (widget.wide ||
-                MediaQuery.textScalerOf(context).scale(16) <= 22) ...[
-              const SizedBox(width: 16),
-              SizedBox.square(
-                dimension: moon,
-                child: ClipOval(
-                  child: ScenePicture(
-                    art: ArtShelf.instance.resolve(slot),
-                    drift: running,
-                    cacheWidth:
-                        (moon * MediaQuery.devicePixelRatioOf(context) * 2)
-                            .round(),
-                  ),
-                ),
-              ),
-            ],
-          ],
-        ),
-        const SizedBox(height: 20),
-        ...live,
-        if (withFigure) ...[figure, const SizedBox(height: 20)],
-        actions,
-        ...notes,
-        if (!running) ...[
-          const SizedBox(height: 20),
-          const Divider(),
-          const SizedBox(height: 12),
-          ...setup,
-        ],
-      ];
-
-      Widget panel(List<Widget> children) => Panel(
-        padding: const EdgeInsets.all(20),
-        child: AnimatedSize(
+      final small = MediaQuery.sizeOf(context).width < 360;
+      final room = widget.wide
+          ? 300.0
+          : small
+          ? 168.0
+          : 206.0;
+      Widget hero(Animation<double>? breath) => _PracticeScene(
+        breath: breath,
+        lamp: _mode != Practice.focus || !running
+            ? 1
+            : focus.onBreak
+            ? .3
+            : 1 - .35 * _elapsed / _plan.duration,
+        art: ArtShelf.instance.resolve(slot),
+        session: widget.session,
+        running: running,
+        foot: AnimatedSwitcher(
           duration: timed(context, settle),
-          curve: ease,
-          alignment: Alignment.topCenter,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: children,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: AlignmentDirectional.bottomStart,
+            children: [...previous, ?current],
+          ),
+          child: heading,
+        ),
+        child: SizedBox(
+          // Running, the figure has the picture to itself.
+          height: room + (running && !widget.wide ? 56 : 0),
+          child: Center(
+            child: AnimatedSwitcher(
+              duration: timed(context, settle),
+              child: switch (_mode) {
+                Practice.breathe => BreathFlower(
+                  key: const ValueKey('flower'),
+                  breath: breath!,
+                  running: running,
+                  size: room * .94,
+                ),
+                Practice.focus => FocusCandle(
+                  key: const ValueKey('candle'),
+                  lit: running,
+                  resting: focus.onBreak,
+                  left: running ? 1 - _elapsed / _plan.duration : 1,
+                  size: Size(room * .7, room * .94),
+                ),
+                Practice.journey => const SizedBox.shrink(),
+              },
+            ),
           ),
         ),
       );
+
+      final picture = _mode == Practice.breathe
+          ? BreathPace(
+              running: running,
+              box: _box,
+              elapsed: _elapsed,
+              builder: (context, breath) => hero(breath),
+            )
+          : hero(null);
+
+      Widget panel(List<Widget> children, {Widget? top}) => Panel(
+        padding: EdgeInsets.zero,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: AnimatedSize(
+            duration: timed(context, settle),
+            curve: ease,
+            alignment: Alignment.topCenter,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ?top,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      final practice = [
+        if (axis != null) ...[axis, const SizedBox(height: 18)],
+        actions,
+        ...notes,
+      ];
 
       final history = _mode == Practice.focus && _history.isNotEmpty
           ? Column(
@@ -947,7 +986,6 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
                   _HistoryRow(
                     title:
                         '${t(row['tag'])} · ${MaterialLocalizations.of(context).formatShortDate(DateTime.parse(row['at']).toLocal())}',
-                    detail: number(row['count'], 'count'),
                     figure: clock(row['seconds']),
                   ),
               ],
@@ -976,7 +1014,15 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           children: [
             segmented,
             const SizedBox(height: 20),
-            panel(practiceBody(withFigure: true)),
+            panel([
+              ...practice,
+              if (!running) ...[
+                const SizedBox(height: 20),
+                const Divider(),
+                const SizedBox(height: 12),
+                ...setup,
+              ],
+            ], top: picture),
             if (history != null) ...[const SizedBox(height: 32), history],
           ],
         );
@@ -989,36 +1035,153 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: panel(practiceBody(withFigure: false))),
-              const SizedBox(width: 24),
-              SizedBox(
-                width: 400,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    panel([figure]),
-                    if (_mode == Practice.focus) ...[
-                      const SizedBox(height: 28),
-                      history ??
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              SectionHead(t('history')),
-                              Text(
-                                t('asideNote'),
-                                style: const TextStyle(color: soft),
-                              ),
-                            ],
-                          ),
+              Expanded(child: panel(practice, top: picture)),
+              // Running, only the past sessions stand beside the picture.
+              if (!running || _mode == Practice.focus) ...[
+                const SizedBox(width: 24),
+                SizedBox(
+                  width: 400,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (!running) panel(setup),
+                      if (_mode == Practice.focus) ...[
+                        if (!running) const SizedBox(height: 28),
+                        history ??
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SectionHead(t('history')),
+                                Text(
+                                  t('asideNote'),
+                                  style: const TextStyle(color: soft),
+                                ),
+                              ],
+                            ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ],
       );
     },
+  );
+}
+
+/// A practice in its place: the picture alive behind the figure, the words at
+/// its foot.
+class _PracticeScene extends StatefulWidget {
+  const _PracticeScene({
+    required this.art,
+    required this.session,
+    required this.running,
+    required this.child,
+    required this.foot,
+    this.breath,
+    this.lamp = 1,
+  });
+
+  final Animation<double>? breath;
+
+  /// How bright the desk lamp burns: lower as the plan goes, low in a break.
+  final double lamp;
+  final ArtChoice art;
+  final ListeningSession session;
+  final bool running;
+  final Widget child, foot;
+
+  @override
+  State<_PracticeScene> createState() => _PracticeSceneState();
+}
+
+class _PracticeSceneState extends State<_PracticeScene> {
+  late final _mood = ValueNotifier(_read());
+  late final _lamp = ValueNotifier<SleepPhase>(_light());
+  SleepPhase _light() => (lit: widget.lamp, dim: 0, stars: 1);
+
+  /// The weather is what is heard; a practice without sound still has life.
+  SceneMood _read() {
+    final heard = SceneMood.of(widget.session, ListeningVisual.world);
+    return widget.running && !heard.playing
+        ? const SceneMood(playing: true, wind: .15)
+        : widget.running
+        ? heard
+        : SceneMood.still;
+  }
+
+  void _changed() => _mood.value = _read();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.session.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(_PracticeScene old) {
+    super.didUpdateWidget(old);
+    if (old.running != widget.running || old.lamp != widget.lamp) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _changed();
+        _lamp.value = _light();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.session.removeListener(_changed);
+    _mood.dispose();
+    _lamp.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned.fill(
+        child: LivingScene(
+          art: widget.art,
+          mood: _mood,
+          lamp: _lamp,
+          breath: widget.breath,
+          alignment: const Alignment(0, -.2),
+        ),
+      ),
+      const Positioned.fill(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0x0010121a),
+                Color(0x0010121a),
+                Color(0xc010121a),
+                surface,
+              ],
+              stops: [0, .42, .74, 1],
+            ),
+          ),
+        ),
+      ),
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 12),
+          widget.child,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: widget.foot,
+          ),
+        ],
+      ),
+    ],
   );
 }
 
@@ -1220,8 +1383,12 @@ class _StageBar extends StatelessWidget {
     required this.stage,
     required this.progress,
     this.flex,
+    this.arts,
   });
   final List<String> names, times;
+
+  /// The stages as pictures: the one you are in is lit.
+  final List<ArtChoice>? arts;
 
   /// Each stage's share of the bar (its minutes); equal when null.
   final List<int>? flex;
@@ -1232,6 +1399,41 @@ class _StageBar extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      if (arts case final arts?) ...[
+        Row(
+          children: [
+            for (final (i, art) in arts.indexed) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: SizedBox(
+                    height: 64,
+                    child: AnimatedOpacity(
+                      duration: timed(context, crossfade),
+                      opacity: stage == null || stage == i
+                          ? 1
+                          : stage! > i
+                          ? .6
+                          : .32,
+                      child: Image.asset(
+                        stagingOf(art, tall: false).path,
+                        fit: BoxFit.cover,
+                        alignment: Alignment(art.crop, 0),
+                        cacheWidth: 420,
+                        excludeFromSemantics: true,
+                        errorBuilder: (_, _, _) =>
+                            const ColoredBox(color: raised),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+      ],
       SizedBox(
         height: 14,
         child: LayoutBuilder(
@@ -1300,142 +1502,15 @@ class _StageBar extends StatelessWidget {
   );
 }
 
-/// The breathing cue as a circle that fills on the in-breath and empties on
-/// the out-breath, timed to the real phase boundary. Static on reduced motion.
-class _BreathOrb extends StatefulWidget {
-  const _BreathOrb({
-    required this.running,
-    required this.box,
-    required this.elapsed,
-    required this.cue,
-  });
-  final bool running, box;
-  final int elapsed;
-  final String? cue;
-
-  @override
-  State<_BreathOrb> createState() => _BreathOrbState();
-}
-
-class _BreathOrbState extends State<_BreathOrb>
-    with SingleTickerProviderStateMixin {
-  late final _scale = AnimationController(vsync: this, value: .55);
-  int? _phase;
-
-  // (phase index, seconds left in the phase, target scale)
-  (int, int, double) _now() {
-    if (widget.box) {
-      final beat = widget.elapsed % 16;
-      final phase = beat ~/ 4;
-      return (phase, 4 - beat % 4, const [1.0, 1.0, .55, .55][phase]);
-    }
-    final beat = widget.elapsed % 10;
-    return beat < 4 ? (0, 4 - beat, 1.0) : (1, 10 - beat, .55);
-  }
-
-  @override
-  void didUpdateWidget(_BreathOrb old) {
-    super.didUpdateWidget(old);
-    if (!widget.running) {
-      _phase = null;
-      if (_scale.value != .55) {
-        _scale.animateTo(.55, duration: timed(context, settle));
-      }
-      return;
-    }
-    final (phase, left, target) = _now();
-    final cycle = widget.elapsed ~/ (widget.box ? 16 : 10);
-    final key = cycle * 4 + phase;
-    if (key == _phase) return;
-    _phase = key;
-    if (!motionOf(context)) {
-      _scale.value = target;
-      return;
-    }
-    _scale.animateTo(
-      target,
-      duration: Duration(seconds: math.max(1, left)),
-      curve: Curves.easeInOutSine,
-    );
-  }
-
-  @override
-  void dispose() {
-    _scale.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: 200,
-    child: Stack(
-      alignment: Alignment.center,
-      children: [
-        AnimatedContainer(
-          duration: timed(context, settle),
-          width: 200,
-          height: 200,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: raised,
-            // A faint ring marks the full breath the orb will grow to.
-            border: Border.all(
-              color: mint.withValues(alpha: widget.running ? 0 : .35),
-              width: 1.5,
-            ),
-          ),
-        ),
-        RepaintBoundary(
-          child: ScaleTransition(
-            scale: _scale,
-            child: Container(
-              width: 196,
-              height: 196,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: mint.withValues(alpha: .28),
-              ),
-            ),
-          ),
-        ),
-        if (widget.cue case final cue?)
-          AnimatedSwitcher(
-            duration: timed(context, settle),
-            child: Text(
-              cue,
-              key: ValueKey(cue),
-              textAlign: TextAlign.center,
-              style: display(widget.running ? 24 : 20)
-                  .copyWith(color: widget.running ? paper : soft),
-            ),
-          ),
-      ],
-    ),
-  );
-}
-
 class _HistoryRow extends StatelessWidget {
-  const _HistoryRow({
-    required this.title,
-    required this.detail,
-    required this.figure,
-  });
-  final String title, detail, figure;
+  const _HistoryRow({required this.title, required this.figure});
+  final String title, figure;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 10),
     child: Row(
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(fontSize: 15)),
-              const SizedBox(height: 2),
-              Text(detail, style: const TextStyle(fontSize: 13, color: soft)),
-            ],
-          ),
-        ),
+        Expanded(child: Text(title, style: const TextStyle(fontSize: 15))),
         Text(
           figure,
           style: const TextStyle(

@@ -24,7 +24,7 @@ class _MixCodeSheetState extends State<MixCodeSheet> {
     sheltered: widget.session.sheltered,
     downloads: [
       for (final layer in widget.session.downloadLayers)
-        MixDownload(layer.id, widget.session.solo == null ? layer.level : 0),
+        MixDownload(layer.id, layer.level),
     ],
   );
   String? _error;

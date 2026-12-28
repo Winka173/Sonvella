@@ -15,6 +15,7 @@ import '../listening.dart';
 import '../mix_code_sheet.dart';
 import '../rain_edition.dart';
 import '../scene/sleep_moon.dart';
+import '../scene/stage_scene.dart';
 import '../session.dart';
 import '../strings.dart';
 import 'bed_clock.dart';
@@ -22,7 +23,6 @@ import 'common.dart';
 import 'focus_ring.dart';
 import 'motion.dart';
 import 'library.dart';
-import 'sky.dart';
 import 'strands.dart';
 
 /// Callbacks the stage needs from the panel that hosts it.
@@ -91,27 +91,31 @@ class _StageState extends State<Stage> {
     return false;
   }
 
-  /// The sky with the moon. It takes no drag of its own, so a swipe on it
-  /// scrolls the page like a swipe anywhere else (LAN34-sonvella-01).
-  Widget _sky(
+  /// The painting of what plays. It takes no drag of its own, so a swipe on
+  /// it scrolls the page like a swipe anywhere else (LAN34-sonvella-01).
+  Widget _scene(
     ListeningVisual visual, {
-    required double moonDiameter,
-    required double moonY,
-  }) {
-    final sky = NightSky(
-      session,
-      visual: visual,
-      moonDiameter: moonDiameter,
-      moonY: moonY,
-      artKey: widget.artKey,
-      showMoon: widget.showArt,
-    );
-    return sky;
-  }
+    double radius = 0,
+    bool full = false,
+  }) => ValueListenableBuilder<bool>(
+    valueListenable: widget.host.immersive,
+    // Behind the full picture this one would only draw for nobody.
+    builder: (context, hidden, child) =>
+        TickerMode(enabled: !hidden, child: child!),
+    child: KeyedSubtree(
+      key: widget.artKey,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: widget.showArt,
+        builder: (context, show, child) =>
+            Opacity(opacity: show ? 1 : 0, child: child),
+        child: StageScene(session, visual: visual, radius: radius, full: full),
+      ),
+    ),
+  );
 
   Drag? _skyDrag;
 
-  /// A sky beside the scrolling column scrolls it: up reaches the mixer, down
+  /// A picture beside the scrolling column scrolls it: up reaches the mixer, down
   /// at the top closes the stage, as on the column itself.
   Widget _scrollsBeside(Widget sky) => GestureDetector(
     behavior: HitTestBehavior.opaque,
@@ -229,13 +233,18 @@ class _StageState extends State<Stage> {
     },
   );
 
+  /// How much of the screen the painting takes on a phone held upright.
+  static double paintingHeight(Size screen) =>
+      (screen.height * .62).clamp(300.0, screen.width * 1.5).toDouble();
+
   Widget _narrow(BuildContext context, ListeningVisual visual) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
-    final skyHeight = (width * .92)
-        .clamp(240.0, math.max(240.0, height * .46))
-        .toDouble();
-    final moon = math.min(math.min(width * .62, skyHeight * .7), 300.0);
+    final media = MediaQuery.of(context);
+    final painting = math.max(300.0, paintingHeight(media.size));
+    // The title rises into the painting's quiet foreground.
+    final open = math.max(
+      140.0,
+      painting - media.padding.top - 56 - math.min(128, painting * .27),
+    );
     Widget inset(Widget child) => Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 640),
@@ -245,39 +254,63 @@ class _StageState extends State<Stage> {
         ),
       ),
     );
-    return SafeArea(
-      child: Column(
-        children: [
-          _header(context),
-          Expanded(
-            child: NotificationListener<ScrollNotification>(
-              onNotification: _onScroll,
-              child: SingleChildScrollView(
-                controller: widget.host.scroll,
-                physics: _physics,
-                padding: const EdgeInsets.only(bottom: 28),
-                child: _InReadingOrder(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      SizedBox(
-                        height: skyHeight,
-                        child: _sky(visual, moonDiameter: moon, moonY: .5),
+    return Stack(
+      children: [
+        // Scrolled, the painting sinks slower than the page and gives way.
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: painting,
+          child: AnimatedBuilder(
+            animation: widget.host.scroll,
+            builder: (context, child) {
+              final scroll = widget.host.scroll;
+              final past = scroll.hasClients && scroll.position.hasPixels
+                  ? math.max(0.0, scroll.position.pixels)
+                  : 0.0;
+              return Transform.translate(
+                offset: Offset(0, -past * .5),
+                child: Opacity(
+                  opacity: (1 - past / (open * .9)).clamp(0.0, 1.0),
+                  child: child,
+                ),
+              );
+            },
+            child: _scene(visual),
+          ),
+        ),
+        SafeArea(
+          child: Column(
+            children: [
+              _header(context),
+              Expanded(
+                child: NotificationListener<ScrollNotification>(
+                  onNotification: _onScroll,
+                  child: SingleChildScrollView(
+                    controller: widget.host.scroll,
+                    physics: _physics,
+                    padding: const EdgeInsets.only(bottom: 28),
+                    child: _InReadingOrder(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(height: open),
+                          inset(_Details(session, visual: visual)),
+                          const SizedBox(height: 32),
+                          inset(_MixSection(session)),
+                          const SizedBox(height: 32),
+                          inset(_Others(session, visual: visual)),
+                        ],
                       ),
-                      const SizedBox(height: 8),
-                      inset(_Details(session, visual: visual)),
-                      const SizedBox(height: 32),
-                      inset(_MixSection(session)),
-                      const SizedBox(height: 32),
-                      inset(_Others(session, visual: visual)),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -286,7 +319,7 @@ class _StageState extends State<Stage> {
     parent: ClampingScrollPhysics(),
   );
 
-  /// A phone on its side: the moon and the transport stay on the left, the
+  /// A phone on its side: the painting and the transport stay on the left, the
   /// name and the mixer scroll on the right. Pause never leaves the screen.
   Widget _short(BuildContext context, ListeningVisual visual) => SafeArea(
     child: Column(
@@ -307,15 +340,8 @@ class _StageState extends State<Stage> {
                       children: [
                         Expanded(
                           child: _scrollsBeside(
-                            LayoutBuilder(
-                              builder: (context, box) => _sky(
-                                visual,
-                                moonDiameter: math.min(
-                                  box.maxWidth * .62,
-                                  box.maxHeight * .8,
-                                ),
-                                moonY: .5,
-                              ),
+                            SizedBox.expand(
+                              child: _scene(visual, radius: 16, full: true),
                             ),
                           ),
                         ),
@@ -372,31 +398,29 @@ class _StageState extends State<Stage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(
-                          child: LayoutBuilder(
-                            builder: (context, box) => _scrollsBeside(
-                              _sky(
-                                visual,
-                                moonDiameter: math.min(
-                                  math.min(
-                                    box.maxWidth * .5,
-                                    box.maxHeight * .64,
-                                  ),
-                                  420.0,
-                                ),
-                                moonY: .48,
+                    child: _scrollsBeside(
+                      Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          _scene(visual, radius: 20),
+                          Align(
+                            alignment: AlignmentDirectional.bottomStart,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                28,
+                                12,
+                                28,
+                                24,
+                              ),
+                              child: _Details(
+                                session,
+                                visual: visual,
+                                large: true,
                               ),
                             ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
-                          child: _Details(session, visual: visual, large: true),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(width: 32),
@@ -431,7 +455,7 @@ class _StageState extends State<Stage> {
 
 /// The scrolled part takes Tab from top to bottom. In the header's widget
 /// order the mixer strands came last, because their rows are built during
-/// layout: Tab reached Mute and Solo scrolled out of view.
+/// layout: Tab reached Mute scrolled out of view.
 class _InReadingOrder extends StatelessWidget {
   const _InReadingOrder({required this.child});
   final Widget child;
@@ -458,8 +482,8 @@ class _Details extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // On the phone the title block sits centred under the moon; on the wide
-    // stage it reads from the left edge of the sky column.
+    // On the phone the title block sits centred at the foot of the painting;
+    // on the wide stage it reads from the painting's left edge.
     final centre = this.centre && !large;
     final align = centre ? CrossAxisAlignment.center : CrossAxisAlignment.start;
     final textAlign = centre ? TextAlign.center : TextAlign.start;
@@ -1091,44 +1115,36 @@ class _Immersive extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 const ColoredBox(color: background),
-                // The strongest moment: the sky alone, the moon large.
+                // The strongest moment: the place alone, edge to edge.
                 TickerMode(
                   enabled: on,
-                  child: LayoutBuilder(
-                    builder: (context, box) {
-                      final moon = math.min(
-                        math.min(box.maxWidth * .74, box.maxHeight * .5),
-                        560.0,
-                      );
-                      return Stack(
-                        fit: StackFit.expand,
+                  child: StageScene(session, visual: visual, full: true),
+                ),
+                SafeArea(
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          NightSky(
-                            session,
-                            visual: visual,
-                            moonDiameter: moon,
-                            moonY: .42,
-                          ),
-                          Positioned(
-                            left: 24,
-                            right: 24,
-                            top: box.maxHeight * .42 + moon / 2 + 48,
-                            child: SessionSelect(
-                              session: session,
-                              select: (s) =>
-                                  (s.playingMix?.name, s.playingScene?.id),
-                              builder: (context, _) => Text(
-                                playingTitle(context, session),
-                                textAlign: TextAlign.center,
-                                textScaler: MediaQuery.textScalerOf(context)
-                                    .clamp(maxScaleFactor: 1.4),
-                                style: display(30),
-                              ),
+                          TimerMoon(session, size: 64),
+                          const SizedBox(height: 14),
+                          SessionSelect(
+                            session: session,
+                            select: (s) =>
+                                (s.playingMix?.name, s.playingScene?.id),
+                            builder: (context, _) => Text(
+                              playingTitle(context, session),
+                              textAlign: TextAlign.center,
+                              textScaler: MediaQuery.textScalerOf(context)
+                                  .clamp(maxScaleFactor: 1.4),
+                              style: display(30),
                             ),
                           ),
                         ],
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 ),
               ],

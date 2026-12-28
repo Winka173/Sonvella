@@ -11,6 +11,8 @@ import '../content/sound_scenes.dart';
 import '../controls.dart';
 import '../design.dart';
 import '../scene/art.dart';
+import '../scene/living.dart';
+import '../scene/places.dart';
 import '../session.dart';
 import 'common.dart';
 import 'focus_ring.dart';
@@ -58,6 +60,37 @@ class NoiseShelf extends StatelessWidget {
   );
 }
 
+/// A noise as the place that sounds like it: a waterfall, rain in blossom, a
+/// deep river. It moves while it plays.
+class NoiseArt extends StatelessWidget {
+  const NoiseArt(this.noise, {super.key, required this.size, this.live});
+  final NoiseColor noise;
+  final double size;
+  final ListeningSession? live;
+
+  @override
+  Widget build(BuildContext context) {
+    final cover = noiseCover(noise);
+    final staging = stagingOf(cover, tall: true);
+    return switch (live) {
+      final session? => ClipOval(
+        child: SizedBox.square(
+          dimension: size,
+          child: SessionMood(
+            session,
+            visual: ListeningVisual.world,
+            builder: (context, mood) => LivingScene(
+              art: (path: staging.path, crop: staging.crop),
+              mood: mood,
+            ),
+          ),
+        ),
+      ),
+      null => Cover((path: staging.path, crop: staging.crop), size: size),
+    };
+  }
+}
+
 class _NoiseMoon extends StatelessWidget {
   const _NoiseMoon(this.session, this.noise, {required this.size});
   final ListeningSession session;
@@ -92,7 +125,11 @@ class _NoiseMoon extends StatelessWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        Cover(noiseCover(noise), size: size),
+                        NoiseArt(
+                          noise,
+                          size: size,
+                          live: playing ? session : null,
+                        ),
                         // A disc under the glyph keeps it readable on the
                         // palest of the three paintings.
                         AnimatedContainer(
@@ -318,7 +355,10 @@ class _SceneCardState extends State<SceneCard> {
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            SceneArt(scene),
+                            SceneArt(
+                              scene,
+                              live: playing ? widget.session : null,
+                            ),
                             if (scene.premium)
                               const PositionedDirectional(
                                 top: 8,
@@ -361,27 +401,50 @@ class _SceneCardState extends State<SceneCard> {
   }
 }
 
-/// A scene's painting, cut from its middle and decoded at the size shown.
+/// A scene's painting, tall as the card is, decoded at the size shown. The
+/// one that plays is alive on its card too.
 class SceneArt extends StatelessWidget {
-  const SceneArt(this.scene, {super.key});
+  const SceneArt(this.scene, {super.key, this.live});
   final SoundScene scene;
+
+  /// The session while this scene plays.
+  final ListeningSession? live;
 
   @override
   Widget build(BuildContext context) {
     final art = sceneCover(scene.art);
     return LayoutBuilder(
-      builder: (context, box) => Image.asset(
-        art.path,
-        fit: BoxFit.cover,
-        alignment: Alignment(art.crop, 0),
-        cacheHeight:
-            (box.maxHeight * MediaQuery.devicePixelRatioOf(context) * 1.1)
-                .round()
-                .clamp(1, 900),
-        gaplessPlayback: true,
-        excludeFromSemantics: true,
-        errorBuilder: (_, _, _) => const ColoredBox(color: raised),
-      ),
+      builder: (context, box) {
+        final staging = stagingOf(
+          art,
+          tall: box.maxHeight >= box.maxWidth * 1.05,
+        );
+        final still = Image.asset(
+          staging.path,
+          fit: BoxFit.cover,
+          alignment: Alignment(staging.crop, 0),
+          cacheHeight:
+              (box.maxHeight * MediaQuery.devicePixelRatioOf(context) * 1.1)
+                  .round()
+                  .clamp(1, 1536),
+          gaplessPlayback: true,
+          excludeFromSemantics: true,
+          errorBuilder: (_, _, _) => const ColoredBox(color: raised),
+        );
+        return AnimatedSwitcher(
+          duration: timed(context, crossfade),
+          layoutBuilder: (current, previous) =>
+              Stack(fit: StackFit.expand, children: [...previous, ?current]),
+          child: switch (live) {
+            final session? => SessionMood(
+              session,
+              visual: ListeningVisual.world,
+              builder: (context, mood) => LivingScene(art: art, mood: mood),
+            ),
+            null => still,
+          },
+        );
+      },
     );
   }
 }

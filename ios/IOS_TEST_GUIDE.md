@@ -54,7 +54,7 @@ Run each case on all three devices unless the Steps say otherwise. The Android c
 | T21 | Audio focus | Play audio in Safari or Music over Sonvella; receive a phone call or a FaceTime call; Siri; an alarm (Android 8). | Sonvella pauses and offers to resume after; no stuck audio. |  |  |  |
 | T22 | Headphones unplugged | Unplug wired or disconnect Bluetooth headphones while playing (Android 9, not run on Android). | Playback pauses. |  |  |  |
 | T23 | Sleep timer | Open the sheet (15/30/45/60/90 and a custom length); a 1 minute timer (Android 5). | Countdown in the top bar; fades about 20 s; paused at about 60 s; Live Activity per the widget steps. |  |  |  |
-| T24 | Mixer | Add layers, mute and solo, move faders (Android 4). | Solo greys others; faders change the level. |  |  |  |
+| T24 | Mixer | Add layers, mute, move faders (Android 4). | Mute strikes the level through; faders change the level. |  |  |  |
 | T25 | Library covers | Library shelf shows covers for all pack rows and Downloads cards (Android 6, 10). | 50 covers on the right packs. |  |  |  |
 | T26 | Free pack download | Download Nature Essentials I: dialog with sizes and free space, progress, Available offline (Android 7, 11). | About 127 MB; offline when done; plays from the pack file (Background Assets). |  |  |  |
 | T27 | Cancel and kill during download | Cancel at about 25%; start again; force-quit during a download and reopen (Android 12, 14). | 'Download cancelled' then Download again; reopened app resumes or shows Available offline. |  |  |  |

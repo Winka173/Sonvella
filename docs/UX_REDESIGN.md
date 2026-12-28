@@ -9,11 +9,11 @@ Decision record, 28 November 2026. This contract governs the rebuilt Flutter UI 
 | Object | Fields and units | Real size |
 |---|---|---|
 | Listening entry | world mix, Aria (track), Rainfall alone, Field wind alone; title, subtitle, artwork crop, accent | 4 bundled, plus downloaded recordings played alone |
-| Mix | three layer gains 0–100 %, mute, solo, master 0–100 %, perspective (under shelter / open air), rain recording (6), downloaded layers (catalog id and level 0–100 %; each one ready, needs a download, needs Premium or unavailable here) | 1 live mix; 0–4 downloaded layers |
+| Mix | three layer gains 0–100 %, mute, master 0–100 %, perspective (under shelter / open air), rain recording (6), downloaded layers (catalog id and level 0–100 %; each one ready, needs a download, needs Premium or unavailable here) | 1 live mix; 0–4 downloaded layers |
 | Saved mix | name (1–64 chars), levels, rain recording, perspective, downloaded layers (ids and levels) | 0–40 |
 | Favourite | world or one layer entry; a downloaded recording by catalog id | 0–4 bundled; 0–500 downloaded |
 | Sleep timer | 1–720 min, countdown m:ss, 20 s fade | 0–1 |
-| Ritual | Focus (work 1–120, break 1–60, long break 1–60 min, activity tag, distractions), Breathe (gentle 4–6 or box 4–4–4–4, 1–30 min), Journey (1–60 min, 3 stages that drive the mix) | 1 running at a time; history ≤ 40 |
+| Ritual | Focus (work 1–120, break 1–60, long break 1–60 min, activity tag), Breathe (gentle 4–6 or box 4–4–4–4, 1–30 min), Journey (1–60 min, 3 stages that drive the mix) | 1 running at a time; history ≤ 40 |
 | Pack | title, size MB, recordings (title, credit, licence), store state (missing, queued, waiting, paused, confirm, downloading %, installing, ready, update, failed, cancelled, unavailable), subscription product | store catalog |
 | Device settings | language (device, en, vi), Drive sync (unsupported, off, working, ready, failed; account, last sync) | 1 |
 
@@ -80,7 +80,7 @@ The owner chose the mood **"Night sky, deep"** for listening before sleep and as
 | B. Dials | One round knob per sound like a desk: drag up or down to turn; the lit arc is the level in the layer's hue. Mute and solo are icon toggles under each knob; master is a thin line beneath. | All knobs. | Each knob is a screen-reader slider and takes arrow keys, Home and End. |
 | C. Line sliders | The three moving strands, now with a star thumb on a dotted star-dust track. | All strands. | Real `Slider`s underneath. |
 
-Every variant keeps reset, mute, solo, master, rain recording, perspective, save mix and the mix code.
+Every variant keeps reset, mute, master, rain recording, perspective, save mix and the mix code.
 
 **States added.** Hint shown / dismissed; dragging (readout visible); paused (halo rests dim and still, stars still); reduced motion (no breathing, rings or drift; levels still change the light at once).
 
@@ -122,7 +122,7 @@ The owner asked for a picture per recording, scene and ritual, and chose three e
 
 **Responsive and platform.** The moon keeps its sizes from §6 (phone 62 % of the width up to 300 px; wide stage up to 420 px; immersive up to 560 px); the layer scales with the disc. The rituals panel shows its picture as a 96 px moon beside the practice title (72 px under 360 px wide), the same on every platform. Android, iOS, macOS, Windows and Web behave the same; on Web and desktop a hidden tab or minimised window stops the tickers through the lifecycle.
 
-**Rejected.** A full-screen photo behind the stage (the moon is the window), particles over the whole sky that would read as an audio meter, a fake countdown animation, colour per recording on chrome, a crossfade on every level change.
+**Rejected** (superseded by §14). A full-screen photo behind the stage (the moon is the window), particles over the whole sky that would read as an audio meter, a fake countdown animation, colour per recording on chrome, a crossfade on every level change.
 
 ## 10. Downloads & storage, pack cards (option A, 29 November 2026)
 
@@ -160,7 +160,7 @@ The owner approved every small item of `docs/UI_AUDIT_2026-11-29.md` plus credit
 
 **Responsive.** Pushed pages keep one centred column (Downloads 640 px, credits 760 px, legal 720 px) at every width; on a tablet or desktop they sit beside the navigation. Dialogs are 280 to 560 px wide. Desktop mixer rows are one step larger (16/13.5/15) and the mixer column is 440 px from a 1200 px window.
 
-**Small items.** Mute and Solo keep their pill inside a 48 px tap area. The mix code is one line (start…end) in the UI face with Copy code as the filled action; the whole code shows, selectable, only when the clipboard fails. Breathe at rest shows "Breathe in · 4" and a faint ring at full size. Phone sections have one header (title beside the timer). The player bar always says what plays. Filter chips wrap; a chosen chip is raised, outlined in light and set in 600. A saved mix shows its rain recording's moon; "N of 40" appears above 30 mixes. Length counters appear in the last quarter of the limit. Downloads: one intro line; the Premium pill reads Unlock; a pack that brings a required one says "Includes Terrace rain (10.6 MB)".
+**Small items.** Mute keeps its pill inside a 48 px tap area. The mix code is one line (start…end) in the UI face with Copy code as the filled action; the whole code shows, selectable, only when the clipboard fails. Breathe at rest shows "Breathe in · 4" and a faint ring at full size. Phone sections have one header (title beside the timer). The player bar always says what plays. Filter chips wrap; a chosen chip is raised, outlined in light and set in 600. A saved mix shows its rain recording's moon; "N of 40" appears above 30 mixes. Length counters appear in the last quarter of the limit. Downloads: one intro line; the Premium pill reads Unlock; a pack that brings a required one says "Includes Terrace rain (10.6 MB)".
 
 **Subscription sheet.** Premium is sold monthly or yearly. The sheet lists the store's plans as two choices, yearly first and chosen, with "Save N%" computed from the two store prices (rounded down, same currency only), then the chosen plan's price and renewal, the store's cancellation terms and the legal links, and Continue to store. Rejected: a hard-coded saving or price, a plan the store does not sell, a pre-ticked upsell hidden below the fold.
 
@@ -213,3 +213,27 @@ Approved by the owner on 28 December 2026. Not approved, so absent: a one-tap "T
 **Welcome film.** Shown once, to a new listener only, and again from Settings > About. Three parts, about 18 seconds, turning by themselves; the moon goes through all of them: it opens onto three places, sinks into the strands, and wanes into the bedside clock. Skip and the last button only open the Library. A hand on it stops the turning; reduced motion shows each part at rest. It supersedes the no-onboarding half of D27.
 
 **Rejected.** Autoplay after a download, a slider under the noise moons, category icons on scenes, a "next" button on home-screen widgets, an alarm.
+
+## 14. Living places (28 December 2026)
+
+Owner, 28 December 2026: art, animation and effects are the weakest part of every app; no picture may look built from geometric shapes. This section replaces §6's sky and halo, §9's effects and the breathing orb. Process: `design-taste-frontend` app run and `frontend-ui-engineering`. Reference: Portal's store listing and a published review (full-screen moving places, controls that leave, breathing patterns, a plain focus timer), with the notes on Calm, BetterSleep, Dark Noise and myNoise in [the research](COMPETITOR_RESEARCH.md).
+
+**Face and signature.** *The place is alive.* The painting fills the top of the stage and moves only where it would: rain falls where the picture is open to the sky, drops run down where there is glass, water shimmers, grass leans, a fire and lamps waver. It replaces the moon porthole, its rings, dots and drawn lines.
+
+| Screen | Its question | What answers it |
+|---|---|---|
+| Stage | What am I hearing? | The place, edge to edge, its weather at the levels heard; the name and Pause at its foot. |
+| Full screen | Nothing to do now | The place alone and its name. |
+| Focus | How long is left? | The desk by the window; the time over it. The lamp burns lower through the plan and very low in a break. |
+| Breathe | In or out? | The whole picture comes nearer and brighter over the real length of the in-breath and sinks back over the out-breath; the cue in words. |
+| Journey | Where am I? | The stage you are in fills the panel; three small windows show the way, the one you are in lit. |
+
+**States.** Playing: alive. Paused: it settles back in about two seconds to the untouched painting and stops drawing. Level zero: that weather stops. Sleep timer: the painted lamps burn down with it and the screen dims as before. Reduced motion: the still painting, no frames; the breath changes state without travel. Hidden app, screen off, stage closed or covered: no frames. Shader missing: the still painting.
+
+**Cost.** One fragment shader (`shaders/living.frag`, no library), one painting and one small map in memory, 30 frames a second at most, one scene drawn at a time (the stage's stops behind full screen). Phone battery and heat are not measured yet.
+
+**Wide windows.** The painting takes the left column with the title inside it; the mixer stays on the right. On its side a phone keeps picture and transport on the left.
+
+**Rejected.** Falling particles over the controls, lightning that flashes (the storm only swells, slowly), video loops (size, battery), stars or rings drawn in code, a separate animation for every tile (only the scene that plays moves on its card).
+
+**Removed the same day** (checked against comparable apps first): the distraction counter in Focus (not found in what we read of Noisli, Portal, Endel, Tide, Brain.fm or Forest) and Solo on each strand (not found for BetterSleep, Noisli, A Soft Murmur or Soundscape Mixer). Kept because comparable apps have them: mix codes (A Soft Murmur, Noisli, myNoise and White Noise share mixes) and the ready nature mixes (Noisli's curated Combos).

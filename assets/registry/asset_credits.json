@@ -3416,6 +3416,222 @@
     "sourceUrl": "https://opengameart.org/content/we-drove-all-night-game-soundtrack"
   },
   {
+    "id": "map.aria-studio",
+    "title": "Movement map: aria studio",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.journey-approach",
+    "title": "Movement map: journey approach",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.journey-clearing",
+    "title": "Movement map: journey clearing",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.journey-dome",
+    "title": "Movement map: journey dome",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.pack-noise-brown",
+    "title": "Movement map: pack noise brown",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.pack-noise-pink",
+    "title": "Movement map: pack noise pink",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-gutter",
+    "title": "Movement map: rain gutter",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-observatory",
+    "title": "Movement map: rain observatory",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-outdoor",
+    "title": "Movement map: rain outdoor",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-roof",
+    "title": "Movement map: rain roof",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-roof-gutter",
+    "title": "Movement map: rain roof gutter",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-terrace",
+    "title": "Movement map: rain terrace",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.rain-window",
+    "title": "Movement map: rain window",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.ritual-breathe",
+    "title": "Movement map: ritual breathe",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.ritual-focus",
+    "title": "Movement map: ritual focus",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.ritual-journey",
+    "title": "Movement map: ritual journey",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-anchored-boat",
+    "title": "Movement map: scene anchored boat",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-attic-rain",
+    "title": "Movement map: scene attic rain",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-closed-library",
+    "title": "Movement map: scene closed library",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-neon-alley",
+    "title": "Movement map: scene neon alley",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-night-train",
+    "title": "Movement map: scene night train",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-piano-window",
+    "title": "Movement map: scene piano window",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-starship-cabin",
+    "title": "Movement map: scene starship cabin",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-storm-tent",
+    "title": "Movement map: scene storm tent",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-tavern-fire",
+    "title": "Movement map: scene tavern fire",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.scene-winter-hearth",
+    "title": "Movement map: scene winter hearth",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
+    "id": "map.wind-field",
+    "title": "Movement map: wind field",
+    "author": "Sonvella",
+    "license": "LicenseRef-Sonvella-Original",
+    "attribution": null,
+    "sourceUrl": null
+  },
+  {
     "id": "mark.0849ffd91698",
     "title": "Observatory mark",
     "author": "Sonvella",

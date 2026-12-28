@@ -653,6 +653,9 @@ class _NatureListeningState extends State<_NatureListening> {
                 for (final mix in mixes)
                   ListTile(
                     contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    leading: ArtShelf.instance.has(mix.art)
+                        ? Cover((path: mix.art, crop: 0), size: 56, radius: 12)
+                        : null,
                     title: Text(tr(context, mix.titleKey)),
                     subtitle: Text(tr(context, mix.detailKey)),
                     trailing: Icon(

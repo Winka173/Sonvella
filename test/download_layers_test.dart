@@ -198,11 +198,6 @@ void main() {
 
       session.changeDownloadGain('b', .2);
       expect(audio.gains['b'], .2);
-      // Soloing a built-in strand silences the downloaded ones too.
-      session.toggleSolo(1);
-      expect(audio.gains['b'], 0);
-      session.toggleSolo(1);
-      expect(audio.gains['b'], .2);
 
       await session.removeDownloadLayer('c');
       expect(audio.attached.containsKey('c'), isFalse);

@@ -114,7 +114,6 @@ class ListeningSession extends ChangeNotifier {
   bool get hasJourneyGains => _journeyGains != null;
   List<double> get gains => List.unmodifiable(_journeyGains ?? _gains);
   final muted = <int>{};
-  int? solo;
   int? _selectedLayer;
   int? get selectedLayer => _selectedLayer;
   DownloadedTrack? _downloaded;
@@ -646,7 +645,7 @@ class ListeningSession extends ChangeNotifier {
   /// The layer heard alone. Only a downloaded recording plays alone; opening
   /// another entry keeps the mix and only changes what the stage shows
   /// (owner, 30/11: the rain stayed silent after opening another entry).
-  int? get _soloLayer => _downloaded == null ? null : 0;
+  int? get _aloneLayer => _downloaded == null ? null : 0;
   Duration get position => _auditionLayer == null
       ? Duration.zero
       : _resumeAt ?? audio.position(_auditionLayer!);
@@ -768,13 +767,13 @@ class ListeningSession extends ChangeNotifier {
     return _transport;
   }
 
-  /// What layer [i] plays at before the master: mute, solo, a journey's ramp
+  /// What layer [i] plays at before the master: mute, a journey's ramp
   /// and a single-entry preview applied. The scene overlay reads it.
   double heardLevel(int i) {
-    final preview = _soloLayer;
+    final preview = _aloneLayer;
     final gain = (_journeyGains ?? _gains)[i];
     return preview == null
-        ? (muted.contains(i) || (solo != null && solo != i) ? 0 : gain)
+        ? (muted.contains(i) ? 0 : gain)
         : (preview == i ? (gain > 0 ? gain : _auditionGains[i]) : 0);
   }
 
@@ -790,7 +789,6 @@ class ListeningSession extends ChangeNotifier {
     if (_sheltered == sheltered) return;
     _sheltered = sheltered;
     _selectedLayer = null;
-    solo = null;
     _applyLayers();
     _changed();
   }
@@ -833,7 +831,6 @@ class ListeningSession extends ChangeNotifier {
         if (mix != null) {
           _sheltered = mix.sheltered ?? _sheltered;
           muted.clear();
-          solo = null;
           _selectedLayer = null;
           _journeyGains = null;
           _gains = List.of(mix.levels);
@@ -862,7 +859,7 @@ class ListeningSession extends ChangeNotifier {
   }
 
   void _applyLayers() {
-    audio.setSheltered(_sheltered && _soloLayer == null && solo == null);
+    audio.setSheltered(_sheltered && _aloneLayer == null);
     for (var i = 0; i < layerFiles.length; i++) {
       _apply(i);
     }
@@ -870,9 +867,9 @@ class ListeningSession extends ChangeNotifier {
   }
 
   /// What a downloaded layer plays at before the master: silent while it
-  /// cannot sound here, while one entry plays alone, or while a strand solos.
+  /// cannot sound here or while one entry plays alone.
   double downloadLevel(DownloadLayer layer) =>
-      !layer.ready || _soloLayer != null || solo != null ? 0 : layer.level;
+      !layer.ready || _aloneLayer != null ? 0 : layer.level;
 
   void _applyDownload(DownloadLayer layer) {
     final backend = audio;
@@ -1101,13 +1098,6 @@ class ListeningSession extends ChangeNotifier {
     _changed();
   }
 
-  void toggleSolo(int index) {
-    _tuneMix();
-    solo = solo == index ? null : index;
-    _applyLayers();
-    _notify();
-  }
-
   void resetMix() {
     // A scene goes back to how it was made, with every sound it lost.
     if (_scene case final scene?) {
@@ -1116,14 +1106,13 @@ class ListeningSession extends ChangeNotifier {
       return;
     }
     muted.clear();
-    solo = null;
     changeMaster(defaultMaster);
     updateGains(defaultGains);
   }
 
   List<double> get audibleLevels => [
     for (var i = 0; i < _gains.length; i++)
-      if (muted.contains(i) || (solo != null && solo != i)) 0 else _gains[i],
+      if (muted.contains(i)) 0 else _gains[i],
   ];
 
   void saveMix(String name) {
@@ -1135,7 +1124,7 @@ class ListeningSession extends ChangeNotifier {
       'at': _now().millisecondsSinceEpoch,
       'downloads': [
         for (final layer in _layers)
-          MixDownload(layer.id, solo == null ? layer.level : 0).toJson(),
+          MixDownload(layer.id, layer.level).toJson(),
       ],
     });
     _deletedMixes.remove(mix.name);
@@ -1273,7 +1262,6 @@ class ListeningSession extends ChangeNotifier {
         _selectedLayer != null ||
         _journeyGains != null ||
         muted.isNotEmpty ||
-        solo != null ||
         (mix.rain ?? _rain) != _rain ||
         (mix.sheltered ?? _sheltered) != _sheltered ||
         !listEquals(mix.levels, _gains) ||

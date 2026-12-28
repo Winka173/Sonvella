@@ -10,6 +10,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../design.dart';
 import '../scene/art.dart';
 import '../scene/sleep_moon.dart';
+import '../scene/stage_scene.dart';
 import '../session.dart';
 import 'common.dart';
 
@@ -267,20 +268,15 @@ class _BedClockState extends State<BedClock> {
 
   Widget _moon(double size) => SleepWatch(
     widget.session,
-    builder: (context, phase) => SizedBox.square(
-      dimension: size,
-      child: ClipOval(
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            SessionSelect(
-              session: widget.session,
-              select: (s) => sceneArt(playingVisual(s), s),
-              builder: (context, art) =>
-                  Opacity(opacity: .7, child: Cover(art, size: size)),
-            ),
-            MoonShade(phase),
-          ],
+    builder: (context, phase) => Opacity(
+      opacity: .7,
+      child: PaintedMoon(
+        phase,
+        size: size,
+        instead: SessionSelect(
+          session: widget.session,
+          select: (s) => sceneArt(playingVisual(s), s),
+          builder: (context, art) => Cover(art, size: size),
         ),
       ),
     ),
