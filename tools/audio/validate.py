@@ -10,8 +10,9 @@ import sys
 import wave
 
 # Store packs carry stereo 16-bit FLAC (lossless; SoLoud decodes it with dr_flac).
-# Bundled starter audio stays PCM16 WAV.
-FLAC_ROOT = "content/distribution/"
+# Bundled starter audio stays PCM16 WAV, but for the noise shelf's three loops
+# (tools/audio/noise_shelf.py): FLAC there saves 14 MB of download.
+FLAC_ROOTS = ("content/distribution/", "assets/audio/noise_")
 ATTRIBUTION_LICENSES = {"CC-BY-4.0", "CC-BY-3.0"}
 
 
@@ -74,8 +75,8 @@ def audio_checks(root, entry, path):
     if not all(isinstance(stats.get(k), (float, int)) and math.isfinite(stats[k]) for k in required):
         raise ValueError("Missing numeric DSP analysis")
     if entry["codec"] == "flac":
-        if not entry["file"].startswith(FLAC_ROOT) or path.suffix != ".flac":
-            raise ValueError("FLAC is the store-pack profile under content/distribution/")
+        if not entry["file"].startswith(FLAC_ROOTS) or path.suffix != ".flac":
+            raise ValueError("FLAC is the profile of store packs and the noise shelf")
         rate, channels, bits, frames = flac_streaminfo(path)
         if (channels, bits) != (2, 16) or rate not in (44100, 48000):
             raise ValueError("Expected the stereo 16-bit FLAC distribution profile")

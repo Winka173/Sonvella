@@ -3760,6 +3760,30 @@
     "sourceUrl": "https://freesound.org/people/flumpytripod/sounds/828795/"
   },
   {
+    "id": "noise_brown",
+    "title": "Smooth brown noise (built in)",
+    "author": "SFX Jar",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://sfxjar.com/brown-noise/"
+  },
+  {
+    "id": "noise_pink",
+    "title": "Pink noise (built in)",
+    "author": "SFX Jar",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://sfxjar.com/pink-noise/"
+  },
+  {
+    "id": "noise_white",
+    "title": "White noise (built in)",
+    "author": "SFX Jar",
+    "license": "CC0-1.0",
+    "attribution": null,
+    "sourceUrl": "https://sfxjar.com/white-noise/"
+  },
+  {
     "id": "nps-avalanche",
     "title": "Avalanche",
     "author": "U.S. National Park Service (source credit)",
