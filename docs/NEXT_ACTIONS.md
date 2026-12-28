@@ -4,6 +4,7 @@ Current checkpoints are store-hosted delivery under [Master V3](../SONVELLA_MAST
 
 ## Working files and evidence
 
+- Noise shelf, ten sound scenes, Next, bedside clock and welcome film (28 December 2026, D32, D33, [UX §13](UX_REDESIGN.md)). Before a release build: `python tools/audio/noise_shelf.py --source <folder with content/distribution>`, because `assets/audio/noise_*.flac` is not in git. Open: a person listens to every scene (levels were set from measured loudness), Play downloads from the scene sheet, iPhone, and the store text and review notes for the new features. Tests: `test/sound_scenes_test.dart`, `test/scenes_shelf_test.dart` (pictures with `SHOTS_DIR`).
 - Round 33 user test (22 December 2026): hidden player controls take no Tab, Enter or screen reader focus; the side rail is exposed to screen readers; Tab goes through the mixer from top to bottom; a finished journey leaves the sound to a running sleep timer; the player opens at its top and names the saved mix that plays. Widget tested only (`test/r33_minh_test.dart`); TalkBack, the widget preview and the journey with Back need a device.
 - Nature listening (4 December 2026): the Library offers rain, forest, sea and thunder with three presets using existing catalog packs. The 16 exact FLACs passed local hash and browser playback checks. Hear them at `build/qa/nature-audition/index.html` and compare the three mixes on a device with the full store catalog. [Evidence](CONTENT_TEST_REPORT.md) · [Research](COMPETITOR_RESEARCH.md)
 

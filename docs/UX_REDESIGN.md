@@ -194,3 +194,22 @@ The owner asked for a player widget on the home screen and on the lock screen, o
 **Accessibility.** Every button has a spoken label from the app's strings ("Play Rain Observatory", "Pause", "Set sleep timer to 30 min", "Cancel sleep timer", "Start Night rain"); the cover is decorative; text uses sp and wraps to one line with ellipsis; contrast as the stage (paper on ground 18:1, secondary ≥ 7:1); dark only, like the app (D27), whatever the system theme.
 
 **Rejected.** Material You dynamic colour (the night sky and paper pill are the brand on a home screen full of tinted widgets), a seek bar (beds have no position), a level slider in the widget (sliders cannot be built in RemoteViews and WidgetKit), skip buttons (no queue), a per-second widget refresh (the countdown is the system's own live text), a mix list longer than three.
+
+## 13. Noise, scenes, next, bedside clock and welcome (28 December 2026)
+
+Approved by the owner on 28 December 2026. Not approved, so absent: a one-tap "Tonight" button, any price change, a baby shelf.
+
+**Noise shelf (free).** Question: *which noise?* Three moons of equal weight at the top of the Library: white, pink, brown. One touch plays at once, the next pauses; nothing opens. Each noise is a bundled 40 s loop (`noise_*.flac`) and behaves like a downloaded recording by its id (`noise-white`): alone, in the mixer, in saved mixes, favourites and Drive sync. States: rest, playing (paper disc, rings). On a phone on its side the shelves come after the sounds, so rows still show above the mini player.
+
+**Sound scenes.** Question: *where do I want to be tonight?* Tall pictures side by side, all of them on their own page (as many across as fit, two at 320 px). A scene is a name, a picture and a mix of recordings the app owns (`lib/content/sound_scenes.dart`); ten now, laid out for forty. Four are free; a scene is Premium exactly when one of its packs is. A picture carries Play, "playing", or a download arrow, and the word Premium. A scene that needs recordings opens a sheet: picture, packs with sizes, one step (Download, Continue, See Premium, Listen now). It never starts by itself after a download. Windows and Web have no store packs and show only the scenes made from bundled sounds.
+
+- Opening a scene never costs the listener their own mix: anything else in the Library brings that mix back, also after a restart. Levels may be moved and sounds removed inside the scene; Reset levels restores it as made.
+- The stage, mini player, widgets and lock screen use the scene's name and picture. The heart keeps the scene itself.
+
+**Next.** Lock screen, notification and headset only. It stays within what plays: noise, the recordings of a collection, saved mixes, scenes that are ready here, otherwise the next rain recording. It never opens the app and never lands on silence.
+
+**Bedside clock (free).** Question: *what time is it?* Amber figures and a small moon on true black, from the stage and the timer sheet. The moon wanes with the sleep timer. The first touch only wakes the controls (glow in three steps, play, close) for six seconds; with a screen reader they stay. The face moves a little every minute against burn-in. The screen is kept on while the clock is open. Contrast at rest is low on purpose; awake it passes.
+
+**Welcome film.** Shown once, to a new listener only, and again from Settings > About. Three parts, about 18 seconds, turning by themselves; the moon goes through all of them: it opens onto three places, sinks into the strands, and wanes into the bedside clock. Skip and the last button only open the Library. A hand on it stops the turning; reduced motion shows each part at rest. It supersedes the no-onboarding half of D27.
+
+**Rejected.** Autoplay after a download, a slider under the noise moons, category icons on scenes, a "next" button on home-screen widgets, an alarm.

@@ -74,6 +74,8 @@ Generated with `py tools/research/dependency_audit.py` after `flutter pub get`. 
 | native_toolchain_c | 0.19.6 | runtime tree | BSD-3-Clause family | `aa81abb1ac43e40d2f5a606385edd37e974a5858d4109f7f439dd43d964487a7` |
 | objective_c | 9.6.4 | runtime tree | BSD-3-Clause family | `1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c` |
 | package_config | 3.0.0 | runtime tree | BSD-3-Clause family | `0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744` |
+| package_info_plus | 10.2.2 | runtime tree | BSD-3-Clause family | `3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c` |
+| package_info_plus_platform_interface | 4.1.0 | runtime tree | BSD-3-Clause family | `3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c` |
 | path | 1.9.1 | runtime tree | BSD-3-Clause family | `3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16` |
 | path_provider | 2.1.6 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
 | path_provider_android | 2.3.1 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
@@ -123,6 +125,8 @@ Generated with `py tools/research/dependency_audit.py` after `flutter pub get`. 
 | uuid | 4.6.0 | runtime tree | MIT family | `2656b23d5495d846ed19a6073c1d45b4dab26e9af306d28a81bb3a208f827e5b` |
 | vector_math | 2.4.4 | runtime tree | BSD-3-Clause family | `420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d` |
 | vm_service | 15.4.0 | development | BSD-3-Clause family | `ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888` |
+| wakelock_plus | 1.8.2 | runtime tree | BSD-3-Clause family | `ebff92b2e4105e903605f70bac0030c20b7a1d9d43fd73f8b8aed08ab070fcb9` |
+| wakelock_plus_platform_interface | 1.7.0 | runtime tree | BSD-3-Clause family | `1a95201dd1f509289fbbf929f72be2a25fd73c799697e30f5e7782a9cabf5102` |
 | web | 1.1.2 | runtime tree | BSD-3-Clause family | `aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c` |
 | win32 | 6.4.0 | runtime tree | BSD-3-Clause family | `87ef8bccdd619f2345ba5b9026cf1d6cccb305e36ab83849a8a3af9293abde7e` |
 | windows_file_picker | 2.0.2 | runtime tree | MIT family | `12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab` |
