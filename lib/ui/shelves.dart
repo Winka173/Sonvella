@@ -227,7 +227,11 @@ class SceneShelf extends StatelessWidget {
           child: ListView.separated(
             key: const PageStorageKey<String>('scene-shelf'),
             scrollDirection: Axis.horizontal,
-            clipBehavior: Clip.none,
+            // A phone lets the cards run to the edge of the screen; beside
+            // the saved mixes they stop at their own column.
+            clipBehavior: MediaQuery.sizeOf(context).width < 600
+                ? Clip.none
+                : Clip.hardEdge,
             itemCount: scenes.length,
             separatorBuilder: (_, _) => const SizedBox(width: 12),
             itemBuilder: (context, i) => SizedBox(
