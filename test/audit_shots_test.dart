@@ -111,11 +111,6 @@ void main() {
       await step(tester, '$name-05-save-mix', () async {
         await tapText(tester, 'Save mix');
       });
-      await step(tester, '$name-06-mix-code', () async {
-        await tester.tapAt(const Offset(4, 4));
-        await settle(tester);
-        await tapText(tester, 'Mix code');
-      });
       await step(tester, '$name-07-library', () async {
         await tester.tapAt(const Offset(4, 4));
         await settle(tester);

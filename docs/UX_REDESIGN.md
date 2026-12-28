@@ -31,7 +31,7 @@ The player is the persistent object; everything else is a place to find or plan 
 - **Settings** (`/#/settings`). Question: *How is Sonvella set up on this device?* Language, Backup & sync (Drive), Downloads & subscription, About (privacy, terms, credits, licences).
 - **Downloads & storage** (pushed page). Question: *What is on this device, and what can I add?* Packs with state, progress, recordings and actions; subscription and restore purchases in the page by name (restore and check for new collections are named items of the header's ⋯ menu since 29 November 2026), never icon-only.
 - **Pushed pages** (Downloads, Sound credits, Privacy, Terms) cover the screen on a phone; on a tablet or desktop they open beside the rail or sidebar and above the player bar, with back, Esc and choosing a section closing them. Their header (back, title, menu) sits on the page's centred column.
-- **Sheets**: sleep timer, save mix, mix code, delete confirmations. Dialogs keep their existing confirmations (download size, store offer).
+- **Sheets**: sleep timer, save mix, delete confirmations. Dialogs keep their existing confirmations (download size, store offer).
 
 Collapsing the stage (drag down, chevron, back, Esc) reveals the last section; the player stays docked as a bar above the navigation and expands again with a tap or an upward drag. Old Home, Explore and Studio are folded: Home's featured release and Studio's mixer are the stage, Explore's search is in Library.
 
@@ -80,7 +80,7 @@ The owner chose the mood **"Night sky, deep"** for listening before sleep and as
 | B. Dials | One round knob per sound like a desk: drag up or down to turn; the lit arc is the level in the layer's hue. Mute and solo are icon toggles under each knob; master is a thin line beneath. | All knobs. | Each knob is a screen-reader slider and takes arrow keys, Home and End. |
 | C. Line sliders | The three moving strands, now with a star thumb on a dotted star-dust track. | All strands. | Real `Slider`s underneath. |
 
-Every variant keeps reset, mute, master, rain recording, perspective, save mix and the mix code.
+Every variant keeps reset, mute, master, rain recording, perspective and save mix.
 
 **States added.** Hint shown / dismissed; dragging (readout visible); paused (halo rests dim and still, stars still); reduced motion (no breathing, rings or drift; levels still change the light at once).
 
@@ -236,4 +236,4 @@ Owner, 28 December 2026: art, animation and effects are the weakest part of ever
 
 **Rejected.** Falling particles over the controls, lightning that flashes (the storm only swells, slowly), video loops (size, battery), stars or rings drawn in code, a separate animation for every tile (only the scene that plays moves on its card).
 
-**Removed the same day** (checked against comparable apps first): the distraction counter in Focus (not found in what we read of Noisli, Portal, Endel, Tide, Brain.fm or Forest) and Solo on each strand (not found for BetterSleep, Noisli, A Soft Murmur or Soundscape Mixer). Kept because comparable apps have them: mix codes (A Soft Murmur, Noisli, myNoise and White Noise share mixes) and the ready nature mixes (Noisli's curated Combos).
+**Removed the same day** (checked against comparable apps first): the distraction counter in Focus (not found in what we read of Noisli, Portal, Endel, Tide, Brain.fm or Forest) and Solo on each strand (not found for BetterSleep, Noisli, A Soft Murmur or Soundscape Mixer). Also removed, on the owner's rule that weak evidence does not save a feature: mix codes (A Soft Murmur, Noisli and myNoise share mixes too, but as a link; ours was a string that only works inside Sonvella, and Drive sync already moves mixes) and the three nature mixes (Noisli's ready Combos are what our Scenes already are). Saved mixes are untouched; codes copied earlier can no longer be pasted.

@@ -6,7 +6,7 @@ Last updated 27 November 2026
 
 ## Using Sonvella
 
-Sonvella is an audio app for listening, relaxation and focus. You may use it for personal listening and create and share mix codes using the features provided. These terms do not limit rights you have under applicable law or a separate licence for a recording.
+Sonvella is an audio app for listening, relaxation and focus. You may use it for personal listening and create and save your own mixes using the features provided. These terms do not limit rights you have under applicable law or a separate licence for a recording.
 
 ## Content and availability
 
@@ -34,7 +34,7 @@ Cập nhật ngày 27 tháng 11 năm 2026
 
 ## Sử dụng Sonvella
 
-Sonvella là ứng dụng âm thanh để nghe, thư giãn và tập trung. Bạn có thể nghe cho mục đích cá nhân, tạo và chia sẻ mã bản phối bằng các chức năng có sẵn. Điều khoản này không hạn chế quyền của bạn theo pháp luật hoặc theo giấy phép riêng của một bản thu.
+Sonvella là ứng dụng âm thanh để nghe, thư giãn và tập trung. Bạn có thể nghe cho mục đích cá nhân, tạo và lưu bản phối của riêng mình bằng các chức năng có sẵn. Điều khoản này không hạn chế quyền của bạn theo pháp luật hoặc theo giấy phép riêng của một bản thu.
 
 ## Nội dung và khả năng truy cập
 

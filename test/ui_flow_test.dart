@@ -129,10 +129,11 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'Thunder'));
     await settle(tester);
     expect(find.text('First distant rumbles'), findsOneWidget);
-    expect(find.text('Rocky coast at dusk'), findsNothing);
+    // The ready mixes left for Scenes (29/12); the recordings stay.
+    expect(find.text('Before the storm'), findsNothing);
     await shot(tester, 'phone-nature-thunder');
-    await tester.ensureVisible(find.text('Before the storm'));
-    await tester.tap(find.text('Before the storm'));
+    await tester.ensureVisible(find.text('First distant rumbles'));
+    await tester.tap(find.text('First distant rumbles'));
     await settle(tester);
     expect(find.text('Weather recordings'), findsWidgets);
     expect(tester.takeException(), isNull);

@@ -60,14 +60,11 @@ Future<Map<String, dynamic>> _loadRituals(String lang) async {
 }
 
 Widget _cardShell({required Widget child, EdgeInsets? padding}) => Material(
-      color: _cardBg,
-      borderRadius: BorderRadius.circular(24),
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: padding ?? const EdgeInsets.all(20),
-        child: child,
-      ),
-    );
+  color: _cardBg,
+  borderRadius: BorderRadius.circular(24),
+  clipBehavior: Clip.antiAlias,
+  child: Padding(padding: padding ?? const EdgeInsets.all(20), child: child),
+);
 
 Future<void> _pumpPiece(
   WidgetTester tester,
@@ -101,7 +98,8 @@ Future<void> _pumpPiece(
             child: SizedBox(
               width: logicalWidth,
               child: Builder(
-                builder: (context) => Localizations.of<Strings>(context, Strings) == null
+                builder: (context) =>
+                    Localizations.of<Strings>(context, Strings) == null
                     ? const SizedBox.shrink()
                     : builder(context),
               ),
@@ -232,10 +230,7 @@ void main() {
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Text(
-                          tr(context, 'world'),
-                          style: display(22),
-                        ),
+                        Text(tr(context, 'world'), style: display(22)),
                         const SizedBox(height: 4),
                         Text(
                           tr(context, 'instruments'),
@@ -345,59 +340,58 @@ void main() {
         String title,
         String detail, {
         bool active = false,
-      }) =>
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 7),
-            child: Row(
-              children: [
-                Cover(art, size: 46),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: sans,
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w600,
-                          color: paper,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        detail,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontFamily: sans,
-                          fontSize: 12,
-                          color: soft,
-                        ),
-                      ),
-                    ],
+      }) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 7),
+        child: Row(
+          children: [
+            Cover(art, size: 46),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: sans,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w600,
+                      color: paper,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Container(
-                  width: 34,
-                  height: 34,
-                  decoration: BoxDecoration(
-                    color: active ? paper : _chipBg,
-                    shape: BoxShape.circle,
+                  const SizedBox(height: 2),
+                  Text(
+                    detail,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: sans,
+                      fontSize: 12,
+                      color: soft,
+                    ),
                   ),
-                  child: Icon(
-                    Icons.play_arrow_rounded,
-                    size: 18,
-                    color: active ? background : paper,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          );
+            const SizedBox(width: 10),
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                color: active ? paper : _chipBg,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.play_arrow_rounded,
+                size: 18,
+                color: active ? background : paper,
+              ),
+            ),
+          ],
+        ),
+      );
 
       await _pumpPiece(
         tester,
@@ -587,90 +581,80 @@ void main() {
       );
 
       // 5. Sleep timer card (Slide 5)
-      await _pumpPiece(
-        tester,
-        lang,
-        344,
-        (context) {
-          String minLabel(int m) => tr(context, 'min').replaceAll('{n}', '$m');
-          String secLabel(int s) =>
-              tr(context, 'secondsShort').replaceAll('{n}', '$s');
-          return _cardShell(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.bedtime_outlined,
-                      color: amber,
-                      size: 22,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(tr(context, 'timer'), style: display(24)),
-                  ],
+      await _pumpPiece(tester, lang, 344, (context) {
+        String minLabel(int m) => tr(context, 'min').replaceAll('{n}', '$m');
+        String secLabel(int s) =>
+            tr(context, 'secondsShort').replaceAll('{n}', '$s');
+        return _cardShell(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.bedtime_outlined, color: amber, size: 22),
+                  const SizedBox(width: 8),
+                  Text(tr(context, 'timer'), style: display(24)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                tr(context, 'timerInfoFade').replaceAll('{fade}', minLabel(1)),
+                style: const TextStyle(
+                  fontFamily: sans,
+                  fontSize: 12.5,
+                  color: soft,
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  tr(context, 'timerInfoFade').replaceAll('{fade}', minLabel(1)),
-                  style: const TextStyle(
-                    fontFamily: sans,
-                    fontSize: 12.5,
-                    color: soft,
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _chip(minLabel(15)),
+                  _chip(minLabel(30), selected: true, accent: amber),
+                  _chip(minLabel(45)),
+                  _chip(minLabel(60)),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  _chip(secLabel(20)),
+                  const SizedBox(width: 8),
+                  _chip(minLabel(1), selected: true, accent: mint),
+                  const SizedBox(width: 8),
+                  _chip(minLabel(3)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Align(
+                alignment: Alignment.centerRight,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 11,
                   ),
-                ),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    _chip(minLabel(15)),
-                    _chip(minLabel(30), selected: true, accent: amber),
-                    _chip(minLabel(45)),
-                    _chip(minLabel(60)),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    _chip(secLabel(20)),
-                    const SizedBox(width: 8),
-                    _chip(minLabel(1), selected: true, accent: mint),
-                    const SizedBox(width: 8),
-                    _chip(minLabel(3)),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 11,
-                    ),
-                    decoration: BoxDecoration(
-                      color: paper,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      tr(context, 'setTimer'),
-                      style: const TextStyle(
-                        fontFamily: sans,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w600,
-                        color: background,
-                      ),
+                  decoration: BoxDecoration(
+                    color: paper,
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    tr(context, 'setTimer'),
+                    style: const TextStyle(
+                      fontFamily: sans,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: background,
                     ),
                   ),
                 ),
-              ],
-            ),
-          );
-        },
-        '$lang-sleep-timer',
-      );
+              ),
+            ],
+          ),
+        );
+      }, '$lang-sleep-timer');
 
       // 6. Rain surfaces & storm mix card (Slide 6)
       await _pumpPiece(
@@ -722,7 +706,7 @@ void main() {
                           children: [
                             Flexible(
                               child: Text(
-                                tr(context, 'natureBeforeStorm'),
+                                tr(context, 'natureRainThunder'),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -758,7 +742,7 @@ void main() {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          tr(context, 'natureBeforeStormDetail'),
+                          tr(context, 'downloadedRecording'),
                           style: const TextStyle(
                             fontFamily: sans,
                             fontSize: 12,

@@ -12,7 +12,6 @@ import '../controls.dart';
 import '../design.dart';
 import '../downloaded_layers.dart';
 import '../listening.dart';
-import '../mix_code_sheet.dart';
 import '../rain_edition.dart';
 import '../scene/sleep_moon.dart';
 import '../scene/stage_scene.dart';
@@ -727,11 +726,6 @@ class _MixSection extends StatelessWidget {
             },
             icon: const Icon(Icons.bookmark_add_outlined, size: 19),
             label: Text(tr(context, 'saveMix')),
-          ),
-          OutlinedButton.icon(
-            onPressed: () => modal(context, MixCodeSheet(session)),
-            icon: const Icon(Icons.swap_horiz_rounded, size: 19),
-            label: Text(tr(context, 'mixTransfer')),
           ),
         ],
       ),

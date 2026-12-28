@@ -56,8 +56,6 @@ const _places = {
   'scene_neon_alley': Place(),
   'scene_anchored_boat': Place(),
   'scene_storm_tent': Place(storm: (.42, .2, .34)),
-  'nature_before_storm': Place(storm: (.5, .24, .36)),
-  'nature_forest_stream': Place(motes: .8),
   'pack_nature_thunder_storm': Place(storm: (.35, .4, .3)),
 };
 

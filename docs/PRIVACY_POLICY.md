@@ -12,8 +12,6 @@ This policy explains how Sonvella handles information. For privacy questions or 
 
 You can use Sonvella without a Sonvella account. The app stores language and playback settings, favorites, saved mixes, recent listening information and focus activity on your device to restore those features. Sonvella does not send these records to a Sonvella server, sell personal data or use advertising or in-app analytics. Playing the bundled library does not require microphone, location or contacts access.
 
-When you copy a mix code, Sonvella writes the selected mix settings to your clipboard. The code contains scene and mixer choices and may contain your selected rain edition. It contains no recording files. You decide where to share it.
-
 ## Google Drive sync (optional)
 
 Sync is off until you connect Google Drive in the app (Android, iPhone, iPad and Mac). Google then asks you to let Sonvella use a private app folder in **your** own Google Drive that only Sonvella can open (the `drive.appdata` permission); Sonvella cannot see your other Drive files. Your saved mixes, playback settings and rituals are copied there as one small file, so your other devices signed in to the same Google account get them back. Audio files and downloaded packs are never uploaded.
@@ -47,8 +45,6 @@ Chính sách này mô tả cách Sonvella xử lý thông tin. Để hỏi hoặ
 ## Dữ liệu nghe và bộ nhớ thiết bị
 
 Bạn có thể dùng Sonvella mà không cần tài khoản Sonvella. Ứng dụng lưu ngôn ngữ, thiết lập phát, mục yêu thích, bản phối, thông tin nghe gần đây và hoạt động tập trung trên thiết bị để khôi phục các chức năng đó. Sonvella không gửi những dữ liệu này đến máy chủ Sonvella, không bán dữ liệu cá nhân, không dùng quảng cáo hay công cụ phân tích hành vi trong ứng dụng. Thư viện đi kèm có thể phát mà không cần quyền truy cập micrô, vị trí hoặc danh bạ.
-
-Khi bạn sao chép mã bản phối, Sonvella đưa thiết lập của bản phối vào bộ nhớ tạm. Mã có thông tin về không gian nghe, mức âm từng lớp và có thể có lựa chọn bản thu mưa. Mã không chứa tệp thu âm. Bạn quyết định chia sẻ mã ở đâu.
 
 ## Đồng bộ Google Drive (tuỳ chọn)
 

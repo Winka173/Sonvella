@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sonvella/audio_transport.dart';
 import 'package:sonvella/downloaded_layers.dart';
-import 'package:sonvella/mix_code.dart';
 import 'package:sonvella/rain_edition.dart';
 import 'package:sonvella/session.dart';
 
@@ -350,18 +349,5 @@ void main() {
     expect(audio.attached.keys, ['b']);
     // The saved mix still names it and will ask for a download.
     expect(session.mixes.single.downloads.map((d) => d.id), ['a', 'b']);
-  });
-
-  test('mix codes carry downloaded ids; older codes still decode', () {
-    final code = MixCode.encode(
-      [.1, .2, .3],
-      downloads: const [MixDownload('harbour_bell', .4)],
-    );
-    expect(MixCode.decodeSettings(code).downloads, [
-      const MixDownload('harbour_bell', .4),
-    ]);
-    final old = MixCode.encode([.1, .2, .3]);
-    expect(MixCode.decodeSettings(old).downloads, isEmpty);
-    expect(MixCode.decode(code), [.1, .2, .3]);
   });
 }

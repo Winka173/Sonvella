@@ -18,7 +18,7 @@ $env:FLUTTER_WINDOWS = 'false'
 py -3.14 tools/web/serve.py
 ```
 
-Open `http://127.0.0.1:8786/` in a browser. In Studio, choose among six rain recordings and two listening perspectives. Saved mixes and new share codes retain the selected recording. The local server enables the SoLoud AudioWorklet backend. The versioned web starter cache enables offline reloads once populated. Browser storage policies can evict it.
+Open `http://127.0.0.1:8786/` in a browser. In Studio, choose among six rain recordings and two listening perspectives. Saved mixes retain the selected recording. The local server enables the SoLoud AudioWorklet backend. The versioned web starter cache enables offline reloads once populated. Browser storage policies can evict it.
 
 Build an Android debug APK with an installed Android SDK and a supported JDK. The resulting APK is in `build/app/outputs/flutter-apk/`.
 

@@ -10,7 +10,6 @@ import '../content/noise.dart';
 import '../content/shelf.dart';
 import '../controls.dart' show mixNameLimit, nearLimitCounter;
 import '../design.dart';
-import '../downloaded_layers.dart';
 import '../rain_edition.dart';
 import '../scene/art.dart';
 import '../session.dart';
@@ -515,61 +514,12 @@ class _NatureListening extends StatefulWidget {
 
 class _NatureListeningState extends State<_NatureListening> {
   NatureFamily _family = NatureFamily.rain;
-  bool _opening = false;
 
   Future<void> _playRain(RainEdition edition) async {
     final session = widget.session;
-    if (session.busy || _opening) return;
+    if (session.busy) return;
     if (await session.listenToRain(edition)) {
       if (mounted && session.playing) widget.onOpenStage();
-    }
-  }
-
-  Future<void> _playMix(NatureMix mix, DownloadsScope scope) async {
-    final session = widget.session;
-    if (session.busy || _opening) return;
-    final messenger = ScaffoldMessenger.of(context);
-    final strings = Strings.of(context);
-    setState(() => _opening = true);
-    try {
-      for (final layer in mix.downloads) {
-        final asset = scope.shelf.asset(layer.id);
-        if (asset == null) return;
-        if (!scope.shelf.ready(asset)) {
-          if (mounted) scope.openPack(asset.pack);
-          return;
-        }
-        final result = await scope.shelf.lookup(layer.id);
-        if (!mounted) return;
-        if (result.availability != DownloadAvailability.ready) {
-          final locked = result.availability == DownloadAvailability.locked;
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(
-                strings[locked ? 'layerNeedsPremium' : 'layerNeedsDownload'],
-              ),
-              action: SnackBarAction(
-                label: strings['layerOpenDownloads'],
-                onPressed: () => scope.openPack(asset.pack),
-              ),
-            ),
-          );
-          return;
-        }
-      }
-      if (await session.loadMix(mix.withName(strings[mix.titleKey]))) {
-        await session.start();
-        if (mounted && session.playing) widget.onOpenStage();
-      }
-    } catch (error) {
-      debugPrint('Sonvella nature mix: $error');
-      if (mounted) {
-        messenger.showSnackBar(
-          SnackBar(content: Text(strings['contentPlaybackError'])),
-        );
-      }
-    } finally {
-      if (mounted) setState(() => _opening = false);
     }
   }
 
@@ -589,16 +539,7 @@ class _NatureListeningState extends State<_NatureListening> {
         final selection = families.contains(_family)
             ? _family
             : NatureFamily.rain;
-        final mixes = scope == null
-            ? <NatureMix>[]
-            : [
-                for (final mix in NatureMix.values)
-                  if (mix.downloads.every(
-                    (layer) => shelf?.asset(layer.id) != null,
-                  ))
-                    mix,
-              ];
-        final busy = _opening || widget.session.busy;
+        final busy = widget.session.busy;
         // Its own Material: the panel behind it is coloured, which hid the
         // header's ink.
         return Material(
@@ -647,28 +588,6 @@ class _NatureListeningState extends State<_NatureListening> {
                       onOpenStage: widget.onOpenStage,
                       displayTitle: tr(context, titleKey),
                     ),
-              if (scope != null && mixes.isNotEmpty) ...[
-                const SizedBox(height: 16),
-                SectionHead(tr(context, 'natureMixes')),
-                for (final mix in mixes)
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                    leading: ArtShelf.instance.has(mix.art)
-                        ? Cover((path: mix.art, crop: 0), size: 56, radius: 12)
-                        : null,
-                    title: Text(tr(context, mix.titleKey)),
-                    subtitle: Text(tr(context, mix.detailKey)),
-                    trailing: Icon(
-                      mix.downloads.every((layer) {
-                            final asset = scope.shelf.asset(layer.id);
-                            return asset != null && scope.shelf.ready(asset);
-                          })
-                          ? Icons.play_arrow_rounded
-                          : Icons.download_outlined,
-                    ),
-                    onTap: busy ? null : () => _playMix(mix, scope),
-                  ),
-              ],
             ],
           ),
         );
