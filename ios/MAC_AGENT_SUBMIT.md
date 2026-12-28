@@ -11,7 +11,7 @@ Release (the version is set to manual release; the owner releases after approval
 | Version | **0.2.4** (the App Store Connect record still says 0.2.1: rename it to 0.2.4 on the version page before selecting the build) (App Store Connect version = pubspec `version:` before the `+`) |
 | Bundle ID | `studio.sonvella.sonvella`, team `69TBX2U2XS`, automatic signing |
 | Subscription | `sonvella_premium_monthly`, Auto-Renewable Subscription, 1 month, group "Sonvella Premium" (22629047), Apple ID `6839962860` |
-| Subscription (yearly, **to create**) | `sonvella_premium_yearly`, Auto-Renewable Subscription, 1 year, same group "Sonvella Premium"; US$29.99, Vietnam 599.000đ. The app (29 November 2026) offers it preselected and counts either product as Premium |
+| Subscription (yearly, **to create**) | `sonvella_premium_yearly`, Auto-Renewable Subscription, 1 year, same group "Sonvella Premium"; US$29.99, Vietnam 399.000đ. The app (29 November 2026) offers it preselected and counts either product as Premium |
 | Repo | `Sonvella`, app folder `.` |
 | Devices | iPhone, iPad (device family 1,2 since 29/11/2026) and Mac App Store (Designed for iPad, Apple Silicon) |
 
@@ -74,7 +74,7 @@ Coded on Windows, **never compiled**: Xcode must build it before anything else (
 - **Yearly plan** (no App Store Connect API key is set up on the Windows machine, so it is not created yet). In App Store Connect > Apps > Sonvella > Monetization > Subscriptions > group "Sonvella Premium" > **+**:
   1. Reference name "Sonvella Premium Yearly", product id **`sonvella_premium_yearly`** (exactly; `ios/Runner/AppleContentBridge.swift` asks for it), Create.
   2. Subscription Duration **1 year**. Availability: all 175 countries, like the monthly one.
-  3. Subscription Prices: base country United States **US$29.99**; then Vietnam > edit > **599.000đ** (keep Apple's conversion for the other countries, or match the Play price list).
+  3. Subscription Prices: base country United States **US$29.99**; then Vietnam > edit > **399.000đ** (keep Apple's conversion for the other countries, or match the Play price list).
   4. Localizations: vi "Sonvella Premium (năm)" / "Mọi gói âm thanh, nghe ngoại tuyến"; en-US "Sonvella Premium (yearly)" / "Every sound pack, offline listening".
   5. Review Information: screenshot of the subscription sheet showing both plans (yearly chosen, "Save 49%"), notes "Same content as the monthly plan, billed yearly."
   6. Keep the group's level order: yearly and monthly on the **same level** (equal access), so a switch is a crossgrade.
