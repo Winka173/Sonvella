@@ -24,6 +24,7 @@ import 'ui/library.dart';
 import 'ui/player.dart';
 import 'ui/router.dart';
 import 'ui/settings.dart';
+import 'ui/first_run.dart';
 import 'ui/welcome.dart';
 import 'ui/focus_ring.dart';
 
@@ -118,22 +119,24 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
       : DownloadShelf(widget.content!);
   late bool _welcome = widget.welcome;
   late final _delegate = PlaceDelegate(
-    (delegate) => _welcome
-        ? WelcomePage(
-            packs: widget.content != null,
-            onDone: () {
-              _welcome = false;
-              unawaited(markWelcomeSeen());
-              delegate.refresh();
-            },
-          )
-        : Shell(
-            widget.session,
-            delegate: delegate,
-            content: widget.content,
-            shelf: _shelf,
-            sync: widget.sync,
-          ),
+    (delegate) => FirstRun(
+      welcoming: _welcome,
+      welcome: (_) => WelcomePage(
+        packs: widget.content != null,
+        onDone: () {
+          _welcome = false;
+          unawaited(markWelcomeSeen());
+          delegate.refresh();
+        },
+      ),
+      home: (_) => Shell(
+        widget.session,
+        delegate: delegate,
+        content: widget.content,
+        shelf: _shelf,
+        sync: widget.sync,
+      ),
+    ),
   );
   late final _provider = PlatformRouteInformationProvider(
     initialRouteInformation: RouteInformation(

@@ -121,7 +121,19 @@ class _WelcomePageState extends State<WelcomePage>
       return;
     }
     final back = _film.value > rest;
-    if (!back && _film.value < _page) _film.value = _page.toDouble();
+    if (_film.value < _page) {
+      // Turned while the page before still played: its end is wound on and
+      // goes over into this part without a jump.
+      final catchUp = _CatchUp(
+        gap: _page - _film.value,
+        part: 1,
+        whole: welcomeLengths[_page],
+      );
+      unawaited(
+        _film.animateTo(rest, duration: catchUp.duration, curve: catchUp),
+      );
+      return;
+    }
     unawaited(
       _film.animateTo(
         rest,
@@ -409,6 +421,35 @@ class _WelcomePageState extends State<WelcomePage>
       ),
     ),
   );
+}
+
+/// How a film goes on from a page that was still playing: over the [gap] left
+/// of it at speed, slowing into the pace of the next [part] and playing that
+/// in [whole], all in one movement.
+class _CatchUp extends Curve {
+  final double gap, part;
+  final Duration whole;
+  const _CatchUp({required this.gap, required this.part, required this.whole});
+
+  double get _pace => part / whole.inMicroseconds;
+
+  /// The time given to the gap: short, and never slower than playing it.
+  double get _rush =>
+      math.min(260000 + 300000 * math.min(gap, 2), 1.5 * gap / _pace);
+
+  Duration get duration =>
+      Duration(microseconds: _rush.round() + whole.inMicroseconds);
+
+  @override
+  double transformInternal(double t) {
+    final time = t * (_rush + whole.inMicroseconds);
+    if (time >= _rush) return (gap + _pace * (time - _rush)) / (gap + part);
+    // Starts and ends at the pace of the film, quicker in between.
+    final s = time / _rush, lean = _pace * _rush;
+    final way =
+        gap * s * s * (3 - 2 * s) + lean * (2 * s * s * s - 3 * s * s + s);
+    return way / (gap + part);
+  }
 }
 
 class _Dots extends StatelessWidget {
