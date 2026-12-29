@@ -505,7 +505,7 @@ class _Details extends StatelessWidget {
           const SizedBox(height: 4),
           Semantics(
             header: true,
-            child: AnimatedSwitcher(
+            child: AwakeSwitcher(
               duration: timed(context, settle),
               layoutBuilder: (current, previous) => Stack(
                 alignment: centre

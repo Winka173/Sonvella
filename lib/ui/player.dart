@@ -112,6 +112,7 @@ class PlayerPanelState extends State<PlayerPanel> {
   /// Opens the stage, optionally flying the artwork from [from] (a cover on
   /// screen, in global coordinates).
   void open({Rect? from}) {
+    from ??= StageOrigin.take();
     final host = _hostKey.currentContext?.findRenderObject() as RenderBox?;
     _from = from == null || host == null
         ? null

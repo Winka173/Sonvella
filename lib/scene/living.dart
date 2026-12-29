@@ -298,10 +298,9 @@ class LivingSceneState extends State<LivingScene>
           tall: box.maxHeight >= box.maxWidth * 1.05,
         );
         return ClipRect(
-          child: AnimatedSwitcher(
+          child: AwakeSwitcher(
             duration: timed(context, crossfade),
-            switchInCurve: Curves.easeInOut,
-            switchOutCurve: Curves.easeInOut,
+            curve: Curves.easeInOut,
             layoutBuilder: (current, previous) =>
                 Stack(fit: StackFit.expand, children: [...previous, ?current]),
             child: _Canvas(
@@ -478,73 +477,24 @@ class _ScenePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final w = weather;
-    // Four minutes for one slow drift; zero at the start, so a still picture
-    // rests exactly on its framing.
-    final turn = w.time / 240 * math.pi * 2;
-    final breath = this.breath?.value;
-    final zoom =
-        1 +
-        .035 * (1 - math.cos(turn * 3)) +
-        (breath == null ? 0 : .22 * breath);
-    final crop = coverCrop(
-      Size(image.width.toDouble(), image.height.toDouble()),
+    paintPlace(
+      canvas,
       size,
-      alignment,
-      zoom: zoom,
+      image: image,
+      map: map,
+      shader: shader,
+      place: place,
+      alignment: alignment,
+      time: w.time,
+      life: w.life,
+      rain: w.rain,
+      wind: w.wind,
+      piano: w.piano,
+      drips: w.drips,
+      // The lamps never go out quite as far as the moon does.
+      glow: .2 + .8 * (lamp?.value.lit ?? 1),
+      breath: breath?.value,
     );
-    final sway = (1 - crop.width).clamp(0.0, .03) * .5;
-    final x = (crop.left + sway * math.sin(turn * 2)).clamp(
-      0.0,
-      1 - crop.width,
-    );
-    // The lamps never go out quite as far as the moon does.
-    final glow = .2 + .8 * (lamp?.value.lit ?? 1);
-    final shader = this.shader;
-    final paint = Paint()..filterQuality = FilterQuality.medium;
-    if (shader == null || (w.atRest && glow > .999 && breath == null)) {
-      canvas.drawImageRect(
-        image,
-        Rect.fromLTWH(
-          x * image.width,
-          crop.top * image.height,
-          crop.width * image.width,
-          crop.height * image.height,
-        ),
-        Offset.zero & size,
-        paint,
-      );
-      return;
-    }
-    final storm = place.storm;
-    var i = 0;
-    void put(double value) => shader.setFloat(i++, value);
-    put(size.width);
-    put(size.height);
-    put(w.time);
-    put(x);
-    put(crop.top);
-    put(crop.width);
-    put(crop.height);
-    // Dripping eaves carry part of the rain, so less of it falls in the air.
-    put(w.rain * (place.drips ? .6 : 1));
-    put(place.glass);
-    put(.06 + .22 * w.wind);
-    put(place.drips ? math.max(w.drips, w.rain * .6) : 0);
-    put(w.wind);
-    put(math.max(w.piano * .8, place.motes * w.life));
-    put(place.snow ? w.life * .9 : 0);
-    put(glow);
-    put(w.life);
-    put(storm?.$1 ?? 0);
-    put(storm?.$2 ?? 0);
-    put(storm?.$3 ?? .3);
-    put(storm == null ? 0 : .9);
-    put(map == null ? 0 : 1);
-    put(breath == null ? 1 : .62 + .62 * breath);
-    shader
-      ..setImageSampler(0, image)
-      ..setImageSampler(1, map ?? image);
-    canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
   }
 
   @override
@@ -556,4 +506,87 @@ class _ScenePainter extends CustomPainter {
       old.weather != weather ||
       old.lamp != lamp ||
       old.breath != breath;
+}
+
+/// Draws one place alive over [size]: [image] as painted when every level is
+/// zero. Without a [shader] the painting is still.
+void paintPlace(
+  Canvas canvas,
+  Size size, {
+  required ui.Image image,
+  required ui.Image? map,
+  required ui.FragmentShader? shader,
+  required Place place,
+  Alignment alignment = Alignment.center,
+  double time = 0,
+  double life = 0,
+  double rain = 0,
+  double wind = 0,
+  double piano = 0,
+  double drips = 0,
+  double glow = 1,
+  double closer = 1,
+  double? breath,
+}) {
+  // Four minutes for one slow drift; zero at the start, so a still picture
+  // rests exactly on its framing.
+  final turn = time / 240 * math.pi * 2;
+  final zoom =
+      closer *
+      (1 +
+          .035 * (1 - math.cos(turn * 3)) +
+          (breath == null ? 0 : .22 * breath));
+  final crop = coverCrop(
+    Size(image.width.toDouble(), image.height.toDouble()),
+    size,
+    alignment,
+    zoom: zoom,
+  );
+  final sway = (1 - crop.width).clamp(0.0, .03) * .5;
+  final x = (crop.left + sway * math.sin(turn * 2)).clamp(0.0, 1 - crop.width);
+  final atRest = life + rain + wind + piano + drips == 0;
+  if (shader == null || (atRest && glow > .999 && breath == null)) {
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(
+        x * image.width,
+        crop.top * image.height,
+        crop.width * image.width,
+        crop.height * image.height,
+      ),
+      Offset.zero & size,
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+    return;
+  }
+  final storm = place.storm;
+  var i = 0;
+  void put(double value) => shader.setFloat(i++, value);
+  put(size.width);
+  put(size.height);
+  put(time);
+  put(x);
+  put(crop.top);
+  put(crop.width);
+  put(crop.height);
+  // Dripping eaves carry part of the rain, so less of it falls in the air.
+  put(rain * (place.drips ? .6 : 1));
+  put(place.glass);
+  put(.06 + .22 * wind);
+  put(place.drips ? math.max(drips, rain * .6) : 0);
+  put(wind);
+  put(math.max(piano * .8, place.motes * life));
+  put(place.snow ? life * .9 : 0);
+  put(glow);
+  put(life);
+  put(storm?.$1 ?? 0);
+  put(storm?.$2 ?? 0);
+  put(storm?.$3 ?? .3);
+  put(storm == null ? 0 : .9);
+  put(map == null ? 0 : 1);
+  put(breath == null ? 1 : .62 + .62 * breath);
+  shader
+    ..setImageSampler(0, image)
+    ..setImageSampler(1, map ?? image);
+  canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
 }

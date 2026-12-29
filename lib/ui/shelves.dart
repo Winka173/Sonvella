@@ -211,8 +211,10 @@ Future<void> openSoundScene(
   if (missingPacks(scene, scope?.shelf).isEmpty &&
       await session.sceneReady(scene)) {
     if (!await session.openScene(scene)) return;
-    if (!session.playing) await session.start();
+    // The place opens at once; its sounds come in as they are ready.
+    final sounds = session.playing ? null : session.start();
     if (context.mounted) onStarted();
+    await sounds;
     return;
   }
   if (!context.mounted || scope == null) return;
@@ -261,23 +263,96 @@ class SceneShelf extends StatelessWidget {
         ),
         SizedBox(
           height: cardHeight(context, cardWidth(context)),
-          child: ListView.separated(
-            key: const PageStorageKey<String>('scene-shelf'),
-            scrollDirection: Axis.horizontal,
-            // A phone lets the cards run to the edge of the screen; beside
-            // the saved mixes they stop at their own column.
-            clipBehavior: MediaQuery.sizeOf(context).width < 600
-                ? Clip.none
-                : Clip.hardEdge,
-            itemCount: scenes.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 12),
-            itemBuilder: (context, i) => SizedBox(
-              width: cardWidth(context),
-              child: SceneCard(session, scenes[i], onOpenStage: onOpenStage),
+          child: _SceneRow(session, scenes, onOpenStage: onOpenStage),
+        ),
+      ],
+    );
+  }
+}
+
+/// The row itself. The place nearest the middle wakes up for a while, and
+/// each painting moves a little less than its card, as a window does.
+class _SceneRow extends StatefulWidget {
+  const _SceneRow(this.session, this.scenes, {required this.onOpenStage});
+  final ListeningSession session;
+  final List<SoundScene> scenes;
+  final VoidCallback onOpenStage;
+
+  @override
+  State<_SceneRow> createState() => _SceneRowState();
+}
+
+class _SceneRowState extends State<_SceneRow> {
+  static const _gap = 12.0;
+  final _scroll = ScrollController();
+  final _awake = ValueNotifier(0);
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _awake.dispose();
+    super.dispose();
+  }
+
+  /// How far card [i] stands from the middle of the row: -1 at its left edge,
+  /// 1 at its right one.
+  double _place(int i, double card) {
+    if (!_scroll.hasClients || !_scroll.position.hasViewportDimension) {
+      return 0;
+    }
+    final view = _scroll.position.viewportDimension;
+    final middle = i * (card + _gap) + card / 2 - _scroll.offset;
+    return ((middle - view / 2) / (view / 2)).clamp(-1.4, 1.4);
+  }
+
+  void _settle(double card) {
+    if (!_scroll.hasClients) return;
+    final position = _scroll.position;
+    // At both ends the outermost card is the one being looked at.
+    final share = position.maxScrollExtent <= 0
+        ? 0.0
+        : (position.pixels / position.maxScrollExtent).clamp(0.0, 1.0);
+    final at = position.pixels + share * position.viewportDimension;
+    _awake.value = (at / (card + _gap)).floor().clamp(
+      0,
+      widget.scenes.length - 1,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final card = SceneShelf.cardWidth(context);
+    return NotificationListener<ScrollEndNotification>(
+      onNotification: (_) {
+        _settle(card);
+        return false;
+      },
+      child: ListView.separated(
+        key: const PageStorageKey<String>('scene-shelf'),
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        // A phone lets the cards run to the edge of the screen; beside
+        // the saved mixes they stop at their own column.
+        clipBehavior: MediaQuery.sizeOf(context).width < 600
+            ? Clip.none
+            : Clip.hardEdge,
+        itemCount: widget.scenes.length,
+        separatorBuilder: (_, _) => const SizedBox(width: _gap),
+        itemBuilder: (context, i) => SizedBox(
+          width: card,
+          child: ValueListenableBuilder(
+            valueListenable: _awake,
+            builder: (context, awake, _) => SceneCard(
+              widget.session,
+              widget.scenes[i],
+              onOpenStage: widget.onOpenStage,
+              awake: awake == i,
+              drift: motionOf(context) ? _scroll : null,
+              place: () => _place(i, card),
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -289,10 +364,20 @@ class SceneCard extends StatefulWidget {
     this.scene, {
     super.key,
     required this.onOpenStage,
+    this.awake = false,
+    this.drift,
+    this.place,
   });
   final ListeningSession session;
   final SoundScene scene;
   final VoidCallback onOpenStage;
+
+  /// Its weather plays for a moment, without a sound.
+  final bool awake;
+
+  /// Moves the painting behind its frame, by [place] (-1 to 1).
+  final Listenable? drift;
+  final double Function()? place;
 
   @override
   State<SceneCard> createState() => _SceneCardState();
@@ -300,6 +385,7 @@ class SceneCard extends StatefulWidget {
 
 class _SceneCardState extends State<SceneCard> {
   bool _opening = false;
+  final _picture = GlobalKey();
 
   Future<void> _open() async {
     if (_opening) return;
@@ -309,7 +395,12 @@ class _SceneCardState extends State<SceneCard> {
         context,
         widget.session,
         widget.scene,
-        onStarted: widget.onOpenStage,
+        onStarted: () {
+          if (_picture.currentContext case final picture?) {
+            StageOrigin.mark(picture);
+          }
+          widget.onOpenStage();
+        },
       );
     } finally {
       if (mounted) setState(() => _opening = false);
@@ -351,13 +442,19 @@ class _SceneCardState extends State<SceneCard> {
                     AspectRatio(
                       aspectRatio: 3 / 4,
                       child: ClipRRect(
+                        key: _picture,
                         borderRadius: BorderRadius.circular(16),
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            SceneArt(
-                              scene,
-                              live: playing ? widget.session : null,
+                            _Drift(
+                              drift: widget.drift,
+                              place: widget.place,
+                              child: SceneArt(
+                                scene,
+                                live: playing ? widget.session : null,
+                                awake: widget.awake,
+                              ),
                             ),
                             if (scene.premium)
                               const PositionedDirectional(
@@ -401,14 +498,82 @@ class _SceneCardState extends State<SceneCard> {
   }
 }
 
+/// Moves [child] a little against its frame as the row goes by.
+class _Drift extends StatelessWidget {
+  const _Drift({required this.drift, required this.place, required this.child});
+  final Listenable? drift;
+  final double Function()? place;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => switch ((drift, place)) {
+    (final drift?, final place?) => LayoutBuilder(
+      builder: (context, box) => AnimatedBuilder(
+        animation: drift,
+        child: child,
+        builder: (context, child) => Transform.translate(
+          offset: Offset(-place() * box.maxWidth * .07, 0),
+          child: Transform.scale(scale: 1.2, child: child),
+        ),
+      ),
+    ),
+    _ => child,
+  };
+}
+
+/// The weather of a scene for a few seconds, then the still painting again.
+class _Glimpse extends StatefulWidget {
+  const _Glimpse(this.scene, this.art);
+  final SoundScene scene;
+  final ArtChoice art;
+
+  @override
+  State<_Glimpse> createState() => _GlimpseState();
+}
+
+class _GlimpseState extends State<_Glimpse> {
+  late final _mood = ValueNotifier(
+    SceneMood(
+      playing: true,
+      rain: widget.scene.rain == null ? 0 : widget.scene.rainLevel,
+      wind: widget.scene.wind,
+      piano: widget.scene.piano,
+    ),
+  );
+  late final Timer _end;
+
+  @override
+  void initState() {
+    super.initState();
+    _end = Timer(
+      const Duration(seconds: 8),
+      () => _mood.value = SceneMood.still,
+    );
+  }
+
+  @override
+  void dispose() {
+    _end.cancel();
+    _mood.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      LivingScene(art: widget.art, mood: _mood);
+}
+
 /// A scene's painting, tall as the card is, decoded at the size shown. The
 /// one that plays is alive on its card too.
 class SceneArt extends StatelessWidget {
-  const SceneArt(this.scene, {super.key, this.live});
+  const SceneArt(this.scene, {super.key, this.live, this.awake = false});
   final SoundScene scene;
 
   /// The session while this scene plays.
   final ListeningSession? live;
+
+  /// Alive for a moment, though nothing plays.
+  final bool awake;
 
   @override
   Widget build(BuildContext context) {
@@ -441,6 +606,7 @@ class SceneArt extends StatelessWidget {
               visual: ListeningVisual.world,
               builder: (context, mood) => LivingScene(art: art, mood: mood),
             ),
+            null when awake && motionOf(context) => _Glimpse(scene, art),
             null => still,
           },
         );

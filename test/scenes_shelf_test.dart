@@ -433,7 +433,7 @@ void main() {
   ) async {
     var done = 0;
     await film(tester, size: const Size(390, 844), onDone: () => done++);
-    for (var i = 0; i <= 40; i++) {
+    for (var i = 0; i <= 52; i++) {
       if (i % 2 == 0) {
         await shot(tester, 'film-${'$i'.padLeft(2, '0')}');
       }
@@ -472,9 +472,9 @@ void main() {
   ]) {
     testWidgets('the film rests whole without motion at $name', (tester) async {
       await film(tester, size: size, code: code, scale: scale, still: true);
-      for (var page = 1; page <= 3; page++) {
+      for (var page = 1; page <= 4; page++) {
         await shot(tester, 'film-$name-$page');
-        if (page < 3) {
+        if (page < 4) {
           await tester.runAsync(
             () => Future<void>.delayed(const Duration(milliseconds: 420)),
           );

@@ -100,6 +100,8 @@ void main() {
       'nextSound',
       'bedClock',
       'welcomeTitle1',
+      'welcomeTitleBreathe',
+      'welcomeLineBreathe',
       'welcomeLine3',
     ];
     for (final code in sonvellaLanguages) {

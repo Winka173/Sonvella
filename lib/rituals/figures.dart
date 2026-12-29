@@ -171,12 +171,7 @@ class BreathFlower extends StatefulWidget {
 
 class _BreathFlowerState extends State<BreathFlower>
     with TickerProviderStateMixin, _Alive {
-  static const _parts = [
-    'lotus_outer',
-    'lotus_inner',
-    'lotus_heart',
-    'lotus_leaf',
-  ];
+  static const _parts = lotusParts;
 
   @override
   bool get run => widget.running && Cutouts.of(_parts.first) != null;
@@ -225,139 +220,9 @@ class _FlowerPainter extends CustomPainter {
   final ValueNotifier<double> clock;
   final List<ui.Image?> parts;
 
-  /// Petals from the outside in: how many, how long, which cut-out, how late
-  /// each ring opens after the one outside it, and its light.
-  static const _rings = [
-    (count: 10, length: .98, inner: false, lag: .0, light: .62),
-    (count: 9, length: .84, inner: false, lag: .1, light: .8),
-    (count: 8, length: .66, inner: true, lag: .2, light: .92),
-    (count: 6, length: .46, inner: true, lag: .3, light: 1.0),
-  ];
-
-  void _put(Canvas canvas, ui.Image image, Rect to, Paint paint) =>
-      canvas.drawImageRect(
-        image,
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-        to,
-        paint,
-      );
-
   @override
-  void paint(Canvas canvas, Size size) {
-    final [outer, inner, heart, leaf] = parts;
-    if (outer == null || inner == null || heart == null) return;
-    final r = size.shortestSide / 2;
-    final o = bloom.value;
-    final t = clock.value;
-    canvas
-      ..save()
-      ..translate(size.width / 2, size.height * .53)
-      // Seen from the bank, not from above.
-      ..scale(1, .8);
-
-    if (leaf != null) {
-      for (final (i, at) in const [
-        (Offset(-.62, .34), .78),
-        (Offset(.66, .22), .66),
-        (Offset(.12, -.62), .52),
-      ].indexed) {
-        canvas
-          ..save()
-          ..translate(
-            at.$1.dx * r + math.sin(t * .33 + i * 2) * r * .008,
-            at.$1.dy * r + math.cos(t * .27 + i) * r * .008,
-          )
-          ..rotate(i * 2.1 + math.sin(t * .21 + i) * .03);
-        _put(
-          canvas,
-          leaf,
-          Rect.fromCircle(center: Offset.zero, radius: r * at.$2 * .62),
-          Paint()
-            ..filterQuality = FilterQuality.medium
-            ..colorFilter = const ColorFilter.mode(
-              Color(0xff8fa6ac),
-              BlendMode.modulate,
-            ),
-        );
-        canvas.restore();
-      }
-    }
-
-    // Moonlight gathering in the flower as it opens.
-    canvas.drawCircle(
-      Offset.zero,
-      r * 1.25,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          Offset.zero,
-          r * 1.25,
-          [
-            paper.withValues(alpha: .10 + .20 * o),
-            mint.withValues(alpha: .04 + .07 * o),
-            mint.withValues(alpha: 0),
-          ],
-          const [0, .45, 1],
-        ),
-    );
-
-    for (final (k, ring) in _rings.indexed) {
-      final e = Curves.easeInOut.transform(
-        ((o * (1 + ring.lag) - ring.lag)).clamp(0.0, 1.0),
-      );
-      final image = ring.inner ? inner : outer;
-      // Folded petals stand up: short to the eye, narrow and close together.
-      final length = r * ring.length * (.40 + .60 * e);
-      final width =
-          length * image.width / image.height * (1.05 + .55 * (1 - e));
-      final shade = ring.light * (.70 + .30 * e);
-      final paint = Paint()
-        ..filterQuality = FilterQuality.medium
-        ..colorFilter = ColorFilter.mode(
-          Color.from(
-            alpha: 1,
-            red: shade,
-            green: shade,
-            blue: math.min(1, shade * 1.03),
-          ),
-          BlendMode.modulate,
-        );
-      final turn = k * .33 + (1 - e) * .34;
-      // Alternate petals first, so each second one lies over its neighbours.
-      for (final odd in const [0, 1]) {
-        for (var i = odd; i < ring.count; i += 2) {
-          final uneven = math.sin(i * 2.4 + k * 1.7);
-          canvas
-            ..save()
-            ..rotate(
-              turn +
-                  i / ring.count * math.pi * 2 +
-                  uneven * .05 +
-                  math.sin(t * .6 + i * 1.3 + k) * .012,
-            );
-          _put(
-            canvas,
-            image,
-            Rect.fromLTWH(
-              -width / 2,
-              -length * (1 + uneven * .035) - r * .03,
-              width,
-              length * (1 + uneven * .035),
-            ),
-            paint,
-          );
-          canvas.restore();
-        }
-      }
-    }
-    final h = r * (.13 + .10 * o);
-    _put(
-      canvas,
-      heart,
-      Rect.fromCircle(center: Offset.zero, radius: h),
-      Paint()..filterQuality = FilterQuality.medium,
-    );
-    canvas.restore();
-  }
+  void paint(Canvas canvas, Size size) =>
+      paintLotus(canvas, size, parts, bloom.value, clock.value);
 
   @override
   bool shouldRepaint(_FlowerPainter old) =>
@@ -368,6 +233,141 @@ class _FlowerPainter extends CustomPainter {
     }
     return true;
   }
+}
+
+/// The cut-outs [paintLotus] needs, in its order.
+const lotusParts = ['lotus_outer', 'lotus_inner', 'lotus_heart', 'lotus_leaf'];
+
+/// Petals from the outside in: how many, how long, which cut-out, how late
+/// each ring opens after the one outside it, and its light.
+const _lotusRings = [
+  (count: 10, length: .98, inner: false, lag: .0, light: .62),
+  (count: 9, length: .84, inner: false, lag: .1, light: .8),
+  (count: 8, length: .66, inner: true, lag: .2, light: .92),
+  (count: 6, length: .46, inner: true, lag: .3, light: 1.0),
+];
+
+/// The lotus from above the bank, [o] open (0 to 1) at [t] seconds.
+void paintLotus(
+  Canvas canvas,
+  Size size,
+  List<ui.Image?> parts,
+  double o,
+  double t,
+) {
+  void put(ui.Image image, Rect to, Paint paint) => canvas.drawImageRect(
+    image,
+    Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+    to,
+    paint,
+  );
+  final [outer, inner, heart, leaf] = parts;
+  if (outer == null || inner == null || heart == null) return;
+  final r = size.shortestSide / 2;
+  canvas
+    ..save()
+    ..translate(size.width / 2, size.height * .53)
+    // Seen from the bank, not from above.
+    ..scale(1, .8);
+
+  if (leaf != null) {
+    for (final (i, at) in const [
+      (Offset(-.62, .34), .78),
+      (Offset(.66, .22), .66),
+      (Offset(.12, -.62), .52),
+    ].indexed) {
+      canvas
+        ..save()
+        ..translate(
+          at.$1.dx * r + math.sin(t * .33 + i * 2) * r * .008,
+          at.$1.dy * r + math.cos(t * .27 + i) * r * .008,
+        )
+        ..rotate(i * 2.1 + math.sin(t * .21 + i) * .03);
+      put(
+        leaf,
+        Rect.fromCircle(center: Offset.zero, radius: r * at.$2 * .62),
+        Paint()
+          ..filterQuality = FilterQuality.medium
+          ..colorFilter = const ColorFilter.mode(
+            Color(0xff8fa6ac),
+            BlendMode.modulate,
+          ),
+      );
+      canvas.restore();
+    }
+  }
+
+  // Moonlight gathering in the flower as it opens.
+  canvas.drawCircle(
+    Offset.zero,
+    r * 1.25,
+    Paint()
+      ..shader = ui.Gradient.radial(
+        Offset.zero,
+        r * 1.25,
+        [
+          paper.withValues(alpha: .10 + .20 * o),
+          mint.withValues(alpha: .04 + .07 * o),
+          mint.withValues(alpha: 0),
+        ],
+        const [0, .45, 1],
+      ),
+  );
+
+  for (final (k, ring) in _lotusRings.indexed) {
+    final e = Curves.easeInOut.transform(
+      ((o * (1 + ring.lag) - ring.lag)).clamp(0.0, 1.0),
+    );
+    final image = ring.inner ? inner : outer;
+    // Folded petals stand up: short to the eye, narrow and close together.
+    final length = r * ring.length * (.40 + .60 * e);
+    final width = length * image.width / image.height * (1.05 + .55 * (1 - e));
+    final shade = ring.light * (.70 + .30 * e);
+    final paint = Paint()
+      ..filterQuality = FilterQuality.medium
+      ..colorFilter = ColorFilter.mode(
+        Color.from(
+          alpha: 1,
+          red: shade,
+          green: shade,
+          blue: math.min(1, shade * 1.03),
+        ),
+        BlendMode.modulate,
+      );
+    final turn = k * .33 + (1 - e) * .34;
+    // Alternate petals first, so each second one lies over its neighbours.
+    for (final odd in const [0, 1]) {
+      for (var i = odd; i < ring.count; i += 2) {
+        final uneven = math.sin(i * 2.4 + k * 1.7);
+        canvas
+          ..save()
+          ..rotate(
+            turn +
+                i / ring.count * math.pi * 2 +
+                uneven * .05 +
+                math.sin(t * .6 + i * 1.3 + k) * .012,
+          );
+        put(
+          image,
+          Rect.fromLTWH(
+            -width / 2,
+            -length * (1 + uneven * .035) - r * .03,
+            width,
+            length * (1 + uneven * .035),
+          ),
+          paint,
+        );
+        canvas.restore();
+      }
+    }
+  }
+  final h = r * (.13 + .10 * o);
+  put(
+    heart,
+    Rect.fromCircle(center: Offset.zero, radius: h),
+    Paint()..filterQuality = FilterQuality.medium,
+  );
+  canvas.restore();
 }
 
 /// The focus plan as a candle: lit at the start, a little shorter each

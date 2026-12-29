@@ -13,6 +13,26 @@ import 'focus_ring.dart';
 import 'motion.dart';
 import 'whole_words.dart';
 
+/// The picture that was touched to open the stage: the place grows out of it.
+class StageOrigin {
+  StageOrigin._();
+  static Rect? _next;
+
+  static void mark(BuildContext picture) {
+    final box = picture.findRenderObject();
+    _next = box is RenderBox && box.attached && box.hasSize
+        ? box.localToGlobal(Offset.zero) & box.size
+        : null;
+  }
+
+  /// The mark, once.
+  static Rect? take() {
+    final from = _next;
+    _next = null;
+    return from;
+  }
+}
+
 /// Rebuilds only when [select] returns a different value, so a session that
 /// notifies every second (sleep timer) or on every fader event repaints just
 /// the widgets whose data changed. Return records of primitives so equality
@@ -306,7 +326,7 @@ class PlayControl extends StatelessWidget {
           backgroundColor: v.busy ? paper.withValues(alpha: .7) : null,
         ),
         icon: glyph,
-        label: AnimatedSwitcher(
+        label: AwakeSwitcher(
           duration: timed(context, quick),
           child: Text(label, key: ValueKey(label)),
         ),

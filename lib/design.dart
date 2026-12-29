@@ -304,3 +304,31 @@ class _Mark extends CustomPainter {
   @override
   bool shouldRepaint(_Mark oldDelegate) => false;
 }
+
+/// An [AnimatedSwitcher] for what may change while its place is asleep
+/// (the stage on its way up): there the new thing simply stands, where a
+/// frozen fade kept showing the old one and played it on arrival.
+class AwakeSwitcher extends StatelessWidget {
+  const AwakeSwitcher({
+    super.key,
+    required this.duration,
+    this.curve = Curves.linear,
+    this.layoutBuilder = AnimatedSwitcher.defaultLayoutBuilder,
+    required this.child,
+  });
+  final Duration duration;
+  final Curve curve;
+  final AnimatedSwitcherLayoutBuilder layoutBuilder;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TickerMode.valuesOf(context).enabled
+      ? AnimatedSwitcher(
+          duration: duration,
+          switchInCurve: curve,
+          switchOutCurve: curve,
+          layoutBuilder: layoutBuilder,
+          child: child,
+        )
+      : child;
+}
