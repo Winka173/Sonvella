@@ -696,6 +696,7 @@ class _MixSection extends StatelessWidget {
                         onPressed: session.selectMix,
                         child: Text(tr(context, 'returnToMix')),
                       ),
+                      share: .4,
                     ),
                   ),
                 ),

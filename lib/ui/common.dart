@@ -422,16 +422,22 @@ class SectionHead extends StatelessWidget {
 /// Words with a control at their end, or under them when the control would
 /// leave a word too little room to stay whole (large text, long languages).
 class Beside extends MultiChildRenderObjectWidget {
-  Beside(Widget words, Widget? control, {super.key})
+  Beside(Widget words, Widget? control, {super.key, this.share = 0})
     : super(children: [words, ?control]);
+
+  /// A sentence that needs more than one line also goes over its control when
+  /// it would be left with less than this part of the width.
+  final double share;
 
   @override
   RenderObject createRenderObject(BuildContext context) =>
-      _RenderBeside(Directionality.of(context));
+      _RenderBeside(Directionality.of(context), share);
 
   @override
   void updateRenderObject(BuildContext context, _RenderBeside renderObject) =>
-      renderObject.direction = Directionality.of(context);
+      renderObject
+        ..direction = Directionality.of(context)
+        ..share = share;
 }
 
 class _BesideData extends ContainerBoxParentData<RenderBox> {}
@@ -440,7 +446,14 @@ class _RenderBeside extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _BesideData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _BesideData> {
-  _RenderBeside(this._direction);
+  _RenderBeside(this._direction, this._share);
+
+  double _share;
+  set share(double value) {
+    if (value == _share) return;
+    _share = value;
+    markNeedsLayout();
+  }
 
   TextDirection _direction;
   set direction(TextDirection value) {
@@ -503,7 +516,10 @@ class _RenderBeside extends RenderBox
         : layout(control, BoxConstraints(maxWidth: width));
     final under =
         control != null &&
-        words.getMinIntrinsicWidth(double.infinity) > width - end.width;
+        (words.getMinIntrinsicWidth(double.infinity) > width - end.width ||
+            width - end.width < width * _share &&
+                words.getMaxIntrinsicWidth(double.infinity) >
+                    width - end.width);
     final room = under ? width : width - end.width;
     final start = layout(words, BoxConstraints.tightFor(width: room));
     final height = under

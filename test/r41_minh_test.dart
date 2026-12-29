@@ -187,6 +187,19 @@ void main() {
           t,
           words['playingAlone']!.replaceAll('{name}', words['ariaTitle']!),
         );
+        // UT 29/12: not a column of single words beside the button.
+        final alone = t.renderObject<RenderBox>(
+          find.text(
+            words['playingAlone']!.replaceAll('{name}', words['ariaTitle']!),
+          ),
+        );
+        expect(
+          alone.size.width >= 120 ||
+              alone.size.width >=
+                  alone.getMaxIntrinsicWidth(double.infinity) - 1,
+          isTrue,
+          reason: '${alone.size.width} px',
+        );
         _expectWholeWords(t, words['returnToMix']!);
         _expectWholeWords(t, words['mix']!);
         _expectWholeWords(t, words['reset']!);
