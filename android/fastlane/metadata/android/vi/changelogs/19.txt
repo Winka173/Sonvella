@@ -1,0 +1,1 @@
+• Sửa lỗi thiếu mục Tải xuống và Tiện ích khi ứng dụng được khởi động ngầm trước đó.

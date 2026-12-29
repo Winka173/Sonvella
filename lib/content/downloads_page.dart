@@ -294,7 +294,8 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
       builder: (context) => AlertDialog(
         title: Text(pack.titleIn(languageOf(context))),
         content: Text(
-          '${missing.map((item) => item.titleIn(languageOf(context))).join(', ')}\n\n'
+          // The title names this pack; list only what comes with it.
+          '${missing.any((item) => item != pack) ? '${missing.map((item) => item.titleIn(languageOf(context))).join(', ')}\n\n' : ''}'
           '${tr(context, 'contentInstalledSize')} ${_size(installed)}'
           '${transfer > 0 ? "\n${tr(context, 'contentTransferSize')} ${_size(transfer)}" : ""}'
           '${available != null ? "\n${tr(context, 'contentDiskFree')} ${_size(available)}" : ""}',

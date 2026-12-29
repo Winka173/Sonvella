@@ -54,8 +54,9 @@ void main() {
     expect(app, contains('main.postDelayed('));
     expect(app, contains('if (often) WINDOW_MS else LINGER_MS'));
     // The widgets speak to the engine that runs, not to one it replaced.
-    final widgets = File('$_kotlin/PlayerWidgets.kt').readAsStringSync();
-    expect(widgets, contains('if (attached()) return false'));
+    final channels = File('$_kotlin/SonvellaChannels.kt').readAsStringSync();
+    expect(channels, contains('PlayerWidgets.install(app, messenger)'));
+    expect(channels, contains('PlayerWidgets.uninstall(messenger)'));
   });
 
   // MINH41-sonvella-02

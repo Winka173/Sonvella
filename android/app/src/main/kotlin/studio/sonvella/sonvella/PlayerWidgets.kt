@@ -61,7 +61,7 @@ object PlayerWidgets {
 
     private var channel: MethodChannel? = null
 
-    /** The engine [channel] speaks to. Another may have replaced it since. */
+    /** The engine [channel] speaks to. */
     private var installedOn = WeakReference<BinaryMessenger>(null)
 
     /**
@@ -127,6 +127,13 @@ object PlayerWidgets {
         installedOn = WeakReference(binaryMessenger)
     }
 
+    /** That engine is gone; one made since keeps its channel. */
+    fun uninstall(binaryMessenger: BinaryMessenger) {
+        if (installedOn.get() !== binaryMessenger) return
+        channel = null
+        installedOn.clear()
+    }
+
     /**
      * audio_service names the notification channel once, when it makes it;
      * Android's settings show it, so it follows the app's language.
@@ -150,9 +157,6 @@ object PlayerWidgets {
 
     private fun engineAlive() = messenger() != null
 
-    /** The widgets speak to the engine that runs now. */
-    fun attached() = messenger().let { it != null && it === installedOn.get() }
-
     /** A widget tap: queued for the app, which runs it in order. */
     fun dispatch(context: Context, action: String) {
         if (!actionPattern.matches(action)) return
@@ -173,16 +177,13 @@ object PlayerWidgets {
     }
 
     /**
-     * No app running: starts its engine without a window. False if it ran:
-     * the system may have started it alone (for its media controls after a
-     * restart), or in place of the one the widgets spoke to.
+     * No app running: starts its engine without a window, which brings its
+     * channels (SonvellaChannels). False if it ran already.
      */
     fun wake(context: Context): Boolean {
-        val ran = engineAlive()
-        if (attached()) return false
-        val app = context.applicationContext
-        install(app, AudioServicePlugin.getFlutterEngine(app).dartExecutor.binaryMessenger)
-        return !ran
+        if (engineAlive()) return false
+        AudioServicePlugin.getFlutterEngine(context.applicationContext)
+        return true
     }
 
     fun running() = engineAlive()

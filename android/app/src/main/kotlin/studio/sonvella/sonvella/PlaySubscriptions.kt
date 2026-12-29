@@ -1,5 +1,7 @@
 package studio.sonvella.sonvella
 
+import android.app.Activity
+import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Handler
@@ -20,18 +22,18 @@ import java.security.KeyFactory
 import java.security.Signature
 import java.security.spec.X509EncodedKeySpec
 
-internal class PlaySubscriptions(private val activity: MainActivity) {
+internal class PlaySubscriptions(private val app: Context, private val window: () -> Activity?) {
     private val handler = Handler(Looper.getMainLooper())
     private val key by lazy {
         runCatching {
-            val encoded = activity.assets.open("sonvella/play-verification-key.txt").bufferedReader().use { it.readText().trim() }
+            val encoded = app.assets.open("sonvella/play-verification-key.txt").bufferedReader().use { it.readText().trim() }
             KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.decode(encoded, Base64.DEFAULT)))
         }.getOrNull()
     }
 
     private val online: Boolean
         get() {
-            val service = activity.getSystemService(ConnectivityManager::class.java)
+            val service = app.getSystemService(ConnectivityManager::class.java)
             return service.getNetworkCapabilities(service.activeNetwork)
                 ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
         }
@@ -138,6 +140,8 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
             }
         }.connect { session ->
             session.findOffer(product, basePlan) { details, offer ->
+                // Only a window can show Play's sheet.
+                val activity = window() ?: return@findOffer session.finish("unavailable")
                 val selection = BillingFlowParams.ProductDetailsParams.newBuilder()
                     .setProductDetails(details).setOfferToken(offer.offerToken).build()
                 val flow = BillingFlowParams.newBuilder().setProductDetailsParamsList(listOf(selection)).build()
@@ -155,7 +159,7 @@ internal class PlaySubscriptions(private val activity: MainActivity) {
     ) {
         private var finished = false
         private val alarm = Runnable { finish(unavailable) }
-        val client = BillingClient.newBuilder(activity)
+        val client = BillingClient.newBuilder(app)
             .setListener { response, purchases -> if (!finished) onPurchase?.invoke(this, response, purchases) }
             .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
             .build()

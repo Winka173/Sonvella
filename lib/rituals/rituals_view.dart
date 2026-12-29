@@ -1260,13 +1260,17 @@ class _Stepper extends StatelessWidget {
         Flexible(
           child: ConstrainedBox(
             constraints: const BoxConstraints(minWidth: 76),
-            child: Text(
-              format(value),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                fontFeatures: figures,
+            // Large text grows past the minimum: keep it off the circles.
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Text(
+                format(value),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: figures,
+                ),
               ),
             ),
           ),
