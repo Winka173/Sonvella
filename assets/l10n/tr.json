@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Bu koleksiyon için etkin bir abonelik bulunamadı.",
   "contentSubscriptionTerms": "Onayladığında ücret Google Play hesabından alınır. Sonraki ücreti önlemek için yenileme tarihinden en az 24 saat önce Google Play aboneliklerinden dilediğin zaman iptal edebilirsin.",
   "contentSubscriptionTermsApple": "Onayladığında ücret Apple Hesabından alınır. Sonraki ücreti önlemek için yenileme tarihinden en az 24 saat önce Ayarlar > adın > Abonelikler bölümünden dilediğin zaman iptal edebilirsin.",
+  "contentSubscriptionTermsMicrosoft": "Onayladığında ücret Microsoft hesabından alınır. Sonraki ücreti önlemek için yenileme tarihinden önce account.microsoft.com/services adresinden dilediğin zaman iptal edebilirsin.",
   "contentSubscriptionContinue": "Mağazaya devam et",
   "contentSubscriptionUnavailable": "Mağaza bu aboneliği doğrulayamadı. Daha sonra tekrar dene.",
   "contentRestorePurchases": "Satın alımları geri yükle",

@@ -15,3 +15,6 @@ x86/
 *.[Cc]ache
 # but keep track of directories ending in .cache
 !*.[Cc]ache/
+
+# Where the collections are served from: this repository is public.
+content/source.txt

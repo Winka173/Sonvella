@@ -388,7 +388,7 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
         final plan = await showSubscriptionOffer(
           context,
           offer,
-          apple: provider.platform == 'apple',
+          terms: subscriptionTermsKey(provider.platform),
           contents: premiumContentsOf(_catalog),
         );
         if (plan == null || !mounted) return;

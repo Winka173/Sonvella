@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "لم يُعثر على اشتراك نشط لهذه المجموعة.",
   "contentSubscriptionTerms": "يُخصم المبلغ من حسابك في Google Play عند التأكيد. لتجنّب الدفعة التالية، ألغِ الاشتراك من قائمة اشتراكاتك في Google Play قبل موعد التجديد بـ24 ساعة على الأقل.",
   "contentSubscriptionTermsApple": "يُخصم المبلغ من حساب Apple عند التأكيد. لتجنّب الدفعة التالية، ألغِ الاشتراك من الإعدادات > اسمك > الاشتراكات قبل موعد التجديد بـ24 ساعة على الأقل.",
+  "contentSubscriptionTermsMicrosoft": "يُخصم المبلغ من حسابك في Microsoft عند التأكيد. لتجنّب الدفعة التالية، ألغِ الاشتراك في أي وقت من account.microsoft.com/services قبل موعد التجديد.",
   "contentSubscriptionContinue": "المتابعة إلى المتجر",
   "contentSubscriptionUnavailable": "تعذّر على المتجر التحقّق من الاشتراك. حاول لاحقاً.",
   "contentRestorePurchases": "استعادة المشتريات",

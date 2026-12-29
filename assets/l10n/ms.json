@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Tiada langganan aktif ditemui untuk koleksi ini.",
   "contentSubscriptionTerms": "Bayaran akan dicaj kepada akaun Google Play anda apabila disahkan. Untuk mengelakkan caj seterusnya, batalkan pada bila-bila masa melalui langganan Google Play sekurang-kurangnya 24 jam sebelum tarikh pembaharuan.",
   "contentSubscriptionTermsApple": "Bayaran akan dicaj kepada Akaun Apple anda apabila disahkan. Untuk mengelakkan caj seterusnya, batalkan pada bila-bila masa di Tetapan > nama anda > Langganan sekurang-kurangnya 24 jam sebelum tarikh pembaharuan.",
+  "contentSubscriptionTermsMicrosoft": "Bayaran akan dicaj kepada akaun Microsoft anda apabila disahkan. Untuk mengelakkan caj seterusnya, batalkan pada bila-bila masa di account.microsoft.com/services sebelum tarikh pembaharuan.",
   "contentSubscriptionContinue": "Teruskan ke gedung",
   "contentSubscriptionUnavailable": "Gedung tidak dapat mengesahkan langganan ini. Cuba lagi nanti.",
   "contentRestorePurchases": "Pulihkan pembelian",

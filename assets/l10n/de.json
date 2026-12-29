@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Für diese Kollektion wurde kein aktives Abo gefunden.",
   "contentSubscriptionTerms": "Bei der Bestätigung wird dein Google Play-Konto belastet. Kündige jederzeit in deinen Abos bei Google Play, spätestens 24 Stunden vor der Verlängerung, um die nächste Abbuchung zu vermeiden.",
   "contentSubscriptionTermsApple": "Bei der Bestätigung wird dein Apple Account belastet. Kündige jederzeit unter „Einstellungen > dein Name > Abonnements“, spätestens 24 Stunden vor der Verlängerung, um die nächste Abbuchung zu vermeiden.",
+  "contentSubscriptionTermsMicrosoft": "Bei der Bestätigung wird dein Microsoft-Konto belastet. Kündige jederzeit unter account.microsoft.com/services, vor dem Verlängerungsdatum, um die nächste Abbuchung zu vermeiden.",
   "contentSubscriptionContinue": "Weiter zum Store",
   "contentSubscriptionUnavailable": "Der Store konnte dieses Abo nicht bestätigen. Versuche es später erneut.",
   "contentRestorePurchases": "Käufe wiederherstellen",

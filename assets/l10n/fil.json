@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Walang nakitang aktibong subscription para sa koleksiyong ito.",
   "contentSubscriptionTerms": "Sisingilin ang Google Play account mo kapag kinumpirma mo. Para maiwasan ang susunod na singil, kanselahin sa mga subscription mo sa Google Play nang hindi bababa sa 24 na oras bago ang pag-renew.",
   "contentSubscriptionTermsApple": "Sisingilin ang Apple Account mo kapag kinumpirma mo. Para maiwasan ang susunod na singil, kanselahin sa Settings > iyong pangalan > Subscriptions nang hindi bababa sa 24 na oras bago ang pag-renew.",
+  "contentSubscriptionTermsMicrosoft": "Sisingilin ang Microsoft account mo kapag kinumpirma mo. Para maiwasan ang susunod na singil, kanselahin anumang oras sa account.microsoft.com/services bago ang petsa ng pag-renew.",
   "contentSubscriptionContinue": "Magpatuloy sa store",
   "contentSubscriptionUnavailable": "Hindi mabeberipika ng store ang subscription. Subukan ulit mamaya.",
   "contentRestorePurchases": "Ibalik ang mga binili",

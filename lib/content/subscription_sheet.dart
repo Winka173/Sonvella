@@ -5,6 +5,14 @@ import '../design.dart';
 import 'subscription.dart';
 import '../ui/common.dart';
 
+/// The cancellation terms of the store behind [platform]: each names only
+/// itself (2.3.10).
+String subscriptionTermsKey(String platform) => switch (platform) {
+  'apple' => 'contentSubscriptionTermsApple',
+  'windows' => 'contentSubscriptionTermsMicrosoft',
+  _ => 'contentSubscriptionTerms',
+};
+
 /// The Premium offer before the store sheet opens (App Store 3.1.2, Play):
 /// each plan with the store's price, the yearly one chosen first with its
 /// saving, then the renewal and cancellation terms and the legal links.
@@ -12,23 +20,25 @@ import '../ui/common.dart';
 Future<String?> showSubscriptionOffer(
   BuildContext context,
   SubscriptionOffer offer, {
-  required bool apple,
+  required String terms,
   ({int collections, int recordings})? contents,
 }) => showDialog<String>(
   context: context,
   builder: (context) =>
-      SubscriptionOfferDialog(offer: offer, apple: apple, contents: contents),
+      SubscriptionOfferDialog(offer: offer, terms: terms, contents: contents),
 );
 
 class SubscriptionOfferDialog extends StatefulWidget {
   const SubscriptionOfferDialog({
     super.key,
     required this.offer,
-    required this.apple,
+    required this.terms,
     this.contents,
   });
   final SubscriptionOffer offer;
-  final bool apple;
+
+  /// The message key of the store's cancellation terms.
+  final String terms;
 
   /// What Premium opens, counted from the catalog; the lines are left out
   /// when unknown.
@@ -105,14 +115,7 @@ class _SubscriptionOfferDialogState extends State<SubscriptionOfferDialog> {
             style: const TextStyle(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
-          Text(
-            tr(
-              context,
-              widget.apple
-                  ? 'contentSubscriptionTermsApple'
-                  : 'contentSubscriptionTerms',
-            ),
-          ),
+          Text(tr(context, widget.terms)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 4,

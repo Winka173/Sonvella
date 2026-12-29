@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Nenhuma assinatura ativa foi encontrada para esta coleção.",
   "contentSubscriptionTerms": "A cobrança é feita na sua conta do Google Play ao confirmar. Para evitar a próxima cobrança, cancele nas assinaturas do Google Play a qualquer momento, pelo menos 24 horas antes da renovação.",
   "contentSubscriptionTermsApple": "A cobrança é feita na sua Conta Apple ao confirmar. Para evitar a próxima cobrança, cancele a qualquer momento em Ajustes > seu nome > Assinaturas, pelo menos 24 horas antes da renovação.",
+  "contentSubscriptionTermsMicrosoft": "A cobrança é feita na sua conta Microsoft ao confirmar. Para evitar a próxima cobrança, cancele a qualquer momento em account.microsoft.com/services, antes da data de renovação.",
   "contentSubscriptionContinue": "Continuar para a loja",
   "contentSubscriptionUnavailable": "A loja não conseguiu verificar esta assinatura. Tente mais tarde.",
   "contentRestorePurchases": "Restaurar compras",

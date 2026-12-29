@@ -2,7 +2,7 @@
 
 <!-- en -->
 
-Last updated 27 November 2026
+Last updated 30 December 2026
 
 ## Using Sonvella
 
@@ -22,15 +22,17 @@ Google Play subscriptions — https://support.google.com/googleplay/answer/70184
 
 Apple subscriptions — https://support.apple.com/en-us/118428
 
+Microsoft subscriptions — https://account.microsoft.com/services
+
 ## Listening and support
 
 Sonvella is designed for general listening and wellness. Its audio and timers are not medical advice or treatment. Use a comfortable volume and follow device guidance when wearing headphones.
 
-For help with Sonvella, use the developer contact in the App support section of its Google Play listing. We may update these terms when Sonvella changes. Any consumer protections that apply to you remain in effect.
+For help with Sonvella, use the developer contact in the store listing you installed it from. We may update these terms when Sonvella changes. Any consumer protections that apply to you remain in effect.
 
 <!-- vi -->
 
-Cập nhật ngày 27 tháng 11 năm 2026
+Cập nhật ngày 30 tháng 12 năm 2026
 
 ## Sử dụng Sonvella
 
@@ -50,8 +52,10 @@ Gói đăng ký Google Play — https://support.google.com/googleplay/answer/701
 
 Gói đăng ký Apple — https://support.apple.com/en-us/118428
 
+Gói đăng ký Microsoft — https://account.microsoft.com/services
+
 ## Lưu ý khi nghe và liên hệ hỗ trợ
 
 Sonvella phục vụ nhu cầu nghe và chăm sóc sức khoẻ nói chung. Âm thanh và bộ hẹn giờ không thay thế tư vấn hoặc điều trị y tế. Hãy chọn âm lượng vừa phải và làm theo hướng dẫn của thiết bị khi dùng tai nghe.
 
-Để được hỗ trợ, hãy dùng địa chỉ liên hệ của nhà phát triển trong mục **Hỗ trợ ứng dụng** trên trang Sonvella ở Google Play. Điều khoản có thể được cập nhật khi Sonvella thay đổi. Các quyền được pháp luật bảo vệ với tư cách người tiêu dùng vẫn được áp dụng.
+Để được hỗ trợ, hãy dùng địa chỉ liên hệ của nhà phát triển trên trang Sonvella ở cửa hàng bạn đã cài ứng dụng. Điều khoản có thể được cập nhật khi Sonvella thay đổi. Các quyền được pháp luật bảo vệ với tư cách người tiêu dùng vẫn được áp dụng.

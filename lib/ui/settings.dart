@@ -17,7 +17,7 @@ import 'welcome.dart';
 
 /// The release shown in Settings; `test/ui_flow_test.dart` keeps it equal to
 /// pubspec's version name.
-const appVersion = '0.2.13';
+const appVersion = '0.2.14';
 const _appStoreId = '6839960742';
 
 /// How is Sonvella set up on this device?

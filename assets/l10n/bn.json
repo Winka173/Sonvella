@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "এই সংগ্রহের জন্য সক্রিয় সাবস্ক্রিপশন পাওয়া যায়নি।",
   "contentSubscriptionTerms": "আপনি নিশ্চিত করলে Google Play অ্যাকাউন্টে মূল্য ধার্য হবে। পরেরবার টাকা কাটা এড়াতে নবায়নের অন্তত ২৪ ঘণ্টা আগে Google Play-এর সাবস্ক্রিপশন থেকে বাতিল করুন।",
   "contentSubscriptionTermsApple": "আপনি নিশ্চিত করলে Apple অ্যাকাউন্টে মূল্য ধার্য হবে। পরেরবার টাকা কাটা এড়াতে নবায়নের অন্তত ২৪ ঘণ্টা আগে সেটিংস > আপনার নাম > সাবস্ক্রিপশন থেকে বাতিল করুন।",
+  "contentSubscriptionTermsMicrosoft": "আপনি নিশ্চিত করলে Microsoft অ্যাকাউন্টে মূল্য ধার্য হবে। পরেরবার টাকা কাটা এড়াতে নবায়নের তারিখের আগে যেকোনো সময় account.microsoft.com/services থেকে বাতিল করুন।",
   "contentSubscriptionContinue": "স্টোরে যান",
   "contentSubscriptionUnavailable": "স্টোর সাবস্ক্রিপশনটি যাচাই করতে পারেনি। পরে আবার চেষ্টা করুন।",
   "contentRestorePurchases": "কেনাকাটা পুনরুদ্ধার করুন",

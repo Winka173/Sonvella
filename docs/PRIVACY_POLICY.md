@@ -2,7 +2,7 @@
 
 <!-- en -->
 
-Last updated 28 November 2026
+Last updated 30 December 2026
 
 ## Who this policy covers
 
@@ -22,9 +22,15 @@ The file goes from your device straight to Google; the developer has no server i
 
 Google Play handles Android pack downloads and, when available, purchases and subscription restoration. On supported Apple devices, Apple handles downloads and purchases. The store processes your account, payment and service information under its own privacy policy. Sonvella receives store product and purchase status information to verify access on your device. The app does not receive your payment card details or send purchase tokens to a Sonvella server. Store downloads may remain on the device after a subscription ends. Access to premium playback depends on an eligible subscription.
 
+On Windows, the Microsoft Store handles purchases and tells the app whether a subscription is active. Collections are downloaded only when you ask for them, as files from media.winka.top, the developer's file storage hosted by Cloudflare. A download that was interrupted continues the next time you open the app. Like any web download, the request shows Cloudflare your IP address and which file is asked for; it carries no account, purchase or listening information. Cloudflare uses this technical data to deliver the files and protect its service. Downloaded files stay on your PC and play without a connection until you remove them.
+
 Google Privacy Policy — https://policies.google.com/privacy
 
 Apple Privacy Policy — https://www.apple.com/legal/privacy/
+
+Microsoft Privacy Statement — https://privacy.microsoft.com/privacystatement
+
+Cloudflare Privacy Policy — https://www.cloudflare.com/privacypolicy/
 
 ## Retention, deletion and support
 
@@ -36,7 +42,7 @@ Local app data is kept in platform-managed storage. Stores secure their own tran
 
 <!-- vi -->
 
-Cập nhật ngày 28 tháng 11 năm 2026
+Cập nhật ngày 30 tháng 12 năm 2026
 
 ## Phạm vi áp dụng
 
@@ -56,9 +62,15 @@ Tệp đi thẳng từ thiết bị của bạn tới Google; nhà phát triển
 
 Google Play xử lý việc tải gói nội dung trên Android, cũng như giao dịch và khôi phục gói đăng ký khi tính năng này có sẵn. Trên thiết bị Apple được hỗ trợ, Apple xử lý việc tải và mua nội dung. Mỗi cửa hàng xử lý thông tin tài khoản, thanh toán và dịch vụ theo chính sách quyền riêng tư của mình. Sonvella nhận thông tin sản phẩm và trạng thái giao dịch từ cửa hàng để xác minh quyền truy cập trên thiết bị. Ứng dụng không nhận thông tin thẻ thanh toán và không gửi mã giao dịch về máy chủ Sonvella. Gói đã tải có thể còn trên thiết bị sau khi gói đăng ký hết hạn. Nội dung trả phí cần gói đăng ký đủ điều kiện để phát.
 
+Trên Windows, Microsoft Store xử lý việc mua và cho ứng dụng biết gói đăng ký còn hiệu lực hay không. Bộ sưu tập chỉ được tải khi bạn yêu cầu, dưới dạng tệp từ media.winka.top, kho tệp của nhà phát triển đặt tại Cloudflare. Lượt tải bị ngắt giữa chừng sẽ tiếp tục khi bạn mở lại ứng dụng. Như mọi lượt tải trên web, yêu cầu cho Cloudflare thấy địa chỉ IP của bạn và tệp được tải; yêu cầu không kèm thông tin tài khoản, giao dịch hay việc nghe của bạn. Cloudflare dùng dữ liệu kỹ thuật này để gửi tệp và bảo vệ dịch vụ. Tệp đã tải nằm trên máy tính của bạn và phát được khi không có mạng cho đến khi bạn gỡ.
+
 Chính sách quyền riêng tư của Google — https://policies.google.com/privacy?hl=vi
 
 Chính sách quyền riêng tư của Apple — https://www.apple.com/legal/privacy/
+
+Điều khoản về quyền riêng tư của Microsoft — https://privacy.microsoft.com/privacystatement
+
+Chính sách quyền riêng tư của Cloudflare — https://www.cloudflare.com/privacypolicy/
 
 ## Thời gian lưu, xoá dữ liệu và hỗ trợ
 

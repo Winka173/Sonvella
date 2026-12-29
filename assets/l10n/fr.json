@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Aucun abonnement actif n’a été trouvé pour cette collection.",
   "contentSubscriptionTerms": "Ton compte Google Play est débité à la confirmation. Pour éviter le prochain prélèvement, annule à tout moment dans tes abonnements Google Play, au moins 24 heures avant le renouvellement.",
   "contentSubscriptionTermsApple": "Ton compte Apple est débité à la confirmation. Pour éviter le prochain prélèvement, annule à tout moment dans Réglages > ton nom > Abonnements, au moins 24 heures avant le renouvellement.",
+  "contentSubscriptionTermsMicrosoft": "Ton compte Microsoft est débité à la confirmation. Pour éviter le prochain prélèvement, annule à tout moment sur account.microsoft.com/services, avant la date de renouvellement.",
   "contentSubscriptionContinue": "Continuer vers la boutique",
   "contentSubscriptionUnavailable": "La boutique n’a pas pu vérifier cet abonnement. Réessaie plus tard.",
   "contentRestorePurchases": "Restaurer les achats",

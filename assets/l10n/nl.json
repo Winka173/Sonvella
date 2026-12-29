@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Er is geen actief abonnement gevonden voor deze collectie.",
   "contentSubscriptionTerms": "Bij bevestiging wordt je Google Play-account belast. Zeg op via je abonnementen in Google Play, minimaal 24 uur vóór de verlengingsdatum, om de volgende afschrijving te voorkomen.",
   "contentSubscriptionTermsApple": "Bij bevestiging wordt je Apple Account belast. Zeg op via Instellingen > je naam > Abonnementen, minimaal 24 uur vóór de verlengingsdatum, om de volgende afschrijving te voorkomen.",
+  "contentSubscriptionTermsMicrosoft": "Bij bevestiging wordt je Microsoft-account belast. Zeg op wanneer je wilt via account.microsoft.com/services, vóór de verlengingsdatum, om de volgende afschrijving te voorkomen.",
   "contentSubscriptionContinue": "Verder naar de store",
   "contentSubscriptionUnavailable": "De store kon dit abonnement niet verifiëren. Probeer het later opnieuw.",
   "contentRestorePurchases": "Aankopen herstellen",

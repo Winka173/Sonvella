@@ -26,6 +26,9 @@ def main():
     if args.store_plan and args.target not in ("appbundle", "ios", "macos"):
         parser.error("Store packs require an Android App Bundle or Apple build")
 
+    if args.target == "windows" and not args.development and not (ROOT / "windows/content/source.txt").is_file():
+        parser.error("Windows collections require windows/content/source.txt (docs/CONTENT_DELIVERY_ARCHITECTURE.md)")
+
     def python(path, *flags):
         subprocess.run([sys.executable, path, *flags], cwd=ROOT, check=True)
 

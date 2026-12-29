@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Chưa tìm thấy gói đăng ký còn hiệu lực cho bộ sưu tập này.",
   "contentSubscriptionTerms": "Tiền được trừ vào tài khoản Google Play khi bạn xác nhận. Huỷ bất cứ lúc nào trong mục gói đăng ký của Google Play, ít nhất 24 giờ trước ngày gia hạn, để không bị trừ kỳ tiếp theo.",
   "contentSubscriptionTermsApple": "Tiền được trừ vào Tài khoản Apple khi bạn xác nhận. Huỷ bất cứ lúc nào trong Cài đặt > tên của bạn > Đăng ký, ít nhất 24 giờ trước ngày gia hạn, để không bị trừ kỳ tiếp theo.",
+  "contentSubscriptionTermsMicrosoft": "Tiền được trừ vào tài khoản Microsoft khi bạn xác nhận. Huỷ bất cứ lúc nào tại account.microsoft.com/services, trước ngày gia hạn, để không bị trừ tiền kỳ sau.",
   "contentSubscriptionContinue": "Tiếp tục trong cửa hàng",
   "contentSubscriptionUnavailable": "Cửa hàng chưa xác minh được gói đăng ký. Vui lòng thử lại sau.",
   "contentSubscribeOffline": "Hãy kết nối Internet để đăng ký.",

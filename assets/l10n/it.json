@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Nessun abbonamento attivo trovato per questa collezione.",
   "contentSubscriptionTerms": "L’addebito avviene sul tuo account Google Play alla conferma. Per evitare l’addebito successivo, annulla quando vuoi dalla sezione abbonamenti di Google Play, almeno 24 ore prima del rinnovo.",
   "contentSubscriptionTermsApple": "L’addebito avviene sul tuo account Apple alla conferma. Per evitare l’addebito successivo, annulla quando vuoi in Impostazioni > il tuo nome > Abbonamenti, almeno 24 ore prima del rinnovo.",
+  "contentSubscriptionTermsMicrosoft": "L’addebito avviene sul tuo account Microsoft alla conferma. Per evitare l’addebito successivo, annulla quando vuoi su account.microsoft.com/services, prima della data di rinnovo.",
   "contentSubscriptionContinue": "Continua nello store",
   "contentSubscriptionUnavailable": "Lo store non ha potuto verificare l’abbonamento. Riprova più tardi.",
   "contentRestorePurchases": "Ripristina acquisti",

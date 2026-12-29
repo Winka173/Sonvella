@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Tidak ditemukan langganan aktif untuk koleksi ini.",
   "contentSubscriptionTerms": "Pembayaran dibebankan ke akun Google Play saat Anda mengonfirmasi. Batalkan kapan saja di menu langganan Google Play, minimal 24 jam sebelum tanggal perpanjangan, agar tidak dikenai tagihan berikutnya.",
   "contentSubscriptionTermsApple": "Pembayaran dibebankan ke Akun Apple saat Anda mengonfirmasi. Batalkan kapan saja di Pengaturan > nama Anda > Langganan, minimal 24 jam sebelum tanggal perpanjangan, agar tidak dikenai tagihan berikutnya.",
+  "contentSubscriptionTermsMicrosoft": "Pembayaran dibebankan ke akun Microsoft saat Anda mengonfirmasi. Batalkan kapan saja di account.microsoft.com/services, sebelum tanggal perpanjangan, agar tidak dikenai tagihan berikutnya.",
   "contentSubscriptionContinue": "Lanjut ke toko",
   "contentSubscriptionUnavailable": "Toko tidak dapat memverifikasi langganan ini. Coba lagi nanti.",
   "contentRestorePurchases": "Pulihkan pembelian",

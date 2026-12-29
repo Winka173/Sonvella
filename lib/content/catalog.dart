@@ -155,7 +155,8 @@ class ContentCatalog {
     }
     final packs = <String, ContentPack>{};
     final nativeIds = <String>{};
-    final nativePattern = platform == 'android'
+    // Windows folders carry the pack's own id, as Play does.
+    final nativePattern = platform == 'android' || platform == 'windows'
         ? RegExp(r'^[a-z][a-z0-9_]{0,49}$')
         // Apple asset pack IDs from tools/audio/content_release.py use
         // hyphens (sonvella-nature-rain); rejecting them hid every download
@@ -276,7 +277,8 @@ class DownloadAsset {
   final String id, hash, category, title, author, credit, license, source, pack;
   final int bytes, sampleRate, frames, version;
 
-  /// `pcm_s16le` (WAV, read into memory) or `flac` (streamed from the file).
+  /// `pcm_s16le` (WAV, read into memory), or `flac` and `mp3` (streamed from
+  /// the file; MP3 on Windows only).
   final String codec;
 
   /// `loop`, `event` or `track` when the catalog names it.
@@ -286,7 +288,12 @@ class DownloadAsset {
   final String? art;
 
   bool get flac => codec == 'flac';
-  String get extension => flac ? 'flac' : 'wav';
+  bool get mp3 => codec == 'mp3';
+  String get extension => flac
+      ? 'flac'
+      : mp3
+      ? 'mp3'
+      : 'wav';
   Duration get duration =>
       Duration(microseconds: frames * 1000000 ~/ sampleRate);
 
@@ -303,17 +310,18 @@ class DownloadAsset {
     final source = Uri.tryParse(_text(row['source'], 1024));
     final codec = row['codec'];
     final flac = codec == 'flac' && row['mime'] == 'audio/flac';
+    final mp3 = codec == 'mp3' && row['mime'] == 'audio/mpeg';
     final wav = codec == 'pcm_s16le' && row['mime'] == 'audio/wav';
     if (!_idPattern.hasMatch(id) ||
         size is! int ||
         size < 44 ||
-        size > (flac ? maxFlacBytes : maxAudioBytes) ||
+        size > (flac || mp3 ? maxFlacBytes : maxAudioBytes) ||
         rate is! int ||
         !const [44100, 48000].contains(rate) ||
         frames is! int ||
         frames < 1 ||
         (wav && frames > size ~/ 4) ||
-        !(flac || wav) ||
+        !(flac || mp3 || wav) ||
         row['channels'] != 2 ||
         version is! int ||
         version < 1 ||
@@ -371,7 +379,10 @@ class DownloadAsset {
   /// Exact bytes read into memory: the WAV structure or FLAC header matches.
   bool readable(Uint8List bytes) =>
       bytes.length == this.bytes &&
-      (flac ? readableFlacHeader(bytes) : readableWav(bytes));
+      (flac
+          ? readableFlacHeader(bytes)
+          // The SHA-256 vouches for an MP3; its header carries no length.
+          : mp3 || readableWav(bytes));
 
   bool readableWav(Uint8List bytes) {
     if (bytes.length != this.bytes) return false;

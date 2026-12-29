@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "इस संग्रह के लिए कोई सक्रिय सदस्यता नहीं मिली।",
   "contentSubscriptionTerms": "पुष्टि करने पर आपके Google Play खाते से भुगतान लिया जाता है। अगला शुल्क टालने के लिए नवीनीकरण से कम से कम 24 घंटे पहले कभी भी Google Play की सदस्यताओं में जाकर इसे रद्द करें।",
   "contentSubscriptionTermsApple": "पुष्टि करने पर आपके Apple खाते से भुगतान लिया जाता है। अगला शुल्क टालने के लिए नवीनीकरण से कम से कम 24 घंटे पहले कभी भी सेटिंग > आपका नाम > सदस्यताएँ में जाकर इसे रद्द करें।",
+  "contentSubscriptionTermsMicrosoft": "पुष्टि करने पर आपके Microsoft खाते से भुगतान लिया जाता है। अगला शुल्क टालने के लिए नवीनीकरण की तारीख से पहले कभी भी account.microsoft.com/services पर जाकर इसे रद्द करें।",
   "contentSubscriptionContinue": "स्टोर पर जाएँ",
   "contentSubscriptionUnavailable": "स्टोर इस सदस्यता की पुष्टि नहीं कर सका। बाद में फिर कोशिश करें।",
   "contentRestorePurchases": "खरीदारियाँ बहाल करें",

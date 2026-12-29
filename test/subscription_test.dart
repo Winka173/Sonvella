@@ -176,7 +176,7 @@ void main() {
                   await showSubscriptionOffer(
                     context,
                     SubscriptionOffer.fromMap(raw)!,
-                    apple: false,
+                    terms: subscriptionTermsKey('android'),
                   ),
                 ),
                 child: const Text('open'),

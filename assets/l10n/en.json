@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "No active subscription was found for this collection.",
   "contentSubscriptionTerms": "Payment is charged to your Google Play account when you confirm. Cancel any time in your Google Play subscriptions, at least 24 hours before the renewal date, to avoid the next charge.",
   "contentSubscriptionTermsApple": "Payment is charged to your Apple Account when you confirm. Cancel any time in Settings > your name > Subscriptions, at least 24 hours before the renewal date, to avoid the next charge.",
+  "contentSubscriptionTermsMicrosoft": "Payment is charged to your Microsoft account when you confirm. Cancel any time at account.microsoft.com/services, before the renewal date, to avoid the next charge.",
   "contentSubscriptionContinue": "Continue to store",
   "contentSubscriptionUnavailable": "The store could not verify this subscription. Try again later.",
   "contentSubscribeOffline": "Connect to the internet to subscribe.",

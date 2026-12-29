@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "Nie znaleziono aktywnej subskrypcji dla tej kolekcji.",
   "contentSubscriptionTerms": "Po potwierdzeniu opłata zostanie pobrana z Twojego konta Google Play. Aby uniknąć kolejnej opłaty, anuluj subskrypcję w sekcji subskrypcji Google Play co najmniej 24 godziny przed odnowieniem.",
   "contentSubscriptionTermsApple": "Po potwierdzeniu opłata zostanie pobrana z Twojego konta Apple. Aby uniknąć kolejnej opłaty, anuluj subskrypcję w menu Ustawienia > Twoje imię i nazwisko > Subskrypcje co najmniej 24 godziny przed odnowieniem.",
+  "contentSubscriptionTermsMicrosoft": "Po potwierdzeniu opłata zostanie pobrana z Twojego konta Microsoft. Aby uniknąć kolejnej opłaty, anuluj subskrypcję w dowolnym momencie na account.microsoft.com/services, przed datą odnowienia.",
   "contentSubscriptionContinue": "Przejdź do sklepu",
   "contentSubscriptionUnavailable": "Sklep nie mógł zweryfikować tej subskrypcji. Spróbuj ponownie później.",
   "contentRestorePurchases": "Przywróć zakupy",

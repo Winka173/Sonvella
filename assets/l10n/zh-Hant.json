@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "找不到適用於這個系列的有效訂閱。",
   "contentSubscriptionTerms": "確認後，費用會從你的 Google Play 帳戶扣款。若要避免下次扣款，可在續訂日的至少 24 小時前，隨時到 Google Play 的訂閱頁面取消。",
   "contentSubscriptionTermsApple": "確認後，費用會從你的 Apple 帳號扣款。若要避免下次扣款，可在續訂日的至少 24 小時前，隨時到「設定 > 你的姓名 > 訂閱項目」取消。",
+  "contentSubscriptionTermsMicrosoft": "確認後，費用會從你的 Microsoft 帳戶扣款。若要避免下次扣款，可在續訂日之前，隨時到 account.microsoft.com/services 取消。",
   "contentSubscriptionContinue": "前往商店",
   "contentSubscriptionUnavailable": "商店無法驗證這項訂閱。請稍後再試。",
   "contentRestorePurchases": "回復購買項目",

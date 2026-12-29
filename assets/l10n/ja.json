@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "このコレクションに有効なサブスクリプションが見つかりませんでした。",
   "contentSubscriptionTerms": "確定すると、Google Playアカウントに請求されます。次回の請求を避けるには、更新日の24時間以上前までに、Google Playの定期購入からいつでも解約できます。",
   "contentSubscriptionTermsApple": "確定すると、Apple Accountに請求されます。次回の請求を避けるには、更新日の24時間以上前までに「設定 > 自分の名前 > サブスクリプション」からいつでも解約できます。",
+  "contentSubscriptionTermsMicrosoft": "確定すると、Microsoftアカウントに請求されます。次回の請求を避けるには、更新日より前に、account.microsoft.com/servicesからいつでも解約できます。",
   "contentSubscriptionContinue": "ストアに進む",
   "contentSubscriptionUnavailable": "ストアでサブスクリプションを確認できませんでした。時間をおいてお試しください。",
   "contentRestorePurchases": "購入を復元",

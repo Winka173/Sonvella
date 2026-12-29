@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'catalog.dart';
 import 'subscription.dart';
+import 'windows_packs.dart';
 
 export 'subscription.dart';
 
@@ -150,6 +151,9 @@ class StoreContentProvider implements ContentDeliveryProvider {
   bool get canConfirm => platform == 'android';
 
   static Future<ContentDelivery?> open() async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
+      return WindowsContentProvider.open();
+    }
     if (kIsWeb ||
         !const {
           TargetPlatform.android,

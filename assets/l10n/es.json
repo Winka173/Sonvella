@@ -204,6 +204,7 @@
   "contentSubscriptionMissing": "No se encontró una suscripción activa para esta colección.",
   "contentSubscriptionTerms": "El pago se carga en tu cuenta de Google Play al confirmar. Puedes cancelar en cualquier momento en las suscripciones de Google Play, al menos 24 horas antes de la renovación, para evitar el siguiente cargo.",
   "contentSubscriptionTermsApple": "El pago se carga en tu cuenta de Apple al confirmar. Puedes cancelar en cualquier momento en Ajustes > tu nombre > Suscripciones, al menos 24 horas antes de la renovación, para evitar el siguiente cargo.",
+  "contentSubscriptionTermsMicrosoft": "El pago se carga en tu cuenta de Microsoft al confirmar. Puedes cancelar en cualquier momento en account.microsoft.com/services, antes de la renovación, para evitar el siguiente cargo.",
   "contentSubscriptionContinue": "Continuar a la tienda",
   "contentSubscriptionUnavailable": "La tienda no pudo verificar la suscripción. Inténtalo más tarde.",
   "contentRestorePurchases": "Restaurar compras",

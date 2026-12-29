@@ -106,3 +106,14 @@ install(DIRECTORY "${PROJECT_BUILD_DIR}/${FLUTTER_ASSET_DIR_NAME}"
 install(FILES "${AOT_LIBRARY}" DESTINATION "${INSTALL_BUNDLE_DATA_DIR}"
   CONFIGURATIONS Profile;Release
   COMPONENT Runtime)
+
+# The collections' catalog and the address their files come from
+# (lib/content/windows_packs.dart). The address is not in git: a build without
+# it has the bundled sounds only.
+set(CONTENT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/content")
+if(EXISTS "${CONTENT_DIR}/source.txt")
+  install(FILES "${CONTENT_DIR}/catalog.json" "${CONTENT_DIR}/source.txt"
+    DESTINATION "${INSTALL_BUNDLE_DATA_DIR}/content" COMPONENT Runtime)
+else()
+  message(WARNING "windows/content/source.txt is missing: no collections.")
+endif()
