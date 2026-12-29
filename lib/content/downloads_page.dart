@@ -849,27 +849,34 @@ class _ContentDownloadsPageState extends State<ContentDownloadsPage>
               Row(
                 children: [
                   if (tracks.isNotEmpty)
-                    TextButton.icon(
-                      style: TextButton.styleFrom(
-                        foregroundColor: soft,
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                      ),
-                      onPressed: () => setState(
-                        () => open
-                            ? _expanded.remove(pack.id)
-                            : _expanded.add(pack.id),
-                      ),
-                      icon: AnimatedRotation(
-                        turns: open ? .5 : 0,
-                        duration: timed(context, settle),
-                        child: const Icon(Icons.expand_more_rounded, size: 20),
-                      ),
-                      label: Text(
-                        tr(
-                          context,
-                          open
-                              ? 'contentHideRecordings'
-                              : 'contentShowRecordings',
+                    EdgeWords(
+                      start: true,
+                      by: 8,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          foregroundColor: soft,
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                        ),
+                        onPressed: () => setState(
+                          () => open
+                              ? _expanded.remove(pack.id)
+                              : _expanded.add(pack.id),
+                        ),
+                        icon: AnimatedRotation(
+                          turns: open ? .5 : 0,
+                          duration: timed(context, settle),
+                          child: const Icon(
+                            Icons.expand_more_rounded,
+                            size: 20,
+                          ),
+                        ),
+                        label: Text(
+                          tr(
+                            context,
+                            open
+                                ? 'contentHideRecordings'
+                                : 'contentShowRecordings',
+                          ),
                         ),
                       ),
                     ),

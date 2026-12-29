@@ -1008,3 +1008,31 @@ class EmptyArt extends StatelessWidget {
     ),
   );
 }
+
+/// Puts the words of a text button on the page's margin: the button's
+/// invisible side padding ([by]) hangs outside, so the words line up with
+/// the column above and below. At the end edge unless [start].
+class EdgeWords extends StatelessWidget {
+  const EdgeWords({
+    super.key,
+    required this.child,
+    this.start = false,
+    this.by = 12,
+  });
+
+  final Widget child;
+  final bool start;
+  final double by;
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    // Material narrows that padding as the text grows.
+    final large = MediaQuery.textScalerOf(context).scale(14) / 14 - 1;
+    final out = by < 12 ? by : (by - 4 * large).clamp(4.0, 16.0);
+    return Transform.translate(
+      offset: Offset(start == rtl ? out : -out, 0),
+      child: child,
+    );
+  }
+}

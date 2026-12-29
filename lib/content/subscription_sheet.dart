@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../controls.dart';
 import '../design.dart';
 import 'subscription.dart';
+import '../ui/common.dart';
 
 /// The Premium offer before the store sheet opens (App Store 3.1.2, Play):
 /// each plan with the store's price, the yearly one chosen first with its
@@ -120,13 +121,16 @@ class _SubscriptionOfferDialogState extends State<SubscriptionOfferDialog> {
                 ('termsOfService', 'docs/TERMS_OF_SERVICE.md'),
                 ('privacyPolicy', 'docs/PRIVACY_POLICY.md'),
               ])
-                TextButton(
-                  onPressed: () => Navigator.of(context).push<void>(
-                    MaterialPageRoute<void>(
-                      builder: (_) => LegalPage(label, asset),
+                EdgeWords(
+                  start: true,
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => LegalPage(label, asset),
+                      ),
                     ),
+                    child: Text(tr(context, label)),
                   ),
-                  child: Text(tr(context, label)),
                 ),
             ],
           ),

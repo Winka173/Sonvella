@@ -444,12 +444,14 @@ class _LibraryViewState extends State<LibraryView> {
                           ),
                         ),
                         if (_search.text.isNotEmpty || _type != 'all')
-                          TextButton(
-                            onPressed: () => setState(() {
-                              _search.clear();
-                              _type = 'all';
-                            }),
-                            child: Text(tr(context, 'showAll')),
+                          EdgeWords(
+                            child: TextButton(
+                              onPressed: () => setState(() {
+                                _search.clear();
+                                _type = 'all';
+                              }),
+                              child: Text(tr(context, 'showAll')),
+                            ),
                           ),
                       ],
                     ),
@@ -489,9 +491,11 @@ class _LibraryViewState extends State<LibraryView> {
                     style: const TextStyle(fontSize: 13, color: soft),
                   ),
                 ),
-                TextButton(
-                  onPressed: widget.session.clearHistory,
-                  child: Text(tr(context, 'clearHistory')),
+                EdgeWords(
+                  child: TextButton(
+                    onPressed: widget.session.clearHistory,
+                    child: Text(tr(context, 'clearHistory')),
+                  ),
                 ),
               ],
             ),
@@ -711,13 +715,17 @@ class _Kept extends StatelessWidget {
                       style: const TextStyle(color: soft),
                     ),
                     const SizedBox(height: 8),
-                    TextButton.icon(
-                      style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                    EdgeWords(
+                      start: true,
+                      by: 4,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                        ),
+                        onPressed: onOpenStage,
+                        icon: const Icon(Icons.tune_rounded, size: 18),
+                        label: Text(tr(context, 'openMixer')),
                       ),
-                      onPressed: onOpenStage,
-                      icon: const Icon(Icons.tune_rounded, size: 18),
-                      label: Text(tr(context, 'openMixer')),
                     ),
                   ],
                 ),

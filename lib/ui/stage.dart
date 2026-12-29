@@ -660,9 +660,11 @@ class _MixSection extends StatelessWidget {
         tr(context, 'mix'),
         trailing: KeyRing(
           radius: 20,
-          child: TextButton(
-            onPressed: session.resetMix,
-            child: Text(tr(context, 'reset')),
+          child: EdgeWords(
+            child: TextButton(
+              onPressed: session.resetMix,
+              child: Text(tr(context, 'reset')),
+            ),
           ),
         ),
       ),
@@ -773,9 +775,11 @@ class _AloneDownload extends StatelessWidget {
                     icon: const Icon(Icons.playlist_add, size: 19),
                     label: Text(tr(context, 'addToMix')),
                   ),
-                TextButton(
-                  onPressed: session.selectMix,
-                  child: Text(tr(context, 'returnToMix')),
+                EdgeWords(
+                  child: TextButton(
+                    onPressed: session.selectMix,
+                    child: Text(tr(context, 'returnToMix')),
+                  ),
                 ),
               ],
             ),
@@ -826,15 +830,19 @@ class _AddRecording extends StatelessWidget {
       select: (s) => s.canAddDownloadLayer,
       builder: (context, room) => Align(
         alignment: AlignmentDirectional.centerStart,
-        child: TextButton.icon(
-          style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: EdgeWords(
+          start: true,
+          by: 4,
+          child: TextButton.icon(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+            ),
+            onPressed: room
+                ? () => modal(context, RecordingPicker(session, scope: scope))
+                : null,
+            icon: const Icon(Icons.add_rounded, size: 20),
+            label: Text(tr(context, room ? 'addRecording' : 'layerFull')),
           ),
-          onPressed: room
-              ? () => modal(context, RecordingPicker(session, scope: scope))
-              : null,
-          icon: const Icon(Icons.add_rounded, size: 20),
-          label: Text(tr(context, room ? 'addRecording' : 'layerFull')),
         ),
       ),
     );
@@ -976,9 +984,12 @@ class _RecordingPickerState extends State<RecordingPicker> {
               if (found.length > _limit)
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: TextButton(
-                    onPressed: () => setState(() => _limit += 30),
-                    child: Text(tr(context, 'contentShowMore')),
+                  child: EdgeWords(
+                    start: true,
+                    child: TextButton(
+                      onPressed: () => setState(() => _limit += 30),
+                      child: Text(tr(context, 'contentShowMore')),
+                    ),
                   ),
                 ),
             ],

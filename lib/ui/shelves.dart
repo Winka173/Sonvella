@@ -248,17 +248,19 @@ class SceneShelf extends StatelessWidget {
           tr(context, 'scenes'),
           trailing: scenes.length < 3
               ? null
-              : TextButton(
-                  key: const ValueKey('all-scenes'),
-                  onPressed: () => openPage<void>(
-                    context,
-                    (_) => ScenesPage(
-                      session,
-                      scope: DownloadsScope.maybeOf(context),
-                      onOpenStage: onOpenStage,
+              : EdgeWords(
+                  child: TextButton(
+                    key: const ValueKey('all-scenes'),
+                    onPressed: () => openPage<void>(
+                      context,
+                      (_) => ScenesPage(
+                        session,
+                        scope: DownloadsScope.maybeOf(context),
+                        onOpenStage: onOpenStage,
+                      ),
                     ),
+                    child: Text(tr(context, 'showAll')),
                   ),
-                  child: Text(tr(context, 'showAll')),
                 ),
         ),
         SizedBox(

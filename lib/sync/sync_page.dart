@@ -216,12 +216,15 @@ class SyncPage extends StatelessWidget {
               if (connected)
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: TextButton(
-                    key: const Key('sync-disconnect'),
-                    onPressed: busy
-                        ? null
-                        : () => unawaited(controller.disconnect()),
-                    child: Text(tr(context, 'syncDisconnect')),
+                  child: EdgeWords(
+                    start: true,
+                    child: TextButton(
+                      key: const Key('sync-disconnect'),
+                      onPressed: busy
+                          ? null
+                          : () => unawaited(controller.disconnect()),
+                      child: Text(tr(context, 'syncDisconnect')),
+                    ),
                   ),
                 ),
               const Divider(color: line),

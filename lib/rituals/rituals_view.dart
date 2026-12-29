@@ -514,26 +514,33 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
                   const SizedBox(height: 8),
                 ],
                 if (steps.length < OwnJourney.maxSteps)
-                  TextButton.icon(
-                    key: const ValueKey('own-step-add'),
-                    onPressed: () => set(
-                      () => steps.add((
-                        mix: mixes[steps.length % mixes.length],
-                        minutes: 10,
-                      )),
+                  EdgeWords(
+                    start: true,
+                    child: TextButton.icon(
+                      key: const ValueKey('own-step-add'),
+                      onPressed: () => set(
+                        () => steps.add((
+                          mix: mixes[steps.length % mixes.length],
+                          minutes: 10,
+                        )),
+                      ),
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(t('ownAddStep')),
                     ),
-                    icon: const Icon(Icons.add_rounded),
-                    label: Text(t('ownAddStep')),
                   ),
                 const SizedBox(height: 12),
                 Row(
                   children: [
                     if (_own != null)
-                      TextButton(
-                        onPressed: () => Navigator.pop(sheet, <JourneyStep>[]),
-                        child: Text(
-                          t('ownDelete'),
-                          style: const TextStyle(color: negative),
+                      EdgeWords(
+                        start: true,
+                        child: TextButton(
+                          onPressed: () =>
+                              Navigator.pop(sheet, <JourneyStep>[]),
+                          child: Text(
+                            t('ownDelete'),
+                            style: const TextStyle(color: negative),
+                          ),
                         ),
                       ),
                     const Spacer(),
@@ -959,34 +966,36 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
               children: [
                 SectionHead(
                   t('history'),
-                  trailing: TextButton(
-                    onPressed: () async {
-                      final clear = await showDialog<bool>(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          title: Text(t('clearConfirm')),
-                          actions: [
-                            TextButton(
-                              onPressed: () => Navigator.pop(context, false),
-                              child: Text(t('cancel')),
-                            ),
-                            TextButton(
-                              style: TextButton.styleFrom(
-                                foregroundColor: negative,
+                  trailing: EdgeWords(
+                    child: TextButton(
+                      onPressed: () async {
+                        final clear = await showDialog<bool>(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text(t('clearConfirm')),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.pop(context, false),
+                                child: Text(t('cancel')),
                               ),
-                              onPressed: () => Navigator.pop(context, true),
-                              child: Text(t('clear')),
-                            ),
-                          ],
-                        ),
-                      );
-                      if (clear == true && mounted) {
-                        _cleared = _now().toUtc().toIso8601String();
-                        setState(_history.clear);
-                        _save();
-                      }
-                    },
-                    child: Text(t('clear')),
+                              TextButton(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: negative,
+                                ),
+                                onPressed: () => Navigator.pop(context, true),
+                                child: Text(t('clear')),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (clear == true && mounted) {
+                          _cleared = _now().toUtc().toIso8601String();
+                          setState(_history.clear);
+                          _save();
+                        }
+                      },
+                      child: Text(t('clear')),
+                    ),
                   ),
                 ),
                 for (final row in _history.take(5))

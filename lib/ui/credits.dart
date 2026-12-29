@@ -231,14 +231,17 @@ class _CreditsPageState extends State<CreditsPage> {
           rows.add(
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: TextButton(
-                style: TextButton.styleFrom(foregroundColor: soft),
-                onPressed: () => setState(() => _open.add(key)),
-                child: Text(
-                  tr(
-                    context,
-                    'creditsShowAll',
-                  ).replaceAll('{n}', '${items.length}'),
+              child: EdgeWords(
+                start: true,
+                child: TextButton(
+                  style: TextButton.styleFrom(foregroundColor: soft),
+                  onPressed: () => setState(() => _open.add(key)),
+                  child: Text(
+                    tr(
+                      context,
+                      'creditsShowAll',
+                    ).replaceAll('{n}', '${items.length}'),
+                  ),
                 ),
               ),
             ),
@@ -413,7 +416,7 @@ class _CreditRow extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+            padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(
               children: [
                 Expanded(
