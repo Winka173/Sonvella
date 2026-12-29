@@ -861,6 +861,8 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           : small
           ? 168.0
           : 206.0;
+      // Running, the figure has the picture to itself.
+      final stage = room + (running && !widget.wide ? 56 : 0);
       Widget hero(Animation<double>? breath) => _PracticeScene(
         breath: breath,
         lamp: _mode != Practice.focus || !running
@@ -869,6 +871,12 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
             ? .3
             : 1 - .35 * _elapsed / _plan.duration,
         art: ArtShelf.instance.resolve(slot),
+        stand: switch (_mode) {
+          // The candle's foot on the desk, the flower on the open water.
+          Practice.focus => (stage / 2 + room * .455, .725),
+          Practice.breathe => (stage / 2, .64),
+          Practice.journey => null,
+        },
         session: widget.session,
         running: running,
         foot: AnimatedSwitcher(
@@ -880,8 +888,7 @@ class _RitualsState extends State<RitualsView> with WidgetsBindingObserver {
           child: heading,
         ),
         child: SizedBox(
-          // Running, the figure has the picture to itself.
-          height: room + (running && !widget.wide ? 56 : 0),
+          height: stage,
           child: Center(
             child: AnimatedSwitcher(
               duration: timed(context, settle),
@@ -1081,10 +1088,15 @@ class _PracticeScene extends StatefulWidget {
     required this.child,
     required this.foot,
     this.breath,
+    this.stand,
     this.lamp = 1,
   });
 
   final Animation<double>? breath;
+
+  /// Where the figure stands, in pixels below the top of [child], and where
+  /// that is in the upright painting (0 to 1). The picture is laid to match.
+  final (double, double)? stand;
 
   /// How bright the desk lamp burns: lower as the plan goes, low in a break.
   final double lamp;
@@ -1113,6 +1125,16 @@ class _PracticeSceneState extends State<_PracticeScene> {
   }
 
   void _changed() => _mood.value = _read();
+
+  static const _top = 12.0;
+
+  /// The vertical alignment that puts [spot] of a 2:3 painting at [y].
+  static double _lay(Size box, double y, double spot) {
+    final crop = coverCrop(const Size(2, 3), box, Alignment.center);
+    if (crop.height > .99) return 0;
+    final top = spot - y / box.height * crop.height;
+    return (top / (1 - crop.height) * 2 - 1).clamp(-1.0, 1.0);
+  }
 
   @override
   void initState() {
@@ -1144,12 +1166,23 @@ class _PracticeSceneState extends State<_PracticeScene> {
   Widget build(BuildContext context) => Stack(
     children: [
       Positioned.fill(
-        child: LivingScene(
-          art: widget.art,
-          mood: _mood,
-          lamp: _lamp,
-          breath: widget.breath,
-          alignment: const Alignment(0, -.2),
+        child: LayoutBuilder(
+          builder: (context, box) {
+            // A figure belongs to the upright painting, whatever the frame.
+            final upright = stagingOf(widget.art, tall: true).path;
+            final stand = widget.stand;
+            final set = stand != null && upright.contains('/tall/');
+            return LivingScene(
+              art: set ? (path: upright, crop: 0) : widget.art,
+              mood: _mood,
+              lamp: _lamp,
+              breath: widget.breath,
+              alignment: Alignment(
+                0,
+                set ? _lay(box.biggest, stand.$1 + _top, stand.$2) : -.2,
+              ),
+            );
+          },
         ),
       ),
       const Positioned.fill(
@@ -1173,7 +1206,7 @@ class _PracticeSceneState extends State<_PracticeScene> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          const SizedBox(height: 12),
+          const SizedBox(height: _top),
           widget.child,
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),

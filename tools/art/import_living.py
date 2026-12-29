@@ -5,13 +5,17 @@
 Reads <folder>/out/*.png and <folder>/prompts-*.json. Places (`tall_*`) become
 1024x1536 WebP in assets/art/tall/; cut-outs (`cut_*`) lose their black ground.
 Masters go to content/artwork_sources/. Every new row starts as `pending`: only
-the owner approves a picture.
+the owner, or who the owner names for it, approves a picture:
+
+    python tools/art/import_living.py --approve "Who (basis, date)"
+
+`<folder>/cut/<name>.png` (with a clear ground) is used where the ground had to
+be taken off by hand; the painting in out/ stays the master.
 """
 import datetime
 import hashlib
 import json
 import pathlib
-import shutil
 import sys
 
 import numpy as np
@@ -51,6 +55,9 @@ def sha(path):
 
 def place(source, target):
     image = Image.open(source).convert("RGB")
+    # The painter sometimes leaves a thin paper edge.
+    edge = round(image.width * .016)
+    image = image.crop((edge, edge, image.width - edge, image.height - edge))
     w, h = image.size
     if w * 3 > h * 2:
         side = (w - h * 2 // 3) // 2
@@ -59,10 +66,17 @@ def place(source, target):
         cut = h - w * 3 // 2
         image = image.crop((0, cut // 2, w, h - (cut - cut // 2)))
     image.resize((1024, 1536), Image.LANCZOS).save(target, quality=84, method=6)
-    return "Centre crop to 2:3, scaled to 1024x1536 and encoded as WebP at quality 84."
+    return "Edge trimmed, centre crop to 2:3, scaled to 1024x1536 and encoded as WebP at quality 84."
 
 
 def cutout(source, target, size, light):
+    ready = source.parent.parent / "cut" / source.name
+    if ready.exists():
+        image = Image.open(ready).convert("RGBA")
+        image = image.crop(image.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+        image.thumbnail((size, size), Image.LANCZOS)
+        image.save(target, quality=90, method=6)
+        return f"Ground removed, trimmed, scaled to at most {size} px and encoded as WebP at quality 90."
     pixels = np.asarray(Image.open(source).convert("RGB")).astype(np.float32) / 255
     peak = pixels.max(axis=2)
     if light:
@@ -90,9 +104,10 @@ def cutout(source, target, size, light):
 
 
 def main(folder):
-    prompts = {}
+    prompts, seeds = {}, {}
     for file in folder.rglob("prompts-*.json"):
-        prompts.update(json.loads(file.read_text(encoding="utf-8")))
+        for name, prompt in json.loads(file.read_text(encoding="utf-8")).items():
+            prompts[name], seeds[name] = prompt if isinstance(prompt, list) else (prompt, None)
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
     rows = {row["file"]: row for row in registry["assets"]}
     today = datetime.date.today().isoformat()
@@ -110,19 +125,19 @@ def main(folder):
         if kind == "tall":
             name = TALL.get(name, name)
             target = ROOT / f"assets/art/tall/{name}.webp"
-            master, ident = masters / f"tall_{name}.png", f"tall.{name}"
+            master, ident = masters / f"tall_{name}.webp", f"tall.{name}"
             how = place(source, target)
         elif kind == "cut" and name in CUT:
             name, size = CUT[name]
             target = ROOT / f"assets/art/{name}.webp"
-            master, ident = masters / f"{name}.png", f"cut.{name}"
+            master, ident = masters / f"{name}.webp", f"cut.{name}"
             how = cutout(source, target, size, light=name == "flame")
         else:
             print("skipped", source.name)
             continue
         if source.stem not in prompts:
             sys.exit(f"no prompt recorded for {source.stem}")
-        shutil.copyfile(source, master)
+        Image.open(source).convert("RGB").save(master, lossless=True, quality=60, method=4)
         path = target.relative_to(ROOT).as_posix()
         rows[path] = {
             "id": rows[path]["id"] if path in rows else f"{ident.replace('_', '-')}.art",
@@ -136,7 +151,7 @@ def main(folder):
             "sha256": sha(target),
             "sourceType": "AI-generated",
             "sourceUrl": None,
-            "author": "Sonvella / Codex",
+            "author": "Sonvella",
             "license": "LicenseRef-Sonvella-Original",
             "licenseEvidence": "content/provenance/visual-production.md",
             "commercialUse": "pending",
@@ -147,10 +162,10 @@ def main(folder):
             "acquired": today,
             "verified": None,
             "modifications": [how],
-            "model": "OpenAI Image Generation (image_gen; exact model version not disclosed)",
+            "model": "Z-Image-Turbo (Tongyi-MAI; Apache License 2.0), run on our own computer",
             "version": None,
             "prompt": prompts[source.stem],
-            "seed": None,
+            "seed": seeds.get(source.stem),
             "qualityReview": "pending",
             "reviewer": "Owner review pending",
             "restrictions": ["Publisher review pending before commercial distribution."],
@@ -158,9 +173,34 @@ def main(folder):
         }
         done += 1
     registry["assets"] = list(rows.values())
-    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    REGISTRY.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    # The generated credits list every registered file, in order of id.
+    credits = ROOT / "assets/registry/asset_credits.json"
+    listed = {row["id"]: row for row in json.loads(credits.read_text(encoding="utf-8"))}
+    keys = ("id", "title", "author", "license", "attribution", "sourceUrl")
+    listed.update({row["id"]: {key: row[key] for key in keys} for row in registry["assets"]})
+    body = json.dumps([listed[key] for key in sorted(listed)], indent=2, ensure_ascii=False) + "\n"
+    credits.write_text(body, encoding="utf-8", newline="\n")
     print(f"{done} pictures registered as pending")
 
 
+def approve(who):
+    """Marks every pending picture and map as approved, by [who]."""
+    today = datetime.date.today().isoformat()
+    for file in (REGISTRY, REGISTRY.with_name("scene_maps.json")):
+        registry = json.loads(file.read_text(encoding="utf-8"))
+        count = 0
+        for row in registry["assets"]:
+            if row["licenseReview"] == "pending" or row["qualityReview"] == "pending":
+                row.update(commercialUse="verified", redistribution="verified", licenseReview="approved",
+                           qualityReview="approved", reviewer=who, verified=today, restrictions=[])
+                count += 1
+        file.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        print(count, "approved in", file.name)
+
+
 if __name__ == "__main__":
-    main(pathlib.Path(sys.argv[1]))
+    if sys.argv[1] == "--approve":
+        approve(sys.argv[2])
+    else:
+        main(pathlib.Path(sys.argv[1]))

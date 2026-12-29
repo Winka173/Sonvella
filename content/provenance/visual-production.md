@@ -46,3 +46,9 @@ Codex used built-in OpenAI image generation to paint one owner-commissioned orig
 ## Sound scene pictures (28 December 2026)
 
 Ten owner-commissioned originals, one for each sound scene (`assets/art/scene_*.webp`), painted by Codex with its built-in image generation after the shared style in [the art brief](../../docs/ART_BRIEF.md), with shipped pack covers as style references. Codex chose the ten finals; its usage limit ended the run before the export, so the masters were cropped to the middle 88 percent, scaled to 1600x900 and encoded by script. Prompts and hashes are in `assets/registry/art.json`. Checked as a 3:4 card and as a round moon. Publisher art and rights review is pending.
+
+## Tall paintings and painted figures (29 December 2026)
+
+Twenty-seven upright paintings (`assets/art/tall/`), the moon, the lotus parts, the candle, its flame and three empty-state pictures were painted on our own computer with Z-Image-Turbo (Tongyi-MAI, Alibaba; model licence: Apache License 2.0, https://huggingface.co/Tongyi-MAI/Z-Image-Turbo). No picture, font, logo or real person was given to the model; prompts, seeds and hashes are in `assets/registry/art.json`. Cut-outs were taken off their dark ground with BiRefNet (MIT licence) and by hand. The movement maps in `assets/art/maps/` are our own data and are never shown.
+
+The owner handed the choice of art to the main session (28 to 29 December 2026: "approve it all yourself"), so these rows are marked as approved by delegation. They were looked at one by one; pictures with a stray figure, a paper edge or a wrong object were painted again.

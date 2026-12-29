@@ -46,6 +46,7 @@ flutter:
     - assets/art/
     # Maps that say where a painting is open air, water or leaves.
     - assets/art/maps/
+    - assets/art/tall/
     - assets/registry/sound_credits.json
     - assets/registry/native_notices.txt
     - assets/l10n/
