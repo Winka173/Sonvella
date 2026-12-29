@@ -1000,8 +1000,9 @@ class PackButton extends StatelessWidget {
       minimumSize: const Size(48, 40),
       tapTargetSize: MaterialTapTargetSize.padded,
       padding: EdgeInsets.fromLTRB(icon == null ? 16 : 12, 0, 16, 0),
-      textStyle: const TextStyle(
+      textStyle: TextStyle(
         fontFamily: sans,
+        fontFamilyFallback: scriptFallback,
         fontWeight: FontWeight.w600,
         fontSize: 14,
         fontFeatures: figures,

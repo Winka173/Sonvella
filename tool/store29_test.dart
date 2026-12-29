@@ -1,5 +1,5 @@
 /// The Play pictures' screens of 29/12, English and Vietnamese (STORE_LOCALES=ja,ko
-/// for others; every word on them is the app's own):
+/// for others, STORE29_FORM=tablet or pc for the wide screens; every word on them is the app's own):
 ///   FLUTTER_ROOT=C:/src/sdks/flutter-3.50.1 STORE29_DIR=<dir> \
 ///     flutter test --no-pub tool/store29_test.dart
 /// Writes `<dir>/<lang>-*.png` (1080 x 2340), which Handy-Suite's
@@ -10,10 +10,12 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sonvella/design.dart' show scriptFallback;
 import 'package:sonvella/session.dart';
 import 'package:sonvella/ui/bed_clock.dart';
 import 'package:sonvella/ui/shelves.dart';
@@ -24,6 +26,54 @@ import '../test/scenes_shelf_test.dart' show ScenePacks, sceneDelivery, warm;
 
 final _env = Platform.environment;
 
+/// Windows' faces stand in for the phone's Arabic, Indic, Thai and Han ones.
+Future<void> _faces() async {
+  const faces = {
+    'Segoe UI': ['segoeui.ttf', 'segoeuib.ttf'],
+    'Nirmala UI': ['Nirmala.ttc'],
+    'Leelawadee UI': ['LeelawUI.ttf', 'LeelaUIb.ttf'],
+    'Yu Gothic UI': ['YuGothM.ttc', 'YuGothB.ttc'],
+    'Malgun Gothic': ['malgun.ttf', 'malgunbd.ttf'],
+    'Microsoft JhengHei UI': ['msjh.ttc', 'msjhbd.ttc'],
+  };
+  for (final MapEntry(key: family, value: files) in faces.entries) {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      final bytes = File('C:/Windows/Fonts/$f').readAsBytesSync();
+      loader.addFont(Future.value(ByteData.sublistView(bytes)));
+    }
+    await loader.load();
+  }
+}
+
+/// Han shapes follow the language, as on a phone set to it.
+List<String> _fallback(String code) => [
+  'Segoe UI',
+  'Nirmala UI',
+  'Leelawadee UI',
+  ...switch (code) {
+    'ko' => ['Malgun Gothic', 'Yu Gothic UI', 'Microsoft JhengHei UI'],
+    'zh' ||
+    'zh-Hant' => ['Microsoft JhengHei UI', 'Yu Gothic UI', 'Malgun Gothic'],
+    _ => ['Yu Gothic UI', 'Microsoft JhengHei UI', 'Malgun Gothic'],
+  },
+];
+
+/// `STORE29_FORM`: phone (default), tablet or pc, the wide ones in a folder.
+final _form = _env['STORE29_FORM'] ?? 'phone';
+final _size = switch (_form) {
+  'tablet' => const Size(1024, 768),
+  'pc' => const Size(1080, 675),
+  _ => const Size(360, 780),
+};
+final _top = switch (_form) {
+  'tablet' => 22.0,
+  'pc' => 0.0,
+  _ => 26.0,
+};
+final _folder =
+    '${_env['STORE29_DIR'] ?? 'build/store29'}${_form == 'phone' ? '' : '/$_form'}';
+
 /// Every scene's recordings downloaded and playable.
 class _Packs extends ScenePacks {
   @override
@@ -31,11 +81,18 @@ class _Packs extends ScenePacks {
 }
 
 void main() {
-  setUpAll(loadFonts);
+  setUpAll(() async {
+    await loadFonts();
+    await _faces();
+  });
   setUp(resetForTest);
 
   for (final code in (_env['STORE_LOCALES'] ?? 'en,vi').split(',')) {
     Future<ListeningSession> open(WidgetTester t, String route) async {
+      scriptFallback = _fallback(code);
+      if (_form == 'pc') {
+        debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+      }
       t.binding.defaultBinaryMessenger.setMockDecodedMessageHandler(
         const BasicMessageChannel<Object?>(
           'dev.flutter.pigeon.wakelock_plus_platform_interface.WakelockPlusApi.toggle',
@@ -61,14 +118,15 @@ void main() {
         ..changeLocale(code);
       await boot(
         t,
-        size: const Size(360, 780),
+        size: _size,
         route: route,
         session: session,
-        content: sceneDelivery(packs),
+        // Windows has no downloadable packs.
+        content: _form == 'pc' ? null : sceneDelivery(packs),
       );
       t.view.devicePixelRatio = 3;
-      t.view.physicalSize = const Size(1080, 2340);
-      t.view.padding = const FakeViewPadding(top: 78);
+      t.view.physicalSize = _size * 3;
+      t.view.padding = FakeViewPadding(top: _top * 3);
       addTearDown(t.view.reset);
       await warm(t);
       return session;
@@ -93,9 +151,11 @@ void main() {
         find.byKey(const ValueKey('app')),
       ) as RenderRepaintBoundary;
       await t.runAsync(() async {
-        final image = await boundary.toImage(pixelRatio: 3);
+        final image = await boundary.toImage(
+          pixelRatio: _form == 'phone' ? 3 : 2,
+        );
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        File('${_env['STORE29_DIR'] ?? 'build/store29'}/$code-$name.png')
+        File('$_folder/$code-$name.png')
           ..parent.createSync(recursive: true)
           ..writeAsBytesSync(data!.buffer.asUint8List());
       });
@@ -105,6 +165,7 @@ void main() {
     }
 
     Future<void> end(WidgetTester t, ListeningSession session) async {
+      debugDefaultTargetPlatformOverride = null;
       session.setSleep(null);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 3));
@@ -122,22 +183,18 @@ void main() {
       await end(t, session);
     });
 
-    testWidgets('store29 $code library', (t) async {
-      final session = await open(t, '/library');
-      await snap(t, 'library');
-      await t.ensureVisible(find.byKey(const ValueKey('all-scenes')));
-      await t.pump();
-      await t.tap(find.byKey(const ValueKey('all-scenes')));
-      await snap(t, 'scenes');
-      await end(t, session);
-    });
+    if (_form != 'pc')
+      testWidgets('store29 $code library', (t) async {
+        final session = await open(t, '/library');
+        await snap(t, 'library');
+        await t.ensureVisible(find.byKey(const ValueKey('all-scenes')));
+        await t.pump();
+        await t.tap(find.byKey(const ValueKey('all-scenes')));
+        await snap(t, 'scenes');
+        await end(t, session);
+      });
 
-    for (final id in [
-      'attic_rain',
-      'night_train',
-      'winter_hearth',
-      'neon_alley',
-    ]) {
+    for (final id in [if (_form != 'pc') 'attic_rain']) {
       testWidgets('store29 $code $id', (t) async {
         final session = await open(t, '/library');
         await t.ensureVisible(find.byKey(const ValueKey('all-scenes')));

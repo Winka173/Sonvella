@@ -781,8 +781,9 @@ class Segmented<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
   final bool enabled;
 
-  static const _label = TextStyle(
+  static TextStyle get _label => TextStyle(
     fontFamily: sans,
+    fontFamilyFallback: scriptFallback,
     fontSize: 14,
     fontWeight: FontWeight.w600,
   );

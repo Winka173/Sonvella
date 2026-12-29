@@ -873,6 +873,7 @@ class _NavItem extends StatelessWidget {
       duration: timed(context, quick),
       style: TextStyle(
         fontFamily: sans,
+        fontFamilyFallback: scriptFallback,
         fontSize: vertical ? 12 : 15,
         fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
         color: color,

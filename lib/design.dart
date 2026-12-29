@@ -14,6 +14,11 @@ const raised = Color(0xff1c1f2b);
 const faint = Color(0xffa09cb0);
 const negative = Color(0xfff0918b);
 
+/// Faces tried after the bundled ones. Empty in the app, where the phone finds
+/// Arabic, Indic, Thai and Han faces itself; store pictures drawn in a host
+/// test have no such fallback, so they load faces and list them here.
+List<String> scriptFallback = const [];
+
 /// Styles that replace the inherited one (chips, animated labels) name the
 /// face, or the platform default would show instead.
 const sans = 'Be Vietnam Pro';
@@ -56,6 +61,7 @@ enum ListeningVisual {
 
 TextStyle display(double size) => TextStyle(
   fontFamily: serif,
+  fontFamilyFallback: scriptFallback,
   fontSize: size,
   fontWeight: size >= 24 ? FontWeight.w300 : FontWeight.w400,
   // Room above the cap height for stacked Vietnamese marks (ẳ, ỡ, ự).
@@ -107,6 +113,7 @@ ThemeData makeTheme() {
     brightness: Brightness.dark,
     colorScheme: scheme,
     fontFamily: sans,
+    fontFamilyFallback: scriptFallback,
     scaffoldBackgroundColor: background,
     canvasColor: background,
     dividerColor: line,
@@ -134,8 +141,9 @@ ThemeData makeTheme() {
         disabledBackgroundColor: raised,
         disabledForegroundColor: faint,
         minimumSize: const Size(48, 48),
-        textStyle: const TextStyle(
+        textStyle: TextStyle(
           fontFamily: sans,
+          fontFamilyFallback: scriptFallback,
           fontWeight: FontWeight.w600,
           fontSize: 15,
         ),
@@ -147,8 +155,9 @@ ThemeData makeTheme() {
         side: const BorderSide(color: line),
         minimumSize: const Size(48, 44),
         padding: const EdgeInsets.symmetric(horizontal: 18),
-        textStyle: const TextStyle(
+        textStyle: TextStyle(
           fontFamily: sans,
+          fontFamilyFallback: scriptFallback,
           fontWeight: FontWeight.w600,
           fontSize: 14,
         ),
@@ -158,8 +167,9 @@ ThemeData makeTheme() {
       style: TextButton.styleFrom(
         foregroundColor: paper,
         minimumSize: const Size(48, 44),
-        textStyle: const TextStyle(
+        textStyle: TextStyle(
           fontFamily: sans,
+          fontFamilyFallback: scriptFallback,
           fontWeight: FontWeight.w600,
           fontSize: 14,
         ),
@@ -192,9 +202,15 @@ ThemeData makeTheme() {
       ),
       shape: const StadiumBorder(),
       // A chosen chip's label (the secondary style) is set in 600.
-      labelStyle: const TextStyle(fontFamily: sans, fontSize: 14, color: paper),
-      secondaryLabelStyle: const TextStyle(
+      labelStyle: TextStyle(
         fontFamily: sans,
+        fontFamilyFallback: scriptFallback,
+        fontSize: 14,
+        color: paper,
+      ),
+      secondaryLabelStyle: TextStyle(
+        fontFamily: sans,
+        fontFamilyFallback: scriptFallback,
         fontSize: 14,
         color: paper,
         fontWeight: FontWeight.w600,
@@ -228,11 +244,12 @@ ThemeData makeTheme() {
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
-    snackBarTheme: const SnackBarThemeData(
+    snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: paper,
       contentTextStyle: TextStyle(
         fontFamily: sans,
+        fontFamilyFallback: scriptFallback,
         color: background,
         fontSize: 14,
       ),

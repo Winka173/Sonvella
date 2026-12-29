@@ -207,6 +207,7 @@ class _Toggle extends StatelessWidget {
             duration: timed(context, quick),
             style: TextStyle(
               fontFamily: sans,
+              fontFamilyFallback: scriptFallback,
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: selected ? background : soft,

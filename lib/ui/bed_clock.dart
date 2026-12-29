@@ -218,22 +218,27 @@ class _BedClockState extends State<BedClock> {
                           right: -drift.dx,
                           top: drift.dy - 24,
                           bottom: 24 - drift.dy,
-                          child: Center(
-                            child: AnimatedOpacity(
-                              key: const ValueKey('clock-glow'),
-                              duration: timed(context, travel),
-                              opacity: glow,
-                              child: FittedBox(
-                                fit: BoxFit.scaleDown,
-                                child: wide
-                                    ? Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: face,
-                                      )
-                                    : Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: face,
-                                      ),
+                          // Room for the drift: wide digits (Bengali) fill the
+                          // screen and would slide off its edge.
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 28),
+                            child: Center(
+                              child: AnimatedOpacity(
+                                key: const ValueKey('clock-glow'),
+                                duration: timed(context, travel),
+                                opacity: glow,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: wide
+                                      ? Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: face,
+                                        )
+                                      : Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: face,
+                                        ),
+                                ),
                               ),
                             ),
                           ),
