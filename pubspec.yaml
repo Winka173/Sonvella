@@ -80,7 +80,7 @@ msix_config:
   publisher_display_name: Winka Studio
   identity_name: WinkaStudio.Sonvella
   publisher: CN=3724097E-8CC0-4570-9FAD-49C603AB8F98
-  msix_version: 0.2.14.0
+  msix_version: 0.2.15.0
   logo_path: store/play_icon_512.png
   capabilities: internetClient
   languages: en-us, vi-vn
