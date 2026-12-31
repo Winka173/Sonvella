@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -171,6 +172,9 @@ class _WelcomePageState extends State<WelcomePage>
     _page == _pages - 1 ? widget.onDone() : _byHand(_page + 1);
   }
 
+  /// Watched in a window on a PC.
+  static bool get _pc => defaultTargetPlatform == TargetPlatform.windows;
+
   int get _way => Directionality.of(context) == TextDirection.rtl ? 1 : -1;
 
   @override
@@ -188,6 +192,12 @@ class _WelcomePageState extends State<WelcomePage>
               _byHand(_page - _way),
           const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
               _byHand(_page + _way),
+          if (_pc) ...{
+            const SingleActivator(LogicalKeyboardKey.pageDown): () =>
+                _byHand(_page + 1),
+            const SingleActivator(LogicalKeyboardKey.pageUp): () =>
+                _byHand(_page - 1),
+          },
         },
         child: Scaffold(
           body: GestureDetector(
@@ -202,7 +212,9 @@ class _WelcomePageState extends State<WelcomePage>
             },
             child: LayoutBuilder(
               builder: (context, box) =>
-                  box.maxWidth >= 720 && box.maxWidth > box.maxHeight
+                  _pc && box.maxWidth >= 720 && box.maxHeight >= 460
+                  ? _window(context, box, last)
+                  : box.maxWidth >= 720 && box.maxWidth > box.maxHeight
                   ? _wide(context, last)
                   : _tall(context, box, last),
             ),
@@ -251,6 +263,118 @@ class _WelcomePageState extends State<WelcomePage>
 
   WelcomeStory _story({EdgeInsets clear = EdgeInsets.zero}) =>
       WelcomeStory(position: _film, packs: widget.packs, clear: clear);
+
+  /// A PC window: the place takes its side of it from edge to edge, the words
+  /// and the button stand together beside it, and all of it grows with the
+  /// window.
+  Widget _window(BuildContext context, BoxConstraints box, bool last) {
+    const margin = 16.0;
+    final grow = math
+        .min(box.maxWidth / 1280, box.maxHeight / 720)
+        .clamp(1.0, 1.5);
+    final share = .54 + .06 * ((box.maxWidth - 720) / 560).clamp(0.0, 1.0);
+    final picture = math.min(
+      box.maxWidth * share,
+      (box.maxHeight - 2 * margin) * 1.45,
+    );
+    final media = MediaQuery.of(context);
+    return Row(
+      children: [
+        Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: margin,
+            top: margin,
+            bottom: margin,
+          ),
+          child: SizedBox(
+            width: picture,
+            height: double.infinity,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: _story(),
+            ),
+          ),
+        ),
+        Expanded(
+          child: MediaQuery(
+            data: media.copyWith(
+              textScaler: TextScaler.linear(
+                media.textScaler.scale(16) / 16 * grow,
+              ),
+            ),
+            child: Builder(
+              builder: (context) => Stack(
+                children: [
+                  Positioned.fill(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(maxWidth: 560 * grow),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 36,
+                            vertical: 56 * grow,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // The tallest page's room, so the button keeps
+                              // its place.
+                              Flexible(
+                                child: SingleChildScrollView(
+                                  child: Stack(
+                                    alignment: AlignmentDirectional.bottomStart,
+                                    children: [
+                                      for (var i = 0; i < _pages; i++)
+                                        ExcludeSemantics(
+                                          child: Visibility(
+                                            visible: false,
+                                            maintainSize: true,
+                                            maintainAnimation: true,
+                                            maintainState: true,
+                                            child: _copy(context, i, true),
+                                          ),
+                                        ),
+                                      _text(context, true),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: 24 * grow),
+                              _Dots(page: _page, count: _pages),
+                              SizedBox(height: 20 * grow),
+                              FilledButton(
+                                key: const ValueKey('welcome-next'),
+                                autofocus: true,
+                                style: FilledButton.styleFrom(
+                                  minimumSize: Size(240 * grow, 52 * grow),
+                                ),
+                                onPressed: _next,
+                                child: Text(
+                                  tr(context, last ? 'widgetOpen' : 'next'),
+                                  textAlign: TextAlign.center,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned.directional(
+                    textDirection: Directionality.of(context),
+                    top: 12,
+                    end: 8,
+                    child: _skip(context),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   /// A picture beside the words.
   Widget _wide(BuildContext context, bool last) => SafeArea(
@@ -358,7 +482,7 @@ class _WelcomePageState extends State<WelcomePage>
   static const _gapTop = 20.0, _gap = 8.0;
 
   TextScaler _titleScale(BuildContext context) =>
-      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4);
+      MediaQuery.textScalerOf(context).clamp(maxScaleFactor: _pc ? 2 : 1.4);
 
   /// The tallest page's words, so the picture keeps one size.
   double _wordsHeight(BuildContext context, double width) {
@@ -402,24 +526,30 @@ class _WelcomePageState extends State<WelcomePage>
       key: ValueKey(_page),
       container: true,
       liveRegion: true,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (!wide) const SizedBox(height: _gapTop),
-          Semantics(
-            header: true,
-            child: Text(
-              tr(context, 'welcomeTitle${_words[_page]}'),
-              textScaler: _titleScale(context),
-              style: display(wide ? 40 : 28),
-            ),
-          ),
-          const SizedBox(height: _gap),
-          Text(tr(context, 'welcomeLine${_words[_page]}'), style: _line),
-        ],
-      ),
+      child: _copy(context, _page, wide),
     ),
+  );
+
+  /// The words of page [page].
+  Widget _copy(BuildContext context, int page, bool wide) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (!wide) const SizedBox(height: _gapTop),
+      Semantics(
+        header: true,
+        child: Text(
+          tr(context, 'welcomeTitle${_words[page]}'),
+          textScaler: _titleScale(context),
+          style: display(wide ? 40 : 28),
+        ),
+      ),
+      const SizedBox(height: _gap),
+      Text(
+        tr(context, 'welcomeLine${_words[page]}'),
+        style: wide && _pc ? _line.copyWith(fontSize: 18) : _line,
+      ),
+    ],
   );
 }
 
