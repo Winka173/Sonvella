@@ -1146,6 +1146,8 @@ class ListeningSession extends ChangeNotifier {
     final loaded = await _changeRain(mix.rain ?? _rain, mix: mix);
     if (loaded && mixes.contains(mix)) {
       _loadedMix = mix;
+      // Their own mix, played again.
+      unawaited(ReviewPrompt.instance.moment());
       _notify();
     }
     return loaded;
@@ -1346,6 +1348,16 @@ class ListeningSession extends ChangeNotifier {
     _changed();
   }
 
+  bool _sleptWell = false;
+
+  /// The app is looked at again. After a sleep timer that ran to its end that
+  /// is a good moment, counted once for each night, never while listening.
+  void wokeUp() {
+    if (!sleepFinished || !_sleptWell) return;
+    _sleptWell = false;
+    unawaited(ReviewPrompt.instance.moment());
+  }
+
   void checkSleep() {
     if (sleepEnd == null) return;
     _applyMaster();
@@ -1354,6 +1366,7 @@ class ListeningSession extends ChangeNotifier {
       sleepEnd = null;
       sleepLength = null;
       sleepFinished = true;
+      _sleptWell = true;
       final close = closeWhenDone;
       unawaited(
         pause().then((_) {

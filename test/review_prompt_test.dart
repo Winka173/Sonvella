@@ -15,15 +15,15 @@ void main() {
     lastAsk: last,
   );
 
-  test('never before the third day', () {
-    expect(due(now: first.add(const Duration(days: 2))), isFalse);
-    expect(due(now: first.add(const Duration(days: 3))), isTrue);
+  test('never on the first two days', () {
+    expect(due(now: first.add(const Duration(hours: 47))), isFalse);
+    expect(due(now: first.add(const Duration(days: 2))), isTrue);
   });
 
-  test('needs five good moments', () {
+  test('needs three good moments', () {
     final now = first.add(const Duration(days: 10));
-    expect(due(now: now, moments: 4), isFalse);
-    expect(due(now: now, moments: 5), isTrue);
+    expect(due(now: now, moments: 2), isFalse);
+    expect(due(now: now, moments: 3), isTrue);
   });
 
   test('never without a first moment', () {

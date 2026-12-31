@@ -168,7 +168,10 @@ class _SonvellaState extends State<Sonvella> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) widget.session.checkSleep();
+    if (state == AppLifecycleState.resumed) {
+      widget.session.checkSleep();
+      widget.session.wokeUp();
+    }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
       unawaited(widget.session.flush());

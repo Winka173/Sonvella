@@ -223,6 +223,38 @@ fire_and_forget Purchase(HWND window, hstring store,
   result->Success(EncodableValue(status));
 }
 
+// The Store's own rating dialog over the app's window (Windows 10 1809 and
+// later). "done", "canceled", "offline" or "unavailable"; never throws.
+fire_and_forget Review(HWND window, std::shared_ptr<Result> result) {
+  std::string answer = "unavailable";
+  apartment_context ui;
+  try {
+    auto context = Context(window);
+    // A copy that did not come from the Store has no page to rate.
+    auto license = co_await context.GetAppLicenseAsync();
+    if (license && license.IsActive()) {
+      auto rated = co_await context.RequestRateAndReviewAppAsync();
+      switch (rated.Status()) {
+        case StoreRateAndReviewStatus::Succeeded:
+          answer = "done";
+          break;
+        case StoreRateAndReviewStatus::CanceledByUser:
+          answer = "canceled";
+          break;
+        case StoreRateAndReviewStatus::NetworkError:
+          answer = "offline";
+          break;
+        default:
+          break;
+      }
+    }
+  } catch (...) {
+    answer = "unavailable";
+  }
+  co_await ui;
+  result->Success(EncodableValue(answer));
+}
+
 std::string Text(const EncodableValue* arguments, const char* key) {
   const auto* map = std::get_if<EncodableMap>(arguments);
   if (!map) return "";
@@ -243,6 +275,8 @@ StoreBridge::StoreBridge(flutter::FlutterEngine* engine, HWND window)
     const auto& method = call.method_name();
     if (method == "entitled") {
       Entitled(window, result);
+    } else if (method == "review") {
+      Review(window, result);
     } else if (method == "offer") {
       Offer(window, result);
     } else if (method == "purchase") {
